@@ -13,15 +13,7 @@ import java.sql.Date;
 import java.util.List;
 
 @Service
-//@RequiredArgsConstructor
 public class HistoricoLecturasService {
-	
-	
-	// REVISAR -- ADRIAN
-	/*
-	 * private final HistoricoLecturasRepository historicoLecturasRepository; -- DelegateHistoricoLecturas
-	 * private final HistoricoLecturasBatchRepository historicoLecturasBatchRepository; -- DelegateHistoricoLecturasBatch
-	 */
 	
 	@Autowired
 	private DelegateHistoricoLecturasBatch delegateHistoricoLecturasBatch;

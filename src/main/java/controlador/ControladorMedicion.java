@@ -158,6 +158,7 @@ import to.TO_Respuesta;
 import to.TO_SuministroHeader;
 import to.TableBeanBindingFileExcelCriticas;
 import org.springframework.beans.factory.annotation.Value;
+import java.nio.file.StandardOpenOption;
 
 @Controller
 @RequestMapping("/seguridadComercial")
@@ -253,12 +254,13 @@ public class ControladorMedicion {
   public @ResponseBody String obtenerSuministrosSinMedidoresCateNoDomestica(ModelMap modelo,
       HttpServletRequest request) {
     TO_Respuesta respuesta = new TO_Respuesta();
+    
     try {
       int idProvincia = Util_Request.getInt(request, "idProvincia");
       int idDistrito = Util_Request.getInt(request, "idDistrito");
       int id_ciclo = Util_Request.getInt(request, "idCiclo");
-      List<TableBeanBinding_SuministrosSinMedidoresCateNoDomestica> list = delegateMedicion
-          .getListaSuministroSinMedidorCateNoDomestica(idProvincia, idDistrito, id_ciclo);
+      List<TableBeanBinding_SuministrosSinMedidoresCateNoDomestica> list = delegateMedicion.getListaSuministroSinMedidorCateNoDomestica(idProvincia, idDistrito, id_ciclo);
+      
       if (list != null && !list.isEmpty()) {
         JSONArray jsonArray = new JSONArray();
         for (TableBeanBinding_SuministrosSinMedidoresCateNoDomestica noDomestica : list) {
@@ -334,9 +336,10 @@ public class ControladorMedicion {
               int diaInicioTomaLecturas =
                   new Fecha(cronogramaFacturacion.getFechaInicioTomaLecturas()).getAnio() * 365
                       + new Fecha(cronogramaFacturacion.getFechaInicioTomaLecturas()).getDiaAnio();
+              
               if (dia_actual <= diaInicioTomaLecturas) {
-                hayCicloMedicion = delegateMedicion.hayCicloMedicionActual(anio, mes, idProvincia,
-                    idDistrito, idCiclo);
+                hayCicloMedicion = delegateMedicion.hayCicloMedicionActual(anio, mes, idProvincia, idDistrito, idCiclo);
+                
                 if (!hayCicloMedicion) {
                   list = delegateMedicion.generarPrevioRutasPadronLecturas(idProvincia, idDistrito,
                       idCiclo, -1);
@@ -418,9 +421,7 @@ public class ControladorMedicion {
       String periodo = Fecha.getPeriodoActual();
       int periodoMes = Integer.parseInt(periodo.substring(0, 2));
       int periodoAnio = Integer.parseInt(periodo.substring(2, periodo.length()));
-      List<me_TableBeanBinding_EmitirRutasPadronLecturas> list =
-          delegateMedicion.obtenerRutas_EmisionPadronLecturas(periodoAnio, periodoMes, idProvincia,
-              idDistrito, idCiclo);
+      List<me_TableBeanBinding_EmitirRutasPadronLecturas> list = delegateMedicion.obtenerRutas_EmisionPadronLecturas(periodoAnio, periodoMes, idProvincia, idDistrito, idCiclo);
       
       if (list.size() > 0) {
         JSONArray jsonArray = new JSONArray();
@@ -2180,7 +2181,8 @@ public class ControladorMedicion {
           lista = delegateMedicion.emitirPadronLecturas(id_provincia, id_distrito, anio, mes, id_sector, numRuta, id_ciclo);
           
           if (lista != null && lista.size() > 0) {
-            archivoExcelPadronLecturas(lista, request, res, fileName, false);
+            archivoExcelPadronLecturas(lista, request, res, fileName, true);
+            // boolean enviarRed = estaba como FALSE, se cambio a TRUE por testing
           }
           
           String comando = "tar -czvf " + fileName + ".tar.gz " + fileName;
@@ -2193,14 +2195,14 @@ public class ControladorMedicion {
           int numRutaLectura = 0; // TODAS LAS RUTAS
           String miDirectorio = directorioTmp + "padron.lecturas." + sdf.format(miDate);
           File miDir = new File(miDirectorio);
-          verlog.debug("Directorio creado: " + miDir.mkdir());
-          miDate = Calendar.getInstance().getTime();
+          verlog.debug("Directorio creado: " + miDir.mkdirs());
+          
           fileName = miDirectorio + "/" + "padronlecturas_" + id_provincia + "_" + id_distrito + "_" + id_sector + "_" + numRutaLectura + "_" + sdf.format(miDate) + "_.xls";
           lista = delegateMedicion.emitirPadronLecturas(id_provincia, id_distrito, anio, mes, id_sector, numRutaLectura, id_ciclo);
           
-          if (lista != null && lista.size() > 0) {
+          if (lista != null && !lista.isEmpty()) {
             archivoExcelPadronLecturasPorSector(lista, request, res, fileName, true);
-            // boolean enviarRed= estaba como FALSE, se cambio a TRUE por testing
+            // boolean enviarRed = estaba como FALSE, se cambio a TRUE por testing
           }
           
           String comando = "tar -C " + directorioTmp + " -czvf " + miDir.getAbsolutePath() + ".tar.gz " + miDir.getName();
@@ -2208,6 +2210,7 @@ public class ControladorMedicion {
           process.waitFor();
           archivoComprimidoDirectorioPadronLecturas(request, res, miDir.getAbsolutePath() + ".tar.gz");
           eliminarPadronesLecturasTemporales(miDir);
+          
           verlog.debug("DIRECTORIO TEMPORAL ELIMINADO: " + miDir.delete());
         }
       } else {
@@ -2233,6 +2236,7 @@ public class ControladorMedicion {
             
             if (lista != null && !lista.isEmpty()) {
               archivoExcelPadronLecturasPorSector(lista, request, res, fileName, true);
+              // boolean enviarRed= estaba como FALSE, se cambio a TRUE por testing
             }
           }
           
@@ -2275,7 +2279,8 @@ public class ControladorMedicion {
           lista = delegateMedicion.emitirPadronLecturas(id_provincia, id_distrito, anio, mes,
               id_sector, numRuta, id_ciclo);
           if (lista != null && lista.size() > 0) {
-            archivoExcelPadronLecturas(lista, request, res, fileName, false);
+            archivoExcelPadronLecturas(lista, request, res, fileName, true);
+            // boolean enviarRed = estaba como FALSE, se cambio a TRUE por testing
           }
           String comando = "tar -czvf " + fileName + ".tar.gz " + fileName;
           Process process = Runtime.getRuntime().exec(comando);
@@ -2298,7 +2303,8 @@ public class ControladorMedicion {
               lista = delegateMedicion.emitirPadronLecturas(id_provincia, id_distrito, anio, mes,
                   id_sector, numRutaLectura, id_ciclo);
               if (lista != null && lista.size() > 0) {
-                archivoExcelPadronLecturas(lista, request, res, fileName, false);
+                archivoExcelPadronLecturas(lista, request, res, fileName, true);
+                // boolean enviarRed = estaba como FALSE, se cambio a TRUE por testing
               }
             }
             
@@ -2338,18 +2344,18 @@ public class ControladorMedicion {
                     idSectorComercial, numRutaLectura, id_ciclo);
                 verlog.debug("**********TamanioListaPadronEmitir: " + lista.size());
                 if (lista != null && lista.size() > 0) {
-                  archivoExcelPadronLecturas(lista, request, res, fileName, false);
+                  archivoExcelPadronLecturas(lista, request, res, fileName, true);
+                  // boolean enviarRed = estaba como FALSE, se cambio a TRUE por testing
                 }
               }
             }
           }
-          String comando = "tar -C " + directorio_tmp + " -czvf " + miDir.getAbsolutePath()
-              + ".tar.gz " + miDir.getName();
+          
+          String comando = "tar -C " + directorio_tmp + " -czvf " + miDir.getAbsolutePath() + ".tar.gz " + miDir.getName();
           verlog.debug(comando);
           Process process = Runtime.getRuntime().exec(comando);
           process.waitFor();
-          archivoComprimidoDirectorioPadronLecturas(request, res,
-              miDir.getAbsolutePath() + ".tar.gz");
+          archivoComprimidoDirectorioPadronLecturas(request, res, miDir.getAbsolutePath() + ".tar.gz");
           eliminarPadronesLecturasTemporales(miDir);
           verlog.debug("DIRECTORIO TEMPORAL ELIMINADO: " + miDir.delete());
         }
@@ -2370,8 +2376,8 @@ public class ControladorMedicion {
     try {
       int idProvincia = Util_Request.getInt(request, "idProvincia");
       int idDistrito = Util_Request.getInt(request, "idDistrito");
-      List<TbRutaLectura> lista =
-          delegateMedicion.obtenerRutasLecturaProvinciaDistrito(idProvincia, idDistrito);
+      List<TbRutaLectura> lista = delegateMedicion.obtenerRutasLecturaProvinciaDistrito(idProvincia, idDistrito);
+      
       if (lista != null && !lista.isEmpty()) {
         for (TbRutaLectura trl : lista) {
           jsono.put("id", trl.getIdRutaLectura());
@@ -2822,7 +2828,6 @@ public class ControladorMedicion {
           verlog.debug("SE ELIMIN&Oacute; ARCHIVO EXCEL TEMPORAL: " + miFile.delete());
         }
       }
-
     } catch (Exception e) {
       verlog.warn("EXCEPTION en archivoExcelPadronLecturas(): ", e);
     }
@@ -3106,7 +3111,6 @@ public class ControladorMedicion {
           verlog.debug("SE ELIMIN&Oacute; ARCHIVO EXCEL TEMPORAL: " + miFile.delete());
         }
       }
-
     } catch (Exception e) {
       verlog.warn("EXCEPTION en archivoExcelPadronLecturas(): ", e);
     }
@@ -4304,38 +4308,69 @@ public class ControladorMedicion {
     archivosAvanceLecturas.asignarParte(p_nombre, p_parte, p_datos_decodificado);
     
     if (!archivosAvanceLecturas.verificarCompleto(p_nombre)) {
-      return String.format("Excel %s aun esta en proceso.", p_nombre);
+      return "PROCESANDO";
     }
+    
+    try {
+      Path path = Paths.get(archivosAvanceLecturas.obtenerRutaFisica(p_nombre));
+      
+      if (path == null) {
+        archivosAvanceLecturas.liberarMemoriaArchivo(p_nombre);
+        return "ERROR: al subir EXCEL al servidor";
+      }
+      
+      Files.createDirectories(path.getParent());
+      byte[] todos = archivosAvanceLecturas.todos(p_nombre);
+      
+      if (todos == null) {
+        return "ERROR: al subir EXCEL al servidor";
+      }
+      
+      Files.write(path, todos, StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING);
+    } catch (IOException ex) {
+        archivosAvanceLecturas.liberarMemoriaArchivo(p_nombre);
+        verlog.warn("uploadArchivoAvanceLecturas1.htm", ex);
+    }
+    
+    return "TERMINADO";
+    
+    
+    
+    
+    /*
     
       Path path = Paths.get(archivosAvanceLecturas.obtenerRutaFisica(p_nombre));
       
       try {
         byte[] todos = archivosAvanceLecturas.todos(p_nombre);
         
-        if (todos != null) {
-          Files.write(path, todos);
-        }
-        
-        String rutaFisica = archivosAvanceLecturas.obtenerRutaFisica(p_nombre);
-        
-        if (StringUtils.isBlank(rutaFisica)) {
-          return "true";
-        }
-        
-        SubirFicheroAvanceLecturas rpta = servicioSubirFicheros.procesarArchivoAvanceLecturas(rutaFisica);
-        rpta.setSubidaExitosa(true);
-        
-        if (rpta.isSubidaExitosa()) {
-          JSONObject jsono = new JSONObject();
-          jsono.put("subidaExitosa", rpta.isSubidaExitosa());
-          jsono.put("archivoProcesado", rpta.isArchivoProcesado());
-          jsono.put("mensaje", rpta.getMensaje());
-          jsono.put("mensajeArchivoProcesado", rpta.getMensajeArchivoProcesado());
-          jsono.put("lecturaRechazo", Utiles_Convert_Entidad_TO.convierteLevantaLecturaRechazoATO(rpta.getLevantaLecturaRechazo()));
-          return jsono.toString();
-        } else {
-          archivosAvanceLecturas.liberarMemoriaArchivo(p_nombre);
-          return "No se pudo subir el archivo :|";
+        if (path != null && todos != null) {
+          //Files.write(path, todos);
+          Files.write(path, todos, StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING);
+          
+          try { Thread.sleep(90000); } catch (InterruptedException e) {}
+          
+          String rutaFisica = archivosAvanceLecturas.obtenerRutaFisica(p_nombre);
+          
+          if (StringUtils.isBlank(rutaFisica)) {
+            return "true";
+          }
+          
+          SubirFicheroAvanceLecturas rpta = servicioSubirFicheros.procesarArchivoAvanceLecturas(rutaFisica);
+          rpta.setSubidaExitosa(true);
+          
+          if (rpta.isSubidaExitosa()) {
+            JSONObject jsono = new JSONObject();
+            jsono.put("subidaExitosa", rpta.isSubidaExitosa());
+            jsono.put("archivoProcesado", rpta.isArchivoProcesado());
+            jsono.put("mensaje", rpta.getMensaje());
+            jsono.put("mensajeArchivoProcesado", rpta.getMensajeArchivoProcesado());
+            jsono.put("lecturaRechazo", Utiles_Convert_Entidad_TO.convierteLevantaLecturaRechazoATO(rpta.getLevantaLecturaRechazo()));
+            return jsono.toString();
+          } else {
+            archivosAvanceLecturas.liberarMemoriaArchivo(p_nombre);
+            return "No se pudo subir el archivo :|";
+          }
         }
       } catch (IOException ex) {
 		archivosAvanceLecturas.liberarMemoriaArchivo(p_nombre);
@@ -4348,6 +4383,8 @@ public class ControladorMedicion {
       }
       
     return "";
+    
+    */
   }
 
   @RequestMapping(value = "buscarLecturaSuministroPeriodoParaCorregir.htm")
@@ -5871,17 +5908,11 @@ public class ControladorMedicion {
       @RequestParam("archivo") MultipartFile archivo) {
     TO_Respuesta rpta = new TO_Respuesta();
     try {
-      System.out.println("==== cargarArchivoExcelParaGenerarPadronSuministrosTomaLectura");
-      System.out.println("getName: " + archivo.getName());
-      System.out.println("getOriginalFilename: " + archivo.getOriginalFilename());
-      System.out.println("getContentType: " + archivo.getContentType());
 
       StringBuilder csvData = new StringBuilder();
       InputStream inputStream = archivo.getInputStream();
       org.apache.poi.ss.usermodel.Workbook workbook = new XSSFWorkbook(inputStream);
-      System.out.println("CCC");
       Sheet sheet = workbook.getSheetAt(0);
-      System.out.println("sheet.getPhysicalNumberOfRows(): " + sheet.getPhysicalNumberOfRows());
       
       for (int j = 1; j < sheet.getPhysicalNumberOfRows(); j++) {
         Row row = sheet.getRow(j);
@@ -5892,11 +5923,9 @@ public class ControladorMedicion {
           switch (k) {
             case 0:
               numInscripcion = (long) (cell.getNumericCellValue());
-              System.out.println("numInscripcion: " + numInscripcion);
               break;
             case 1:
               dniPersonaAsignada = getCellValueAsString(cell);
-              System.out.println("dniPersonaAsignada_pk3: " + dniPersonaAsignada);
               break;
             default:
               throw new Exception("NÚMERO DE CELDA NO ESPERADA");
@@ -5911,18 +5940,15 @@ public class ControladorMedicion {
       List<TableBeanBinding_Excel_Suministros> lista =
           (List<TableBeanBinding_Excel_Suministros>) listaConCodigo[1];
       if (codigo == 1) { // HAY SUMINISTROS OBSE1VADOS
-        System.out.println("=== hay SuministrosObservados");
         rpta.setId(TO_Respuesta.FRACASO);
         rpta.setData(JSONSerializer.toJSON(lista).toString());
         rpta.setMensaje("SE ENCONTRO " + lista.size() + " SUMINISTRO(S) OBSERVADO(S)");
       } else {
-        System.out.println("=== no hay SuministrosObservados");
         rpta.setId(TO_Respuesta.EXITO);
         rpta.setData(JSONSerializer.toJSON(lista).toString());
         rpta.setMensaje("SE CARGARON CORRECTAMENTE " + lista.size() + " SUMINISTROS");
       }
     } catch (ExceptionComercial e) {
-      System.out.println("ExceptionComercial");
       rpta.setId(TO_Respuesta.FRACASO);
       rpta.setMensaje(e.toString());
     } catch (Exception e) {
@@ -6036,10 +6062,11 @@ public class ControladorMedicion {
   public @ResponseBody String buscarPadronDetalleSuministrosTomaLectura(ModelMap modelo,
       HttpServletRequest request) throws Exception {
     TO_Respuesta respuesta = new TO_Respuesta();
+    
     try {
       Long idPadron = Util_Request.getLong(request, "idPadron");
-      List<TableBeanBinding_Padron_Detalle_Suministros_Toma_Lectura> lista =
-          delegateMedicion.buscarPadronDetallesSuministrosTomaLectura(idPadron);
+      List<TableBeanBinding_Padron_Detalle_Suministros_Toma_Lectura> lista = delegateMedicion.buscarPadronDetallesSuministrosTomaLectura(idPadron);
+      
       if (lista != null && !lista.isEmpty()) {
         JsonConfig x = new JsonConfig();
         JSON_Util.registrarValorPorDefecto(x, Integer.class, "");

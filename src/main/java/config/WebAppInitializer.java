@@ -1,6 +1,7 @@
 package config;
 
 import config.component.ManualDAOConfig;
+import config.component.ScheduledTasks;
 import config.component.SesTaskConfig;
 import config.component.WebFlowConfig;
 import config.component.WebMvcConfig;
@@ -43,7 +44,8 @@ public class WebAppInitializer implements WebApplicationInitializer {
 			SecurityConfig.class,
 			WebFlowConfig.class,
 			ManualDAOConfig.class,
-			SesTaskConfig.class
+			SesTaskConfig.class,
+			ScheduledTasks.class
 		);
 		
 		rootContext.scan(

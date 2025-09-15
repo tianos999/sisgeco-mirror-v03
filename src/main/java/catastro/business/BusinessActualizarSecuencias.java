@@ -52,19 +52,19 @@ public class BusinessActualizarSecuencias implements BusinessActualizarSecuencia
                 numMaxContrato = Long.parseLong(resultadoNumMaxContrato.toString());
                 if(numMaxContratoPendiente.compareTo(numMaxContrato)>0){
                     numMaxContratoPendiente++;
-                    s.createNamedQuery("select setval('se_contrato_suministro',"+numMaxContratoPendiente+",false)",  Object.class).uniqueResult();
+                    s.createNativeQuery("select setval('se_contrato_suministro',"+numMaxContratoPendiente+",false)",  Object.class).uniqueResult();
                 }else{
                     numMaxContrato++;
-                    s.createNamedQuery("select setval('se_contrato_suministro',"+numMaxContrato+",false)",  Object.class).uniqueResult();
+                    s.createNativeQuery("select setval('se_contrato_suministro',"+numMaxContrato+",false)",  Object.class).uniqueResult();
                 }
             }else{
                 numMaxContratoPendiente++;
-                s.createNamedQuery("select setval('se_contrato_suministro',"+numMaxContratoPendiente+",false)",  Object.class).uniqueResult();
+                s.createNativeQuery("select setval('se_contrato_suministro',"+numMaxContratoPendiente+",false)",  Object.class).uniqueResult();
             }
         }else if(resultadoNumMaxContrato != null){
             numMaxContrato = Long.parseLong(resultadoNumMaxContrato.toString());
             numMaxContrato++;
-            s.createNamedQuery("select setval('se_contrato_suministro',"+numMaxContrato+",false)",  Object.class).uniqueResult();
+            s.createNativeQuery("select setval('se_contrato_suministro',"+numMaxContrato+",false)",  Object.class).uniqueResult();
         }
     }
     
@@ -80,21 +80,22 @@ public class BusinessActualizarSecuencias implements BusinessActualizarSecuencia
                 numMaxIdCorrSolicitudClienteRucEstablecimiento = Long.parseLong(resultadoNumMaxIdCorrSolicitudClienteRucEstablecimiento.toString());
                 if(numMaxIdCorrnumMaxIdCorrClienteRucEstablecimiento.compareTo(numMaxIdCorrSolicitudClienteRucEstablecimiento)>0){
                     numMaxIdCorrnumMaxIdCorrClienteRucEstablecimiento++;
-                    s.createNamedQuery("select setval('se_corr_cliente_ruc_establecimiento',"+numMaxIdCorrnumMaxIdCorrClienteRucEstablecimiento+",false)",  Object.class).uniqueResult();
+                    s.createNativeQuery("select setval('se_corr_cliente_ruc_establecimiento',"+numMaxIdCorrnumMaxIdCorrClienteRucEstablecimiento+",false)",  Object.class).uniqueResult();
                 }else{
                     numMaxIdCorrSolicitudClienteRucEstablecimiento++;
-                    s.createNamedQuery("select setval('se_corr_cliente_ruc_establecimiento',"+numMaxIdCorrSolicitudClienteRucEstablecimiento+",false)",  Object.class).uniqueResult();
+                    s.createNativeQuery("select setval('se_corr_cliente_ruc_establecimiento',"+numMaxIdCorrSolicitudClienteRucEstablecimiento+",false)",  Object.class).uniqueResult();
                 }
             }else{
                 numMaxIdCorrnumMaxIdCorrClienteRucEstablecimiento++;
-                s.createNamedQuery("select setval('se_corr_cliente_ruc_establecimiento',"+numMaxIdCorrnumMaxIdCorrClienteRucEstablecimiento+",false)",  Object.class).uniqueResult();
+                s.createNativeQuery("select setval('se_corr_cliente_ruc_establecimiento',"+numMaxIdCorrnumMaxIdCorrClienteRucEstablecimiento+",false)",  Object.class).uniqueResult();
             }
         }else if(resultadoNumMaxIdCorrSolicitudClienteRucEstablecimiento != null){
             numMaxIdCorrSolicitudClienteRucEstablecimiento = Long.parseLong(resultadoNumMaxIdCorrSolicitudClienteRucEstablecimiento.toString());
             numMaxIdCorrSolicitudClienteRucEstablecimiento++;
-            s.createNamedQuery("select setval('se_corr_cliente_ruc_establecimiento',"+numMaxIdCorrSolicitudClienteRucEstablecimiento+",false)",  Object.class).uniqueResult();
+            s.createNativeQuery("select setval('se_corr_cliente_ruc_establecimiento',"+numMaxIdCorrSolicitudClienteRucEstablecimiento+",false)",  Object.class).uniqueResult();
         }
     }
+    
     private void actualizandoSecuenciaSuministro(Session s) throws Exception{
         Long numMaxSuministroContratoPendiente = null;
         Long numMaxSuministroContrato = null;
@@ -107,19 +108,19 @@ public class BusinessActualizarSecuencias implements BusinessActualizarSecuencia
                 numMaxSuministroContrato = Long.parseLong(resultadoNumMaxSuministroContrato.toString());
                 if(numMaxSuministroContratoPendiente.compareTo(numMaxSuministroContrato)>0){
                     numMaxSuministroContratoPendiente++;
-                    s.createNamedQuery("select setval('se_suministro',"+numMaxSuministroContratoPendiente+",false)", Object.class).uniqueResult();
+                    s.createNativeQuery("select setval('se_suministro',"+numMaxSuministroContratoPendiente+",false)", Object.class).uniqueResult();
                 }else{
                     numMaxSuministroContrato++;
-                    s.createNamedQuery("select setval('se_suministro',"+numMaxSuministroContrato+",false)", Object.class).uniqueResult();
+                    s.createNativeQuery("select setval('se_suministro',"+numMaxSuministroContrato+",false)", Object.class).uniqueResult();
                 }
             }else{
                 numMaxSuministroContratoPendiente++;
-                s.createNamedQuery("select setval('se_suministro',"+numMaxSuministroContratoPendiente+",false)", Object.class).uniqueResult();
+                s.createNativeQuery("select setval('se_suministro',"+numMaxSuministroContratoPendiente+",false)", Object.class).uniqueResult();
             }
         }else if(resultadoNumMaxSuministroContrato != null){
             numMaxSuministroContrato = Long.parseLong(resultadoNumMaxSuministroContrato.toString());
             numMaxSuministroContrato++;
-            s.createNamedQuery("select setval('se_suministro',"+numMaxSuministroContrato+",false)", Object.class).uniqueResult();
+            s.createNativeQuery("select setval('se_suministro',"+numMaxSuministroContrato+",false)", Object.class).uniqueResult();
         }
     }
     private void actualizandoSecuenciasSchemaContabilidad(Session s) throws Exception{

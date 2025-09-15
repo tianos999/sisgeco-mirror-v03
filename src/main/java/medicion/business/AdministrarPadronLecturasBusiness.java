@@ -2170,8 +2170,8 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
         Session s = null;
         try {
             s = Sesion.getSesionComercial();
-            TbCicloMedicion tbCicloMedicion = administrarPadronLecturasDAOLocal.buscarTbCicloMedicion(s, periodoAnio,
-                    periodoMes, idProvincia, idDistrito, idCiclo);
+            TbCicloMedicion tbCicloMedicion = administrarPadronLecturasDAOLocal.buscarTbCicloMedicion(s, periodoAnio, periodoMes, idProvincia, idDistrito, idCiclo);
+            
             if (tbCicloMedicion != null) {
                 flag = true;
             }

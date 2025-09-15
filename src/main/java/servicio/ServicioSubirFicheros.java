@@ -20,6 +20,7 @@ import comercial.entity.TbSolicitudServicio;
 import comercial.entity.TbSuministro;
 import comercial.helper.Parametro;
 import comercial.helper.Sesion;
+import comercial.sesion.upload.ArchivosAvanceLecturas;
 import exceptions.ExceptionAdministrarPadronLecturas;
 import exceptions.ExceptionSuministroProgramaCortesArchivo;
 import exceptions.ExceptionSuministroRechazado;
@@ -164,6 +165,8 @@ public class ServicioSubirFicheros {
 	private MetodosImportacion<RegistroInterpretadoCrediBcp> metodosImportacionCrediBcp;
 	@Autowired
 	private MetodosImportacion<RegistroInterpretadoBanBif> metodosImportacionBanBif;
+	@Autowired
+	ArchivosAvanceLecturas archivosAvanceLecturas;
 
     public String guardarFicheroCatastro(SubirFichero subirFichero) throws ExceptionUpDownFile {
     	
@@ -2286,81 +2289,83 @@ public class ServicioSubirFicheros {
         SubirFicheroAvanceLecturas subirFicheroAvanceLecturas = new SubirFicheroAvanceLecturas();
         File archivo = new File(archivoLectura);
         
-        if (archivo.exists()) {
-            try {
-                InputStream in = new FileInputStream(archivo);
-                libro = Workbook.getWorkbook(in);
-                Sheet hoja = libro.getSheet(0);
-                CabeceraFicheroAvanceLecturas cfal = obtenerCabeceraFicheroAvanceLecturas(hoja);
-                Long idArchivo = cfal.getIdArchivo();
-                Integer idProvinciaPadronLecturas = cfal.getIdProvinciaPadronLecturas();
-                Integer idDistritoPadronLecturas = cfal.getIdDistritoPadronLecturas();
-                int idCicloPadronLecturas = cfal.getIdCicloPadronLecturas();
-                int idAnioPeriodoPadronLecturas = cfal.getAnioPeriodo();
-                int idMesPeriodoPadronLecturas = cfal.getMesPeriodo();
-                verlog.info("verifica si las rutas de lecturas esta cerrada");
-                
-                // RUTA CERRADA -- COMENTADO DURANTE TESTING :: 009977A
-                verificaRutasLecturasCerradas(idProvinciaPadronLecturas, idDistritoPadronLecturas);
-                
-                try {
-                    TbCronogramaFacturacion cronogramaFacturacion = myDelegateFacturacion.obtenerCronograma(new TbCronogramaFacturacionPK(idAnioPeriodoPadronLecturas, idMesPeriodoPadronLecturas, idProvinciaPadronLecturas, idDistritoPadronLecturas, idCicloPadronLecturas));
-                    
-                    if (cronogramaFacturacion != null) {
-                        Fecha ahora = new Fecha();
-                        int diaInicioTomaLecturas = new Fecha(cronogramaFacturacion.getFechaInicioTomaLecturas()).getAnio() * 365 + new Fecha(cronogramaFacturacion.getFechaInicioTomaLecturas()).getDiaAnio();
-                        int diaFinTomaLecturas = new Fecha(cronogramaFacturacion.getFechaFinTomaLecturas()).getAnio() * 365 + new Fecha(cronogramaFacturacion.getFechaFinTomaLecturas()).getDiaAnio();
-                        int dia_actual = ahora.getAnio() * 365 + ahora.getDiaAnio();
-                        
-                        if (dia_actual >= diaInicioTomaLecturas && dia_actual <= diaFinTomaLecturas) {
-                            verlog.info("buscar");
-                            TbFileExcelPadronLecturas tbFileExcelPadronLecturas = this.myDelegateMedicion.buscarTbFileExcelPadronLecturas(idArchivo);
-                            verlog.info("evaluar archivo excel");
-                            
-                            if (tbFileExcelPadronLecturas != null) {
-                              // EXISTE EXCEL PADRON? -- COMENTADO DURANTE TESTING :: 009977A
-                              evaluarTbFileExcelPadronLecturas(tbFileExcelPadronLecturas);
-                              
-                              verlog.info("evaluar registros del excel");
-                              EvaluacionAvanceLecturas evaluacionAvanceLecturas = obtenerEvaluacionAvanceLecturas(hoja);
-                              verlog.info("evaluar inconsistencias");
-                              evaluarInconsistenciasRegistrosAvanceLecturas(evaluacionAvanceLecturas, subirFicheroAvanceLecturas, tbFileExcelPadronLecturas.getIdArchivo());
-                              verlog.info("cargar avance ce lecturas");
-                              cargarAvanceLectura(evaluacionAvanceLecturas, subirFicheroAvanceLecturas, tbFileExcelPadronLecturas, idProvinciaPadronLecturas, idDistritoPadronLecturas);
-                              verlog.info("fin");
-                            } else {
-                              String msg = String.format("TbFileExcelPadronLecturas: no se encontraron registros, buscando con ID %s", idArchivo);
-                              throw new RuntimeException(msg);
-                            }
-                        } else {
-                            if (dia_actual < diaInicioTomaLecturas) {
-                            	throw new RuntimeException("NO PUEDE CARGAR AVANCE DE PADR&Oacute;N DE LECTURAS PARA ESTE PERIODO-DISTRITO-CICLO. DEBE CARGARSE DESDE FECHA DE INICIO DE TOMA DE LECTURAS: " + new Fecha(cronogramaFacturacion.getFechaInicioTomaLecturas()).getFecha());
-                            } else if (dia_actual > diaFinTomaLecturas) {
-                            	throw new RuntimeException("NO PUEDE CARGAR AVANCE DE PADR&Oacute;N DE LECTURAS PARA ESTE PERIODO-DISTRITO-CICLO. DEBE CARGARSE ANTES DE FECHA DE FIN DE TOMA DE LECTURAS: " + new Fecha(cronogramaFacturacion.getFechaFinTomaLecturas()).getFecha());
-                            }
-                        }
-                    } else {
-                        throw new RuntimeException("EL CRONOGRAMA PARA ESTE CICLO NO HA SIDO ESTABLECIDO");
-                    }
-                } catch (RuntimeException ex) {
-                    subirFicheroAvanceLecturas.setArchivoProcesado(Boolean.FALSE);
-                    subirFicheroAvanceLecturas.setMensajeArchivoProcesado(ex.getMessage());
-                }
-            } catch (Exception ex) {
-                subirFicheroAvanceLecturas.setMensaje("ERROR: " + ex.getMessage());
-                subirFicheroAvanceLecturas.setArchivoProcesado(Boolean.FALSE);
-                subirFicheroAvanceLecturas.setSubidaExitosa(Boolean.FALSE);
-                ex.printStackTrace();
-            } finally {
-                if (libro != null) {
-                    libro.close();
-                }
-            }
-        } else {
+        if (!archivo.exists()) {
             eliminarArchivoAvanceLecturas(subirFicheroAvanceLecturas);
+            return subirFicheroAvanceLecturas;
         }
         
-        return subirFicheroAvanceLecturas;
+        try {
+          InputStream in = new FileInputStream(archivo);
+          libro = Workbook.getWorkbook(in);
+          Sheet hoja = libro.getSheet(0);
+          CabeceraFicheroAvanceLecturas cfal = obtenerCabeceraFicheroAvanceLecturas(hoja);
+          Long idArchivo = cfal.getIdArchivo();
+          Integer idProvinciaPadronLecturas = cfal.getIdProvinciaPadronLecturas();
+          Integer idDistritoPadronLecturas = cfal.getIdDistritoPadronLecturas();
+          int idCicloPadronLecturas = cfal.getIdCicloPadronLecturas();
+          int idAnioPeriodoPadronLecturas = cfal.getAnioPeriodo();
+          int idMesPeriodoPadronLecturas = cfal.getMesPeriodo();
+          verlog.info("verifica si las rutas de lecturas esta cerrada");
+          
+          // RUTA CERRADA -- COMENTADO DURANTE TESTING :: 009977A
+          verificaRutasLecturasCerradas(idProvinciaPadronLecturas, idDistritoPadronLecturas);
+          
+          try {
+              TbCronogramaFacturacion cronogramaFacturacion = myDelegateFacturacion.obtenerCronograma(new TbCronogramaFacturacionPK(idAnioPeriodoPadronLecturas, idMesPeriodoPadronLecturas, idProvinciaPadronLecturas, idDistritoPadronLecturas, idCicloPadronLecturas));
+              
+              if (cronogramaFacturacion != null) {
+                  Fecha ahora = new Fecha();
+                  int diaInicioTomaLecturas = new Fecha(cronogramaFacturacion.getFechaInicioTomaLecturas()).getAnio() * 365 + new Fecha(cronogramaFacturacion.getFechaInicioTomaLecturas()).getDiaAnio();
+                  int diaFinTomaLecturas = new Fecha(cronogramaFacturacion.getFechaFinTomaLecturas()).getAnio() * 365 + new Fecha(cronogramaFacturacion.getFechaFinTomaLecturas()).getDiaAnio();
+                  int dia_actual = ahora.getAnio() * 365 + ahora.getDiaAnio();
+                  
+                  if (dia_actual >= diaInicioTomaLecturas && dia_actual <= diaFinTomaLecturas) {
+                      verlog.info("buscar");
+                      TbFileExcelPadronLecturas tbFileExcelPadronLecturas = this.myDelegateMedicion.buscarTbFileExcelPadronLecturas(idArchivo);
+                      verlog.info("evaluar archivo excel");
+                      
+                      if (tbFileExcelPadronLecturas != null) {
+                        // EXISTE EXCEL PADRON? -- COMENTADO DURANTE TESTING :: 009977A
+                        //evaluarTbFileExcelPadronLecturas(tbFileExcelPadronLecturas);
+                        
+                        verlog.info("evaluar registros del excel");
+                        EvaluacionAvanceLecturas evaluacionAvanceLecturas = obtenerEvaluacionAvanceLecturas(hoja);
+                        verlog.info("evaluar inconsistencias");
+                        evaluarInconsistenciasRegistrosAvanceLecturas(evaluacionAvanceLecturas, subirFicheroAvanceLecturas, tbFileExcelPadronLecturas.getIdArchivo());
+                        verlog.info("cargar avance ce lecturas");
+                        cargarAvanceLectura(evaluacionAvanceLecturas, subirFicheroAvanceLecturas, tbFileExcelPadronLecturas, idProvinciaPadronLecturas, idDistritoPadronLecturas);
+                        verlog.info("fin");
+                      } else {
+                        String msg = String.format("TbFileExcelPadronLecturas: no se encontraron registros, buscando con ID %s", idArchivo);
+                        throw new RuntimeException(msg);
+                      }
+                  } else {
+                      if (dia_actual < diaInicioTomaLecturas) {
+                          throw new RuntimeException("NO PUEDE CARGAR AVANCE DE PADR&Oacute;N DE LECTURAS PARA ESTE PERIODO-DISTRITO-CICLO. DEBE CARGARSE DESDE FECHA DE INICIO DE TOMA DE LECTURAS: " + new Fecha(cronogramaFacturacion.getFechaInicioTomaLecturas()).getFecha());
+                      } else if (dia_actual > diaFinTomaLecturas) {
+                          throw new RuntimeException("NO PUEDE CARGAR AVANCE DE PADR&Oacute;N DE LECTURAS PARA ESTE PERIODO-DISTRITO-CICLO. DEBE CARGARSE ANTES DE FECHA DE FIN DE TOMA DE LECTURAS: " + new Fecha(cronogramaFacturacion.getFechaFinTomaLecturas()).getFecha());
+                      }
+                  }
+              } else {
+                  throw new RuntimeException("EL CRONOGRAMA PARA ESTE CICLO NO HA SIDO ESTABLECIDO");
+              }
+          } catch (RuntimeException ex) {
+              subirFicheroAvanceLecturas.setArchivoProcesado(Boolean.FALSE);
+              subirFicheroAvanceLecturas.setMensajeArchivoProcesado(ex.getMessage());
+              archivosAvanceLecturas.liberarMemoriaArchivo(archivoLectura);
+          }
+      } catch (Exception ex) {
+          subirFicheroAvanceLecturas.setMensaje("ERROR: " + ex.getMessage());
+          subirFicheroAvanceLecturas.setArchivoProcesado(Boolean.FALSE);
+          subirFicheroAvanceLecturas.setSubidaExitosa(Boolean.FALSE);
+          archivosAvanceLecturas.liberarMemoriaArchivo(archivoLectura);
+      } finally {
+          if (libro != null) {
+              libro.close();
+          }
+      }
+        
+      return subirFicheroAvanceLecturas;
     }
     
     /*FIN Cambiando la forma de subir las lecturas*/
