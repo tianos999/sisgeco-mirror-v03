@@ -220,6 +220,8 @@ import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
 import org.apache.poi.ss.usermodel.Workbook;
 import java.io.InputStream;
+
+import catastro.excel.SectorAguaMapper;
 import catastro.excel.ZonaMapper;
 import java.util.LinkedList;
 
@@ -8315,6 +8317,77 @@ public class ControladorCatastro {
 	        
 	        response.put("todosDatosExcel", listaTbZonas);
 	        response.put("datosExcel", listaExistenTbZonas);
+	        response.put("casoCierre", casoCierre);
+	        response.put("otroCaso", otroCaso);
+	        
+	    } catch (Exception e) {
+	        e.printStackTrace();
+	        response.put("exito", false);
+	        response.put("mensaje", "Error procesando el archivo: " + e.getMessage());
+	    }
+
+	    return response;
+	}
+    
+    
+    @PostMapping(value = "/subirExcelSectorAguaCatastro.htm", produces = "application/json")
+	@ResponseBody
+	public Map<String, Object> subirExcelSectorAguaCatastro(
+        @RequestParam("archivoSubirFicheroSectorAguaManual") MultipartFile archivo,
+        @RequestParam(value = "casoCierre", required = false) String casoCierre,
+        @RequestParam(value = "otroCaso", required = false) String otroCaso) {
+    	
+	    Map<String, Object> response = new HashMap<>();
+
+	    if (archivo.isEmpty()) {
+	        response.put("exito", false);
+	        response.put("mensaje", "Debe seleccionar un archivo.");
+	        return response;
+	    }
+
+	    try  {
+	        InputStream inputStream = archivo.getInputStream();
+	        Workbook workbook = new XSSFWorkbook(inputStream);
+	        Sheet sheet = workbook.getSheetAt(0);
+	        List<TbSectorAgua> listaTbSectorAgua = new LinkedList<TbSectorAgua>();
+	        List<TbSectorAgua> listaExistenTbSectorAgua = new LinkedList<TbSectorAgua>();
+	        DataFormatter formatter = new DataFormatter();
+	        SectorAguaMapper sector = new SectorAguaMapper();
+	        TbSectorAgua tbsectoraguaTemp = new TbSectorAgua();
+	        
+	        for (Row fila : sheet) {
+	        	tbsectoraguaTemp = sector.convert(fila);
+	            listaTbSectorAgua.add(tbsectoraguaTemp);
+	        }
+	        
+
+	        int elementos = 0;
+	        
+	        for (TbSectorAgua tbSectorAgua : listaTbSectorAgua) {
+	        	if(tbSectorAgua.getTbSectorAguaPK() == null) {
+	        		continue;
+	        	}
+	        	if(tbSectorAgua.getTbSectorAguaPK().getNumSectorAgua() == 0) {
+	        		continue;
+	        	}
+	        	TbSectorAguaPK tbSectorAguaPK = tbSectorAgua.getTbSectorAguaPK();
+				if (delegateCatastro.existeTbSectorAgua(tbSectorAguaPK)) {
+				  listaExistenTbSectorAgua.add(tbSectorAgua); 
+				  continue; 
+				}
+				delegateCatastro.guardarTbSectorAgua(tbSectorAgua); 
+				elementos++;
+	        }
+	        if(elementos > 0) {
+	        	response.put("exito", true);	
+	        	response.put("mensaje", "Archivo subido correctamente.");
+	        }else {
+	        	response.put("exito", false);
+	        	response.put("mensaje", "Los elementos del archivo ya existen.");
+	        }
+	        
+	        response.put("todosDatosExcel", listaTbSectorAgua);
+	        response.put("datosExcel", listaExistenTbSectorAgua);
 	        response.put("casoCierre", casoCierre);
 	        response.put("otroCaso", otroCaso);
 	        

@@ -26,7 +26,10 @@ import jakarta.xml.bind.annotation.XmlTransient;
 @Table(name = "tb_sector_agua")
 @XmlRootElement
 @NamedQueries({@NamedQuery(name = "TbSectorAgua.findAll", query = "SELECT t FROM TbSectorAgua t"),
-    @NamedQuery(name = "TbSectorAgua.findByNumSectorAgua",
+	@NamedQuery(name = "TbSectorAgua.findByNumSectorAndProvinciaAndDistrito",
+    query = "SELECT t FROM TbSectorAgua t WHERE t.tbSectorAguaPK.numSectorAgua = :numSectorAgua and t.tbSectorAguaPK.idProvincia = :idProvincia and  t.tbSectorAguaPK.idDistrito = :idDistrito"),
+	
+	@NamedQuery(name = "TbSectorAgua.findByNumSectorAgua",
         query = "SELECT t FROM TbSectorAgua t WHERE t.tbSectorAguaPK.numSectorAgua = :numSectorAgua"),
     @NamedQuery(name = "TbSectorAgua.findByIdProvincia",
         query = "SELECT t FROM TbSectorAgua t WHERE t.tbSectorAguaPK.idProvincia = :idProvincia"),

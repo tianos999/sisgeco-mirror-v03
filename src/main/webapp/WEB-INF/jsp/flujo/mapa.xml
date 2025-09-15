@@ -1567,7 +1567,7 @@
 		</on-entry>
 		<transition on="accionRegistrarSector" to="registrarSectorAgua"/>
 		<transition on="accionActualizarSector" to="actualizarSectorAgua"/>
-		<transition on="accionAdministrarZonasCatastroImportar" to="administrarSectorAguaCatastroImportar"/>
+		<transition on="accionAdministrarSectorAguaCatastroImportar" to="administrarSectorAguaCatastroImportar"/>
 	</view-state>
 	
 	<view-state id="administrarSectorAguaCatastroImportar" view="cat_mantenimientoSectorAguaCatastroImportar.jsp">

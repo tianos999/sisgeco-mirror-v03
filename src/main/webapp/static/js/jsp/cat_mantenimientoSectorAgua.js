@@ -7,6 +7,21 @@ function inicia_cat_mantenimientoSectorAgua(){
 function crearComponentesMSA_Cat(){
     $("#btnNuevoSectorMSA_Cat").button();
     estilizaBoton("#btnNuevoSectorMSA_Cat", BTN.NUEVO);
+	
+	
+	$("#btnImportarSectorMSA_Cat").button();
+	estilizaBoton("#btnImportarSectorMSA_Cat", BTN.NUEVO);
+	$("#btnImportarSectorMSA_Cat").click(function (){
+			importarSectorAguaCatastro();
+	});
+}
+
+function importarSectorAguaCatastro(){
+    var data= new Object();
+	data.numZonaSend = '';
+	data.idTipoZonaSend = '';
+	data.descripcionZonaSend = '';
+    cargaDinamicoComercial($("#idFlujoMSA_Cat").val(),"accionAdministrarSectorAguaCatastroImportar","#divPadreSectorMSA_Cat",data);
 }
 
 function asignarEventosMSA_Cat(){

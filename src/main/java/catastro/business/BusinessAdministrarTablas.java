@@ -18,6 +18,7 @@ import comercial.entity.TbManzanaPK;
 import comercial.entity.TbPeriodoPK;
 import comercial.entity.TbRutaReparto;
 import comercial.entity.TbSectorAgua;
+import comercial.entity.TbSectorAguaPK;
 import comercial.entity.TbSectorCalidadAgua;
 import comercial.entity.TbSectorComercial;
 import comercial.entity.TbSectorComercialPK;
@@ -58,6 +59,18 @@ public class BusinessAdministrarTablas implements BusinessAdministrarTablasLocal
 	private ServicioUsuario servicioUsuario;
 	@Autowired
 	private AdministrarTablasDAOLocal administrarTablasDAOLocal;
+	
+	
+	@Override
+	  public void guardarTbSectorAgua(TbSectorAgua tbSectorAgua) throws Exception {
+	    Session s = null;
+	    try {
+	      s = Sesion.getSesionComercial();
+	      administrarTablasDAOLocal.guardarTbSectorAgua(s, tbSectorAgua);
+	    } finally {
+	      Sesion.cerrarSession(s);
+	    }
+	  }
 	
   @Override
   public Boolean registrarCliente(TbCliente tbCliente, TbClienteDireccion tbClienteDireccion,
@@ -1001,6 +1014,19 @@ public class BusinessAdministrarTablas implements BusinessAdministrarTablasLocal
       Sesion.cerrarSession(s);
     }
   }
+ 
+  
+  @Override
+  public boolean existeTbSectorAguaPK(TbSectorAguaPK tbSectorAguaPK){
+	    Session s = null;
+	    try {
+	      s = Sesion.getSesionComercial();
+	      boolean resultado = administrarTablasDAOLocal.existeTbSectorAgua(s, tbSectorAguaPK);
+	      return resultado;
+	    } finally {
+	      Sesion.cerrarSession(s);
+	    }
+}
   
   @Override
   public boolean existeTbZona(TbZona tbZona){

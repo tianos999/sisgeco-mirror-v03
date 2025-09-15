@@ -17,6 +17,7 @@ import comercial.entity.TbManzanaPK;
 import comercial.entity.TbPeriodoPK;
 import comercial.entity.TbRutaReparto;
 import comercial.entity.TbSectorAgua;
+import comercial.entity.TbSectorAguaPK;
 import comercial.entity.TbSectorCalidadAgua;
 import comercial.entity.TbSectorComercial;
 import comercial.entity.TbSectorComercialPK;
@@ -47,6 +48,17 @@ public class FacadeAdministrarTablas implements FacadeAdministrarTablasLocal {
 	@Autowired
 	public FacadeAdministrarTablas(BusinessAdministrarTablasLocal businessAdministrarTablasLocal) {
 		this.businessAdministrarTablasLocal = businessAdministrarTablasLocal;
+	}
+	
+	@Override
+	public void guardarTbSectorAgua(TbSectorAgua tbSectorAgua) throws Exception {
+	    businessAdministrarTablasLocal.guardarTbSectorAgua(tbSectorAgua);
+	}
+	
+	@Override
+	public boolean existeTbSectorAgua(TbSectorAguaPK tbSectorAguaPK) {
+		boolean result = businessAdministrarTablasLocal.existeTbSectorAguaPK(tbSectorAguaPK);	  
+		return result;
 	}
 
 	@Override

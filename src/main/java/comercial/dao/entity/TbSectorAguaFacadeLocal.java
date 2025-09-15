@@ -5,6 +5,8 @@ import java.util.List;
 import org.hibernate.Session;
 
 public interface TbSectorAguaFacadeLocal {
+	
+	public boolean findExiste(Session s, Object id);
 
     void create(Session s, TbSectorAgua tbSectorAgua) throws RuntimeException;
 

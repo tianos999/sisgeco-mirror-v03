@@ -35,6 +35,7 @@ import comercial.entity.TbManzanaPK;
 import comercial.entity.TbPeriodoPK;
 import comercial.entity.TbRutaReparto;
 import comercial.entity.TbSectorAgua;
+import comercial.entity.TbSectorAguaPK;
 import comercial.entity.TbSectorCalidadAgua;
 import comercial.entity.TbSectorComercial;
 import comercial.entity.TbSectorComercialPK;
@@ -142,6 +143,11 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
     this.bussinessSolicitudesLocal = bussinessSolicitudesLocal;
   }
 
+  @Override
+  public void guardarTbSectorAgua(Session s, TbSectorAgua tbSectorAgua) throws Exception {
+    tbSectorAguaFacadeLocal.create(s, tbSectorAgua);
+  }
+  
   @Override
   public String guardarCliente(Session sesion, TbCliente tbCliente,
       TbClienteDireccion tbClienteDireccion, TbSuministro tbSuministro) throws Exception {
@@ -717,6 +723,12 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
   public List<TbSectorAgua> buscarTodosSectorAgua(Session session, int id_provincia,
       int id_distrito) throws RuntimeException {
     return tbSectorAguaFacadeLocal.buscarSectorAgua(session, id_provincia, id_distrito);
+  }
+  
+  @Override
+  public boolean existeTbSectorAgua(Session s, TbSectorAguaPK tbSectorAguaPK) {
+	  boolean resultado = tbSectorAguaFacadeLocal.findExiste(s, tbSectorAguaPK);
+	  return resultado;
   }
   
   @Override

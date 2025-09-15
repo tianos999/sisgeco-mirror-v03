@@ -16,6 +16,7 @@ import comercial.entity.TbManzanaPK;
 import comercial.entity.TbPeriodoPK;
 import comercial.entity.TbRutaReparto;
 import comercial.entity.TbSectorAgua;
+import comercial.entity.TbSectorAguaPK;
 import comercial.entity.TbSectorCalidadAgua;
 import comercial.entity.TbSectorComercial;
 import comercial.entity.TbSectorComercialPK;
@@ -38,6 +39,10 @@ import to.TO_Consulta;
  * @author pablojesus
  */
 public interface AdministrarTablasDAOLocal {
+	
+	public void guardarTbSectorAgua(Session s, TbSectorAgua tbSectorAgua) throws Exception;
+	
+	public boolean existeTbSectorAgua(Session s, TbSectorAguaPK tbSectorAguaPK);
 	
 	public boolean existeTbZona(Session s, TbZona tbZona);
 

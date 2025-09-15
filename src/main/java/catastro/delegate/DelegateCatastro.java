@@ -57,6 +57,7 @@ import comercial.entity.TbRecuperoDirectoHecho;
 import comercial.entity.TbRutaLectura;
 import comercial.entity.TbRutaReparto;
 import comercial.entity.TbSectorAgua;
+import comercial.entity.TbSectorAguaPK;
 import comercial.entity.TbSectorCalidadAgua;
 import comercial.entity.TbSectorComercial;
 import comercial.entity.TbSectorComercialPK;
@@ -183,6 +184,11 @@ public class DelegateCatastro {
 	@Autowired
 	private FacadeActualizarSecuenciasLocal facadeActualizarSecuenciasLocal;
 
+	
+	public void guardarTbSectorAgua(TbSectorAgua tbSectorAgua) throws Exception {
+	    facadeAdministrarTablasLocal.guardarTbSectorAgua(tbSectorAgua);
+	}
+	
   public Boolean registrarCliente(TbCliente tbCliente, TbClienteDireccion tbClienteDireccion,
       TbSuministro tbSuministro) throws exceptions.ExceptionAdministrarCliente, Exception {
     return facadeAdministrarTablasLocal.registrarCliente(tbCliente, tbClienteDireccion,
@@ -1072,6 +1078,11 @@ public class DelegateCatastro {
       throws Exception {
     return facadePredioLocal.obtenerProyectoConexionesDeBeneficiario(idTipoDocumentoT, numDocumento,
         idProvincia, idDistrito);
+  }
+  
+  public boolean existeTbSectorAgua(TbSectorAguaPK tbSectorAguaPK){
+	  boolean result = facadeAdministrarTablasLocal.existeTbSectorAgua(tbSectorAguaPK);
+	  return result;
   }
 
   public String buscarSuministro_Predio_AP_Cat(Long numPredio) throws Exception {

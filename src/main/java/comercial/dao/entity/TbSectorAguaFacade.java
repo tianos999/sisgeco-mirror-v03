@@ -1,6 +1,13 @@
 package comercial.dao.entity;
 
+import comercial.entity.TbDistrito;
+import comercial.entity.TbDistritoPK;
 import comercial.entity.TbSectorAgua;
+import comercial.entity.TbSectorAguaPK;
+import comercial.entity.TbZona;
+import jakarta.persistence.Basic;
+import jakarta.persistence.Column;
+
 import java.util.List;
 import org.hibernate.Session;
 import org.springframework.stereotype.Repository;
@@ -13,6 +20,29 @@ public class TbSectorAguaFacade extends AbstractFacade<TbSectorAgua> implements
     super(TbSectorAgua.class);
   }
 
+  @Override
+  public boolean findExiste(Session s, Object id) {
+	    List<TbSectorAgua> lista;
+	    TbSectorAguaPK tbSectorAguaPK = (TbSectorAguaPK)id;
+	    int numSectorAgua = tbSectorAguaPK.getNumSectorAgua();
+	    int idProvincia = tbSectorAguaPK.getIdProvincia();
+	    int idDistrito = tbSectorAguaPK.getIdDistrito();
+	    lista = s.createNamedQuery("TbSectorAgua.findByNumSectorAndProvinciaAndDistrito",
+	        TbSectorAgua.class)
+	    		.setParameter("numSectorAgua",tbSectorAguaPK.getNumSectorAgua())
+	    		.setParameter("idProvincia", tbSectorAguaPK.getIdProvincia())
+	    		.setParameter("idDistrito", tbSectorAguaPK.getIdDistrito())
+	    		.getResultList();
+	    TbSectorAgua tbSectorAguaResultado = new TbSectorAgua();
+	    if(lista.size() > 0) {
+	    	tbSectorAguaResultado = lista.get(0);	
+	    	if(tbSectorAguaResultado.getTbSectorAguaPK().getNumSectorAgua() > 0) {
+		    	return true;
+			}
+	    }
+	    return false;
+}
+  
   @Override
   public List<TbSectorAgua> buscarSectorAgua(Session s, int idProvincia, int idDistrito)
       throws RuntimeException {

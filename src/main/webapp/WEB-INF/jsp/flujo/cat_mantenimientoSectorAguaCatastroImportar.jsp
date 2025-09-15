@@ -83,7 +83,6 @@
 
 
 	function iniciarEN_Fac(sectoresAgua) {
-		//zonas = zonas.filter(z => z.descripcionZona && z.descripcionZona.trim().length > 0);
 		if(sectoresAgua.length == 0){
 			return;
 		}
@@ -94,7 +93,7 @@
         	</div>   
         	`;
 	    } 
-		console.log('sectoresAgua', sectoresAgua);
+
     	$("#listDetalleEN_Fac").clearGridData();
     	    $("#listDetalleEN_Fac").jqGrid({
     	        datatype: "local",
@@ -129,6 +128,7 @@
     	            horario: '10:00'
     	        };
     	    });
+    
     	    for (let i = 0; i < datos.length; i++) {
     	        $("#listDetalleEN_Fac").jqGrid('addRowData', datos[i].numSectorAgua, datos[i]);
     	    }
@@ -150,13 +150,11 @@
                 return;
             }
 
-            formData.append("archivoSubirFicheroProgramaCortesManual", archivo);
+            formData.append("archivoSubirFicheroSectorAguaManual", archivo);
             formData.append("casoCierre", casoCierre);
             formData.append("otroCaso", otroCaso);
 
             var url = '${pageContext.request.contextPath}/seguridadComercial/subirExcelSectorAguaCatastro.htm';
-            console.log('url');
-            console.log(url);
             $.ajax({
                 url: url,
                 type: 'POST',
@@ -166,12 +164,11 @@
                 success: function (response) {
                     if (response.exito) {
                         $('#mensajeGPCMARCHIVO_Cob').html('<span class="lbinfo">' + response.mensaje + '</span>');
-                        console.log("Datos del archivo:", response.datosExcel);
                         
                     } else {
                         $('#mensajeGPCMARCHIVO_Cob').html('<span class="lbFracaso">' + response.mensaje + '</span>');
-                        var zonasListadas = response.datosExcel;
-                        iniciarEN_Fac(zonasListadas);
+                        var sectorAguaListados = response.datosExcel;
+                        iniciarEN_Fac(sectorAguaListados);
                     }
                 },
                 error: function (xhr) {
