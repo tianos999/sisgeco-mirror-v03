@@ -2185,7 +2185,7 @@ public class ControladorMedicion {
           String miDirectorio = directorioTmp + "padron.lecturas." + sdf.format(miDate);
           File miDir = new File(miDirectorio);
           verlog.debug("Directorio creado: " + miDir.mkdir());
-          //miDate = Calendar.getInstance().getTime();
+          miDate = Calendar.getInstance().getTime();
           fileName = miDirectorio + "/" + "padronlecturas_" + id_provincia + "_" + id_distrito + "_" + id_sector + "_" + numRutaLectura + "_" + sdf.format(miDate) + "_.xls";
           lista = delegateMedicion.emitirPadronLecturas(id_provincia, id_distrito, anio, mes, id_sector, numRutaLectura, id_ciclo);
           
@@ -2194,6 +2194,7 @@ public class ControladorMedicion {
           }
           
           String comando = "tar -C " + directorioTmp + " -czvf " + miDir.getAbsolutePath() + ".tar.gz " + miDir.getName();
+          comando = "tar -C /c/eclipse -czvf /c/eclipse/padron.lecturas.2025.09.12.11.37.19.tar.gz padron.lecturas.2025.09.12.11.37.19";
           Process process = Runtime.getRuntime().exec(comando);
           process.waitFor();
           archivoComprimidoDirectorioPadronLecturas(request, res, miDir.getAbsolutePath() + ".tar.gz");
