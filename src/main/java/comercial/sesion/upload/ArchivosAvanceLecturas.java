@@ -6,6 +6,7 @@ import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Component;
+import java.io.File;
 
 /**
  *
@@ -15,18 +16,15 @@ import org.springframework.stereotype.Component;
 @Scope(value = "singleton")
 public class ArchivosAvanceLecturas {
 
-    //@Value("#{propsubida.carpeta_tmp}") // JAFETH
-    //@Value("UPLOAD_SISGECO_FOLDER/")
-    //@Value("C:\\Users\\jafeth.bendezu\\Documents\\SES_CODE\\PROGRAMS\\eclipse\\eclipse_2025_MIGRACION\\eclipse\\UPLOAD_SISGECO_FOLDER\\")
-    @Value("C:\\UPLOAD_SISGECO_FOLDER_3\\")
-    private String directorioTemporal;
+    @Value("${upload_preview_excel}")
+    private String upload_preview_excel;
 
     private HashMap<String, ArchivoAvanceLecturas> listadoArchivos = new HashMap();
     private HashMap<String, String> listadoRutas = new HashMap();
 
     public String generaArchivo(Integer partes, String extension) {
         
-        String directorio = directorioTemporal != null ? directorioTemporal : "";
+        String directorio = upload_preview_excel != null ? upload_preview_excel : "";
         
         ArchivoAvanceLecturas archivo = new ArchivoAvanceLecturas();
         String nombre_archivo = Calendar.getInstance().getTimeInMillis() + "." + extension;
@@ -40,7 +38,7 @@ public class ArchivosAvanceLecturas {
     public String generaArchivoBancos(String planillaEntFin, Integer partes, String extension) {
         ArchivoAvanceLecturas archivo = new ArchivoAvanceLecturas();
         String nombre_archivo = planillaEntFin+"_"+Calendar.getInstance().getTimeInMillis() + "." + extension;
-        String ruta_archivo = directorioTemporal + nombre_archivo;
+        String ruta_archivo = upload_preview_excel + nombre_archivo;
         archivo.generaArchivo(partes, extension);
         listadoArchivos.put(nombre_archivo, archivo);
         listadoRutas.put(nombre_archivo, ruta_archivo);
@@ -80,6 +78,22 @@ public class ArchivosAvanceLecturas {
     public String obtenerRutaFisica(String nombre) {
         return listadoRutas.get(nombre);
     }
+
+    public String getPhysicalRoute(String nombre) {
+        String rutaPrincipal = upload_preview_excel != null ? upload_preview_excel : "";
+        File carpeta = new File(rutaPrincipal);
+
+        if (!carpeta.exists() || !carpeta.canWrite()) {
+            rutaPrincipal = System.getProperty("java.io.tmpdir") + "/padron.upload/";
+            carpeta = new File(rutaPrincipal);
+            carpeta.mkdirs();
+        }
+
+        String rutaFinal = rutaPrincipal + nombre;
+        listadoRutas.put(nombre, rutaFinal);
+        return rutaFinal;
+    }
+
 
     public byte[] todos(String nombre) {
       

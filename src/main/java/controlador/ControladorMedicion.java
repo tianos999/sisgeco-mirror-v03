@@ -35,7 +35,6 @@ import facturacion.delegate.DelegateFacturacion;
 import helper.Fecha;
 import helper.Funciones;
 import helper.JSON_Util;
-import helper.SubirFicheroAvanceLecturas;
 import helper.Util_Request;
 import helper.Utiles_Convert_Entidad_TO;
 import helper.Utiles_Varios;
@@ -166,8 +165,10 @@ public class ControladorMedicion {
 
   private static Logger verlog = LoggerFactory.getLogger(ControladorMedicion.class);
 
-  @Value("${carpeta_tmp}")
   private String directorio_tmp;
+
+    @Value("${carpeta_tmp}")
+    private String carpeta_tmp;
 
   private DelegateMedicion delegateMedicion;
   private ServicioListas servicioListas;
@@ -2158,7 +2159,7 @@ public class ControladorMedicion {
     int mes = Util_Request.getInt(request, "mes");
     int anio = Util_Request.getInt(request, "anio");
     
-    String directorioTmp = StringUtils.isNotBlank(directorio_tmp) ? directorio_tmp : "";
+    String directorioTmp = StringUtils.isNotBlank(carpeta_tmp) ? carpeta_tmp : "";
 
       File carpetaTmp = new File(directorioTmp);
       if (!carpetaTmp.exists() || !carpetaTmp.canWrite()) {
@@ -4312,7 +4313,7 @@ public class ControladorMedicion {
     }
     
     try {
-      Path path = Paths.get(archivosAvanceLecturas.obtenerRutaFisica(p_nombre));
+      Path path = Paths.get(archivosAvanceLecturas.getPhysicalRoute(p_nombre));
       
       if (path == null) {
         archivosAvanceLecturas.liberarMemoriaArchivo(p_nombre);
