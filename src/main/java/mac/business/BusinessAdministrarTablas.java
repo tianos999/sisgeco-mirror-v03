@@ -729,7 +729,6 @@ public class BusinessAdministrarTablas implements BusinessAdministrarTablasLocal
 		if (arrayMedioProbatorio != null && !arrayMedioProbatorio.isEmpty()) {
 			for (int i = 0; i < arrayMedioProbatorio.size(); i++) {
 				JSONObject objMedioProbatorio = arrayMedioProbatorio.getJSONObject(i);
-//                System.out.println("objMedioProbatorio: " + objMedioProbatorio.toString());
 				TbTipoReclamoProblemaMedioProbatorio tbTipoReclamoProblemaMedioProbatorio = new TbTipoReclamoProblemaMedioProbatorio();
 				tbTipoReclamoProblemaMedioProbatorio.setTbTipoReclamoProblemaMedioProbatorioPK(
 						new TbTipoReclamoProblemaMedioProbatorioPK(tbTipoReclamoProblema.getIdCorrTipoReclamoProblema(),
@@ -824,7 +823,6 @@ public class BusinessAdministrarTablas implements BusinessAdministrarTablasLocal
         Session s = null;
         try {
             s = Sesion.getSesionComercial();
-            System.out.println("dato--------"+responsable.getNombres());
             s.merge(responsable);
             s.flush();
         } finally {

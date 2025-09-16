@@ -114,6 +114,7 @@ import facturacion.delegate.DelegateFacturacion;
 import helper.Fecha;
 import helper.Funciones;
 import helper.JSON_Util;
+import helper.Ses;
 import helper.Util_Request;
 import helper.Utiles_Convert_Entidad_TO;
 import helper.Utiles_Varios;
@@ -1102,14 +1103,14 @@ public class ControladorMAC {
 		TO_Respuesta respuesta = new TO_Respuesta();
 		JSONObject jsono;
 		DatosSolicitudRecepcion datosSolicitud = new DatosSolicitudRecepcion();
+		
 		try {
+		    String username = Ses.getAuthUsername();
 			jsono = JSONObject.fromObject(Util_Request.getString(request, "datos"), JSON_Util.getJsonConfigMayus());
 			datosSolicitud = (DatosSolicitudRecepcion) JSONObject.toBean(jsono, getJsonConfigSolicitudServicio());
 			datosSolicitud.setFechaVencimiento(Calendar.getInstance().getTime());
 			datosSolicitud.setFechaRecepcion(Calendar.getInstance().getTime());
-			datosSolicitud.setIdUsuarioRecepcion(
-					((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal()).getUsername()
-							.toUpperCase());
+			datosSolicitud.setIdUsuarioRecepcion(username);
 			datosSolicitud.setIdEstadoAtencionT(
 					datosSolicitud.isDocumentosCompletos() ? Parametro.IdEstadoAtencionSolicitudT_RECEPCIONADO.getVal()
 							: Parametro.IdEstadoAtencionSolicitudT_ESPERA_DOCUMENTOS.getVal());
@@ -1165,13 +1166,12 @@ public class ControladorMAC {
 		JSONObject jsono;
 		DatosSolicitudRecepcion datosSolicitud;
 		try {
+		    String username = Ses.getAuthUsername();
 			jsono = JSONObject.fromObject(Util_Request.getString(request, "datos"), JSON_Util.getJsonConfigMayus());
 			datosSolicitud = (DatosSolicitudRecepcion) JSONObject.toBean(jsono, getJsonConfigSolicitudServicio());
 			datosSolicitud.setFechaVencimiento(Calendar.getInstance().getTime());
 			datosSolicitud.setFechaRecepcion(Calendar.getInstance().getTime());
-			datosSolicitud.setIdUsuarioRecepcion(
-					((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal()).getUsername()
-							.toUpperCase());
+			datosSolicitud.setIdUsuarioRecepcion(username);
 			datosSolicitud.setIdEstadoAtencionT(
 					datosSolicitud.isDocumentosCompletos() ? Parametro.IdEstadoAtencionSolicitudT_RECEPCIONADO.getVal()
 							: Parametro.IdEstadoAtencionSolicitudT_ESPERA_DOCUMENTOS.getVal());
@@ -1234,15 +1234,14 @@ public class ControladorMAC {
 	public @ResponseBody String registrarSolicitudServicioColateral(ModelMap modelo, HttpServletRequest request) {
 		TO_Respuesta respuesta = new TO_Respuesta();
 		try {
+		    String username = Ses.getAuthUsername();
 			JSONObject jsono = JSONObject.fromObject(Util_Request.getString(request, "datos"),
 					JSON_Util.getJsonConfigMayus());
 			DatosSolicitudRecepcion datosSolicitud = (DatosSolicitudRecepcion) JSONObject.toBean(jsono,
 					getJsonConfigSolicitudServicio());
 			datosSolicitud.setFechaVencimiento(Calendar.getInstance().getTime());
 			datosSolicitud.setFechaRecepcion(Calendar.getInstance().getTime());
-			datosSolicitud.setIdUsuarioRecepcion(
-					((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal()).getUsername()
-							.toUpperCase());
+			datosSolicitud.setIdUsuarioRecepcion(username);
 			datosSolicitud.setIdEstadoAtencionT(
 					datosSolicitud.isDocumentosCompletos() ? Parametro.IdEstadoAtencionSolicitudT_RECEPCIONADO.getVal()
 							: Parametro.IdEstadoAtencionSolicitudT_ESPERA_DOCUMENTOS.getVal());
@@ -1323,15 +1322,14 @@ public class ControladorMAC {
 		TO_Respuesta respuesta = new TO_Respuesta();
 
 		try {
+		     String username = Ses.getAuthUsername();
 			JSONObject jsono = JSONObject.fromObject(Util_Request.getString(request, "datos"),
 					JSON_Util.getJsonConfigMayus());
 			DatosSolicitudRecepcion datosSolicitud = (DatosSolicitudRecepcion) JSONObject.toBean(jsono,
 					getJsonConfigSolicitudServicio());
 			datosSolicitud.setFechaVencimiento(Calendar.getInstance().getTime());
 			datosSolicitud.setFechaRecepcion(Calendar.getInstance().getTime());
-			datosSolicitud.setIdUsuarioRecepcion(
-					((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal()).getUsername()
-							.toUpperCase());
+			datosSolicitud.setIdUsuarioRecepcion(username);
 			datosSolicitud.setIdEstadoAtencionT(Parametro.IdEstadoAtencionSolicitudT_RECEPCIONADO.getVal());
 
 			List<DatosAdjuntosSolicitud> listaDocumentosAdjuntos = datosSolicitud.getListaDocumentosAdjuntos();
@@ -12828,17 +12826,16 @@ public class ControladorMAC {
 	@RequestMapping(value = "registrarSolicitudServicioConCosto.htm")
 	public @ResponseBody String registrarSolicitudServicioConCosto(ModelMap modelo, HttpServletRequest request) {
 		TO_Respuesta respuesta = new TO_Respuesta();
+		
 		try {
-
+		    String username = Ses.getAuthUsername();
 			JSONObject jsono = JSONObject.fromObject(Util_Request.getString(request, "datos"),
 					JSON_Util.getJsonConfigMayus());
 			DatosSolicitudRecepcion datosSolicitud = (DatosSolicitudRecepcion) JSONObject.toBean(jsono,
 					getJsonConfigSolicitudServicio());
 			datosSolicitud.setFechaVencimiento(Calendar.getInstance().getTime());
 			datosSolicitud.setFechaRecepcion(Calendar.getInstance().getTime());
-			datosSolicitud.setIdUsuarioRecepcion(
-					((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal()).getUsername()
-							.toUpperCase());
+			datosSolicitud.setIdUsuarioRecepcion(username);
 			datosSolicitud.setIdEstadoAtencionT(Parametro.IdEstadoAtencionSolicitudT_RECEPCIONADO.getVal());
 
 			List<DatosAdjuntosSolicitud> listaDocumentosAdjuntos = datosSolicitud.getListaDocumentosAdjuntos();

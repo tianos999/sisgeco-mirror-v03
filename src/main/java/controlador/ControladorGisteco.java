@@ -233,7 +233,6 @@ public class ControladorGisteco {
     @RequestMapping(value = "GenerarReporteGIS.htm")
     public @ResponseBody
     String GenerarReporteGIS(ModelMap modelo, HttpServletRequest req, HttpServletResponse res) throws ParseException, Exception {
-//        System.out.println("*****: "+req.getParameter("nro_rep"));
         int nro_rep = Util_Request.getInt(req, "nro_rep");
         String parametros_request = Util_Request.getString(req, "parametros");
         JSONArray array_parametros = JSONArray.fromObject(parametros_request);

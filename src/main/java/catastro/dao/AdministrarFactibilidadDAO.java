@@ -24,8 +24,6 @@ import org.hibernate.Transaction;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Repository;
 import pojo.FactibilidadNuevoServicio;
 import pojo.ObjetoRegistrarFactibilidad;
@@ -255,10 +253,7 @@ public class AdministrarFactibilidadDAO implements AdministrarFactibilidadDAOLoc
     try {
       transaccion = Ses.beginTransaction(s);
 
-      String username = SecurityContextHolder.getContext().getAuthentication() != null
-          ? ((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal())
-              .getUsername()
-          : "TestPrueba";
+      String username = Ses.getAuthUsername();
 
       TablaTemporal tablaTemporal =
           s.createNamedQuery("TablaTemporal.CreaTablaTemp", TablaTemporal.class)

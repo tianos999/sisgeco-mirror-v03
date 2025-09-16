@@ -395,9 +395,7 @@ public class DaoSeguridad implements DaoSeguridadLocal {
   public List<TbMotivoBloqueo> buscarListaTbMotivosBloqueo(Session s) throws Exception {
     List<TbMotivoBloqueo> lista;
     try {
-      lista = s.createNamedQuery("TbMotivoBloqueo.findAll", TbMotivoBloqueo.class)
-          .getResultList();
-      System.out.println("motivosBloqueo" + lista);
+      lista = s.createNamedQuery("TbMotivoBloqueo.findAll", TbMotivoBloqueo.class).getResultList();
     } catch (Exception e) {
       verlog.warn("Error DAOSEGURIDAD buscarTbDetalleUsuarioRol{}", e.getMessage(), e);
       throw e;
@@ -411,7 +409,6 @@ public class DaoSeguridad implements DaoSeguridadLocal {
     try {
       lista = s.createNamedQuery("TbSistema.findAll", TbSistema.class)
           .getResultList();
-      System.out.println("Sistemas" + lista);
     } catch (Exception e) {
       verlog.warn("Error DAOSEGURIDAD buscarTbSistemas{}", e.getMessage(), e);
       throw e;

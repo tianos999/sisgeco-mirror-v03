@@ -26,6 +26,7 @@ public class BusinessActualizarSecuencias implements BusinessActualizarSecuencia
             Sesion.cerrarSession(s);
         }
     }
+    
     private void reseteandoyActualizandoSecuencias(Session s) throws Exception{
         s.doWork(new Work() {
             @Override
@@ -38,8 +39,8 @@ public class BusinessActualizarSecuencias implements BusinessActualizarSecuencia
                 cs.close();
             }
         });
-        System.out.println("Se reseteo y actualizo secuencias Generales");
     }
+    
     private void actualizandoSecuenciaContratoSuministro(Session s) throws Exception{
         Long numMaxContratoPendiente = null;
         Long numMaxContrato = null;

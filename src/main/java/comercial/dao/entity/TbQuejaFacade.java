@@ -64,8 +64,6 @@ public class TbQuejaFacade extends AbstractFacade<TbQueja> implements TbQuejaFac
 
 	@Override
 	public void revertirFlagRecibosEnQueja(Session s, TbQueja tbQueja) throws RuntimeException {
-		System.out.println(
-				"TbQuejaMesesReclamadosCollection()_size: " + tbQueja.getTbQuejaMesesReclamadosCollection().size());
 		List<TbQuejaMesesReclamados> listaTbQuejaMesesReclamados = new ArrayList<TbQuejaMesesReclamados>(
 				tbQueja.getTbQuejaMesesReclamadosCollection());
 		if (!listaTbQuejaMesesReclamados.isEmpty())

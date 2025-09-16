@@ -106,14 +106,11 @@ public class Fecha implements Serializable {
         DateFormatSymbols dfs = getDateFormatSymbols();
         dateFormat = new SimpleDateFormat(formato, dfs);
         String fecha = cambiarFormatoInmediato(date, DATE_FORMAT_DEFAULT);
-        System.out.println("fecha : " + fecha);
         String hora = cambiarFormatoInmediato(time, DATE_FORMAT_HOUR_MSEC);
-        System.out.println("hora : " + hora);
         try {
         Date fechaHora =  dateFormat.parse(fecha + " " + hora);        
         calendar.setTime(fechaHora);
         } catch (ParseException ex) {
-            System.out.println("EXCEPCION_FECHA: " + ex.toString());
             throw ex;
         }
     }
@@ -260,7 +257,6 @@ public class Fecha implements Serializable {
     }
 
     public static long getDiff(Date fechaMayor, Date fechaMenor, char tipo) {
-//        System.out.println("Fecha Mayor: " + fechaMayor + "\nFecha Menor: " + fechaMenor);
         long mseg_mayor = fechaMayor.getTime();
         long mseg_menor = fechaMenor.getTime();
         long diff = mseg_mayor - mseg_menor;
@@ -287,7 +283,6 @@ public class Fecha implements Serializable {
                 diff = diff / Fecha.MILLSECS_PER_SECOND;
                 break;
         }
-//        System.out.println("Diff: " + diff);
         return diff;
     }
 

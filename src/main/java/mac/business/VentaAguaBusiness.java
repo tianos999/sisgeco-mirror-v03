@@ -429,8 +429,7 @@ public class VentaAguaBusiness implements VentaAguaBusinessLocal {
 	private ObjetoRegistrarSolicitudServicio getObjetoRegistrarSolicitudServicioVentaAgua(Session s,
 			ObjetoRegistrarSolicitudVentaAgua orsva) {
 		Parametro tipoVentaAgua = Parametro.getConceptoVentaAgua(String.valueOf(orsva.getIdConceptoVentaT()));
-		String username = ((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal())
-				.getUsername();
+		String username = Ses.getAuthUsername();
 		Date date = new Fecha().getDate();
 		boolean cliente = orsva.isCliente();
 		TbSuministro tbSuministro = null;

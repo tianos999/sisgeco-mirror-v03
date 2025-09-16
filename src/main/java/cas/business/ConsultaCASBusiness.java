@@ -243,14 +243,11 @@ public class ConsultaCASBusiness implements ConsultaCASBusinessLocal {
             Workbook workbook = new XSSFWorkbook(inputStream);
             
             Sheet sheet = workbook.getSheetAt(0);
-            System.out.println("sheet.getPhysicalNumberOfRows(): " + sheet.getPhysicalNumberOfRows());
             
             for (int j = 1; j < sheet.getPhysicalNumberOfRows(); j++) {
                 Row row = sheet.getRow(j);
                 Long numInscripcion = 0L; String fechaSubsanacion = "", observacion = "";
-                System.out.println("row.getPhysicalNumberOfCells(): " + row.getPhysicalNumberOfCells());
                 for (int k = 0; k < row.getPhysicalNumberOfCells(); k++) {
-                    System.out.println("k: " + k);
                     Cell cell = row.getCell(k);
                     switch (k) {
                         case 0: 
@@ -268,7 +265,6 @@ public class ConsultaCASBusiness implements ConsultaCASBusinessLocal {
                 csvData.append(numInscripcion.toString()).append(",").append(fechaSubsanacion).append(",").append(observacion).append(";");
             }
             String idUsuarioRegistro = servicioUsuario.getDniUsuario();
-            System.out.println("csvData: " + csvData);
             
             String resultado = s.createNativeQuery("SELECT * FROM sp_levantar_impedimentos_masivo(:idProvincia,:param01,:idUsuarioRegistro)", String.class)
                     .setParameter("idProvincia", idProvincia)
@@ -282,8 +278,6 @@ public class ConsultaCASBusiness implements ConsultaCASBusinessLocal {
                 codigo = Integer.parseInt(arrayListaConCodigo[0]);
                 
                 if(codigo == 1){
-                    System.out.println("LISTA_SUMINISTROS_OBSERVADOS");
-                    System.out.println("arrayListaConCodigo: " + arrayListaConCodigo);
                     String [] arraySuministrosObservados = arrayListaConCodigo[1].split(";");
                     for (String arraySuministroObservado : arraySuministrosObservados) {
                         String [] suministrosObservado = arraySuministroObservado.split(",");
@@ -291,7 +285,6 @@ public class ConsultaCASBusiness implements ConsultaCASBusinessLocal {
                     }
                 }   
                 else if(codigo == 2){
-                    System.out.println("LISTA_SUMINISTROS_REGISTRADOS");
                     String [] arraySuministrosRegistrados = arrayListaConCodigo[1].split(";");
                     for (String arraySuministroRegistrado : arraySuministrosRegistrados) {
                         String [] suministrosObservado = arraySuministroRegistrado.split(",");
@@ -299,7 +292,6 @@ public class ConsultaCASBusiness implements ConsultaCASBusinessLocal {
                     } 
                 }                
             }
-            System.out.println("lista.size(): " + lista.size());
             
             tx.commit();
         } catch (Exception e) {
@@ -314,10 +306,8 @@ public class ConsultaCASBusiness implements ConsultaCASBusinessLocal {
     private static String getCellValueAsString(Cell cell) {
         switch (cell.getCellType()) {
             case Cell.CELL_TYPE_STRING:
-                System.out.println("CELL_TYPE_STRING");
                 return cell.getStringCellValue();
             case Cell.CELL_TYPE_NUMERIC:
-                System.out.println("CELL_TYPE_NUMERIC");
                 if (DateUtil.isCellDateFormatted(cell)) {
                     // Si la celda es una fecha, convierte a String en el formato deseado
                     return cell.getDateCellValue().toString();
@@ -326,10 +316,8 @@ public class ConsultaCASBusiness implements ConsultaCASBusinessLocal {
                     return String.valueOf((long) cell.getNumericCellValue());
                 }
             case Cell.CELL_TYPE_BOOLEAN:
-                System.out.println("CELL_TYPE_BOOLEAN");
                 return String.valueOf(cell.getBooleanCellValue());
             case Cell.CELL_TYPE_FORMULA:
-                System.out.println("CELL_TYPE_FORMULA");
                 // Evaluar la formula y obtener el valor como texto
                 FormulaEvaluator evaluator = cell.getSheet().getWorkbook().getCreationHelper().createFormulaEvaluator();
                 CellValue cellValue = evaluator.evaluate(cell);

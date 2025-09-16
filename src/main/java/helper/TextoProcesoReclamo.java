@@ -381,7 +381,6 @@ public class TextoProcesoReclamo {
               canPiscina = canPiscina + tbReclamoInspeccionInternaInstalaciones.getCantidad();
               break;
             default:
-              System.out.println("Categoria no encontrada");
               break;
           }
         }

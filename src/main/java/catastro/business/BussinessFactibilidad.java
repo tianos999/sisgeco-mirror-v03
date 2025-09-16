@@ -1265,7 +1265,6 @@ public class BussinessFactibilidad implements BussinessFactibilidadLocal {
                                             cantidad = tbFactibilidadDatosTecnicos.getAguaTipoTerrenoRocosoLongitud();
                                             agregarServicioAListPresupuesto(cantidad, tbServicio, lista, true);
                                         } else if (Double.valueOf("2.5").equals(tbFactibilidadDatosTecnicos.getAguaTipoTerrenoRocosoAltura())) {
-                            //                System.out.println("Altura 2.5");
                                             tbServicio = (TbServicio) s.createNamedQuery("TbServicio.findByNumServicio").setParameter("numServicio", Parametro.SERVICIO_ExcavacionTerrenoRocoso_MLxPUNTO_SEISxDOS_MEDIO.getInt()).uniqueResult();
                                             cantidad = tbFactibilidadDatosTecnicos.getAguaTipoTerrenoRocosoLongitud();
                                             agregarServicioAListPresupuesto(cantidad, tbServicio, lista, true);
@@ -1279,9 +1278,7 @@ public class BussinessFactibilidad implements BussinessFactibilidadLocal {
                                         
 
                                     } else if (Double.valueOf("0.8").equals(tbFactibilidadDatosTecnicos.getAguaTipoTerrenoRocosoAncho())) {
-                        //                System.out.println("Anchura 0.8");
                                         if (Double.valueOf("1.0").equals(tbFactibilidadDatosTecnicos.getAguaTipoTerrenoRocosoAltura())) {
-                        //                    System.out.println("Altura 1.0");
                                             tbServicio = (TbServicio) s.createNamedQuery("TbServicio.findByNumServicio").setParameter("numServicio", Parametro.SERVICIO_ExcavacionTerrenoRocoso_MLxPUNTO_OCHOxUNO.getInt()).uniqueResult();
                                             cantidad = tbFactibilidadDatosTecnicos.getAguaTipoTerrenoRocosoLongitud();
                                             agregarServicioAListPresupuesto(cantidad, tbServicio, lista, true);
@@ -1290,7 +1287,6 @@ public class BussinessFactibilidad implements BussinessFactibilidadLocal {
                                             cantidad = tbFactibilidadDatosTecnicos.getAguaTipoTerrenoRocosoLongitud();
                                             agregarServicioAListPresupuesto(cantidad, tbServicio, lista, true);
                                         } else if (Double.valueOf("1.5").equals(tbFactibilidadDatosTecnicos.getAguaTipoTerrenoRocosoAltura())) {
-                        //                    System.out.println("Altura 1.5");
                                             tbServicio = (TbServicio) s.createNamedQuery("TbServicio.findByNumServicio").setParameter("numServicio", Parametro.SERVICIO_ExcavacionTerrenoRocoso_MLxPUNTO_OCHOxUNO_MEDIO.getInt()).uniqueResult();
                                             cantidad = tbFactibilidadDatosTecnicos.getAguaTipoTerrenoRocosoLongitud();
                                             agregarServicioAListPresupuesto(cantidad, tbServicio, lista, true);
@@ -1299,7 +1295,6 @@ public class BussinessFactibilidad implements BussinessFactibilidadLocal {
                                             cantidad = tbFactibilidadDatosTecnicos.getAguaTipoTerrenoRocosoLongitud();
                                             agregarServicioAListPresupuesto(cantidad, tbServicio, lista, true);
                                         } else if (Double.valueOf("2.0").equals(tbFactibilidadDatosTecnicos.getAguaTipoTerrenoRocosoAltura())) {
-                        //                    System.out.println("Altura 2.0");
                                             tbServicio = (TbServicio) s.createNamedQuery("TbServicio.findByNumServicio").setParameter("numServicio", Parametro.SERVICIO_ExcavacionTerrenoRocoso_MLxPUNTO_OCHOxDOS.getInt()).uniqueResult();
                                             cantidad = tbFactibilidadDatosTecnicos.getAguaTipoTerrenoRocosoLongitud();
                                             agregarServicioAListPresupuesto(cantidad, tbServicio, lista, true);
@@ -1308,7 +1303,6 @@ public class BussinessFactibilidad implements BussinessFactibilidadLocal {
                                             cantidad = tbFactibilidadDatosTecnicos.getAguaTipoTerrenoRocosoLongitud();
                                             agregarServicioAListPresupuesto(cantidad, tbServicio, lista, true);
                                         } else if (Double.valueOf("2.5").equals(tbFactibilidadDatosTecnicos.getAguaTipoTerrenoRocosoAltura())) {
-                        //                    System.out.println("Altura 2.5");
                                             tbServicio = (TbServicio) s.createNamedQuery("TbServicio.findByNumServicio").setParameter("numServicio", Parametro.SERVICIO_ExcavacionTerrenoRocoso_MLxPUNTO_OCHOxDOS_MEDIO.getInt()).uniqueResult();
                                             cantidad = tbFactibilidadDatosTecnicos.getAguaTipoTerrenoRocosoLongitud();
                                             agregarServicioAListPresupuesto(cantidad, tbServicio, lista, true);
@@ -1322,8 +1316,6 @@ public class BussinessFactibilidad implements BussinessFactibilidadLocal {
                                     } else {
                                         throw new ExceptionAdministrarFactibilidad("TIPO TERRENO ROCOSO AGUA | ANCHO " + tbFactibilidadDatosTecnicos.getAguaTipoTerrenoRocosoAncho() + " NO TIENE PRESUPUESTO");
                                     }
-//                                    tbServicio = (TbServicio) s.createNamedQuery("TbServicio.findByNumServicio").setParameter("numServicio", Parametro.SERVICIO_TerrenoRocoso_ExcavacionRefine.getInt()).uniqueResult();
-//                                    tbServicio = (TbServicio) s.createNamedQuery("TbServicio.findByNumServicio").setParameter("numServicio", Parametro.SERVICIO_TerrenoRocoso_CamaApoyo.getInt()).uniqueResult();
                                     
                                     break;
                             }

@@ -103,15 +103,8 @@ public class EnviaMail {
     public boolean completaDatos(String remitente, String destinatario, String asunto, String mensaje, String rutaArchivo, String nombreArchivo, byte[] archivo, Map archivosAdjuntos) {
         String[] args = {destinatario, asunto, mensaje, rutaArchivo, nombreArchivo}; //args[0] = destinatario; args[1] = asunto; args[2] = mensaje; args[3] = rutaArchivo;
         try {
-            //System.setProperty("mail.mime.charset","Cp1252");
             this.message = new MimeMessage(this.session);
             this.message.setRecipients(Message.RecipientType.TO, InternetAddress.parse(args[0]));
-            //this.message.setSubject(args[1]);            
-        //    MimeMessageHelper helper = new MimeMessageHelper(message, true);
-            System.out.println("remitente_FROM: " + remitente);
-            //this.message.setFrom(new InternetAddress("nilson.barrios@epsgrau.com.pe"));
-            // helper.setFrom("nilson.barrios@epsgrau.com.pe");
-         //   helper.setFrom(remitente);
             
             this.message.setSubject(args[1], "utf-8");  
             this.multipartes = new MimeMultipart();

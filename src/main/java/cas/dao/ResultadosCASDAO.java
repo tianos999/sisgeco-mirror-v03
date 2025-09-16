@@ -7,14 +7,13 @@ import comercial.entity.TbAccion;
 import comercial.entity.TbResultados;
 import comercial.entity.TbTipoObservacion;
 import helper.PropiedadesSistema;
+import helper.Ses;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Repository;
 import pojo.entity.TablaTemporal;
 import pojo.TbResultadoErrores;
@@ -86,20 +85,16 @@ public class ResultadosCASDAO implements ResultadosCASDAOLocal {
 		}
 		
 		try {
-			String username = SecurityContextHolder.getContext().getAuthentication() != null 
-				? ((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal()).getUsername()
-				: "TestPrueba";
-			
 			tx = s.beginTransaction();
-			
-			TablaTemporal tablaTemporal = s.createNamedQuery("TablaTemporal.CreaTablaTemp", TablaTemporal.class)
-				.setParameter("username", username)
-				.setParameter("ip", PropiedadesSistema.getIp())
-				.setParameter("host", PropiedadesSistema.getHost())
-				.uniqueResult();
-			
 			Integer codigo = null;
 			TbAccion accionBus = null;
+			String username = Ses.getAuthUsername();
+			
+			TablaTemporal tablaTemporal = s.createNamedQuery("TablaTemporal.CreaTablaTemp", TablaTemporal.class)
+                .setParameter("username", username)
+                .setParameter("ip", PropiedadesSistema.getIp())
+                .setParameter("host", PropiedadesSistema.getHost())
+                .uniqueResult();
 			
 			for (TbResultadoS obj : resultados) {
 				//Actualizar Accion

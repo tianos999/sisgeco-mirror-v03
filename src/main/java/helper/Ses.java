@@ -10,7 +10,15 @@ import java.text.SimpleDateFormat;
 import org.apache.commons.lang3.StringUtils;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.userdetails.UserDetails;
+import comercial.helper.Parametro;
 import jakarta.servlet.http.HttpServletRequest;
+import org.springframework.security.core.context.SecurityContext;
+import org.springframework.security.authentication.AnonymousAuthenticationToken;
+import org.springframework.security.core.Authentication;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 public class Ses {
 
@@ -157,10 +165,72 @@ public class Ses {
     int dotIndex = fileName.lastIndexOf(".");
 
     if (dotIndex > 0 && dotIndex < fileName.length() - 1) {
-      String extension = fileName.substring(dotIndex + 1).toLowerCase();
-      return extension.equals("xls");
+      String extension = fileName.substring(dotIndex + 1);
+      return StringUtils.equalsIgnoreCase("xls", extension)
+              || StringUtils.equalsIgnoreCase("xlsx", extension);
     }
 
     return false;
   }
+
+  public static String getAuthUsername() {
+
+    String username = Parametro.idUsuarioSistema_USUARIO_WEB.getVal();
+
+    SecurityContext context = SecurityContextHolder.getContext();
+
+    if (context == null) {
+      return username;
+    }
+
+    Authentication auth = context.getAuthentication();
+
+    if (auth == null) {
+      return username;
+    }
+
+    boolean isCurrentUserAnonymous = auth instanceof AnonymousAuthenticationToken;
+
+    if (isCurrentUserAnonymous) {
+      return username;
+    }
+
+    Object o = auth.getPrincipal();
+
+    if (o == null) {
+      return username;
+    }
+
+    UserDetails user = (UserDetails) o;
+
+    if (user == null) {
+      return username;
+    }
+
+    return user.getUsername();
+  }
+  
+  public static Boolean isAnonymousUser() {
+
+    SecurityContext context = SecurityContextHolder.getContext();
+
+    if (context == null) {
+      return false;
+    }
+
+    Authentication auth = context.getAuthentication();
+
+    if (auth == null) {
+      return false;
+    }
+
+    return auth instanceof AnonymousAuthenticationToken;
+  }
+
+  public static String getCurrentDatetime() {
+    LocalDateTime now = LocalDateTime.now();
+    DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd MMM yyyy, HH:mm:ss");
+    return now.format(formatter);
+  }
+
 }

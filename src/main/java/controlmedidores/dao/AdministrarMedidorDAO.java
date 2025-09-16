@@ -38,8 +38,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.datasource.DataSourceTransactionManager;
-import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Repository;
 import pojo.BeanGestionMedidores;
 import seguridad.servicios.ServicioUsuario;
@@ -111,14 +109,13 @@ public class AdministrarMedidorDAO implements AdministrarMedidorDAOLocal {
     String ban = "";
     Connection cn = null;
     CallableStatement cs = null;
+    
     try {
+      String username = Ses.getAuthUsername();
       cn = this.dsComercial.getConnection();
       cs = cn.prepareCall("{ call sp_cmed_eliminarmovimientomedidor( ?,?,?,?,?) }");
       cs.setInt(1, tbMovimientoMedidor.getNumMovimiento());
-      cs.setString(2, SecurityContextHolder.getContext().getAuthentication() != null
-          ? ((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal())
-              .getUsername()
-          : "TestPrueba");
+      cs.setString(2, username);
       cs.setString(3, PropiedadesSistema.getIp());
       cs.setString(4, PropiedadesSistema.getHost());
       cs.registerOutParameter(5, java.sql.Types.VARCHAR);
@@ -252,16 +249,13 @@ public class AdministrarMedidorDAO implements AdministrarMedidorDAOLocal {
 
     session.doReturningWork(connection -> {
       try {
-
+        String username = Ses.getAuthUsername();
         Connection cn = null;
         CallableStatement cs = null;
 
         cs = cn.prepareCall("{ call sp_cmed_insertar_prueba_contrastacion( ?,?,?,?,?) }");
         cs.setString(1, tbPruebaContrastacion.getIdMedidor());
-        cs.setString(2, SecurityContextHolder.getContext().getAuthentication() != null
-            ? ((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal())
-                .getUsername()
-            : "TestPrueba");
+        cs.setString(2, username);
         cs.setString(3, PropiedadesSistema.getIp());
         cs.setString(4, PropiedadesSistema.getHost());
         cs.registerOutParameter(5, java.sql.Types.VARCHAR);
@@ -282,16 +276,13 @@ public class AdministrarMedidorDAO implements AdministrarMedidorDAOLocal {
       throws Exception {
     session.doReturningWork(connection -> {
       try {
-
+        String username = Ses.getAuthUsername();
         Connection cn = null;
         CallableStatement cs = null;
 
         cs = cn.prepareCall("{ call sp_cmed_insertar_movimiento( ?,?,?,?,?) }");
         cs.setString(1, tbMovimientoMedidor.getTbMedidor().getIdMedidor());
-        cs.setString(2, SecurityContextHolder.getContext().getAuthentication() != null
-            ? ((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal())
-                .getUsername()
-            : "TestPrueba");
+        cs.setString(2, username);
         cs.setString(3, PropiedadesSistema.getIp());
         cs.setString(4, PropiedadesSistema.getHost());
         cs.registerOutParameter(5, java.sql.Types.VARCHAR);
@@ -343,7 +334,7 @@ public class AdministrarMedidorDAO implements AdministrarMedidorDAOLocal {
 
     session.doReturningWork(connection -> {
       try {
-
+        String username = Ses.getAuthUsername();
         Connection cn = null;
         CallableStatement cs = null;
 
@@ -367,10 +358,7 @@ public class AdministrarMedidorDAO implements AdministrarMedidorDAOLocal {
         cs.setString(16, tbDetalleClienteMedidor.getIdTipoCajaT());
         cs.setString(17, tbDetalleClienteMedidor.getIdEstadoCajaMedidorT());
         cs.setString(18, tbDetalleClienteMedidor.getObservaciones());
-        cs.setString(19, SecurityContextHolder.getContext().getAuthentication() != null
-            ? ((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal())
-                .getUsername()
-            : "TestPrueba");
+        cs.setString(19, username);
         cs.setString(20, PropiedadesSistema.getIp());
         cs.setString(21, PropiedadesSistema.getHost());
         cs.registerOutParameter(22, java.sql.Types.VARCHAR);
@@ -394,8 +382,9 @@ public class AdministrarMedidorDAO implements AdministrarMedidorDAOLocal {
     Connection cn = null;
     CallableStatement cs = null;
     if (tbDetalleClienteMedidor != null) {
+      
       try {
-
+        String username = Ses.getAuthUsername();
         java.sql.Date fsql = null;
         try {
           fsql = new java.sql.Date(tbDetalleClienteMedidor.getFechaInstalacion().getTime());
@@ -418,10 +407,7 @@ public class AdministrarMedidorDAO implements AdministrarMedidorDAOLocal {
         cs.setBoolean(11, tbDetalleClienteMedidor.getFlagDefinitivo());
         cs.setString(12, tbDetalleClienteMedidor.getUsuario());
         cs.setInt(13, tbDetalleClienteMedidor.getRutaLectura());
-        cs.setString(14, SecurityContextHolder.getContext().getAuthentication() != null
-            ? ((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal())
-                .getUsername()
-            : "TestPrueba");
+        cs.setString(14, username);
         cs.setString(15, PropiedadesSistema.getIp());
         cs.setString(16, PropiedadesSistema.getHost());
         cs.registerOutParameter(17, java.sql.Types.VARCHAR);
@@ -449,7 +435,7 @@ public class AdministrarMedidorDAO implements AdministrarMedidorDAOLocal {
 
     session.doReturningWork(connection -> {
       try {
-
+        String username = Ses.getAuthUsername();
         Connection cn = null;
         CallableStatement cs = null;
 
@@ -462,10 +448,7 @@ public class AdministrarMedidorDAO implements AdministrarMedidorDAOLocal {
 
         cs.setInt(2, tbDetalleClienteMedidor.getIdProvincia());
 
-        cs.setString(3, SecurityContextHolder.getContext().getAuthentication() != null
-            ? ((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal())
-                .getUsername()
-            : "TestPrueba");
+        cs.setString(3, username);
         cs.setString(4, PropiedadesSistema.getIp());
         cs.setString(5, PropiedadesSistema.getHost());
         cs.registerOutParameter(6, java.sql.Types.VARCHAR);
@@ -507,16 +490,15 @@ public class AdministrarMedidorDAO implements AdministrarMedidorDAOLocal {
     String ban = "";
     Connection cn = null;
     CallableStatement cs = null;
+    
     if (tbDetalleClienteMedidor != null) {
       try {
+        String username = Ses.getAuthUsername();
         cn = this.dsComercial.getConnection();
         cs = cn.prepareCall("{ call sp_LlenaTablaMedidorCategoria( ?,?,?,?,?,?) }");
         cs.setString(1, tbDetalleClienteMedidor.getIdMedidor());
         cs.setInt(2, tbDetalleClienteMedidor.getIdProvincia());
-        cs.setString(3, SecurityContextHolder.getContext().getAuthentication() != null
-            ? ((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal())
-                .getUsername()
-            : "TestPrueba");
+        cs.setString(3, username);
         cs.setString(4, PropiedadesSistema.getIp());
         cs.setString(5, PropiedadesSistema.getHost());
         cs.registerOutParameter(6, java.sql.Types.VARCHAR);

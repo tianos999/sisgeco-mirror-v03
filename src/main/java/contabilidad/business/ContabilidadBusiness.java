@@ -216,10 +216,6 @@ public class ContabilidadBusiness {
             }
 
         } catch (Exception e) {
-            /* if (tx != null) {
-             tx.rollback();
-             }
-             //            System.out.println("*******???:"+e.getMessage());*/
             e.printStackTrace();
         } finally {
             Sesion.cerrarSession(s);
@@ -278,10 +274,6 @@ public class ContabilidadBusiness {
             }
 
         } catch (Exception e) {
-            /* if (tx != null) {
-             tx.rollback();
-             }
-             //            System.out.println("*******???:"+e.getMessage());*/
             e.printStackTrace();
         } finally {
             Sesion.cerrarSession(s);
@@ -514,10 +506,6 @@ public class ContabilidadBusiness {
             }
 
         } catch (Exception e) {
-            /* if (tx != null) {
-             tx.rollback();
-             }
-             //            System.out.println("*******???:"+e.getMessage());*/
             e.printStackTrace();
         } finally {
             Sesion.cerrarSession(s);
@@ -532,8 +520,7 @@ public class ContabilidadBusiness {
             s = Sesion.getSesionComercial();
             
             String sql = """
-        		SELECT * FROM sp_con_recibostarjetavisanet(:fechaSes, :idLocalidad)
-        		""";
+        		SELECT * FROM sp_con_recibostarjetavisanet(:fechaSes, :idLocalidad)""";
             
             List<TO_RecibosMastercardDepositosComerciales> listaBD = s.createNativeQuery(sql)
                     .setParameter("fechaSes", new Fecha(fecha).getDate())

@@ -969,7 +969,7 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
         Parametro.getTipoDocumento(tbCliente.getTbClientePK().getIdTipoDocumentoT());
     boolean clienteIngresadoPorOficinaVirtual =
         Boolean.TRUE.equals(tbCliente.getFlagActualizadoPorOv());
-    System.out.println("clienteIngresadoPorOficinaVirtual: " + clienteIngresadoPorOficinaVirtual);
+    
     String dniUsuario = servicioUsuario.getDniUsuarioPlataforma();
     String descripcion = clienteIngresadoPorOficinaVirtual
         ? "SE ACTUALIZÓ DATOS DEL " + parametro.getDescripcion() + " Nro "

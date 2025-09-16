@@ -93,7 +93,6 @@ public class Utiles_Reporte {
             JasperPrint jasperPrintAux =
                 reporteBusinessLocal.generarReporte(e.getKey().toString(), parAux);
             jasperPrintList.add(jasperPrintAux);
-            System.out.println("==PK: " + e.getKey() + " / " + e.getValue());
           }
         }
         

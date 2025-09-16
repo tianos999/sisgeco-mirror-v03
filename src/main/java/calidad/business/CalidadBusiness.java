@@ -202,8 +202,6 @@ public class CalidadBusiness {
       if (tipo_generado == 2) {
         s.persist(tbControlCalidadPrograma);
         s.flush();
-        System.out.println(
-            "tbControlCalidadPrograma numero = " + tbControlCalidadPrograma.getNumeroPrograma());
       }
       Long id_generado = tbControlCalidadPrograma.getNumeroPrograma();
       JSONArray listado = new JSONArray();
@@ -211,8 +209,6 @@ public class CalidadBusiness {
           || tipo_generado == 1) {//se creo correctamente programa //se inicia generacion
 
         Object[] sumis = null;
-        System.out.println(
-            "TRABAJANDO CON FECHA: " + new SimpleDateFormat("dd/MM/yyyy").format(inicio));
         if (array_suministros.equals("")) {
           String sql = "SELECT * FROM f_get_suministros_aleatorios_by_provincia_distrito(:cantidad, :provincia, :distrito)";
           List<String> lista = s.createNativeQuery(sql, String.class)
@@ -255,7 +251,6 @@ public class CalidadBusiness {
               jsono.put("sectorAgua", valores[4]);
               jsono.put("idSectorComercial", valores[5]);
               listado.add(jsono);
-              //System.out.println("INSCRIPCION =" + valores[0] + " FECHA = " + new SimpleDateFormat("dd/MM/yyyy").format(inicio) + "sector" + valores[3] + " nombre" + valores[1] + " DIR=" + valores[2]);
               //buscamos punto
               if (tipo_generado == 2) {
                 String sql = "SELECT * FROM control_calidad.tb_control_calidad_puntos WHERE id_codigo_punto = :codigoPunto";
@@ -325,15 +320,10 @@ public class CalidadBusiness {
             }
           }
           if (tipo_generado == 2) {
-            System.out.println("Actualizado cantidad de puntos en programa ...  "
-                + calidadDAO.actualizarCantidadControlCalidadPrograma(s, listado.size(),
-                id_generado));
-            System.out.println("FIN EXITO GUARDADO");
             rpta.setId(1);
             rpta.setMensaje("GUARDADO CORRECTAMENTE");
             rpta.setData(listado.toString());
           } else if (tipo_generado == 1) {
-            System.out.println("FIN EXITO GENERADO");
             rpta.setId(1);
             rpta.setMensaje("GENERADO CORRECTAMENTE");
             rpta.setData(listado.toString());
@@ -343,7 +333,6 @@ public class CalidadBusiness {
         rpta.setId(0);
         rpta.setMensaje("ERROR AL CREAR PROGRAMA");
         rpta.setData(listado.toString());
-        System.out.println("FIN ERROR");
       }
       //fin de creacion de programa
       tx.commit();
@@ -351,7 +340,6 @@ public class CalidadBusiness {
       rpta.setId(3);
       rpta.setMensaje("Excepcion:" + e.getMessage());
       rpta.setData("");
-      System.out.println("ERROR");
       if (tx != null) {
         tx.rollback();
       }

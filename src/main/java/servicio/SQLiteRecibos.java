@@ -296,7 +296,7 @@ public class SQLiteRecibos {
             try {
                 pst.executeUpdate();
             } catch (Exception e) {
-                System.out.println("aux.getIdCorrReciboFacturacionCargos()=" + aux.getIdCorrReciboFacturacionCargos());
+              
             }
             if (control == COMMITON) {
                 conexionBD.commit();

@@ -142,7 +142,6 @@ public class Funciones {
         for (int i = 0; i <= escala; i++) {
             escalastring.append("#");
         }
-//        System.out.println("-->" + escalastring.toString());
         DecimalFormat formato = new DecimalFormat(escalastring.toString(), new DecimalFormatSymbols(Locale.UK));
         String valor3dString = formato.format(valor3d);
         String ultimo = valor3dString.substring(valor3dString.length() - 1);
@@ -537,8 +536,7 @@ public class Funciones {
     
     
     public static Long getSiguienteCorrelativoTabla(Session s, String nombreTabla, String nombreColumnaId) {        
-        Object object = s.createQuery("SELECT MAX(t."+nombreColumnaId+ ") FROM " + nombreTabla + " t").setMaxResults(1).uniqueResult();
-        //else System.out.println("VALOR: " + ((Long) object + 1));                       
+        Object object = s.createQuery("SELECT MAX(t."+nombreColumnaId+ ") FROM " + nombreTabla + " t").setMaxResults(1).uniqueResult();                     
         Long siguiente = object == null ? 1 : ((Long) object + 1);
         return siguiente;
     }

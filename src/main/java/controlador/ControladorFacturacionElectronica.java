@@ -122,7 +122,6 @@ public class ControladorFacturacionElectronica {
         try {
             JSONObject jsono = JSONObject.fromObject(Util_Request.getString(request, "datos"), JSON_Util.getJsonConfigMayus());
             DatosComprobantePagoElectronico datosComprobante = (DatosComprobantePagoElectronico) JSONObject.toBean(jsono, getJsonConfigCompPagoElect());
-            System.out.println("DatosComprobantePagoElectronico: " + datosComprobante.toString());
             dataCompCreado = facturacionElectronicaBusiness.registrarComprobantePagoElect(datosComprobante);
             String[] arrarCadenaRespuesta = dataCompCreado.split(",");
             if (arrarCadenaRespuesta != null && arrarCadenaRespuesta.length > 0) {

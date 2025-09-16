@@ -216,8 +216,6 @@ public class ReconsideracionDao implements ReconsideracionDaoLocal {
       parametrosReporteRecursoReconsideracion.put("SUBREPORT_DIR",
           helper.Utiles_Recursos.getSUBREPORT_DIR());
     }
-
-    System.out.println("=== CORREOS ENVIADO ===");
   }
 
   private void registrarComportamientoComercialReconsideracion(Session s,

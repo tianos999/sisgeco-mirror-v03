@@ -146,7 +146,6 @@ public class ApelacionBusiness implements ApelacionBusinessLocal {
 		ReclamoAtencion ra = null;
 		Session s = null;
 		try {
-			System.out.println("========= buscarDatosApelacionParaDerivarASunass");
 			s = Sesion.getSesionComercial();
 			TbRecursoApelacion tbRecursoApelacion = tbRecursoApelacionFacadeLocal.find(s, numApelacion);
 			if (tbRecursoApelacion == null)
@@ -156,11 +155,10 @@ public class ApelacionBusiness implements ApelacionBusinessLocal {
 				throw new ExceptionComercial(tbReclamo.getObservacionFin());
 			servicioUsuario.verificarUsuarioProvDist(tbRecursoApelacion.getIdProvincia(),
 					tbRecursoApelacion.getIdDistrito());
-//            if (!Parametro.IdEstadoApelacion_RECEPCIONADO.compare(tbRecursoApelacion.getIdEstadoApelacionT()) && !Parametro.IdEstadoApelacion_EN_ATENCION.compare(tbRecursoApelacion.getIdEstadoApelacionT())) {
+			
 			if (tbRecursoApelacion.getIdUsuarioEnvioExpedienteSunass() != null)
 				throw new ExceptionReclamos(
 						"APELACION Nro " + numApelacion + " YA TIENE REGISTRADO EL ENVÍO DE EXPEDIENTE A SUNASS.");
-			// else throw new ExceptionReclamos("APELACION NUM. " + numApelacion + " NO
 			// PUEDE SER ENVIADA A SUNASS POR ENCONTRARSE
 			// "+Parametro.getEstadoApelacion(tbRecursoApelacion.getIdEstadoApelacionT()).getDescripcion());
 			else {
@@ -180,7 +178,6 @@ public class ApelacionBusiness implements ApelacionBusinessLocal {
 					direccion = tbReclamo.getTbReclamoSolicitante().getDireccionPredio();
 				ra = new ReclamoAtencion();
 				ra.setNumReclamo(tbReclamo.getIdCorrReclamo());
-				System.out.println("codCatastral: " + codCatastral);
 				ra.setCodCatastral(codCatastral);
 				ra.setNombreCliente(nombreCompleto);
 				ra.setDireccion(direccion);

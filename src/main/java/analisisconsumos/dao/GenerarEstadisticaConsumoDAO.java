@@ -12,12 +12,11 @@ import javax.sql.DataSource;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.jdbc.datasource.DataSourceTransactionManager;
-import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Repository;
 
 import helper.Comando;
 import helper.PropiedadesSistema;
+import helper.Ses;
 
 /**
  *
@@ -73,6 +72,9 @@ public class GenerarEstadisticaConsumoDAO implements GenerarEstadisticaConsumoDA
 		Connection cnRes = null;
 		String query = "{call sp_ac_generaanalisisestadisticoregionzonacategoriarevisar_(?,?,?,?,?,?,?,?)}";
 		try {
+		  
+		  String username = Ses.getAuthUsername();
+		  
 			cnRes = dsComercial.getConnection();
 			cs = cnRes.prepareCall(query);
 			cs.setInt(1, region);
@@ -80,11 +82,7 @@ public class GenerarEstadisticaConsumoDAO implements GenerarEstadisticaConsumoDA
 			cs.setInt(3, categoria);
 			cs.setString(4, periodo_ini);
 			cs.setString(5, periodo_fin);
-			cs.setString(6,
-					SecurityContextHolder.getContext().getAuthentication() != null
-							? ((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal())
-									.getUsername()
-							: "TestPrueba");
+			cs.setString(6, username);
 			cs.setString(7, PropiedadesSistema.getIp());
 			cs.setString(8, PropiedadesSistema.getHost());
 			cs.execute();
@@ -105,18 +103,15 @@ public class GenerarEstadisticaConsumoDAO implements GenerarEstadisticaConsumoDA
 		String query = "{call sp_ac_generaanalisisestadisticoregionzonacategoriarevisar1_(?,?,?,?,?,?,?)}";
 
 		try {
-
+		  String username = Ses.getAuthUsername();
+		  
 			cnRes = dsComercial.getConnection();
 			cs = cnRes.prepareCall(query);
 			cs.setInt(1, region);
 			cs.setInt(2, zona);
 			cs.setInt(3, categoria);
 			cs.setString(4, periodo);
-			cs.setString(5,
-					SecurityContextHolder.getContext().getAuthentication() != null
-							? ((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal())
-									.getUsername()
-							: "TestPrueba");
+			cs.setString(5, username);
 			cs.setString(6, PropiedadesSistema.getIp());
 			cs.setString(7, PropiedadesSistema.getHost());
 			cs.execute();

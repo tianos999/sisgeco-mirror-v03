@@ -1229,7 +1229,6 @@ public class ControladorSpringHttpRemoto implements ControladorSpringHttpRemotoI
     public String confirmarEmailReclamo(String tokenConfirmacion) {                
         cargarInstancias();
         HttpServletRequestSisgecoRemoto remoto = new HttpServletRequestSisgecoRemoto();
-        System.out.println("tokenn=====>"+tokenConfirmacion);
         remoto.put("tokenConfirmacion", tokenConfirmacion);
         return controladorMAC.confirmarEmailReclamo(remoto);  
     }

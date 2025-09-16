@@ -38,8 +38,6 @@ public class SisgecoUtil {
     }
 
     public static File convertMultiPartToFile(MultipartFile file, String rutaCarpetaArchivosAdjuntos) throws IOException {
-        System.out.println("rutaCarpetaArchivosAdjuntos: " + rutaCarpetaArchivosAdjuntos);
-        System.out.println("getOriginalFilename: " + file.getOriginalFilename());
         File convFile = new File(rutaCarpetaArchivosAdjuntos + file.getOriginalFilename());
         FileOutputStream fos = new FileOutputStream(convFile);
         fos.write(file.getBytes());

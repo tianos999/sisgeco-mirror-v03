@@ -35,6 +35,7 @@ import facturacion.delegate.DelegateFacturacion;
 import helper.Fecha;
 import helper.Funciones;
 import helper.JSON_Util;
+import helper.Ses;
 import helper.SubirFicheroAvanceLecturas;
 import helper.Util_Request;
 import helper.Utiles_Convert_Entidad_TO;
@@ -1585,11 +1586,9 @@ public class ControladorMedicion {
       int anio = Util_Request.getInt(request, "anio");
       int mes = Util_Request.getInt(request, "mes");
       
-      String usuario_responsable =
-          ((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal())
-          .getUsername();
+      String username = Ses.getAuthUsername();
       
-      boolean exito = procesosComerciales.tarea_generarConsumos(anio, mes, id_provincia, id_distrito, id_ciclo, usuario_responsable);
+      boolean exito = procesosComerciales.tarea_generarConsumos(anio, mes, id_provincia, id_distrito, id_ciclo, username);
       
       if (exito) {
         rpta.setId(TO_Respuesta.EXITO);
@@ -4583,8 +4582,8 @@ public class ControladorMedicion {
       int id_ciclo = Util_Request.getInt(request, "id_ciclo");
       int anio = Util_Request.getInt(request, "anio");
       int mes = Util_Request.getInt(request, "mes");
-      String usuario_responsable = ((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal()).getUsername();
-      boolean exito = procesosComerciales.tarea_generarPreConsumosUsuariosConMedicion(anio, mes, id_provincia, id_distrito, id_ciclo, usuario_responsable);
+      String username = Ses.getAuthUsername();
+      boolean exito = procesosComerciales.tarea_generarPreConsumosUsuariosConMedicion(anio, mes, id_provincia, id_distrito, id_ciclo, username);
       
       if (exito) {
         rpta.setId(TO_Respuesta.EXITO);
@@ -5930,10 +5929,8 @@ public class ControladorMedicion {
   private static String getCellValueAsString(Cell cell) {
     switch (cell.getCellType()) {
       case Cell.CELL_TYPE_STRING:
-        System.out.println("CELL_TYPE_STRING");
         return cell.getStringCellValue();
       case Cell.CELL_TYPE_NUMERIC:
-        System.out.println("CELL_TYPE_NUMERIC");
         if (DateUtil.isCellDateFormatted(cell)) {
           // Si la celda es una fecha, convierte a String en el formato deseado
           return cell.getDateCellValue().toString();
@@ -5942,10 +5939,8 @@ public class ControladorMedicion {
           return String.valueOf((long) cell.getNumericCellValue());
         }
       case Cell.CELL_TYPE_BOOLEAN:
-        System.out.println("CELL_TYPE_BOOLEAN");
         return String.valueOf(cell.getBooleanCellValue());
       case Cell.CELL_TYPE_FORMULA:
-        System.out.println("CELL_TYPE_FORMULA");
         // Evaluar la formula y obtener el valor como texto
         FormulaEvaluator evaluator =
             cell.getSheet().getWorkbook().getCreationHelper().createFormulaEvaluator();

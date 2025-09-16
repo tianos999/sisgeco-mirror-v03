@@ -57,7 +57,6 @@ public class VisanetUtil {
         body.put("merchant", merchant);
         body.put("rows", rows);
         body.put("nameFileProcess", nameFile);
-        System.out.println("body = " + body.toString());
         HttpEntity<Object> requestBody = new HttpEntity<Object>(body, crearHeaders(token, null));
         return restTemplate.exchange(requestqrApi, HttpMethod.POST, requestBody, ResponseQRVisa.class).getBody();
     }

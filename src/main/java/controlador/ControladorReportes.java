@@ -181,8 +181,8 @@ public class ControladorReportes {
         Long idCorrTicket = Util_Request.getLong(request, "idCorrTicket");
         Boolean duplicado = Util_Request.getBoolean(request, "duplicado");
         TO_Respuesta rpta = new TO_Respuesta();
+        
         try {
-            System.out.println("ticket2.htm");            
             String provincia = servicioUsuario.getUsuarioLogueadoDescripcionProvincia();
             String distrito = servicioUsuario.getUsuarioLogueadoDescripcionDistrito();
             TO_Ticket toTicket = servicioReportes.buscarRecaudacionDiariaTicket(idCorrTicket);

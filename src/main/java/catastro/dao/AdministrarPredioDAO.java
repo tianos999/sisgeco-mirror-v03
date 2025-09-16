@@ -32,8 +32,6 @@ import org.hibernate.query.Query;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Repository;
 import pojo.entity.TablaTemporal;
 import pojo.entity.TableBeanBinding_Predio;
@@ -79,16 +77,13 @@ public class AdministrarPredioDAO implements AdministrarPredioDAOLocal {
     Transaction tx = null;
     try {
 
-      String var01 = SecurityContextHolder.getContext().getAuthentication() != null
-          ? ((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal())
-              .getUsername()
-          : "TestPrueba";
+      String username = Ses.getAuthUsername();
 
       tx = Ses.beginTransaction(s);
       
       TablaTemporal tablaTemporal =
           s.createNamedQuery("TablaTemporal.CreaTablaTemp", TablaTemporal.class)
-              .setParameter("username", var01)
+              .setParameter("username", username)
               .setParameter("ip", PropiedadesSistema.getIp())
               .setParameter("host", PropiedadesSistema.getHost()).uniqueResult();
 
@@ -137,10 +132,7 @@ public class AdministrarPredioDAO implements AdministrarPredioDAOLocal {
     Long numPredio = null;
     try {
       
-      String username = SecurityContextHolder.getContext().getAuthentication() != null
-          ? ((UserDetails) SecurityContextHolder.getContext().getAuthentication()
-              .getPrincipal()).getUsername()
-          : "TestPrueba";
+      String username = Ses.getAuthUsername();
       
       TablaTemporal tablaTemporal =
           s.createNamedQuery("TablaTemporal.CreaTablaTemp", TablaTemporal.class)
@@ -183,10 +175,7 @@ public class AdministrarPredioDAO implements AdministrarPredioDAOLocal {
     Long numPredio = null;
     try {
       
-      String username = SecurityContextHolder.getContext().getAuthentication() != null
-          ? ((UserDetails) SecurityContextHolder.getContext().getAuthentication()
-              .getPrincipal()).getUsername()
-          : "TestPrueba";
+      String username = Ses.getAuthUsername();
       
       TablaTemporal tablaTemporal = (TablaTemporal) s.createNamedQuery("TablaTemporal.CreaTablaTemp")
           .setParameter("username", username)
@@ -457,10 +446,7 @@ public class AdministrarPredioDAO implements AdministrarPredioDAOLocal {
     try {
       tx = Ses.beginTransaction(s);
       
-      String username = SecurityContextHolder.getContext().getAuthentication() != null
-          ? ((UserDetails) SecurityContextHolder.getContext().getAuthentication()
-              .getPrincipal()).getUsername()
-          : "TestPrueba";
+      String username = Ses.getAuthUsername();
       
       TablaTemporal tablaTemporal =
           s.createNamedQuery("TablaTemporal.CreaTablaTemp", TablaTemporal.class)

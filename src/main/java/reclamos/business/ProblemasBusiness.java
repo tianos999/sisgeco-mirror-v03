@@ -1118,7 +1118,6 @@ public class ProblemasBusiness implements ProblemasBusinessLocal {
       }
       transaction.commit();
     } catch (RuntimeException e) {
-      System.out.println("RuntimeException: " + e.toString());
       if (transaction != null) {
         transaction.rollback();
       }
@@ -1200,7 +1199,6 @@ public class ProblemasBusiness implements ProblemasBusinessLocal {
     tbProblema.setFechaSeguimientoUlt(tbSeguimientoProblema.getFechaSeguimiento());
     s.merge(tbSeguimientoProblema);
     s.flush();
-    System.out.println("derivarProblemaDespuesDeNotificarPorEmail_pk_2");
   }
 
   private void notificarDerivacionProblemaUsuariosAreaDestino(TbProblema tbProblema,
@@ -1336,8 +1334,7 @@ public class ProblemasBusiness implements ProblemasBusinessLocal {
             mensajeMail.toString(), null, null, null, null);
         mensajero.ejecutarEnvio();
       }
-    } else
-      System.out.println("PROBLEMAS PARA CONECTARSE AL SERVIDOR PARA ENVIAR EMAIL");
+    }
   }
 
   @Override

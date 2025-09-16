@@ -134,8 +134,6 @@ public class ResultadoAccionesBusiness implements ResultadoAccionesBusinessLocal
               accion.getIdAccion(), suministro, codTipoAccion,
               eapl.getErrorResultadoAcciones().ordinal());
           accionesRechazadas.add(resultadoAccionesError);
-          System.out.println(
-              "******" + codTipoAccion + " *** " + suministro + " - " + eapl.getMessage());
         }
       }
       accionesRechazo.setAcciones(accionesRechazadas);
@@ -739,7 +737,6 @@ public class ResultadoAccionesBusiness implements ResultadoAccionesBusinessLocal
       TbResultados tbResultados, Session s) throws Exception {
     int codTipoAccion = tbAccion.getTbTipoClasificacionAccionArea().getTbTipoAccion()
         .getCodTipoAccion();
-//        System.out.println("***************ANTES DE OBTENER SUMINISTRO ATRAVES DE tbAccion.getTbAccionCliente()");
     TbSuministro tbSuministro = tbAccion.getTbAccionCliente().getTbSuministro();
     Long numSolicitud = tbAccion.getTbAccionCliente().getNumSolicitud();
     Parametro tipoAccionCorteReaperturaLevantamiento = Parametro.getTipoAccionCorteReaperturaLevantamiento(

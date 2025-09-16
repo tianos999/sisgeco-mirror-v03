@@ -47,9 +47,7 @@ public class HuaweiClienteServicioImpl implements HuaweiClienteServicio {
     private static final String subdominioHuaweiObs = ".obs.la-south-2.myhuaweicloud.com/";
 
     @PostConstruct
-    private void initHuawei() {
-        System.out.println("======= HUAWEI OBS =======");
-//        System.out.println("endpointUrl_: " + this.endpointUrl); System.out.println("Access Key_: " + this.accessKey); System.out.println("Secret Key_: " + this.secretKey);        
+    private void initHuawei() {        
         this.obsClient = new ObsClient(this.accessKey, this.secretKey, this.endpointUrl);
     }
 
@@ -288,8 +286,6 @@ public class HuaweiClienteServicioImpl implements HuaweiClienteServicio {
         String fileUrlOBSSinHttp = fileUrlOBS.replace("https://", "");
         String bucketNameObs = fileUrlOBSSinHttp.substring(0, fileUrlOBSSinHttp.indexOf(subdominioHuaweiObs));
         String objectKey = fileUrlOBSSinHttp.substring(fileUrlOBSSinHttp.indexOf("/") + 1, fileUrlOBSSinHttp.length());
-        System.out.println("bucketNameObs: " + bucketNameObs);
-        System.out.println("objectKey: " + objectKey);
         ObsObject obsObject = obsClient.getObject(bucketNameObs, objectKey);
         InputStream is = obsObject.getObjectContent();
         byte[] archivo = IOUtils.toByteArray(is);

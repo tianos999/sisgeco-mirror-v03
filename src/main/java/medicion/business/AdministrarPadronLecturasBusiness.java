@@ -4337,10 +4337,6 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
         TbHistoricoPromedioSuministroDetalle tbHistoricoPromedioSuministroDetalle =
             listaHistoricoPromedioSuministroDetalle.get(0);
         if (tbHistoricoPromedioSuministroDetalle != null) {
-          System.out.println("*********tbHistoricoPromedioSuministroDetalle.getIdPeriodoAnio(): "
-              + tbHistoricoPromedioSuministroDetalle.getIdPeriodoAnio()
-              + ", tbHistoricoPromedioSuministroDetalle.getIdPeriodoMes(): "
-              + tbHistoricoPromedioSuministroDetalle.getIdPeriodoMes());
           tbReciboFacturacion = s
               .createNamedQuery("TbReciboFacturacion.findByNumInscripcionPeriodo",
                   TbReciboFacturacion.class)
@@ -4621,6 +4617,7 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
         
         Transaction tx = Ses.beginTransaction(s);
         out = query.executeUpdate();
+        s.flush();
         tx.commit();
     } finally {
       Sesion.cerrarSession(s);

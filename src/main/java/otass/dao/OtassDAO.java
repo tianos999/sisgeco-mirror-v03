@@ -644,7 +644,6 @@ public class OtassDAO implements OtassDAOLocal {
 	// @Override
 	public void eliminarVisitaProyectoOtass_old(Session s, Long idPadronDetalleVisita, String idPersona,
 			String nombreCompleto) throws Exception {
-		System.out.println("=========== eliminarVisitaProyectoOtass");
 		TbProyectoOtassPadronDetalleVisita tbProyectoOtassPadronDetalleVisita = (TbProyectoOtassPadronDetalleVisita) s
 				.get(TbProyectoOtassPadronDetalleVisita.class, idPadronDetalleVisita);
 		Collection<TbProyectoOtassPadronDetalleVisitaDocumentosAdjuntos> tbProyectoOtassPadronDetalleVisitaDocumentosAdjuntosCollection = tbProyectoOtassPadronDetalleVisita
@@ -662,7 +661,6 @@ public class OtassDAO implements OtassDAOLocal {
 	@Override
 	public void eliminarVisitaProyectoOtass(Session s, Long idPadronDetalleVisita, String idPersona,
 			String nombreCompleto) throws Exception {
-		System.out.println("=========== eliminarVisitaProyectoOtass");
 		TbProyectoOtassPadronDetalleVisita tbProyectoOtassPadronDetalleVisita = (TbProyectoOtassPadronDetalleVisita) s
 				.get(TbProyectoOtassPadronDetalleVisita.class, idPadronDetalleVisita);
 		tbProyectoOtassPadronDetalleVisita.setFlagAnulado(Boolean.TRUE);
@@ -978,7 +976,7 @@ public class OtassDAO implements OtassDAOLocal {
 		
 		Collection<TbProyectoOtassPersonalMeta> tbProyectoOtassPersonalMetaCollection = tbProyectoOtassPersonal
 				.getTbProyectoOtassPersonalMetaCollection();
-		System.out.println("SIZE PK: " + tbProyectoOtassPersonalMetaCollection.size());
+		
 		if (tbProyectoOtassPersonalMetaCollection != null)
 			for (TbProyectoOtassPersonalMeta tbProyectoOtassPersonalMeta : tbProyectoOtassPersonalMetaCollection)
 				s.remove(tbProyectoOtassPersonalMeta);

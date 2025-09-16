@@ -539,9 +539,6 @@ public class BussinessSeguridad implements BussinessSeguridadLocal {
 			if (miRolPredeterminado_TO != null) {
 				ArrayList<RolPredeterminadosRoles_TO> buscarRolPredeterminadoRolesTO = buscarRolPredeterminadoRolesTO(s,
 						idRolPredeterminado);
-				for (RolPredeterminadosRoles_TO rolPredeterminadosRoles_TO : buscarRolPredeterminadoRolesTO) {
-					System.out.println(rolPredeterminadosRoles_TO);
-				}
 				miObjetoRolPredeterminadoTO.setRolPredeterminadoRoles(buscarRolPredeterminadoRolesTO);
 			} else {
 				miRolPredeterminado_TO = null;

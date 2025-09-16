@@ -4220,7 +4220,7 @@ public class ControladorRecaudacion {
                 }
             } catch (IOException ex) {
                 archivosAvanceSubida.liberarMemoriaArchivo(p_nombre);
-                verlog.warn("uploadArchivoAvanceLecturas1.htm", ex);
+                verlog.warn("uploadArchivoEntidadesFinancieras1.htm", ex);
             }
         } else {
             return "true";

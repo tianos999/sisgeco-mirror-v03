@@ -177,7 +177,6 @@ public class MapearSP {
         sb.append(declaracion_getters);
         sb.append(declaracion_setters);
         sb.append(LLAVE_DERECHA);
-//        System.out.println(sb.toString());
         /* *********************************************CODIGO DE AUTOGENERACION DE ENTIDAD */
     }
 

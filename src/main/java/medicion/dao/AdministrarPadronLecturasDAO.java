@@ -24,8 +24,6 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.jdbc.datasource.DataSourceTransactionManager;
-import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Repository;
 
 import alertas.dao.AdministrarAlertasDAO;
@@ -614,11 +612,7 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
     
     try {
 
-      String username = SecurityContextHolder.getContext().getAuthentication() != null
-          ? ((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal())
-              .getUsername()
-          : "TestPrueba";
-
+      String username = Ses.getAuthUsername();
       tx = Ses.beginTransaction(s);
       
       TablaTemporal tablaTemporal = s
@@ -815,11 +809,7 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
     Transaction tx = null;
     try {
 
-      String username = SecurityContextHolder.getContext().getAuthentication() != null
-          ? ((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal())
-              .getUsername()
-          : "TestPrueba";
-
+      String username = Ses.getAuthUsername();
       tx = Ses.beginTransaction(s);
       
       TablaTemporal tablaTemporal = s

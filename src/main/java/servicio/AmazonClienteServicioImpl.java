@@ -51,10 +51,6 @@ public class AmazonClienteServicioImpl implements AmazonClienteServicio {
 
     @PostConstruct
     private void initAmazon() {
-        System.out.println("======= AMAZON AWS =======");
-        System.out.println("endpointUrl_: " + this.endpointUrl);
-        System.out.println("Access Key_: " + this.accessKey);
-        System.out.println("Secret Key_: " + this.secretKey);
         AWSCredentials credentials = new BasicAWSCredentials(this.accessKey, this.secretKey);
         this.s3Client = new AmazonS3Client(credentials);
     }

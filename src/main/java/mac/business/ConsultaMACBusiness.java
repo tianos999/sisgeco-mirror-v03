@@ -2881,9 +2881,7 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
         throw new ExceptionComercial(
             "SUMINISTRO : " + tbSuministro.getNumInscripcion() + " SE ENCUENTRA ANULADO");
       String nombreTitularSuministro = tbSuministro.getNombreTitularSuministro();
-      System.out.println("numInscripcion: " + numInscripcion);
-      System.out.println("titularSuministro: " + titularSuministro);
-      System.out.println("nombreTitularSuministro: " + nombreTitularSuministro);
+      
       if (titularSuministro.compareToIgnoreCase(nombreTitularSuministro) != 0)
         throw new ExceptionComercial(
             Constantes.MENSAJE_NO_COINCIDENCIA_NOMBRE_TITULAR_INGRESADO_CON_REGISTRADO_SISTEMA);
@@ -3330,8 +3328,6 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
 
       lista = s.createNamedQuery("mac_TableBeanBinding_Presion_Continuidad.getPresionContinuidad",
           mac_TableBeanBinding_Presion_Continuidad.class).setParameter("usuario", usuario).list();
-
-      System.out.println("lista --------- " + lista.isEmpty() + "-----" + lista.size());
     } catch (Exception he) {
       throw he;
     } finally {

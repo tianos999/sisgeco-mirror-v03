@@ -243,7 +243,6 @@ public class SisgecoWsLector {
     }
 
     public void remove(SisgecoWs e) {
-        System.out.println("SisgecoWsLector->remove");
         purgar(e);
     }
 

@@ -7,6 +7,7 @@ import comercial.entity.TbZonal;
 import comercial.helper.Parametro;
 import exceptions.ExceptionUsuario;
 import helper.Fecha;
+import helper.Ses;
 import jakarta.servlet.http.HttpServletRequest;
 import java.util.Collection;
 import java.util.List;
@@ -29,107 +30,106 @@ import sisgeco.seguridad.entity.TbUsuarioZonal;
 @Service
 public class ServicioUsuario {
 
-	private static final Logger verlog = LoggerFactory.getLogger(ServicioUsuario.class);
-	
-	private final DelegateUsuarioBrigde delegate;
-	private ServicioListas servicioListas;
-	
-	@Value("${entorno}")
-	private String entorno;
-	
-	@Autowired
-	public ServicioUsuario(DelegateUsuarioBrigde delegate) {
-		this.delegate = delegate;
-	}
-	
-	public ServicioListas getServicioListas() {
-		return servicioListas;
-	}
-	
-	@Autowired
-	public void setServicioListas(@Lazy ServicioListas servicioListas) {
-		this.servicioListas = servicioListas;
-	}
-	
-	public DelegateUsuarioBrigde getDelegate() {
-		return delegate;
-	}
-	
-	public String getUsuarioLogueado() {
-		TbUsuario user = this.getUsuario();
-		
-		if (user == null) {
-			return null;
-		}
-		
-		return user.getNombreCalculado();
-	}
-	
-	public String getNombreCompleto() {
-		TbUsuario user = this.getUsuario();
-		
-		if (user == null) {
-			return null;
-		}
-		
-		return user.getNombreCompleto();
-	}
-	
-	public String getUsuarioLogueadoPlataforma() {
-		return this.getUsuarioPlataforma().getNombreCalculado();
-	}
-	
-	public String getUsuarioFecha() throws Exception {
-		
-		TbUsuario user = this.getUsuario();
-		
-		if (user == null) {
-			return null;
-		}
-		
-		Fecha fecha = new Fecha(user.getFechaCreacion(),
-			"E, dd 'de' MMM 'del' yyyy HH:mm");
-		
-		return fecha.getFecha().toUpperCase();
-	}
-	
-	public TbUsuario getUsuario() {
-		TbUsuario user = null;
-		String idUser = getCurrentUserId();
-		
-		if (idUser == null) {
-			return user;
-		}
-		
-		try {
-			user = delegate.buscarTbUsuario(idUser);
-		} catch (Exception ex) {
-			verlog.warn("getUsuario() --> Usuario No Encontrado", ex);
-		}
-		
-		return user;
-	}
-	
-	public String getEmailUsuario() {
-		
-		String email = "";
-		String idUser = getCurrentUserId();
-		
-		if (idUser == null) {
-			return email;
-		}
-		
-		TbUsuario user;
-		
-		try {
-			user = delegate.buscarTbUsuario(idUser);
-			email = user == null ? "" : user.getEmail();
-		} catch (Exception ex) {
-			verlog.warn("getEmailUsuario() --> Usuario No Encontrado", ex);
-		}
-		
-		return email;
-	}
+  private static final Logger verlog = LoggerFactory.getLogger(ServicioUsuario.class);
+
+  private final DelegateUsuarioBrigde delegate;
+  private ServicioListas servicioListas;
+
+  @Value("${entorno}")
+  private String entorno;
+
+  @Autowired
+  public ServicioUsuario(DelegateUsuarioBrigde delegate) {
+    this.delegate = delegate;
+  }
+
+  public ServicioListas getServicioListas() {
+    return servicioListas;
+  }
+
+  @Autowired
+  public void setServicioListas(@Lazy ServicioListas servicioListas) {
+    this.servicioListas = servicioListas;
+  }
+
+  public DelegateUsuarioBrigde getDelegate() {
+    return delegate;
+  }
+
+  public String getUsuarioLogueado() {
+    TbUsuario user = this.getUsuario();
+
+    if (user == null) {
+      return null;
+    }
+
+    return user.getNombreCalculado();
+  }
+
+  public String getNombreCompleto() {
+    TbUsuario user = this.getUsuario();
+
+    if (user == null) {
+      return null;
+    }
+
+    return user.getNombreCompleto();
+  }
+
+  public String getUsuarioLogueadoPlataforma() {
+    return this.getUsuarioPlataforma().getNombreCalculado();
+  }
+
+  public String getUsuarioFecha() throws Exception {
+
+    TbUsuario user = this.getUsuario();
+
+    if (user == null) {
+      return null;
+    }
+
+    Fecha fecha = new Fecha(user.getFechaCreacion(), "E, dd 'de' MMM 'del' yyyy HH:mm");
+
+    return fecha.getFecha().toUpperCase();
+  }
+
+  public TbUsuario getUsuario() {
+    TbUsuario user = null;
+    String username = Ses.getAuthUsername();
+
+    if (username == null) {
+      return user;
+    }
+
+    try {
+      user = delegate.buscarTbUsuario(username);
+    } catch (Exception ex) {
+      verlog.warn("getUsuario() --> Usuario No Encontrado", ex);
+    }
+
+    return user;
+  }
+
+  public String getEmailUsuario() {
+
+    String email = "";
+    String username = Ses.getAuthUsername();
+
+    if (username == null) {
+      return email;
+    }
+
+    TbUsuario user;
+
+    try {
+      user = delegate.buscarTbUsuario(username);
+      email = user == null ? "" : user.getEmail();
+    } catch (Exception ex) {
+      verlog.warn("getEmailUsuario() --> Usuario No Encontrado", ex);
+    }
+
+    return email;
+  }
 
   public TbUsuario getUsuarioPlataforma() {
     String idUser = getIdUsuarioLogueadoTipoPlataforma();
@@ -142,9 +142,9 @@ public class ServicioUsuario {
     return user;
   }
 
-	public String getDniUsuario() {
-		return getCurrentUserId();
-	}
+  public String getDniUsuario() {
+    return Ses.getAuthUsername();
+  }
 
   public String getDniUsuarioPlataforma() {
     return getIdUsuarioLogueadoTipoPlataforma();
@@ -158,7 +158,7 @@ public class ServicioUsuario {
       List<TbDistrito> listadoDistritos = servicioListas.getListadoDistritos();
       for (TbDistrito tbDistrito : listadoDistritos) {
         if (tbDistrito.getTbDistritoPK().getIdProvincia() == zonal.getIdProvincia()
-            && tbDistrito.getTbDistritoPK().getIdDistrito() == zonal.getIdDistrito()) {
+                && tbDistrito.getTbDistritoPK().getIdDistrito() == zonal.getIdDistrito()) {
           rpta = tbDistrito.getDescripcionDistrito().trim();
         }
       }
@@ -203,7 +203,7 @@ public class ServicioUsuario {
     List<TbDistrito> listadoDistritos = servicioListas.getListadoDistritos();
     for (TbDistrito tbDistrito : listadoDistritos) {
       if (tbDistrito.getDescripcionDistrito().trim()
-          .equals(getUsuarioLogueadoDescripcionDistrito())) {
+              .equals(getUsuarioLogueadoDescripcionDistrito())) {
         rpta = tbDistrito.getTbDistritoPK().getIdProvincia();
         break;
       }
@@ -240,7 +240,7 @@ public class ServicioUsuario {
     List<TbDistrito> listadoDistritos = servicioListas.getListadoDistritos();
     for (TbDistrito tbDistrito : listadoDistritos) {
       if (tbDistrito.getDescripcionDistrito().trim()
-          .equals(getUsuarioLogueadoDescripcionDistrito())) {
+              .equals(getUsuarioLogueadoDescripcionDistrito())) {
         rpta = tbDistrito.getTbDistritoPK().getIdDistrito();
         break;
       }
@@ -253,7 +253,7 @@ public class ServicioUsuario {
     List<TbDistrito> listadoDistritos = servicioListas.getListadoDistritos();
     for (TbDistrito tbDistrito : listadoDistritos) {
       if (tbDistrito.getTbDistritoPK().getIdProvincia() == idProvincia
-          && tbDistrito.getTbDistritoPK().getIdDistrito() == idDistrito) {
+              && tbDistrito.getTbDistritoPK().getIdDistrito() == idDistrito) {
         rpta = tbDistrito.getDescripcionDistrito();
         break;
       }
@@ -268,7 +268,7 @@ public class ServicioUsuario {
     List<TbDistrito> listadoDistritos = servicioListas.getListadoDistritos();
     for (TbDistrito tbDistrito : listadoDistritos) {
       if (tbDistrito.getTbDistritoPK().getIdDistrito() == idDistrito
-          && tbDistrito.getTbDistritoPK().getIdProvincia() == idProvincia) {
+              && tbDistrito.getTbDistritoPK().getIdProvincia() == idProvincia) {
         idZonal = tbDistrito.getIdCorrZonal();
         break;
       }
@@ -326,8 +326,8 @@ public class ServicioUsuario {
   }
 
   public void verificarUsuarioProvDist(int idProvincia, int idDistrito) throws ExceptionUsuario {
-    if (!getIdUsuarioLogueadoTipoPlataforma().equals(
-        Parametro.idUsuarioSistema_USUARIO_WEB.getVal())) {
+    if (!getIdUsuarioLogueadoTipoPlataforma()
+            .equals(Parametro.idUsuarioSistema_USUARIO_WEB.getVal())) {
       int idProvinciaUsuario = Integer.parseInt(getUsuarioLogueadoProvincia());
       String desProvinciaUsuario = getDescripcionProvincia(idProvinciaUsuario);
       String desProvincia = getDescripcionProvincia(idProvincia);
@@ -337,40 +337,37 @@ public class ServicioUsuario {
       if (idProvinciaUsuario != 0) {
         if (idProvinciaUsuario == idProvincia) {
           if (idDistritoUsuario != 0 && idDistritoUsuario != idDistrito) {
-            throw new ExceptionUsuario(
-                "USUARIO NO TIENE ALCANCE A " + desProvincia + "/" + desDistrito
-                    + ", OPERACION NO PERTENECE A SU DISTRITO ASIGNADO " + desProvinciaUsuario + "/"
-                    + desDistritoUsuario);
+            throw new ExceptionUsuario("USUARIO NO TIENE ALCANCE A " + desProvincia + "/"
+                    + desDistrito + ", OPERACION NO PERTENECE A SU DISTRITO ASIGNADO "
+                    + desProvinciaUsuario + "/" + desDistritoUsuario);
           }
         } else {
-          throw new ExceptionUsuario(
-              "USUARIO NO TIENE ALCANCE A " + desProvincia + "/" + desDistrito
-                  + ", OPERACION NO PERTENECE A SU PROVINCIA ASIGNADO " + desProvinciaUsuario + "/"
-                  + desDistritoUsuario);
+          throw new ExceptionUsuario("USUARIO NO TIENE ALCANCE A " + desProvincia + "/"
+                  + desDistrito + ", OPERACION NO PERTENECE A SU PROVINCIA ASIGNADO "
+                  + desProvinciaUsuario + "/" + desDistritoUsuario);
         }
       }
     }
   }
 
   public void verificarProvDistSeleccionado(int idProvincia, int idDistrito,
-      int idProvinciaSeleccionado, int idDistritoSeleccionado) throws ExceptionUsuario {
+          int idProvinciaSeleccionado, int idDistritoSeleccionado) throws ExceptionUsuario {
     String desProvinciaSeleccionado = getDescripcionProvincia(idProvinciaSeleccionado);
     String desProvincia = getDescripcionProvincia(idProvincia);
-    String desDistritoSeleccionado = getDescripcionDistrito(idProvinciaSeleccionado,
-        idDistritoSeleccionado);
+    String desDistritoSeleccionado =
+            getDescripcionDistrito(idProvinciaSeleccionado, idDistritoSeleccionado);
     String desDistrito = getDescripcionDistrito(idProvincia, idDistrito);
     if (idProvinciaSeleccionado != 0) {
       if (idProvinciaSeleccionado == idProvincia) {
         if (idDistritoSeleccionado != 0 && idDistritoSeleccionado != idDistrito) {
-          throw new ExceptionUsuario(
-              "USUARIO NO TIENE ALCANCE A " + desProvincia + "/" + desDistrito
-                  + ", OPERACION NO PERTENECE A SU DISTRITO SELECCIONADO "
+          throw new ExceptionUsuario("USUARIO NO TIENE ALCANCE A " + desProvincia + "/"
+                  + desDistrito + ", OPERACION NO PERTENECE A SU DISTRITO SELECCIONADO "
                   + desProvinciaSeleccionado + "/" + desDistritoSeleccionado);
         }
       } else {
         throw new ExceptionUsuario("USUARIO NO TIENE ALCANCE A " + desProvincia + "/" + desDistrito
-            + ", OPERACION NO PERTENECE A SU PROVINCIA SELECCIONADO " + desProvinciaSeleccionado
-            + "/" + desDistritoSeleccionado);
+                + ", OPERACION NO PERTENECE A SU PROVINCIA SELECCIONADO " + desProvinciaSeleccionado
+                + "/" + desDistritoSeleccionado);
       }
     }
   }
@@ -399,7 +396,7 @@ public class ServicioUsuario {
         }
       }
       if (!authentication.getCredentials().toString().trim()
-          .equals(authentication.getName().trim())) {
+              .equals(authentication.getName().trim())) {
         if (st) {
           TbUsuario usuario;
           try {
@@ -452,12 +449,12 @@ public class ServicioUsuario {
   }
 
   public List<Usuario> getListaUsuarioNotificar(String idTipoNotificacionT, int idProvincia,
-      int idDistrito) {
+          int idDistrito) {
 
     List<Usuario> listaUsuariosNotificar = null;
     try {
-      listaUsuariosNotificar = delegate.getListaUsuarioNotificar(idTipoNotificacionT, idProvincia,
-          idDistrito);
+      listaUsuariosNotificar =
+              delegate.getListaUsuarioNotificar(idTipoNotificacionT, idProvincia, idDistrito);
     } catch (Exception ex) {
       verlog.warn("getListaUsuarioNotificar() --> Lista de Usuario No Encontrado", ex);
     }
@@ -469,7 +466,7 @@ public class ServicioUsuario {
     List<TbDistrito> listadoDistritos = servicioListas.getListadoDistritos();
     for (TbDistrito tbDistrito : listadoDistritos) {
       if (tbDistrito.getTbDistritoPK().getIdProvincia() == idProvincia
-          && tbDistrito.getTbDistritoPK().getIdDistrito() == idDistrito) {
+              && tbDistrito.getTbDistritoPK().getIdDistrito() == idDistrito) {
         rpta = tbDistrito.getIdCorrLocalidad();
         break;
       }
@@ -495,7 +492,7 @@ public class ServicioUsuario {
     List<TbDistrito> listadoDistritos = servicioListas.getListadoDistritos();
     for (TbDistrito tbDistrito : listadoDistritos) {
       if (tbDistrito.getTbDistritoPK().getIdProvincia() == idProvincia
-          && tbDistrito.getTbDistritoPK().getIdDistrito() == idDistrito) {
+              && tbDistrito.getTbDistritoPK().getIdDistrito() == idDistrito) {
         rpta = tbDistrito.getIdCorrZonal();
         break;
       }
@@ -508,7 +505,7 @@ public class ServicioUsuario {
     List<TbDistrito> listadoDistritos = servicioListas.getListadoDistritos();
     for (TbDistrito tbDistrito : listadoDistritos) {
       if (tbDistrito.getTbDistritoPK().getIdProvincia() == idProvincia
-          && tbDistrito.getIdCorrZonal() != null) {
+              && tbDistrito.getIdCorrZonal() != null) {
         rpta = tbDistrito.getIdCorrZonal();
         break;
       }
@@ -546,8 +543,8 @@ public class ServicioUsuario {
   public String getEmailZonal(int idProvincia) throws Exception {
     if (idProvincia == 0) {
       return "";
-} else {
-  String rpta = "";
+    } else {
+      String rpta = "";
       List<TbZonal> listadoZonal = servicioListas.getListaZonalesSessionConsulta();
       Long idZonal = getIdZonal(idProvincia);
       for (TbZonal tbZonal : listadoZonal) {
@@ -563,8 +560,8 @@ public class ServicioUsuario {
   public String getEmailCobranzaZonal(int idProvincia) throws Exception {
     if (idProvincia == 0) {
       return "";
-} else {
-  String rpta = "";
+    } else {
+      String rpta = "";
       List<TbZonal> listadoZonal = servicioListas.getListaZonalesSessionConsulta();
       Long idZonal = getIdZonal(idProvincia);
       for (TbZonal tbZonal : listadoZonal) {
@@ -580,8 +577,8 @@ public class ServicioUsuario {
   public String getPasswordEmailZonal(int idProvincia) throws Exception {
     if (idProvincia == 0) {
       return "";
-} else {
-  String rpta = "";
+    } else {
+      String rpta = "";
       List<TbZonal> listadoZonal = servicioListas.getListaZonalesSessionConsulta();
       Long idZonal = getIdZonal(idProvincia);
       for (TbZonal tbZonal : listadoZonal) {
@@ -597,8 +594,8 @@ public class ServicioUsuario {
   public String getContrasenaEmailZonal(int idProvincia) throws Exception {
     if (idProvincia == 0) {
       return "";
-} else {
-  String rpta = "";
+    } else {
+      String rpta = "";
       List<TbZonal> listadoZonal = servicioListas.getListaZonales();
       Long idZonal = getIdZonal(idProvincia);
       for (TbZonal tbZonal : listadoZonal) {
@@ -621,51 +618,21 @@ public class ServicioUsuario {
     return user;
   }
 
-	public TbUsuarioZonal obtenerTbUsuarioZonal(String idUsuario) {
-		TbUsuarioZonal tbUsuarioZonal = null;
-		try {
-			tbUsuarioZonal = delegate.buscarZonalUsuario(idUsuario);
-		} catch (Exception e) {
-			verlog.warn("obtenerTbUsuarioZonal() --> TbUsuarioZonal No Encontrado", e);
-		}
-		return tbUsuarioZonal;
-	}
-	
-	public String getIdUsuarioLogueadoTipoPlataforma() {
-		
-		Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-		
-		if (auth == null) {
-			return null;
-		}
-		
-		boolean anonymousUser = auth.getName().equals("anonymousUser");
-		
-		if (anonymousUser) {
-			return Parametro.idUsuarioSistema_USUARIO_WEB.getVal();
-		}
-		
-		return ((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal()).getUsername();
-	}
-	
-	public static Boolean isUsuarioSisgeco() {
-		return !SecurityContextHolder.getContext().getAuthentication().getName().equals("anonymousUser");
-	}
-	
-	public String getCurrentUserId() {
-		Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-		boolean isCurrentUserAnonymous = authentication instanceof AnonymousAuthenticationToken;
-		
-		if (isCurrentUserAnonymous) {
-			return null;
-		}
-		
-		UserDetails user = (UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
-		
-		if (user == null) {
-			return null;
-		}
-		
-		return user.getUsername();
-	}
+  public TbUsuarioZonal obtenerTbUsuarioZonal(String idUsuario) {
+    TbUsuarioZonal tbUsuarioZonal = null;
+    try {
+      tbUsuarioZonal = delegate.buscarZonalUsuario(idUsuario);
+    } catch (Exception e) {
+      verlog.warn("obtenerTbUsuarioZonal() --> TbUsuarioZonal No Encontrado", e);
+    }
+    return tbUsuarioZonal;
+  }
+
+  public String getIdUsuarioLogueadoTipoPlataforma() {
+    return Ses.getAuthUsername();
+  }
+
+  public static Boolean isUsuarioSisgeco() {
+    return !Ses.isAnonymousUser();
+  }
 }

@@ -227,8 +227,6 @@ public class BusinessUsuariosPotencialesVMA implements BusinessUsuariosPotencial
                     tosuariUND.setDescEstadoUsuarioVma(Parametro.idEstadoUsuaPotencialT_MONITOREADO.getDescripcion());
                     break;
             }
-
-            // System.out.println(tbSuministro.ge);
         } catch (Exception re) {
             if (tx != null) {
                 tx.rollback();
@@ -1006,7 +1004,7 @@ public class BusinessUsuariosPotencialesVMA implements BusinessUsuariosPotencial
         Transaction tx = null;
         TbUsuarioPotencialAsignacionPlazos tbupap;
         TO_Usuario_Potencial_Asignacion_Plazos undAsignacion;
-        System.out.println("........................" + numAsignacionPlazo);
+        
         try {
             s = Sesion.getSesionComercial();
             tx = Ses.beginTransaction(s);
@@ -1023,7 +1021,7 @@ public class BusinessUsuariosPotencialesVMA implements BusinessUsuariosPotencial
                 throw new ExceptionComercial("EL USUARIO YA TUVO UNA AMPLIACION DE PLAZO CON FECHA " + tbupap.getFechaAmpliacion());
             }
             Integer dias = Fecha.numeroDeDiasEntreFechas(tbupap.getFechaPlazoMaximoNotificacion(), (new Date()));
-            System.out.println("===>" + dias);
+            
             if (dias <= 0) {
                 throw new ExceptionComercial("EL USUARIO AUN ESTA DENTRO DEL PLAZO MAXIMO DE NOTIFICACIÓN FECHA:" + tbupap.getFechaPlazoMaximoNotificacion());
             }
@@ -1055,7 +1053,6 @@ public class BusinessUsuariosPotencialesVMA implements BusinessUsuariosPotencial
             s = Sesion.getSesionComercial();
             tx = Ses.beginTransaction(s);
             
-            System.out.println(numAsignacionPlazo + "--------eeee--------" + fecha_ampliacion + "-----------" + observacion_autorizacion);
             tbupap = (TbUsuarioPotencialAsignacionPlazos) s.createNamedQuery("TbUsuarioPotencialAsignacionPlazos.findByIdCorrUsuarioPotencialAsignacionPlazos").setParameter("idCorrUsuarioPotencialAsignacionPlazos", numAsignacionPlazo).uniqueResult();
             if (tbupap == null) {
                 throw new ExceptionComercial("EL NUMERO DE ASIGNACION DE PLAZO UND NO EXISTE");
@@ -1128,7 +1125,6 @@ public class BusinessUsuariosPotencialesVMA implements BusinessUsuariosPotencial
                     sigue = true;
                     break;
             }
-            System.out.println(tableBeanBinding_datosUserUND.getParametros_anexo1() + "---------------------" + tableBeanBinding_datosUserUND.getParametros_anexo2() + "--------------" + numCarta);
         } catch (Exception re) {
             if (tx != null) {
                 tx.rollback();
@@ -1159,7 +1155,6 @@ public class BusinessUsuariosPotencialesVMA implements BusinessUsuariosPotencial
                 throw new ExceptionComercial("USUARIO POTENCIAL VMA AUN NO HA SIDO MONITOREADO");
             }
             //validando que haya tenido asignacion de plazo
-            System.out.println("tipoAccion================>"+tipoAccion);
             asignacionPlazo = (TbUsuarioPotencialAsignacionPlazos) s.createNamedQuery("TbUsuarioPotencialAsignacionPlazos.findByIdUndTipoControl").setParameter("idCorrUsuarioPotencialUnd", idCorrUsuarioPotencial).setParameter("idTipoControlT", tipoAccion).setMaxResults(1).uniqueResult();
             if (asignacionPlazo == null) {
                 throw new ExceptionComercial("AUN NO SE HA REALIZADO NINGUN TIPO DE CONTROL SELECCIONADO AL UND Nro " + idCorrUsuarioPotencial);

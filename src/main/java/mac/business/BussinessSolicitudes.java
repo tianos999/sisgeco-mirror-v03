@@ -1609,9 +1609,7 @@ public class BussinessSolicitudes implements BussinessSolicitudesLocal {
     TbSolicitudServicio tbSolicitudServicio = null;
     try {
       s = Sesion.getSesionComercial();
-      String username =
-          ((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal())
-              .getUsername();
+      String username = Ses.getAuthUsername();
       Date date = new Fecha().getDate();
       Collection<TbSolicitudServiciosSolicitados> listaServiciosSolicitadosesO = null;
       Collection<TbSolicitudDatosComplementarios> listaDatosComplementariosesO = null;
@@ -2008,7 +2006,6 @@ public class BussinessSolicitudes implements BussinessSolicitudesLocal {
     
     try {
       s = Sesion.getSesionConsultasComercial();
-      System.out.println("anularRegistroClienteOficinaVirtualNoConfirmado");
       TbClienteOficinaVirtual tbClienteOficinaVirtual = administrarSolicitudesDAOLocal.buscarTbClienteOficinaVirtual(s, idCorrClienteOficinaVirtual);
       
       if (tbClienteOficinaVirtual.getFlagConfirmado() != Boolean.TRUE) {
@@ -3191,7 +3188,7 @@ public class BussinessSolicitudes implements BussinessSolicitudesLocal {
 
       if (tbSolicitudServicio.getIdEstadoAtencionT()
           .equals(Parametro.IdEstadoAtencionSolicitudT_NO_CONFIRMADO.getVal())) {
-        System.out.println("se_anulo_sol_rec");
+        
         anularSolicitudServicio(numSolicitud,
             Constantes.SOLICITANTE_NO_CONFIRMO_POR_CORREO_SOLICITUD);
         s.refresh(tbSolicitudServicio);
@@ -3201,8 +3198,7 @@ public class BussinessSolicitudes implements BussinessSolicitudesLocal {
         tbSolicitudServicioWeb.setMotivoAnulacion(Constantes.SOLICITANTE_NO_CONFIRMO_POR_CORREO_SOLICITUD);
         s.merge(tbSolicitudServicioWeb);
         s.flush();
-      } else
-        System.out.println("no_se_anulo_sol_web");
+      }
     } catch (Exception e) {
       verlog.warn("anularSolicitudServicioWebNoConfirmado " + e.getMessage(), e);
       throw new RuntimeException(e);

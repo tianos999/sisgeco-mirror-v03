@@ -76,7 +76,6 @@ public class BusinessAdministrarTablas implements BusinessAdministrarTablasLocal
   public Boolean registrarCliente(TbCliente tbCliente, TbClienteDireccion tbClienteDireccion,
       TbSuministro tbSuministro) throws exceptions.ExceptionAdministrarCliente, Exception {
     //1 DNI 2 RUC 3 EXTRANJ 9 CORREO PRO.DIS
-    System.out.println("========= registrarCliente");
     TbClientePK tbPk = tbCliente.getTbClientePK();
     Session s = null;
 
@@ -158,7 +157,6 @@ public class BusinessAdministrarTablas implements BusinessAdministrarTablasLocal
   @Override
   public Boolean actualizarCliente(TbCliente tbCliente, TbClienteDireccion tbClienteDireccion,
       TbSuministro tbSuministro) throws exceptions.ExceptionAdministrarCliente, Exception {
-    System.out.println("========= actualizarCliente");
     TbClientePK tbClientePK = tbCliente.getTbClientePK();
     Session s = null;
     try {
@@ -1188,7 +1186,6 @@ public class BusinessAdministrarTablas implements BusinessAdministrarTablasLocal
         		.setParameter("param01", 2)
         		.getResultList();
         } catch (Exception e) {
-            System.out.println("EXCEPTION: " + e);
             throw e;
         } finally {
             Sesion.cerrarSession(s);
@@ -1217,7 +1214,6 @@ public class BusinessAdministrarTablas implements BusinessAdministrarTablasLocal
   @Override
   public void registrarClienteOficinaVirtual(TbClienteOficinaVirtual tbClienteOficinaVirtual)
       throws Exception {
-    System.out.println("========= registrarClienteOficinaVirtual");
     Session s = null;
     try {
       s = Sesion.getSesionComercial();

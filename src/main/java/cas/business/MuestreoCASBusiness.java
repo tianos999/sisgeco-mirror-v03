@@ -126,10 +126,6 @@ public class MuestreoCASBusiness implements MuestreoCASBusinessLocal {
     int poblacion = -1;
     try {
       s = Sesion.getSesionComercial();
-      System.out.println("generarPrevioMuestraRepartoRecibosMuestreo...");
-      System.out.println(
-          "anio = " + anio + " mes = " + mes + " id_provincia = " + id_provincia + " id_distrito = "
-              + id_distrito + " id_ciclo = " + id_ciclo);
       TbMuestreo tbMuestreo = s.createNamedQuery(
               "TbMuestreo.findByIdPeriodoAnioMesIdTipoMuestreoT", TbMuestreo.class)
           .setParameter("idPeriodoAnio", anio)
@@ -344,7 +340,6 @@ public class MuestreoCASBusiness implements MuestreoCASBusinessLocal {
               muestreo.getIdCorrTbMuestreoMuestra(), muestreo.getNumInscripcion(),
               eapl.getErrorAvanceMuestreo().ordinal());
           muestreosRechazados.add(muestreoSuministroError);
-          System.out.println(muestreo.getNumInscripcion() + " - " + eapl.getMessage());
         }
       }
       muestreoRechazo.setMuestreos(muestreosRechazados);

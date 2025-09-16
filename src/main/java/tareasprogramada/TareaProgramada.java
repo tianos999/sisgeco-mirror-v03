@@ -18,8 +18,7 @@ public class TareaProgramada {
 		ses.schedule(new Runnable() {
 			@Override
 			public void run() {
-				System.out.println("solicitu_tarea_programada: " + numSolicitud);
-				System.out.println("fecha_programada: " + new Date());
+			  
 			}
 		}, 1, TimeUnit.MINUTES);
 		ses.shutdown();

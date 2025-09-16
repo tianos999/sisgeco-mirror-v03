@@ -641,15 +641,16 @@ public class BussinessSuministro implements BussinessSuministroLocal {
     TbSolicitudServicio tbSolicitudServicio = null;
 
     if (solicitudServ || poseeConsumoMedido(listaUnidadUsos)) {
+      
+      String username = Ses.getAuthUsername();
+      
       tbSolicitudServicio = new TbSolicitudServicio();
       tbSolicitudServicio.setFecha(new Fecha().getDate());
       tbSolicitudServicio.setTbSuministro(tbSuministro);
       tbSolicitudServicio.setIdProvincia(tbSuministro.getIdProvincia());
       tbSolicitudServicio.setIdDistrito(tbSuministro.getIdDistrito());
       tbSolicitudServicio.setIdEstadoPagoT(Parametro.IdEstadoPagoSolicitudT_EMITIDA.getInt());
-      tbSolicitudServicio.setIdUsuario(
-          ((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal())
-              .getUsername().toUpperCase());
+      tbSolicitudServicio.setIdUsuario(username);
       tbSolicitudServicio.setIdTipoSolicitanteT(tbSuministroTitular.getIdTipoResponsableT());
       tbSolicitudServicio.setImporte(BigDecimal.ZERO);
       tbSolicitudServicio.setIgv(BigDecimal.ZERO);
@@ -1008,15 +1009,16 @@ public class BussinessSuministro implements BussinessSuministroLocal {
         }
       }
       if (solicitudServ == 1 || isConsumoMedido) {
+        
+        String username = Ses.getAuthUsername();
+        
         tbSolicitudServicio = new TbSolicitudServicio();
         tbSolicitudServicio.setFecha(new Fecha().getDate());
         tbSolicitudServicio.setTbSuministro(tbSuministro);
         tbSolicitudServicio.setIdProvincia(tbSuministro.getIdProvincia());
         tbSolicitudServicio.setIdDistrito(tbSuministro.getIdDistrito());
         tbSolicitudServicio.setIdEstadoPagoT(Parametro.IdEstadoPagoSolicitudT_EMITIDA.getInt());
-        tbSolicitudServicio.setIdUsuario(
-            ((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal())
-                .getUsername().toUpperCase());
+        tbSolicitudServicio.setIdUsuario(username);
         tbSolicitudServicio.setIdTipoSolicitanteT(tbSuministroTitular.getIdTipoResponsableT());
         tbSolicitudServicio.setImporte(BigDecimal.ZERO);
         tbSolicitudServicio.setIgv(BigDecimal.ZERO);
@@ -1223,9 +1225,8 @@ public class BussinessSuministro implements BussinessSuministroLocal {
   private void notificarAsignacionRutaReparto(TbSuministro tbSuministro) throws Exception {
     int idProvincia = tbSuministro.getIdProvincia();
     int idDistrito = tbSuministro.getIdDistrito();
-    String idUsuario =
-        ((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal())
-            .getUsername().toUpperCase();
+    
+    String username = Ses.getAuthUsername();
     String msj = "ASIGNAR RUTA DE REPARTO AL  SUMINISTRO Nro:" + tbSuministro.getNumInscripcion();
     List<se_TableBeanBinding_UsuariosPorSistema> lista =
         seguridadDelegate.listaUsuariosPorSistema(Parametro.IdArea_CATASTRO_COMERCIAL.getInt());
@@ -1238,7 +1239,7 @@ public class BussinessSuministro implements BussinessSuministroLocal {
         listaIdsUsuario.add(usuarioCat.getId_usuario());
       }
     }
-    administrarAlertasDAO.guardarLoteNotificacion(idUsuario, msj, listaIdsUsuario);
+    administrarAlertasDAO.guardarLoteNotificacion(username, msj, listaIdsUsuario);
   }
 
   public ObjetoRegistrarSuministro registrarSuministroPadre(Session s,

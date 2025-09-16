@@ -1149,7 +1149,7 @@ public class ControladorCobranza {
 		TO_Respuesta rpta = new TO_Respuesta();
 		String msg = "";
 		try {
-
+		    String username = Ses.getAuthUsername();
 			Long num_proceso = Util_Request.getLong(request, "id_proceso");
 			Integer id_estado = Util_Request.getInt(request, "id_estado");
 			String comentario = Util_Request.getString(request, "comentario");
@@ -1162,9 +1162,7 @@ public class ControladorCobranza {
 			seguimiento.setFechaSeguimiento(Calendar.getInstance().getTime());
 			seguimiento.setHoraSeguimiento(Calendar.getInstance().getTime());
 			seguimiento.setIdEstadoProcesoJudicialT("" + id_estado);
-			String usuario_responsable = ((UserDetails) SecurityContextHolder.getContext().getAuthentication()
-					.getPrincipal()).getUsername();
-			seguimiento.setIdUsuario(usuario_responsable);
+			seguimiento.setIdUsuario(username);
 			seguimiento.setTbProcesoJudicial(judicial);
 			delegateCobranza.actualizarEstadoProcesoJudicial(judicial, seguimiento);
 
@@ -1184,6 +1182,7 @@ public class ControladorCobranza {
 		String msg = "";
 
 		try {
+		    String username = Ses.getAuthUsername();
 			String comentario = Util_Request.getString(request, "comentario");
 			Long num_inscripcion = Util_Request.getLong(request, "num_inscripcion");
 			String id_tipo_documento = Util_Request.getString(request, "id_tipo_documento");
@@ -1195,9 +1194,7 @@ public class ControladorCobranza {
 			judicial.setFechaRegistro(now);
 			judicial.setHoraRegistro(now);
 			judicial.setIdEstadoProcesoJudicialT(Parametro.IdEstadoProcesoJudicial_EN_REQUERIMIENTO_PROCESAL.getVal());
-			String usuario_responsable = ((UserDetails) SecurityContextHolder.getContext().getAuthentication()
-					.getPrincipal()).getUsername();
-			judicial.setIdUsuario(usuario_responsable);
+			judicial.setIdUsuario(username);
 			judicial.setTbSuministro(new TbSuministro(num_inscripcion));
 			judicial.setTbCliente(new TbCliente(new TbClientePK(id_tipo_documento, id_cliente)));
 
@@ -1205,16 +1202,14 @@ public class ControladorCobranza {
 			seguimiento.setComentario(comentario);
 			seguimiento.setFechaSeguimiento(now);
 			seguimiento.setHoraSeguimiento(now);
-			seguimiento
-					.setIdEstadoProcesoJudicialT(Parametro.IdEstadoProcesoJudicial_EN_REQUERIMIENTO_PROCESAL.getVal());
-			seguimiento.setIdUsuario(usuario_responsable);
+			seguimiento.setIdEstadoProcesoJudicialT(Parametro.IdEstadoProcesoJudicial_EN_REQUERIMIENTO_PROCESAL.getVal());
+			seguimiento.setIdUsuario(username);
 			seguimiento.setTbProcesoJudicial(judicial);
 
 			List<TbReciboFacturacion> lista_recibos = new ArrayList<TbReciboFacturacion>();
 			for (int i = 0; i < arrayCodigoRecibos.size(); i++) {
 				JSONObject cod_recibo = arrayCodigoRecibos.getJSONObject(i);
 				Long id_recibo = cod_recibo.getLong("id_recibo");
-
 				TbReciboFacturacion reciboFacturacion = delegateMAC.buscarReciboFacturacion(id_recibo);
 				lista_recibos.add(reciboFacturacion);
 			}

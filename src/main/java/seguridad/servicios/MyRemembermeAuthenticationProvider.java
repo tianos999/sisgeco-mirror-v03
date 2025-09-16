@@ -39,11 +39,23 @@ public class MyRemembermeAuthenticationProvider extends RememberMeAuthentication
 
   @Override
   public Authentication authenticate(Authentication authentication) throws AuthenticationException {
+    
+    if (authentication == null) {
+      return null;
+    }
+    
     UserDetails userDetails = (UserDetails) authentication.getPrincipal();
+    
+    if (userDetails == null) {
+      return null;
+    }
+    
     authentication = authenticationManager.authenticate(
-        new UsernamePasswordAuthenticationToken(userDetails.getUsername(),
-            userDetails.getPassword()));
+      new UsernamePasswordAuthenticationToken(userDetails.getUsername(), userDetails.getPassword())
+    );
+    
     SecurityContextHolder.getContext().setAuthentication(authentication);
+    
     return authentication;
   }
 

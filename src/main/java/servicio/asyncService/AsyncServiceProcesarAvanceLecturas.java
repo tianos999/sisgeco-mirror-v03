@@ -64,22 +64,22 @@ public class AsyncServiceProcesarAvanceLecturas {
 
           for (String fileName : fileNames) {
 
-            String[] statuses = {
-              SesScheduledTask.STATUS_ENQUEUED, 
-              SesScheduledTask.STATUS_COMPLETED_WITH_ERRORS,
-              SesScheduledTask.STATUS_COMPLETED_SUCCESSFULLY,
-              SesScheduledTask.STATUS_PROCESSING
+            String[] statuses = {SesScheduledTask.STATUS_ENQUEUED,
+                SesScheduledTask.STATUS_COMPLETED_WITH_ERRORS,
+                SesScheduledTask.STATUS_COMPLETED_SUCCESSFULLY, SesScheduledTask.STATUS_PROCESSING
             };
             SesScheduledTask task = delegateMedicion.searchTaskByNameAndStatuses(fileName, statuses);
 
             if (task != null) {
               continue;
             }
+            
+            String msg = String.format("PROCESO STATUS: el excel ha sido agregado a la COLA [%s]", Ses.getCurrentDatetime());
 
             SesScheduledTask o = new SesScheduledTask();
             o.setName(fileName);
             o.setDescripcion(fileName);
-            o.setProcessOutput(buildMsg("PROCESO STATUS: el excel ha sido agregado a la COLA"));
+            o.setProcessOutput(buildMsg(msg));
             o.setStatus(SesScheduledTask.STATUS_ENQUEUED);
             o.setCreatedAt(new Date());
             o.setUpdatedAt(new Date());
@@ -103,32 +103,45 @@ public class AsyncServiceProcesarAvanceLecturas {
         if (task == null) {
           return;
         }
+        
+        boolean isEnqueued = StringUtils.equalsIgnoreCase(task.getStatus(), SesScheduledTask.STATUS_ENQUEUED);
+        
+        if (!isEnqueued) {
+          return;
+        }
 
         try {
           String fileName = task.getName();
 
           if (StringUtils.isBlank(fileName)) {
             task.setStatus(SesScheduledTask.STATUS_COMPLETED_WITH_ERRORS);
-            task.setProcessOutput(buildMsg("PROCESO STATUS: ocurrio un error al procesar el excel (A001)."));
+            String msg = String.format("PROCESO STATUS: ocurrio un error al procesar el excel (A001). [%s]", Ses.getCurrentDatetime());
+            task.setProcessOutput(buildMsg(msg));
+            task.setUpdatedAt(new Date());
             delegateMedicion.mergeScheduledTask(task);
             return;
           }
-
+          
+          String msg = String.format("PROCESO STATUS: el excel esta siendo PROCESADO. [%s]", Ses.getCurrentDatetime());
           task.setStatus(SesScheduledTask.STATUS_PROCESSING);
-          task.setProcessOutput(buildMsg("PROCESO STATUS: el excel esta siendo PROCESADO."));
+          task.setProcessOutput(buildMsg(msg));
+          task.setUpdatedAt(new Date());
           int result = delegateMedicion.mergeScheduledTask(task);
 
           if (result <= 0) {
             return;
           }
 
-          String rutaFisica = "C:\\UPLOAD_SISGECO_FOLDER_3\\" + fileName;
+          // String rutaFisica = "C:\\UPLOAD_SISGECO_FOLDER_3\\" + fileName;
+          String folderPath = "C:\\UPLOAD_SISGECO_FOLDER_3"; // e.g., "src/main/resources/data"
 
-          SubirFicheroAvanceLecturas rpta = servicioSubirFicheros.procesarArchivoAvanceLecturas(rutaFisica);
+          SubirFicheroAvanceLecturas rpta = servicioSubirFicheros.procesarArchivoAvanceLecturas(folderPath, fileName);
 
           if (rpta == null) {
+            String msg01 = String.format("PROCESO STATUS: ocurrio un error al procesar el excel (A002). [%s]", Ses.getCurrentDatetime());
             task.setStatus(SesScheduledTask.STATUS_COMPLETED_WITH_ERRORS);
-            task.setProcessOutput(buildMsg("PROCESO STATUS: ocurrio un error al procesar el excel (A002)."));
+            task.setProcessOutput(buildMsg(msg01));
+            task.setUpdatedAt(new Date());
             delegateMedicion.mergeScheduledTask(task);
             return;
           }
@@ -147,8 +160,10 @@ public class AsyncServiceProcesarAvanceLecturas {
           delegateMedicion.mergeScheduledTask(task);
 
         } catch (Exception e) {
+          String msg02 = String.format("PROCESO STATUS: ocurrio un error al procesar el excel (A003). [%s]", Ses.getCurrentDatetime());
           task.setStatus(SesScheduledTask.STATUS_COMPLETED_WITH_ERRORS);
-          task.setProcessOutput(buildMsg("PROCESO STATUS: ocurrio un error al procesar el excel (A003)."));
+          task.setProcessOutput(buildMsg(msg02));
+          task.setUpdatedAt(new Date());
           delegateMedicion.mergeScheduledTask(task);
           verlog.warn(e.toString(), e);
         }

@@ -67,11 +67,14 @@ import mac.delegate.DelegateMAC;
 import medicion.business.AdministrarPadronLecturasBusinessLocal;
 import medicion.delegate.DelegateMedicion;
 import org.apache.commons.fileupload.FileItem;
+import org.apache.commons.lang3.StringUtils;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.core.io.Resource;
+import org.springframework.core.io.ResourceLoader;
 import org.springframework.stereotype.Service;
 
 import pojo.CAS_TableBeanBindingFileExcelResultadoAcciones;
@@ -167,6 +170,8 @@ public class ServicioSubirFicheros {
 	private MetodosImportacion<RegistroInterpretadoBanBif> metodosImportacionBanBif;
 	@Autowired
 	ArchivosAvanceLecturas archivosAvanceLecturas;
+	@Autowired
+	private ResourceLoader resourceLoader;
 
     public String guardarFicheroCatastro(SubirFichero subirFichero) throws ExceptionUpDownFile {
     	
@@ -321,12 +326,15 @@ public class ServicioSubirFicheros {
 
     private void eliminarArchivoAvanceLecturas(SubirFicheroAvanceLecturas subirFicheroAvanceLecturas) {
       
+      // ELIMINAR ARCHIVO -- COMENTADO DURANTE TESTING :: 009977A
+      /*
       String directorio = directorioDestino != null ? directorioDestino : "";
       String pathname = directorio + subirFicheroAvanceLecturas.getNombreNeoFile();
       
       File file = new File(pathname);
       file.delete();
-      subirFicheroAvanceLecturas.setMensaje("ARCHIVO NULO");
+      */
+      subirFicheroAvanceLecturas.setMensaje("El EXCEL subido no es encontrado en el FOLDER."); // antes: ARCHIVO NULO
       subirFicheroAvanceLecturas.setSubidaExitosa(false);
     }
 
@@ -1108,14 +1116,14 @@ public class ServicioSubirFicheros {
     private void eliminarArchivoCriticas(SubirFicheroCriticas subirFicheroCriticas) {
         File file = new File(directorioDestino + subirFicheroCriticas.getNombreNeoFile());
         file.delete();
-        subirFicheroCriticas.setMensaje("ARCHIVO NULO");
+        subirFicheroCriticas.setMensaje("ARCHIVO NULO (code D01)");
         subirFicheroCriticas.setSubidaExitosa(false);
     }
 
     private void eliminarArchivoCuotasConvenioEncargado(SubirFicheroCuotasConvenioEncargado subirFicheroCuotasConvenioEncargado) {
         File file = new File(directorioDestino + subirFicheroCuotasConvenioEncargado.getNombreNeoFile());
         file.delete();
-        subirFicheroCuotasConvenioEncargado.setMensaje("ARCHIVO NULO");
+        subirFicheroCuotasConvenioEncargado.setMensaje("ARCHIVO NULO (code D02)");
         subirFicheroCuotasConvenioEncargado.setSubidaExitosa(false);
     }
 
@@ -1540,7 +1548,7 @@ public class ServicioSubirFicheros {
     private void eliminarArchivoRecibosFacturacionCobradosPorEntidadesFinancieras(SubirFicheroRecibosFacturacionCanceladosEnEntidadesFinancieras subirFicheroRecibosFacturacionCanceladosEnEntidadesFinancieras) {
         File file = new File(directorioFileBancos + subirFicheroRecibosFacturacionCanceladosEnEntidadesFinancieras.getNombreNeoFile());
         file.delete();
-        subirFicheroRecibosFacturacionCanceladosEnEntidadesFinancieras.setMensaje("ARCHIVO NULO");
+        subirFicheroRecibosFacturacionCanceladosEnEntidadesFinancieras.setMensaje("ARCHIVO NULO (code D03)");
         subirFicheroRecibosFacturacionCanceladosEnEntidadesFinancieras.setSubidaExitosa(false);
     }
 
@@ -1632,7 +1640,7 @@ public class ServicioSubirFicheros {
     private void eliminarArchivoAvanceMuestreo(SubirFicheroAvanceMuestreo subirFicheroAvanceMuestreo) {
         File file = new File(directorioDestino + subirFicheroAvanceMuestreo.getNombreNeoFile());
         file.delete();
-        subirFicheroAvanceMuestreo.setMensaje("ARCHIVO NULO");
+        subirFicheroAvanceMuestreo.setMensaje("ARCHIVO NULO (code D04)");
         subirFicheroAvanceMuestreo.setSubidaExitosa(false);
     }
 
@@ -1795,7 +1803,7 @@ public class ServicioSubirFicheros {
     private void eliminarArchivoResultadoAcciones(SubirFicheroResultadoAcciones subirFicheroResultadoAcciones) {
         File file = new File(directorioDestino + subirFicheroResultadoAcciones.getNombreNeoFile());
         file.delete();
-        subirFicheroResultadoAcciones.setMensaje("ARCHIVO NULO");
+        subirFicheroResultadoAcciones.setMensaje("ARCHIVO NULO (code D05)");
         subirFicheroResultadoAcciones.setSubidaExitosa(false);
     }
 
@@ -2282,15 +2290,43 @@ public class ServicioSubirFicheros {
     public void setMetodosImportacionTelefonica(MetodosImportacion<RegistroInterpretadoTelefonica> metodosImportacionTelefonica) {
         this.metodosImportacionTelefonica = metodosImportacionTelefonica;
     }
+    
+
+    private File findFileFromFolder(String fileName02) throws IOException {
+      
+      
+      String folderPath = "file:C:/UPLOAD_SISGECO_FOLDER_3/";
+      List<String> fileNames = new ArrayList<String>();
+      Resource folderResource = resourceLoader.getResource(folderPath);
+
+      if (folderResource.exists() && folderResource.getFile().isDirectory()) {
+        File[] files = folderResource.getFile().listFiles(File::isFile);
+
+        for (File file : files) {
+          if (!Ses.isXlsFile(file)) {
+            continue;
+          }
+
+          String fileName01 = file.getName();
+
+          if (StringUtils.equalsIgnoreCase(fileName01, fileName02)) {
+            return file;
+          }
+        }
+      }
+
+      return null;
+    }
 
     /*Cambiando la forma de subir las lecturas*/
-    public SubirFicheroAvanceLecturas procesarArchivoAvanceLecturas(String archivoLectura) {
+    //public SubirFicheroAvanceLecturas procesarArchivoAvanceLecturas(String archivoLectura) {
+    public SubirFicheroAvanceLecturas procesarArchivoAvanceLecturas(String folderPath, String fileName) {
       Workbook libro = null;
         SubirFicheroAvanceLecturas subirFicheroAvanceLecturas = new SubirFicheroAvanceLecturas();
         
         try {
-          
-          File archivo = new File(archivoLectura);
+          File archivo = findFileFromFolder(fileName);
+          //File archivo = new File(folderPath, fileName);
           
           if (!archivo.exists()) {
               eliminarArchivoAvanceLecturas(subirFicheroAvanceLecturas);
@@ -2310,7 +2346,7 @@ public class ServicioSubirFicheros {
           verlog.info("verifica si las rutas de lecturas esta cerrada");
           
           // RUTA CERRADA -- COMENTADO DURANTE TESTING :: 009977A
-          //verificaRutasLecturasCerradas(idProvinciaPadronLecturas, idDistritoPadronLecturas);
+          verificaRutasLecturasCerradas(idProvinciaPadronLecturas, idDistritoPadronLecturas);
           
           try {
               TbCronogramaFacturacion cronogramaFacturacion = myDelegateFacturacion.obtenerCronograma(new TbCronogramaFacturacionPK(idAnioPeriodoPadronLecturas, idMesPeriodoPadronLecturas, idProvinciaPadronLecturas, idDistritoPadronLecturas, idCicloPadronLecturas));
@@ -2354,13 +2390,13 @@ public class ServicioSubirFicheros {
           } catch (RuntimeException ex) {
               subirFicheroAvanceLecturas.setArchivoProcesado(Boolean.FALSE);
               subirFicheroAvanceLecturas.setMensajeArchivoProcesado(ex.getMessage());
-              archivosAvanceLecturas.liberarMemoriaArchivo(archivoLectura);
+              archivosAvanceLecturas.liberarMemoriaArchivo(fileName);
           }
       } catch (Exception ex) {
           subirFicheroAvanceLecturas.setMensaje("ERROR: " + ex.getMessage());
           subirFicheroAvanceLecturas.setArchivoProcesado(Boolean.FALSE);
           subirFicheroAvanceLecturas.setSubidaExitosa(Boolean.FALSE);
-          archivosAvanceLecturas.liberarMemoriaArchivo(archivoLectura);
+          archivosAvanceLecturas.liberarMemoriaArchivo(fileName);
       } finally {
           if (libro != null) {
               libro.close();
@@ -2384,7 +2420,7 @@ public class ServicioSubirFicheros {
     private void eliminarArchivoSuministroProgramaCortesManual(SubirFicheroSuministroProgramaCortesManual subirFicheroSuministroProgramaCortesManual) {
         File file = new File(directorioDestino + subirFicheroSuministroProgramaCortesManual.getNombreNeoFile());
         file.delete();
-        subirFicheroSuministroProgramaCortesManual.setMensajeArchivoSubido("ARCHIVO NULO");
+        subirFicheroSuministroProgramaCortesManual.setMensajeArchivoSubido("ARCHIVO NULO (code D06)");
         subirFicheroSuministroProgramaCortesManual.setSubidaExitosa(Boolean.FALSE);
     }
 
@@ -2553,7 +2589,7 @@ public class ServicioSubirFicheros {
     private void eliminaricheroSuministroGestionCobranza(SubirFicheroSuministroGestionCobranza subirFicheroSuministroGestionCobranza) {
         File file = new File(directorioDestino + subirFicheroSuministroGestionCobranza.getNombreNeoFile());
         file.delete();
-        subirFicheroSuministroGestionCobranza.setMensajeArchivoSubido("ARCHIVO NULO");
+        subirFicheroSuministroGestionCobranza.setMensajeArchivoSubido("ARCHIVO NULO (code D07)");
         subirFicheroSuministroGestionCobranza.setFlagSubidaExitosa(Boolean.FALSE);
     }
 
@@ -2830,7 +2866,7 @@ public class ServicioSubirFicheros {
     private void eliminarArchivoSuministroCargaTrabajoOperadorManual(SubirFicheroSuministroCargaTrabajoOperadorManual subirFicheroSuministroCargaTrabajoOperadorManual) {
         File file = new File(directorioDestino + subirFicheroSuministroCargaTrabajoOperadorManual.getNombreNeoFile());
         file.delete();
-        subirFicheroSuministroCargaTrabajoOperadorManual.setMensajeArchivoSubido("ARCHIVO NULO");
+        subirFicheroSuministroCargaTrabajoOperadorManual.setMensajeArchivoSubido("ARCHIVO NULO (code D08)");
         subirFicheroSuministroCargaTrabajoOperadorManual.setSubidaExitosa(Boolean.FALSE);
     }
     

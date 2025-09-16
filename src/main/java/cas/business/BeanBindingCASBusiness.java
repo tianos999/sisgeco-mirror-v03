@@ -390,7 +390,6 @@ public class BeanBindingCASBusiness implements BeanBindingCASBusinessLocal{
                         cantidadAccionesOtras++;
                     }
                 }
-                System.out.println("cantidadAcciones503 = " + cantidadAcciones503 + " cantidadAcciones703 = " + cantidadAcciones703 + " cantidadAcciones507 = " + cantidadAcciones507 + " cantidadAcciones508 = " + cantidadAcciones508 + " cantidadAccionesOtras = " + cantidadAccionesOtras);
 
                 if ((cantidadAcciones503 + cantidadAcciones703) > 0 && ((cantidadAcciones507 + cantidadAcciones508 + cantidadAccionesOtras) > 0 || (cantidadAcciones512 + cantidadAcciones513 + cantidadAccionesOtras) > 0)) {
                     if (cantidadAcciones503 > 0 && cantidadAcciones703 > 0) {

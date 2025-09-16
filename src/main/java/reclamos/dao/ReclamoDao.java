@@ -419,21 +419,15 @@ public class ReclamoDao implements ReclamoDaoLocal {
 					+ textoOV + anexoTituloMensaje;
 			String emailZonal = servicioUsuario.getEmailZonal(tbReclamo.getIdProvinciaSuministro());
 			String passwordZonal = servicioUsuario.getPasswordEmailZonal(tbReclamo.getIdProvinciaSuministro());
-			System.out.println("=== SE ENVIARA CORREO A SOLICITANTE");
-			// TEST PARA ENVIO DE ARCHIVO CARGADO EN OBS
-//            String fileUrlObs = "https://s3.us-east-1.amazonaws.com/backups.epsgrau.pe/Backup-eps/oficinaVirtual/solicitudConvenio/documentosAdjuntos/2025/03/04/17:55:55_DNI_ASTRID_TAMARA_HERRERA_RAMIREZ.pdf";
-//            byte[] archivoObs = huaweiClienteServicio.downloadFileTos3bucket(fileUrlObs);
-//            documentosAdjuntos.put("fileUrlObs.pdf", archivoObs);
-//            
+			
 			if (!mensajero.sendEmailDesdeNuevoCorreo(emailZonal, passwordZonal, tbReclamoSolicitante.getEmail().trim(),
 					tituloEmailASolicitante, mensaje, null, null, null, documentosAdjuntos))
 				throw new ExceptionComercial("OCURRIÓ UN ERROR AL ENVIAR CORREO POR REGISTRO DE RECLAMO");
-			System.out.println("=== SE ENVIARA CORREO A SISGECO");
+			
 			if (!mensajero.sendEmailDesdeNuevoCorreo(emailZonal, passwordZonal, Constantes.CORREO_SISGECO,
 					tituloEmailASolicitante, mensaje, null, null, null, documentosAdjuntos))
 				throw new ExceptionComercial("OCURRIÓ UN ERROR AL ENVIAR CORREO POR REGISTRO DE RECLAMO");
 			if (esReclamoRegistradoPorWeb) { // REGISTRADO POR OFICINA VIRTUAL
-				System.out.println("=== SE ENVIARA CORREO A ZONAL");
 				String idTipoDocumentoT = tbReclamoSolicitante.getIdTipoDocumentoT();
 				String idCliente = tbReclamoSolicitante.getIdCliente();
 				Long numInscripcion = tbReclamo.getTbSuministro().getNumInscripcion();
@@ -461,7 +455,6 @@ public class ReclamoDao implements ReclamoDaoLocal {
 						documentosAdjuntosParaMacPorReclamoOV))
 					throw new ExceptionComercial("OCURRIÓ UN ERROR AL ENVIAR CORREO POR REGISTRO DE RECLAMO");
 			}
-			System.out.println("=== CORREOS ENVIADO ===");
 		} catch (Exception ex) {
 			throw ex;
 		}
@@ -1067,7 +1060,6 @@ public class ReclamoDao implements ReclamoDaoLocal {
 
 			if (q != null && q.list() != null) {
 				lista = q.getResultList();
-				System.out.println("lista.size: " + lista.size());
 			} else {
 				servicioUsuario.verificarUsuarioProvDist(objRecPendiente.getIdProvincia(),
 						objRecPendiente.getIdDistrito());
@@ -1406,10 +1398,8 @@ public class ReclamoDao implements ReclamoDaoLocal {
 				throw new ExceptionComercial("OCURRIÓ UN PROBLEMA AL ENVIAR CORREO");
 
 		} catch (IOException ex) {
-			System.out.println("JRException: " + ex.toString());
 			throw ex;
 		} catch (JRException ex) {
-			System.out.println("JRException: " + ex.toString());
 			throw ex;
 		}
 	}

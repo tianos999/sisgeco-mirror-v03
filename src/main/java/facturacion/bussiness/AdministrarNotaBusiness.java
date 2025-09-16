@@ -171,7 +171,6 @@ public class AdministrarNotaBusiness implements AdministrarNotaBusinessLocal {
     }
     public Boolean esSolicitudDevolucion(Session s, Long numSolicitud){      
         TbSolicitudServicio tbSolicitudServicio = (TbSolicitudServicio) s.get(TbSolicitudServicio.class, numSolicitud);
-        System.out.println("tbSolicitudServicio.getTbSolicitudServiciosSolicitadosCollection(): " + tbSolicitudServicio.getTbSolicitudServiciosSolicitadosCollection().size());
         List<TbSolicitudServiciosSolicitados> lista = (List<TbSolicitudServiciosSolicitados>) tbSolicitudServicio.getTbSolicitudServiciosSolicitadosCollection();
         Boolean esSolicitudDevolucion = lista.get(0).getTbServicio().getNumServicio() == Parametro.SERVICIO_DevolucionDePagoCheque.getInt() || lista.get(0).getTbServicio().getNumServicio() == Parametro.SERVICIO_DevolucionDePagoCompensacion.getInt();
         return esSolicitudDevolucion;
@@ -436,7 +435,7 @@ public class AdministrarNotaBusiness implements AdministrarNotaBusinessLocal {
         TbSolicitudServicio tbSolicitudServicio = (TbSolicitudServicio) session.get(TbSolicitudServicio.class, numSolicitud);
         List<TbSolicitudServiciosSolicitados> listaTbSolicitudServiciosSolicitados = (tbSolicitudServicio == null ? null : (List<TbSolicitudServiciosSolicitados>) tbSolicitudServicio.getTbSolicitudServiciosSolicitadosCollection());                                
         Integer idFormaDevolucionT = listaTbSolicitudServiciosSolicitados == null ? null : (listaTbSolicitudServiciosSolicitados.get(0).getTbServicio().getNumServicio().equals(Parametro.SERVICIO_DevolucionDePagoCheque.getInteger()) ?  Parametro.idFormaDevolucionPago_CHEQUE.getInteger():(listaTbSolicitudServiciosSolicitados.get(0).getTbServicio().getNumServicio().equals(Parametro.SERVICIO_DevolucionDePagoCompensacion.getInteger()) ? Parametro.idFormaDevolucionPago_COMPENSACION.getInteger(): null));        
-        System.out.println("idFormaDevolucionT: " + idFormaDevolucionT);
+        
         Short estadoNota = idFormaDevolucionT != null ? Parametro.IdEstadoPagoRC_EXTORNO.getShort(): Parametro.IdEstadoPagoRC_PENDIENTE.getShort();
         Short tipoNota = (montoOriginal.subtract(montoNuevo)).compareTo(BigDecimal.ZERO) == 1 ? Parametro.IdTipoNotaT_CREDITO.getShort(): Parametro.IdTipoNotaT_DEBITO.getShort();
                 

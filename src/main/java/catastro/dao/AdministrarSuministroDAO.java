@@ -86,20 +86,16 @@ import java.util.Date;
 import java.util.List;
 import javax.sql.DataSource;
 
-import jakarta.transaction.Transactional;
 import net.sf.json.JSONObject;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.query.MutationQuery;
-import org.hibernate.query.NativeQuery;
 import org.hibernate.query.Query;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.jdbc.datasource.DataSourceTransactionManager;
-import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Repository;
 import pojo.Suministro;
 import pojo.entity.TablaTemporal;
@@ -974,10 +970,7 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
     try {
       tx = Ses.beginTransaction(s);
 
-      String username = SecurityContextHolder.getContext().getAuthentication() != null
-          ? ((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal())
-              .getUsername()
-          : "TestPrueba";
+      String username = Ses.getAuthUsername();
 
       TablaTemporal tablaTemporal =
           s.createNamedQuery("TablaTemporal.CreaTablaTemp", TablaTemporal.class)

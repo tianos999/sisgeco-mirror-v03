@@ -161,12 +161,10 @@ public class CalidadDAO {
     List<TbControlCalidadParametros> lista = null;
     try {
       sesion = Sesion.getSesionComercial();
-      //lista = tbControlCalidadParametrosFacadeLocal.findAll(sesion);
       lista = tbControlCalidadParametrosFacadeLocal.listarTodosTbControlCalidadParametrosFacade(
           sesion);
       return lista;
     } catch (Exception e) {
-      System.out.println("error en obtenerListaParametrosControlCalidad" + e);
       throw e;
     } finally {
       Sesion.cerrarSession(sesion);
@@ -179,12 +177,10 @@ public class CalidadDAO {
     List<TbControlCalidadParametros> lista = null;
     try {
       sesion = Sesion.getSesionComercial();
-      //lista = tbControlCalidadParametrosFacadeLocal.findAll(sesion);
       lista = tbControlCalidadParametrosFacadeLocal.listarTodosTbControlCalidadParametrosFacadeOrderDescripcion(
           sesion);
       return lista;
     } catch (Exception e) {
-      System.out.println("error en obtenerListaParametrosControlCalidad" + e);
       throw e;
     } finally {
       Sesion.cerrarSession(sesion);
@@ -198,16 +194,12 @@ public class CalidadDAO {
     List<TbControlCalidadParametros> lista = null;
     try {
       sesion = Sesion.getSesionComercial();
-      //lista = tbControlCalidadParametrosFacadeLocal.findAll(sesion);
-      //lista = tbControlCalidadParametrosFacadeLocal.listarTodosTbControlCalidadParametrosFacade(sesion);
       return lista;
     } catch (Exception e) {
-      System.out.println("error en obtenerListaParametrosControlCalidad" + e);
       throw e;
     } finally {
       Sesion.cerrarSession(sesion);
     }
-
   }
 
   //para TbControlCalidadPrograma
@@ -522,7 +514,6 @@ public class CalidadDAO {
       }
       return listaTo;
     } catch (Exception e) {
-      System.out.println("error en obtenerListaPuntosControlCalidad " + e);
       throw e;
     } finally {
       Sesion.cerrarSession(sesion);
@@ -765,7 +756,6 @@ public class CalidadDAO {
   public Integer guardarDatosDeInspeccionParametroEnPuntoFechaProgramada(String fechaProgramada,
       String idCodigoPunto, Long codigoParametro, BigDecimal valor, Date fecha, String hora,
       String observacion) throws ParseException {
-    System.out.println("hora= " + hora + " Fecha con hora=" + (Fecha.getTimeFromHourString(hora)));
     Session s = null;
     Integer retorno = 0;
 
@@ -990,7 +980,6 @@ public class CalidadDAO {
                 }
                 break;
               default:
-                System.out.println("Días incorrectos");
                 break;
             }
           }

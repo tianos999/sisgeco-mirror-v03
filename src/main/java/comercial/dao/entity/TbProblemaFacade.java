@@ -29,8 +29,6 @@ public class TbProblemaFacade extends AbstractFacade<TbProblema> implements TbPr
     
     @Override
     public String finalizarProcesoProblemaAutomatico(Session s) throws Exception {
-        
-        System.out.println("LISTO PARA FINALIZAR PROBLEMA");
         List<TableBeanBinding_Problemas_Para_Finalizar> listaProblemasParaFinalizar = buscarProblemasParaFinalizar(s);        
         for (TableBeanBinding_Problemas_Para_Finalizar problema : listaProblemasParaFinalizar) {
             TbProblema tbProblema = (TbProblema) s.get(TbProblema.class, problema.getId_corr_tb_problemas());
@@ -44,7 +42,6 @@ public class TbProblemaFacade extends AbstractFacade<TbProblema> implements TbPr
         List<TableBeanBinding_Problemas_Para_Finalizar> listaProblemasParaFinalizar = null;
         
         try {
-          
             // parametrizado para luego poder traer listas
             listaProblemasParaFinalizar = s.createNamedQuery("TableBeanBinding_Problemas_Para_Finalizar.buscar_problemas_para_finalizar", TableBeanBinding_Problemas_Para_Finalizar.class)
                 .setParameter("param01", 0)
@@ -53,8 +50,6 @@ public class TbProblemaFacade extends AbstractFacade<TbProblema> implements TbPr
                 .setParameter("param04", null)
                 .setParameter("param05", null)
                 .list();
-            
-            System.out.println("TableBeanBinding_Problemas_Para_Finalizar: " + listaProblemasParaFinalizar.size());
         } catch (Exception ex) {
             verlog.error("Error buscarProblemasParaFinalizar: " + ex.getMessage(), ex);
             throw ex;

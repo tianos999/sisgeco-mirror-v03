@@ -115,7 +115,6 @@ public class AdministrarProgramaMantenimientoObrasDAO {
 			if (!listaProgramas.isEmpty()) {
 				for (TbProgramaMantenimientoObras pc : listaProgramas) {
 					JSONObject jsono = new JSONObject();
-//                    System.out.println("ssssssidCorrPrograma=" + pc.getIdCorrProgramaMantenimientoObras());
 					jsono.put("idCorrPrograma", pc.getIdCorrProgramaMantenimientoObras());
 					jsono.put("nombrePrograma", pc.getNombrePrograma());
 					jsono.put("localizacion", pc.getDireccion());
@@ -202,7 +201,6 @@ public class AdministrarProgramaMantenimientoObrasDAO {
 				respuesta.setData(listadoPrograma.toString());
 				respuesta.setMensaje("SE ENCONTRO ELEMENTOS");
 			} else {
-				System.out.println("Esta vacio");
 				respuesta.setId(2);
 				respuesta.setData("");
 				respuesta.setMensaje("NO SE ENCONTRO ELEMENTOS");
@@ -297,7 +295,6 @@ public class AdministrarProgramaMantenimientoObrasDAO {
 			if (!listaActividadesProgramas.isEmpty()) {
 				for (TbProgramaMantenimientoObrasActividades pa : listaActividadesProgramas) {
 					JSONObject jsono = new JSONObject();
-//                    System.out.println("id=" + pa.getIdCorrProgramaMantenimientoObrasActividades());
 					jsono.put("id", pa.getIdCorrProgramaMantenimientoObrasActividades());
 					jsono.put("fecha", new Fecha(pa.getFechaInicio(), Fecha.DATE_FORMAT_DEFAULT).getFecha());
 					jsono.put("descripcion", pa.getDescripcion());
@@ -316,7 +313,6 @@ public class AdministrarProgramaMantenimientoObrasDAO {
 				respuesta.setData(listadoActividadesPrograma.toString());
 				respuesta.setMensaje("SE ENCONTRO ELEMENTOS");
 			} else {
-//                System.out.println("Esta vacio");
 				respuesta.setId(2);
 				respuesta.setData("");
 				respuesta.setMensaje("NO SE ENCONTRO ELEMENTOS");

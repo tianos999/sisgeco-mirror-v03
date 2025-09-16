@@ -2086,7 +2086,6 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
           siguiente = "" + reccolCodigo;
         }
       } catch (HibernateException ex) {
-        System.out.println("getSiguienteCodReciboColateral: " + ex.getMessage());
         throw ex;
       } finally {
         String siguienteReccolCodigo = "00000000" + siguiente;
@@ -2371,7 +2370,6 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
   @Override
   public Long buscarPrimeraSolicitudPendientePorReclamoYServicio(Session s, long numReclamo,
       long numServico) {
-    System.out.println("VERIFICAR_SOL_RECLAMO_POR_IMP_7");
     Long numSolicitud = null;
     String[] arregloEstadosSolcitud = {Parametro.IdEstadoAtencionSolicitudT_ATENDIDO.getVal(),
         Parametro.IdEstadoAtencionSolicitudT_ANULADO.getVal()};

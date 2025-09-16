@@ -25,11 +25,8 @@ public class EscaneoConfig {
             }
             Properties props = new Properties();
             props.load(input);
-            for (Map.Entry<Object, Object> entry : props.entrySet()) {
-                System.out.println("🔹 " + entry.getKey() + " = " + entry.getValue());
-            }
         } catch (Exception e) {
-            System.out.println("Error al leer escaneo.properties: " + e.getMessage());
+          
         }
     }
 

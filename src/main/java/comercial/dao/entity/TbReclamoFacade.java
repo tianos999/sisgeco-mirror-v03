@@ -174,8 +174,6 @@ public class TbReclamoFacade extends AbstractFacade<TbReclamo> implements TbRecl
                 .setParameter("param04", null)
                 .setParameter("param05", null)
                 .list();
-            
-            System.out.println("tableBeanBinding_Reclamos_Para_Finalizar: " + listaReclamosParaFinalizar.size());
         } catch (Exception ex) {
             verlog.error("Error buscarReclamosParaFinalizar: " + ex.getMessage(), ex);
             throw ex;
@@ -451,11 +449,9 @@ public class TbReclamoFacade extends AbstractFacade<TbReclamo> implements TbRecl
     
     @Override
     public String finalizarProcesoReclamoAutomatico(Session s) throws Exception {
-        System.out.println("finalizarProcesoReclamoAutomatico");
         List<TableBeanBinding_Reclamos_Para_Finalizar> listaReclamosParaFinalizar = buscarReclamosParaFinalizar(s);        
         for (TableBeanBinding_Reclamos_Para_Finalizar reclamo : listaReclamosParaFinalizar) {            
-            TbReclamo tbReclamo = (TbReclamo) s.get(TbReclamo.class, reclamo.getNum_reclamo());                        
-            System.out.println("tbReclamo.getIdCorrReclamo: " + tbReclamo.getIdCorrReclamo());
+            TbReclamo tbReclamo = (TbReclamo) s.get(TbReclamo.class, reclamo.getNum_reclamo());
             finalizarProcesoReclamo(s, tbReclamo, Parametro.IdTipoFinalizacionReclamoT_PLAZO_IMPUGNACION_RESOLUCION_VENCIDO, reclamo.getPeriodos_reclamados(), null, tbReclamo.getIdCorrReclamo().toString(), false, reclamo.getDias_transcurridos_notificacion_ultima_resolucion(), Boolean.TRUE);                        
         }
         return "SE FINALIZARON " + listaReclamosParaFinalizar.size() + " RECLAMO(S) AUTOMÁTICAMENTE";
@@ -659,9 +655,6 @@ public class TbReclamoFacade extends AbstractFacade<TbReclamo> implements TbRecl
                 tbRecursoApelacion.setFechaSeguimientoUlt(fecha);
                 s.merge(tbRecursoApelacion);                
                 s.flush();                
-                }
-                else{
-                    System.out.println("derivarReclamoReconsideracionApelacion sin valor");
                 }
             }
         }

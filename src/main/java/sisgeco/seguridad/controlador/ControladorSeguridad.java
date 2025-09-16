@@ -506,7 +506,6 @@ public class ControladorSeguridad {
                     jSONObject.put("descripcion", tbr.getDescripcion());
                     jSONArray.add(JSONSerializer.toJSON(jSONObject));
                 }
-                System.out.println("controlador lista roles");
                 respuesta.setId(TO_Respuesta.EXITO);
                 respuesta.setData(JSONSerializer.toJSON(jSONArray).toString());
                 respuesta.setMensaje("ROLES OBTENIDOS SATISFACTORIAMENTE");

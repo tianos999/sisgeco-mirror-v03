@@ -13,7 +13,7 @@ import jakarta.persistence.TemporalType;
 import java.util.Date;
 
 @Entity
-@Table(name = "tb_scheduled_tasks")
+@Table(name = "tb_scheduled_tasks_7")
 public class SesScheduledTask implements Serializable {
   
   public final static String STATUS_ENQUEUED = "ENQUEUED";

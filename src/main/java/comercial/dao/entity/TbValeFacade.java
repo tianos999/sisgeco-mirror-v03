@@ -51,7 +51,6 @@ public class TbValeFacade extends AbstractFacade<TbVale> implements TbValeFacade
 			.setParameter("idCorrCompraVales", idCorrCompraVale)
 			.list();
     	
-        System.out.println("VALES_NO_DESPACHADOS: "  + listVales.size());
         return (listVales.isEmpty());
     }
     

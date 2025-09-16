@@ -245,7 +245,6 @@ public class IncidenciasBusiness implements IncidenciasBusinessLocal {
 		TbIncidencia tbIncidencia = null;
 		Session s = null;
 		try {
-			System.out.println("buscarDatosIncidenciaParaDerivar_2");
 			s = Sesion.getSesionComercial();
 			tbIncidencia = tbIncidenciaFacadeLocal.find(s, numIncidencia);
 			int idAreaActualIncidencia;
@@ -460,7 +459,6 @@ public class IncidenciasBusiness implements IncidenciasBusinessLocal {
 					throw new ExceptionComercial("OCURRIÓ UN PROBLEMA AL ENVIAR CORREO");
 
 		} catch (Exception ex) {
-			System.out.println("Exception_enviarIncidenciaPorEmail: " + ex.toString());
 			throw ex;
 		}
 	}

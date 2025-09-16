@@ -766,12 +766,10 @@ public class RegistrarAccionesBusiness implements RegistrarAccionesBusinessLocal
             if (tbIncidenciaOperacional != null) {
                 tbIncidenciaOperacional.setIdUsuario(servicioUsuario.getDniUsuario());
                 tbIncidenciaOperacional.setNombreUsuario(servicioUsuario.getUsuario().getNombreCalculado());
-                System.out.println("------------" + servicioUsuario.getUsuario().getNombreCalculado());
                 tbIncidenciaOperacional.setFechaRegistro(new Date());
                 s.persist(tbIncidenciaOperacional);
                 s.flush();
             }
-            System.out.println("------------cantidad de usuarios = " + tbIncidenciaOperacional.getIdCorrIncidenciaOperacional());
         } catch (Exception e) {
             throw e;
         } finally {
@@ -818,7 +816,6 @@ public class RegistrarAccionesBusiness implements RegistrarAccionesBusinessLocal
                     if (!existe) {
                         if(tbUsuarioPotencialUnd != null) {
                             objetoRegistrarAccion.getTbAccion().setTbUsuarioPotencialUnd(tbUsuarioPotencialUnd);
-                            System.out.println("----------------------" + objetoRegistrarAccion.getTbAccion().getTipoControl());
                         }
                         Boolean inserto = this.registrarAccionIndividual(ss, objetoRegistrarAccion.getTbAccion(), objetoRegistrarAccion.getTbAccionCliente(), objetoRegistrarAccion.getTbTipoClasificacionAccionArea());
                         if (inserto != null) {

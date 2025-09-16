@@ -58,7 +58,7 @@
 					CERRAR
 				</button>
 				<button id="updateScheduledTask" name="updateScheduledTask" type="button">
-					Actulizar Status
+					Actualizar Status
 				</button>
 			</div>
 		</div>

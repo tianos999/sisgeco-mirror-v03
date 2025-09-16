@@ -1050,7 +1050,6 @@ public class ServicioListas {
   public void cargaListaUsuariosEcoeficiencia() throws Exception {
     synchronized (this.listaUsuariosEcoeficiencia) {
       this.listaUsuariosEcoeficiencia.clear();
-      System.out.println(de == null);
       this.listaUsuariosEcoeficiencia.addAll(de.getListaTbUsuarioEcoeficiencia());
     }
   }
@@ -2365,7 +2364,6 @@ public class ServicioListas {
     private void cargarListaSC() throws Exception {
       lista.clear();
       lista.addAll(gd.buscarObjetoTipoSC(idTabla));
-      System.out.println("idTabla: " + idTabla);
       if (comparador != null) {
         Collections.sort(lista, comparador);
       }

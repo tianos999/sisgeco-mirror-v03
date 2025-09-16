@@ -17,8 +17,6 @@ import org.hibernate.SessionException;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Repository;
 import pojo.entity.TablaTemporal;
 import seguridad.servicios.ServicioUsuario;
@@ -67,9 +65,7 @@ public class RegistrarAccionesDAO implements RegistrarAccionesDAOLocal {
       tbAccion.setCantidad(1);
       accionConCargo = tbAccion.getFlagConCargo();
       
-      String username = SecurityContextHolder.getContext().getAuthentication() != null
-              ? ((UserDetails) SecurityContextHolder.getContext().getAuthentication()
-              .getPrincipal()).getUsername() : "TestPrueba";
+      String username = Ses.getAuthUsername();
       
       TablaTemporal tablaTemporal = s.createNamedQuery("TablaTemporal.CreaTablaTemp",
               TablaTemporal.class)
@@ -108,9 +104,7 @@ public class RegistrarAccionesDAO implements RegistrarAccionesDAOLocal {
     try {
       tx = Ses.beginTransaction(s);
       
-      String username = SecurityContextHolder.getContext().getAuthentication() != null
-              ? ((UserDetails) SecurityContextHolder.getContext().getAuthentication()
-              .getPrincipal()).getUsername() : "TestPrueba";
+      String username = Ses.getAuthUsername();
       
       TablaTemporal tablaTemporal = (TablaTemporal) s.createNamedQuery(
 		  "TablaTemporal.CreaTablaTemp")

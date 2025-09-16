@@ -33,9 +33,7 @@ public class ControladorTesoreria {
         
         TO_Respuesta respuesta= new TO_Respuesta();
         try{            
-            System.out.println("buscarSolicitudDevolucionCheque");
             Long numSolicitud = Util_Request.getLong(request, "numSolicitud");
-            System.out.println("numSolicitud: " + numSolicitud);
             TO_SolicitudDevolucion toSolicitudDevolucion = delegateTesoreria.buscarSolicitudDevolucionCheque(numSolicitud);
             respuesta.setId(TO_Respuesta.EXITO);
             respuesta.setData(JSONSerializer.toJSON(toSolicitudDevolucion).toString());

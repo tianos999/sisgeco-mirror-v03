@@ -124,7 +124,6 @@ public class ConsumosConsultaTipo implements ConsumosConsultaTipoLocal {
 			Date hoyDate = Calendar.getInstance().getTime();
 			Fecha hoyFecha = new Fecha(hoyDate);
 			tbPeriodoPK = new TbPeriodoPK(hoyFecha.getAnio(), (hoyFecha.getMes() + 1));
-			System.out.println("tbPeriodoPK = " + tbPeriodoPK);
 
 			// Modificacion Criteria con Hibernate 6.5.2 y Jakarta
 			CriteriaBuilder cb = s.getCriteriaBuilder();

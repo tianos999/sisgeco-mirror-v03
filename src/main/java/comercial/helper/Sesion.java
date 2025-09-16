@@ -69,7 +69,7 @@ public class Sesion implements ApplicationContextAware {
 				s.close();
 			}
 		} catch (Exception e) {
-			System.out.println("Error al cerrar la sesión: " + e.getMessage());
+		  
 		}
 	}
 }

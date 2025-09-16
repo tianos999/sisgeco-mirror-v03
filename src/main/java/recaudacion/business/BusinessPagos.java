@@ -829,8 +829,7 @@ public class BusinessPagos implements BusinessPagosLocal {
     Session s = null;
     Transaction tx = null;
     TbLiquidacionDiaria liquidacionDiaria = new TbLiquidacionDiaria();
-    UserDetails ud =
-        (UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+    String username = Ses.getAuthUsername();
 
     try {
       s = Sesion.getSesionComercial();
@@ -840,7 +839,7 @@ public class BusinessPagos implements BusinessPagosLocal {
       liquidacionDiaria.setHoraLiquidacion(Calendar.getInstance().getTime());
       liquidacionDiaria.setIdDistrito(id_distrito);
       liquidacionDiaria.setIdProvincia(id_provincia);
-      liquidacionDiaria.setIdUsuario(ud.getUsername());
+      liquidacionDiaria.setIdUsuario(username);
 
       s.persist(liquidacionDiaria);
       s.flush();

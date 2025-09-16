@@ -120,7 +120,6 @@ public class ProblemaDao implements ProblemaDaoLocal {
 			s.persist(tbOrdenTrabajo);
 			s.flush();
 		} catch (RuntimeException e) {
-			System.out.println("registrarProblema: " + e.toString());
 			throw e;
 		}
 	}
@@ -225,12 +224,9 @@ public class ProblemaDao implements ProblemaDaoLocal {
 			if (!mensajero.sendEmailDesdeNuevoCorreo(emailZonal, passwordZonal, Constantes.CORREO_SISGECO,
 					tituloEmailASolicitante, mensaje, null, nombreArchivoEnviar, archivo, null))
 				throw new ExceptionComercial("OCURRIÓ UN PROBLEMA AL ENVIAR CORREO");
-
 		} catch (IOException ex) {
-			System.out.println("IOException_enviarProblemaPorEmail: " + ex.toString());
 			throw ex;
 		} catch (JRException ex) {
-			System.out.println("JRException_enviarProblemaPorEmail: " + ex.toString());
 			throw ex;
 		}
 	}
@@ -397,9 +393,7 @@ public class ProblemaDao implements ProblemaDaoLocal {
 			if (tbProblema.getTbSuministro() != null)
 				registrarComportamientoComercialRespuestaClienteNotificacionAtencionProblema(s, tbProblema,
 						conformeInconforme, fechaActual, observacion);
-
 		} catch (RuntimeException e) {
-			System.out.println("respuestaClienteNotificacionAtencionProblema: " + e.toString());
 			throw e;
 		}
 		return null;

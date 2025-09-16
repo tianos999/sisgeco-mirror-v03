@@ -182,11 +182,8 @@ public class BusinessEcoeficiencia implements BusinessEcoeficienciaLocal {
                     tbFichaEcoeficienciaDetalle.setIdFlujoEcoefienciaT(tO_DetalleFichaEcoeficiencia.getFlujoEcoeficiencia());
                     tbFichaEcoeficienciaDetalle.setCumplimientoEcoeficiencia(tO_DetalleFichaEcoeficiencia.getCumplimiento());
                     if (tbFichaEcoeficienciaDetalle.getCumplimientoEcoeficiencia() != null && tbFichaEcoeficienciaDetalle.getCumplimientoEcoeficiencia()) {
-                        System.out.println(tO_DetalleFichaEcoeficiencia.getMultiPartFile());
                         if (tO_DetalleFichaEcoeficiencia.getMultiPartFile() != null) {
                             if (tO_DetalleFichaEcoeficiencia.getFlagModificoArchivo() && tO_DetalleFichaEcoeficiencia.getRutaArchivo() != null && !tO_DetalleFichaEcoeficiencia.getRutaArchivo().isEmpty()) {
-                             //   String urlAnteriorDelete = tO_DetalleFichaEcoeficiencia.getRutaArchivo();
-                            //    amazonClienteServicioImpl.deleteFileFromS3Bucket(urlAnteriorDelete, this.amazonClienteServicioImpl.getBucketNameEcoeficiencia());
                                 String urlArchivo = amazonClienteServicioImpl.uploadFileTos3bucketEcoeficiencia(tO_DetalleFichaEcoeficiencia.getMultiPartFile());
                                 tbFichaEcoeficienciaDetalle.setUrlArchivo(urlArchivo);
                             } else {
@@ -332,7 +329,6 @@ public class BusinessEcoeficiencia implements BusinessEcoeficienciaLocal {
         TO_FichaEcoeficiencia to_FichaEcoeficiencia = null;
         try {
             session = Sesion.getSesionComercial();
-            System.out.println("--------------" + idCorrFichaEcoeficiencia);
             TbFichaEcoeficiencia tbFichaEcoeficiencia = (TbFichaEcoeficiencia) session.createNamedQuery("TbFichaEcoeficiencia.findByIdCorrFichaEcoeficiencia")
                     .setParameter("idCorrFichaEcoeficiencia", idCorrFichaEcoeficiencia)
                     .uniqueResult();

@@ -23,8 +23,7 @@ public class MyServletContextListener implements ServletContextListener {
 	
 	@Override
 	public void contextInitialized(ServletContextEvent contextEvent) {
-		System.out.println("SE FINALIZAA RECLAMO");
-		System.out.println("SE FINALIZAA PROBLEMA");
+	  
 	}
 	
 	public void finalizarProcesoReclamoAutomatico() {
@@ -56,7 +55,6 @@ public class MyServletContextListener implements ServletContextListener {
 				}
 			}
 		} catch (Exception ex) {
-			System.out.println("ERROR: finalizarProcesoReclamoAutomatico() " + ex);
 			LoggerFactory.getLogger(MyServletContextListener.class)
 				.error("MyServletContextListenerFinalizarProcesoReclamoAutomatico", ex);
 		}
@@ -96,7 +94,6 @@ public class MyServletContextListener implements ServletContextListener {
 		tbTareaProgramadaSistema.setObservacion(observacion);
 		s.persist(tbTareaProgramadaSistema);
 		Sesion.cerrarSession(s);
-		System.out.println("REGISTRO TAREA PROGRAMADA");
 	}
 	
 	public void finalizarProcesoProblemaAutomatico() {
@@ -132,7 +129,6 @@ public class MyServletContextListener implements ServletContextListener {
 				}
 			}
 		} catch (Exception ex) {
-			System.out.println("Exception: finalizarProcesoProblemaAutomatico() " + ex);
 			LoggerFactory.getLogger(MyServletContextListener.class)
 				.error("MyServletContextListenerFinalizarProcesoProblemaAutomatico", ex);
 		}

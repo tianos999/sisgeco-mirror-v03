@@ -833,7 +833,6 @@ public class ControladorCatastro {
 				to_datosGuardarSuministro.setIdCiclo(idCiclo);
 			}
 			String registrarSuministro = delegateCatastro.registrarSuministro(to_datosGuardarSuministro);
-			// System.out.println(registrarSuministro);
 			JSONObject objRespuesta = JSONObject.fromObject(registrarSuministro);
 			if (objRespuesta.getBoolean("exito")) {
 				JSONObject objDatos = new JSONObject();
@@ -8242,7 +8241,6 @@ public class ControladorCatastro {
 			if (estCliente) {
 				String emailZonal = servicioUsuario.getEmailZonal(tbSuministro.getIdProvincia(),
 						tbSuministro.getIdDistrito());
-				System.out.println("emailZonal_SISGECO: " + emailZonal);
 				respuesta.setId(TO_Respuesta.EXITO);
 				respuesta.setData(
 						"" + emailZonal + "," + servicioParametros.getParametro("EMAIL_RESPONSABLE_VMA_PARA_UND"));

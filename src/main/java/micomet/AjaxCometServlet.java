@@ -65,8 +65,6 @@ public class AjaxCometServlet extends HttpServlet {
 			}
 		};
 		hiloNotificador = new Thread(RunnableNotificador);
-		// hiloNotificador.start();
-		// System.out.println("SERVLET AjaxCometServlet INICIADO");
 	}
 
 	@Override
@@ -84,15 +82,12 @@ public class AjaxCometServlet extends HttpServlet {
 				if (idDistrito != null && !idDistrito.isEmpty()) {
 					idDistritoInt = Integer.parseInt(idDistrito);
 				} else {
-					// System.out.println("Error Distrito es Nulo");
 					return;
 				}
 			} else {
-				// System.out.println("Error Provincia es Nulo");
 				return;
 			}
 		} catch (NumberFormatException nfe) {
-			// System.out.println("Error al convertir parametros a enteros");
 			return;
 		}
 
@@ -105,13 +100,10 @@ public class AjaxCometServlet extends HttpServlet {
 		ac.addListener(new OyenteAsincrono(colaContextosAsincronos, cliente));
 
 		colaContextosAsincronos.add(cliente);
-		// System.out.println("Log: Agregado Cliente(" + idProvinciaInt + "-" +
-		// idDistritoInt + ")");
 
 		res.setContentType("text/html");
 		res.setHeader("Cache-Control", "private");
 		res.setHeader("Pragma", "no-cache");
-		// System.out.println("DESPUES DE LLAMAR A doGet de SERVLET AjaxCometServlet");
 	}
 
 	@Override
@@ -122,19 +114,9 @@ public class AjaxCometServlet extends HttpServlet {
 		res.setHeader("Pragma", "no-cache");
 
 		req.setCharacterEncoding("UTF-8");
-
-		// System.out.println("INICIANDO NOTIFICACION AL CAS...........");
-		// System.out.println("req.getParameter('idProvincia')
-		// "+req.getParameter("idProvincia"));
-		// System.out.println("req.getParameter('idDistrito')
-		// "+req.getParameter("idDistrito"));
-		// System.out.println("req.getParameter('objetoJSon')
-		// "+req.getParameter("objetoJSon"));
 		notificarNuevoMensaje(new Mensaje(Integer.parseInt(req.getParameter("idProvincia")),
 				Integer.parseInt(req.getParameter("idDistrito")), req.getParameter("objetoJSon")));
 		res.getWriter().println("success");
-		// System.out.println("DESPUES DE LLAMAR A doPost de SERVLET AjaxCometServlet");
-
 	}
 
 	@Override

@@ -111,7 +111,6 @@ public class AdministrarProgramaMantenimientoyObrasDAO {
 			if (!listaProgramas.isEmpty()) {
 				for (TbProgramaMantenimientoObras pc : listaProgramas) {
 					JSONObject jsono = new JSONObject();
-//                    System.out.println("ssssssidCorrPrograma=" + pc.getIdCorrProgramaMantenimientoObras());
 					jsono.put("idCorrPrograma", pc.getIdCorrProgramaMantenimientoObras());
 					jsono.put("nombrePrograma", pc.getNombrePrograma());
 					jsono.put("localizacion", pc.getDireccion());
