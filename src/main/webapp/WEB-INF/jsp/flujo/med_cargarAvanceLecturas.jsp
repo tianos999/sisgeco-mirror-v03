@@ -5,9 +5,10 @@
 <div id="divCAL_Med">
 	<div class="toggler">
 		<div id="effect" class="ui-widget-content ui-corner-all">
-		
-			<p class="titulo1 ui-widget-header ui-corner-all">&Aacute;REA DE MEDICI&Oacute;N - PROCESAR AVANCE LECTURAS</p>
-			
+
+			<p class="titulo1 ui-widget-header ui-corner-all">&Aacute;REA DE
+				MEDICI&Oacute;N - PROCESAR AVANCE LECTURAS</p>
+
 			<div align="center" class="w100">
 				<div id="mensajeInfoCAL_Med"></div>
 				<div id="mensArchiSaveCAL_Med" class="mensaje"></div>
@@ -32,9 +33,8 @@
 							</td>
 						</tr>
 						<tr>
-							<td>
-								<progress id="progressUpload" max="100" value="0" style="width: 80%"></progress><label id="lblpu"></label>
-							</td>
+							<td><progress id="progressUpload" max="100" value="0"
+									style="width: 80%"></progress><label id="lblpu"></label></td>
 						</tr>
 					</tbody>
 				</table>
@@ -54,10 +54,16 @@
 				<br />
 			</div>
 			<div>
-				<button id="btnCerrarCAL_Med" name="btnCerrarCAL_Med" type="button">CERRAR</button>
+				<button id="btnCerrarCAL_Med" name="btnCerrarCAL_Med" type="button">
+					CERRAR
+				</button>
+				<button id="updateScheduledTask" name="updateScheduledTask" type="button">
+					Actulizar Status
+				</button>
 			</div>
 		</div>
 		<input type="hidden" id="flujoCAL_Med" value="${flowExecutionUrl}" />
+		<input type="" id="nombreArchivo" name="nombreArchivo" />
 	</div>
 </div>
 
@@ -106,6 +112,7 @@
     
     function readBlob() {
         var files = document.getElementById('archivoSubirFicheroAvanceLecturas').files;
+        
         if (!files.length) {
             alert('Seleccione Archivo!');
             return;
@@ -118,9 +125,11 @@
         var continuarLectura = true;
         var partes = Math.ceil(longitudTotal / buffer);
         var readers = new Array();
+        
         for (var k = 1; k <= partes; k++) {
             readers[k] = new FileReader();
         }
+        
         $("#progressUpload").data("parte", "0");
         $("#progressUpload").data("partes", partes);
         
@@ -136,10 +145,13 @@
                 $("#btnCerrarCAL_Med").hide();
                 limpiarMensajesProcesadoCargarAvanceLecturas();
                 $("#divVerificarLecturas_CAL_Med").children().remove();
-                $("#divVerificarLecturas_CAL_Med").html('<table id="tablaFormatoCAL_Med"> </table> <div id="ptablaFormatoCAL_Med"></div> <br/> <table id="tablaInconsistenciasCAL_Med"> </table> <div id="ptablaInconsistenciasCAL_Med"></div> <br/>');
+                $("#divVerificarLecturas_CAL_Med").html('<table id="tablaFormatoCAL_Med"></table><div id="ptablaFormatoCAL_Med"></div><br/><table id="tablaInconsistenciasCAL_Med"></table><div id="ptablaInconsistenciasCAL_Med"></div><br/>');
             },
             success: function (data, textStatus, jqXHR) {
                 var nombreArchivo = data;
+                
+                $("#nombreArchivo").val(nombreArchivo);
+                
                 for (var i = 0, parte = 1; parte <= partes && continuarLectura; i += buffer, parte++) {
                     blob = file.slice(i, i + buffer);
                     readers[parte].parte = parte;
@@ -231,4 +243,62 @@
     $("#archivoSubirFicheroAvanceLecturas").change(function (e) {
         readBlob();
     });
+</script>
+<script>
+$("button#updateScheduledTask").click(function() {
+	var nombreArchivo = $("#nombreArchivo").val();
+	
+	if ($.trim(nombreArchivo)) {
+		updateScheduledTask(nombreArchivo);
+	}
+});
+
+function updateScheduledTask(nombreArchivo) {
+	$.ajax({
+	    url: "seguridadComercial/uploadArchivoAvanceLecturas2.htm",
+	    type: 'POST',
+	    data: {
+	    	nombre: nombreArchivo
+	    },
+	    beforeSend: function (xhr) {
+	        $("#mensLecturasCAL_Med").hide();
+	        $("#btnCerrarCAL_Med").hide();
+	        limpiarMensajesProcesadoCargarAvanceLecturas();
+	        $("#divVerificarLecturas_CAL_Med").children().remove();
+	        $("#divVerificarLecturas_CAL_Med").html('<table id="tablaFormatoCAL_Med"></table><div id="ptablaFormatoCAL_Med"></div><br/><table id="tablaInconsistenciasCAL_Med"></table><div id="ptablaInconsistenciasCAL_Med"></div><br/>');
+	    },
+	    success: function (data, textStatus, jqXHR) {
+	    	try {
+                var rptaFinal = JSON.parse(data);
+                var isSave = rptaFinal.subidaExitosa;
+                var isProcesado = rptaFinal.archivoProcesado;
+                var mensajeGuardado = rptaFinal.mensaje;
+                var mensajeArchivoProcesado = rptaFinal.mensajeArchivoProcesado;
+                var lecturaRechazo = rptaFinal.lecturaRechazo;
+                
+                if (isSave !== undefined || isProcesado !== undefined || mensajeGuardado !== undefined || mensajeArchivoProcesado !== undefined) {
+                    verMensajeSaveProcesadoCargarAvanceLecturas(isSave, isProcesado, mensajeGuardado, mensajeArchivoProcesado);
+                    if (lecturaRechazo.lecturasMalFormato.length > 0 || lecturaRechazo.lecturasRechazadas.length > 0) {
+                        $("#btnCerrarCAL_Med").button();
+                        estilizaBoton("#btnCerrarCAL_Med", BTN.CANCELAR);
+                        $("#btnCerrarCAL_Med").click(function () {
+                            cerrarPestania();
+                        });
+                        $("#mensLecturasCAL_Med").show();
+                        $("#btnCerrarCAL_Med").show();
+                    }
+                    
+                    if (lecturaRechazo.lecturasMalFormato.length > 0) {
+                        crearTablaFormatoCAL_Med(setDataTablaFormatoCAL_Med(lecturaRechazo.lecturasMalFormato, lecturaRechazo.mapNombreColumnas));
+                    }
+                    if (lecturaRechazo.lecturasRechazadas.length > 0) {
+                        crearTablaInconsistenciaCAL_Med(setDataTablaInconsistenciaCAL_Med(lecturaRechazo.lecturasRechazadas, lecturaRechazo.mapaMensajes));
+                    }
+                }
+            } catch (e) {
+                console.error(e);
+            }
+	    }
+	});
+}
 </script>

@@ -10,15 +10,20 @@ import org.springframework.scheduling.annotation.Async;
 
 @EnableAsync
 @EnableScheduling
-public class ScheduledTasks {
+public class ScheduledTasksConfig {
   
   @Autowired
   private AsyncServiceProcesarAvanceLecturas asyncService01;
   
   @Async
   @Scheduled(fixedDelay = 30, timeUnit = TimeUnit.SECONDS)
-  public void runTaskProcesarAvanceLecturas() {
-    asyncService01.executeAsyncTaskExcelEnqueueProcess();
+  public void scheduledTaskEnqueueProcesarAvanceLecturas() {
+    asyncService01.executeAsyncTaskExcelEnqueue();
   }
   
+  @Async
+  @Scheduled(fixedDelay = 1, timeUnit = TimeUnit.MINUTES)
+  public void scheduledTaskProcessingProcesarAvanceLecturas() {
+    asyncService01.executeAsyncTaskExcelProcessing();
+  }
 }

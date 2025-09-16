@@ -1,25 +1,28 @@
 package servicio.asyncService;
 
+import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.core.task.TaskExecutor;
 import org.springframework.stereotype.Service;
-import org.springframework.core.io.ClassPathResource;
+import comercial.sesion.upload.ArchivosAvanceLecturas;
+import helper.Ses;
+import helper.SubirFicheroAvanceLecturas;
+import helper.Utiles_Convert_Entidad_TO;
+import medicion.delegate.DelegateMedicion;
+import net.sf.json.JSONObject;
+import pojo.entity.SesScheduledTask;
+import servicio.ServicioSubirFicheros;
+import to.TO_LevantaLecturaRechazo;
 import org.springframework.core.io.Resource;
 import java.io.File;
 import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Stream;
+import java.util.Date;
 import org.springframework.core.io.ResourceLoader;
-
-import java.io.BufferedReader;
-import java.io.InputStreamReader;
-import java.nio.charset.StandardCharsets;
 
 @Service
 public class AsyncServiceProcesarAvanceLecturas {
@@ -27,9 +30,15 @@ public class AsyncServiceProcesarAvanceLecturas {
   private static Logger verlog = LoggerFactory.getLogger(AsyncServiceProcesarAvanceLecturas.class);
 
   private TaskExecutor executor;
-  
+
   @Autowired
   private ResourceLoader resourceLoader;
+  @Autowired
+  private DelegateMedicion delegateMedicion;
+  @Autowired
+  ServicioSubirFicheros servicioSubirFicheros;
+  @Autowired
+  ArchivosAvanceLecturas archivosAvanceLecturas;
 
   public TaskExecutor getExecutor() {
     return executor;
@@ -41,76 +50,144 @@ public class AsyncServiceProcesarAvanceLecturas {
     this.executor = executor;
   }
 
-  public void executeAsyncTaskExcelEnqueueProcess() {
+  public void executeAsyncTaskExcelEnqueue() {
     executor.execute(new Runnable() {
       @Override
       public void run() {
         try {
+          String folderPath = "file:C:/UPLOAD_SISGECO_FOLDER_3/";
+          List<String> fileNames = readContentFromFolder(folderPath);
 
-          String a = "";
-          String ad = "";
-          // String a = delegateFacturacion.generarPreFacturacion(anio, mes, id_provincia,
-          // id_distrito, id_ciclo, usuario_responsable);
-          
-          
-          String folderPath = "classpath:C:\\UPLOAD_SISGECO_FOLDER_3\\";
-          //String folderPath = System.getProperty("java.io.tmpdir") + "/UPLOAD_SISGECO_FOLDER_2";
-          //readFolderContentsFromClasspath(folderPath);
-          
-          readContentFromFolder(folderPath);
-          
+          if (fileNames.isEmpty()) {
+            return;
+          }
 
+          for (String fileName : fileNames) {
 
+            String[] statuses = {
+              SesScheduledTask.STATUS_ENQUEUED, 
+              SesScheduledTask.STATUS_COMPLETED_WITH_ERRORS,
+              SesScheduledTask.STATUS_COMPLETED_SUCCESSFULLY,
+              SesScheduledTask.STATUS_PROCESSING
+            };
+            SesScheduledTask task = delegateMedicion.searchTaskByNameAndStatuses(fileName, statuses);
+
+            if (task != null) {
+              continue;
+            }
+
+            SesScheduledTask o = new SesScheduledTask();
+            o.setName(fileName);
+            o.setDescripcion(fileName);
+            o.setProcessOutput(buildMsg("PROCESO STATUS: el excel ha sido agregado a la COLA"));
+            o.setStatus(SesScheduledTask.STATUS_ENQUEUED);
+            o.setCreatedAt(new Date());
+            o.setUpdatedAt(new Date());
+
+            delegateMedicion.persistScheduledTask(o);
+          }
         } catch (Exception e) {
           verlog.warn(e.toString(), e);
         }
       }
     });
   }
-  
-  public void readFolderContentsFromClasspath(String folderPath) throws IOException {
-      // ClassPathResource for a folder within the classpath
-      Resource folderResource = new ClassPathResource(folderPath);
-  
-      // Get the File object (might not work if inside a JAR)
-      File folder = folderResource.getFile();
-  
-      if (folder.exists() && folder.isDirectory()) {
-          try (Stream<Path> paths = Files.list(folder.toPath())) {
-              paths.forEach(path -> System.out.println("File/Folder in classpath: " + path.getFileName()));
+
+  public void executeAsyncTaskExcelProcessing() {
+    executor.execute(new Runnable() {
+      @Override
+      public void run() {
+
+        SesScheduledTask task = delegateMedicion.getFirstEnqueueTask();
+
+        if (task == null) {
+          return;
+        }
+
+        try {
+          String fileName = task.getName();
+
+          if (StringUtils.isBlank(fileName)) {
+            task.setStatus(SesScheduledTask.STATUS_COMPLETED_WITH_ERRORS);
+            task.setProcessOutput(buildMsg("PROCESO STATUS: ocurrio un error al procesar el excel (A001)."));
+            delegateMedicion.mergeScheduledTask(task);
+            return;
           }
-      } else {
-          System.out.println("Folder not found or not a directory: " + folderPath);
+
+          task.setStatus(SesScheduledTask.STATUS_PROCESSING);
+          task.setProcessOutput(buildMsg("PROCESO STATUS: el excel esta siendo PROCESADO."));
+          int result = delegateMedicion.mergeScheduledTask(task);
+
+          if (result <= 0) {
+            return;
+          }
+
+          String rutaFisica = "C:\\UPLOAD_SISGECO_FOLDER_3\\" + fileName;
+
+          SubirFicheroAvanceLecturas rpta = servicioSubirFicheros.procesarArchivoAvanceLecturas(rutaFisica);
+
+          if (rpta == null) {
+            task.setStatus(SesScheduledTask.STATUS_COMPLETED_WITH_ERRORS);
+            task.setProcessOutput(buildMsg("PROCESO STATUS: ocurrio un error al procesar el excel (A002)."));
+            delegateMedicion.mergeScheduledTask(task);
+            return;
+          }
+
+          TO_LevantaLecturaRechazo lecturaRechazo = Utiles_Convert_Entidad_TO.convierteLevantaLecturaRechazoATO(rpta.getLevantaLecturaRechazo());
+
+          JSONObject o = new JSONObject();
+          o.put("subidaExitosa", true);
+          o.put("archivoProcesado", rpta.isArchivoProcesado());
+          o.put("mensaje", rpta.getMensaje());
+          o.put("mensajeArchivoProcesado", rpta.getMensajeArchivoProcesado());
+          o.put("lecturaRechazo", lecturaRechazo);
+
+          task.setStatus(SesScheduledTask.STATUS_COMPLETED_SUCCESSFULLY);
+          task.setProcessOutput(o.toString());
+          delegateMedicion.mergeScheduledTask(task);
+
+        } catch (Exception e) {
+          task.setStatus(SesScheduledTask.STATUS_COMPLETED_WITH_ERRORS);
+          task.setProcessOutput(buildMsg("PROCESO STATUS: ocurrio un error al procesar el excel (A003)."));
+          delegateMedicion.mergeScheduledTask(task);
+          verlog.warn(e.toString(), e);
+        }
       }
+    });
   }
 
-  public List<String> readContentFromFolder(String folderPath) throws IOException {
-    List<String> fileContents = new ArrayList<String>();
-    // Assuming folderPath is relative to the classpath, e.g., "classpath:mydata/"
-    // For a file system path: "file:C:/path/to/folder/"
+  private List<String> readContentFromFolder(String folderPath) throws IOException {
+    List<String> fileNames = new ArrayList<String>();
     Resource folderResource = resourceLoader.getResource(folderPath);
 
     if (folderResource.exists() && folderResource.getFile().isDirectory()) {
-      
-      File[] sss =  folderResource.getFile().listFiles();
-      
-      String hhh = "";
-      
-      /*
-        for (Resource fileResource : folderResource.getFile().listFiles(File::isFile)) {
-            try (BufferedReader reader = new BufferedReader(new InputStreamReader(fileResource.getInputStream(), StandardCharsets.UTF_8))) {
-                StringBuilder content = new StringBuilder();
-                String line;
-                while ((line = reader.readLine()) != null) {
-                    content.append(line).append("\n");
-                }
-                fileContents.add(content.toString());
-            }
+      File[] files = folderResource.getFile().listFiles(File::isFile);
+
+      for (File file : files) {
+        if (!Ses.isXlsFile(file)) {
+          continue;
         }
-        */
+
+        String fileName = file.getName();
+
+        if (StringUtils.isBlank(fileName)) {
+          continue;
+        }
+
+        fileNames.add(fileName);
+      }
     }
-    return fileContents;
-    }
-  
-  
+
+    return fileNames;
+  }
+
+  private String buildMsg(String msg) {
+    JSONObject o = new JSONObject();
+    o.put("subidaExitosa", true);
+    o.put("archivoProcesado", false);
+    o.put("mensaje", msg);
+    o.put("mensajeArchivoProcesado", "");
+    o.put("lecturaRechazo", "");
+    return o.toString();
+  }
 }

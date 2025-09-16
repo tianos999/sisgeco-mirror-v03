@@ -2285,16 +2285,18 @@ public class ServicioSubirFicheros {
 
     /*Cambiando la forma de subir las lecturas*/
     public SubirFicheroAvanceLecturas procesarArchivoAvanceLecturas(String archivoLectura) {
-        Workbook libro = null;
+      Workbook libro = null;
         SubirFicheroAvanceLecturas subirFicheroAvanceLecturas = new SubirFicheroAvanceLecturas();
-        File archivo = new File(archivoLectura);
-        
-        if (!archivo.exists()) {
-            eliminarArchivoAvanceLecturas(subirFicheroAvanceLecturas);
-            return subirFicheroAvanceLecturas;
-        }
         
         try {
+          
+          File archivo = new File(archivoLectura);
+          
+          if (!archivo.exists()) {
+              eliminarArchivoAvanceLecturas(subirFicheroAvanceLecturas);
+              return subirFicheroAvanceLecturas;
+          }
+          
           InputStream in = new FileInputStream(archivo);
           libro = Workbook.getWorkbook(in);
           Sheet hoja = libro.getSheet(0);
@@ -2308,7 +2310,7 @@ public class ServicioSubirFicheros {
           verlog.info("verifica si las rutas de lecturas esta cerrada");
           
           // RUTA CERRADA -- COMENTADO DURANTE TESTING :: 009977A
-          verificaRutasLecturasCerradas(idProvinciaPadronLecturas, idDistritoPadronLecturas);
+          //verificaRutasLecturasCerradas(idProvinciaPadronLecturas, idDistritoPadronLecturas);
           
           try {
               TbCronogramaFacturacion cronogramaFacturacion = myDelegateFacturacion.obtenerCronograma(new TbCronogramaFacturacionPK(idAnioPeriodoPadronLecturas, idMesPeriodoPadronLecturas, idProvinciaPadronLecturas, idDistritoPadronLecturas, idCicloPadronLecturas));

@@ -86,6 +86,7 @@ import net.sf.json.JSONObject;
 import pojo.CriticaTbHistoricoLecturas;
 import pojo.DataHistoricoConsumoAtipico;
 import pojo.DataInformeConsumoAtipico;
+import pojo.entity.SesScheduledTask;
 import pojo.entity.TablaTemporal;
 import pojo.entity.TableBeanBinding_Excel_Suministros;
 import pojo.entity.TableBeanBinding_Padron_Detalle_Asignado_Suministros_Toma_Lectura;
@@ -3538,5 +3539,73 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
             TableBeanBinding_Padron_Detalle_Asignado_Suministros_Toma_Lectura.class)
         .setParameter("idPersona", idPersona)
         .getResultList();
+  }
+  
+  @Override
+  public SesScheduledTask searchTaskByName(Session s, String fileName) throws HibernateException {
+    SesScheduledTask out = null;
+    
+    try {
+      String hql = """
+        from SesScheduledTask 
+        where name = :fileName 
+        order by idScheduledTasks desc
+        limit 1""";
+      
+      out = s.createQuery(hql, SesScheduledTask.class)
+          .setParameter("fileName", fileName, String.class)
+          .uniqueResultOptional()
+          .orElse(null);
+    } catch (HibernateException he) {
+      throw he;
+    }
+    
+    return out;
+  }
+  
+  @Override
+  public SesScheduledTask searchTaskByStatuses(Session s, String fileName, String... statuses) throws HibernateException {
+    SesScheduledTask out = null;
+    
+    try {
+      String hql = """
+        from SesScheduledTask 
+        where name = :fileName 
+        and status in (:statuses)
+        order by idScheduledTasks desc
+        limit 1""";
+      
+      out = s.createQuery(hql, SesScheduledTask.class)
+          .setParameter("fileName", fileName, String.class)
+          .setParameterList("statuses", statuses)
+          .uniqueResultOptional()
+          .orElse(null);
+    } catch (HibernateException he) {
+      throw he;
+    }
+    
+    return out;
+  }
+  
+  @Override
+  public SesScheduledTask getFirstEnqueueTask(Session s) throws HibernateException {
+    SesScheduledTask out = null;
+    
+    try {
+      String hql = """
+        from SesScheduledTask 
+        where status = :status
+        order by idScheduledTasks asc
+        limit 1""";
+      
+      out = s.createQuery(hql, SesScheduledTask.class)
+          .setParameter("status", SesScheduledTask.STATUS_ENQUEUED, String.class)
+          .uniqueResultOptional()
+          .orElse(null);
+    } catch (HibernateException he) {
+      throw he;
+    }
+    
+    return out;
   }
 }

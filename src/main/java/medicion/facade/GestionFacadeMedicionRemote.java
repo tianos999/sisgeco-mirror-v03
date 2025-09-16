@@ -33,6 +33,7 @@ import pojo.DataInspeccionConsumoAtipico;
 import pojo.DataSuministrosZonaCmr;
 import pojo.DatosSuministroAsignarVolumen;
 import pojo.LevantaLecturaRechazo;
+import pojo.entity.SesScheduledTask;
 import pojo.entity.TableBeanBinding_HistoricoLecturasCriticas;
 import pojo.entity.TableBeanBinding_Padron_Detalle_Asignado_Suministros_Toma_Lectura;
 import pojo.entity.TableBeanBinding_Padron_Detalle_Suministros_Toma_Lectura;
@@ -388,4 +389,14 @@ public interface GestionFacadeMedicionRemote {
 
 	public List<TableBeanBinding_Padron_Detalle_Asignado_Suministros_Toma_Lectura> buscarSuministrosAsignadosTomaLectura(
 			String idPersona) throws Exception;
+	
+	public SesScheduledTask searchTaskByName(String fileName) throws Exception;
+	
+	public SesScheduledTask searchTaskByStatuses(String fileName, String... statuses) throws Exception;
+	
+	public void persistScheduledTask(SesScheduledTask o) throws Exception;
+	
+	public Integer mergeScheduledTask(SesScheduledTask o);
+	
+	public SesScheduledTask getFirstEnqueueTask();
 }

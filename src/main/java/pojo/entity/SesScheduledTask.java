@@ -14,11 +14,12 @@ import java.util.Date;
 
 @Entity
 @Table(name = "tb_scheduled_tasks")
-public class ScheduledTask implements Serializable {
+public class SesScheduledTask implements Serializable {
   
-  public final String STATUS_ENQUEUED = "ENQUEUED";
-  public final String STATUS_PROCESSING = "PROCESSING";
-  public final String STATUS_FINISHED = "FINISHED";
+  public final static String STATUS_ENQUEUED = "ENQUEUED";
+  public final static String STATUS_PROCESSING = "PROCESSING";
+  public final static String STATUS_COMPLETED_WITH_ERRORS = "COMPLETED_WITH_ERRORS";
+  public final static String STATUS_COMPLETED_SUCCESSFULLY = "COMPLETED_SUCCESSFULLY";
   
   @Id
   @Column(name = "id_scheduled_tasks")
@@ -36,6 +37,10 @@ public class ScheduledTask implements Serializable {
   @Basic(optional = false)
   @Column(name = "status")
   private String status;
+  
+  @Basic(optional = true)
+  @Column(name = "process_output")
+  private String processOutput;
   
   @Basic(optional = false)
   @Column(name = "updated_at")
@@ -93,6 +98,14 @@ public class ScheduledTask implements Serializable {
 
   public void setCreatedAt(Date createdAt) {
     this.createdAt = createdAt;
+  }
+
+  public String getProcessOutput() {
+    return processOutput;
+  }
+
+  public void setProcessOutput(String processOutput) {
+    this.processOutput = processOutput;
   }
   
 }
