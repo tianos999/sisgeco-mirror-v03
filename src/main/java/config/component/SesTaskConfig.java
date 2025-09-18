@@ -13,9 +13,10 @@ public class SesTaskConfig {
     executor.setCorePoolSize(5);
     executor.setMaxPoolSize(10);
     executor.setQueueCapacity(25);
-    executor.setThreadNamePrefix("MySesExecutor-");
+    executor.setThreadNamePrefix("SESAsyncExecutor-");
+    executor.setWaitForTasksToCompleteOnShutdown(true);
+    executor.setAwaitTerminationSeconds(300);
     executor.initialize();
     return executor;
   }
-
 }

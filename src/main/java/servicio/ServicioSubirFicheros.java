@@ -334,13 +334,13 @@ public class ServicioSubirFicheros {
       File file = new File(pathname);
       file.delete();
       */
-      subirFicheroAvanceLecturas.setMensaje("El EXCEL subido no es encontrado en el FOLDER."); // antes: ARCHIVO NULO
+      subirFicheroAvanceLecturas.setMensaje("El EXCEL que acaba de ser subido, no es encontrado en el FOLDER del servidor.");
       subirFicheroAvanceLecturas.setSubidaExitosa(false);
     }
 
     private void asignarDatoAvanceLecturas(me_TableBeanBindingFileExcelAvanceLecturas temp, Cell celda) throws ParseExcelException {
         switch (celda.getColumn()) {
-            case 24: // COLUMNA "Y"
+            case 24: // COLUMNA "Y": este valor viene desde el EXCEL cargado en la pantalla "PROCESAR AVANCE LECTURAS"
                 temp.setIdHistoricoLecturas(ParseExcel.getContenidoLong(celda));
                 break;
             case 1:
@@ -2291,12 +2291,9 @@ public class ServicioSubirFicheros {
         this.metodosImportacionTelefonica = metodosImportacionTelefonica;
     }
     
-
-    private File findFileFromFolder(String fileName02) throws IOException {
+    // Esta opcion no funcionaba: File archivo = new File(folderPath, fileName);
+    private File findFileFromFolder(String folderPath, String fileName02) throws IOException {
       
-      
-      String folderPath = "file:C:/UPLOAD_SISGECO_FOLDER_3/";
-      List<String> fileNames = new ArrayList<String>();
       Resource folderResource = resourceLoader.getResource(folderPath);
 
       if (folderResource.exists() && folderResource.getFile().isDirectory()) {
@@ -2319,16 +2316,14 @@ public class ServicioSubirFicheros {
     }
 
     /*Cambiando la forma de subir las lecturas*/
-    //public SubirFicheroAvanceLecturas procesarArchivoAvanceLecturas(String archivoLectura) {
     public SubirFicheroAvanceLecturas procesarArchivoAvanceLecturas(String folderPath, String fileName) {
-      Workbook libro = null;
+        Workbook libro = null;
         SubirFicheroAvanceLecturas subirFicheroAvanceLecturas = new SubirFicheroAvanceLecturas();
         
         try {
-          File archivo = findFileFromFolder(fileName);
-          //File archivo = new File(folderPath, fileName);
+          File archivo = findFileFromFolder(folderPath, fileName);
           
-          if (!archivo.exists()) {
+          if (archivo == null || !archivo.exists()) {
               eliminarArchivoAvanceLecturas(subirFicheroAvanceLecturas);
               return subirFicheroAvanceLecturas;
           }
@@ -2338,6 +2333,12 @@ public class ServicioSubirFicheros {
           Sheet hoja = libro.getSheet(0);
           CabeceraFicheroAvanceLecturas cfal = obtenerCabeceraFicheroAvanceLecturas(hoja);
           Long idArchivo = cfal.getIdArchivo();
+          
+          // COLUMNA "F" : FILE "3": este valor viene desde el EXCEL cargado en la pantalla "PROCESAR AVANCE LECTURAS"
+          if (idArchivo <= 0) {
+            throw new RuntimeException("METODO 'procesarArchivoAvanceLecturas': el valor de 'ID Archivo' viene del EXCEL cargado, en la columna 'F' : fila '3' (oculto).");
+          }
+          
           Integer idProvinciaPadronLecturas = cfal.getIdProvinciaPadronLecturas();
           Integer idDistritoPadronLecturas = cfal.getIdDistritoPadronLecturas();
           int idCicloPadronLecturas = cfal.getIdCicloPadronLecturas();
@@ -2349,7 +2350,14 @@ public class ServicioSubirFicheros {
           verificaRutasLecturasCerradas(idProvinciaPadronLecturas, idDistritoPadronLecturas);
           
           try {
-              TbCronogramaFacturacion cronogramaFacturacion = myDelegateFacturacion.obtenerCronograma(new TbCronogramaFacturacionPK(idAnioPeriodoPadronLecturas, idMesPeriodoPadronLecturas, idProvinciaPadronLecturas, idDistritoPadronLecturas, idCicloPadronLecturas));
+              TbCronogramaFacturacion cronogramaFacturacion = myDelegateFacturacion.obtenerCronograma(
+                new TbCronogramaFacturacionPK(
+                  idAnioPeriodoPadronLecturas, 
+                  idMesPeriodoPadronLecturas, 
+                  idProvinciaPadronLecturas, 
+                  idDistritoPadronLecturas, 
+                  idCicloPadronLecturas)
+              );
               
               if (cronogramaFacturacion != null) {
                   Fecha ahora = new Fecha();
@@ -2358,25 +2366,24 @@ public class ServicioSubirFicheros {
                   int dia_actual = ahora.getAnio() * 365 + ahora.getDiaAnio();
                   
                   if (dia_actual >= diaInicioTomaLecturas && dia_actual <= diaFinTomaLecturas) {
-                      verlog.info("buscar");
                       TbFileExcelPadronLecturas tbFileExcelPadronLecturas = this.myDelegateMedicion.buscarTbFileExcelPadronLecturas(idArchivo);
-                      verlog.info("evaluar archivo excel");
                       
-                      if (tbFileExcelPadronLecturas != null) {
-                        // EXISTE EXCEL PADRON? -- COMENTADO DURANTE TESTING :: 009977A
-                        //evaluarTbFileExcelPadronLecturas(tbFileExcelPadronLecturas);
-                        
-                        verlog.info("evaluar registros del excel");
-                        EvaluacionAvanceLecturas evaluacionAvanceLecturas = obtenerEvaluacionAvanceLecturas(hoja);
-                        verlog.info("evaluar inconsistencias");
-                        evaluarInconsistenciasRegistrosAvanceLecturas(evaluacionAvanceLecturas, subirFicheroAvanceLecturas, tbFileExcelPadronLecturas.getIdArchivo());
-                        verlog.info("cargar avance ce lecturas");
-                        cargarAvanceLectura(evaluacionAvanceLecturas, subirFicheroAvanceLecturas, tbFileExcelPadronLecturas, idProvinciaPadronLecturas, idDistritoPadronLecturas);
-                        verlog.info("fin");
-                      } else {
-                        String msg = String.format("TbFileExcelPadronLecturas: no se encontraron registros, buscando con ID %s", idArchivo);
+                      if (tbFileExcelPadronLecturas == null) {
+                        String msg = String.format("TbFileExcelPadronLecturas: no se encontraron registros buscando con ID Archivo %s. "
+                          + ">> El valor de 'ID Archivo' viene del EXCEL cargado, en la columna 'F' : fila '3' (oculto).", idArchivo);
                         throw new RuntimeException(msg);
                       }
+                      
+                      // EXISTE EXCEL PADRON? -- COMENTADO DURANTE TESTING :: 009977A
+                      //evaluarTbFileExcelPadronLecturas(tbFileExcelPadronLecturas);
+                      
+                      verlog.info("evaluar registros del excel");
+                      EvaluacionAvanceLecturas evaluacionAvanceLecturas = obtenerEvaluacionAvanceLecturas(hoja);
+                      verlog.info("evaluar inconsistencias");
+                      evaluarInconsistenciasRegistrosAvanceLecturas(evaluacionAvanceLecturas, subirFicheroAvanceLecturas, tbFileExcelPadronLecturas.getIdArchivo());
+                      verlog.info("cargar avance de lecturas");
+                      cargarAvanceLectura(evaluacionAvanceLecturas, subirFicheroAvanceLecturas, tbFileExcelPadronLecturas, idProvinciaPadronLecturas, idDistritoPadronLecturas);
+                      verlog.info("fin");
                   } else {
                       if (dia_actual < diaInicioTomaLecturas) {
                           throw new RuntimeException("NO PUEDE CARGAR AVANCE DE PADR&Oacute;N DE LECTURAS PARA ESTE PERIODO-DISTRITO-CICLO. DEBE CARGARSE DESDE FECHA DE INICIO DE TOMA DE LECTURAS: " + new Fecha(cronogramaFacturacion.getFechaInicioTomaLecturas()).getFecha());

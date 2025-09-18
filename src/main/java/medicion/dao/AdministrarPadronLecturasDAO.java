@@ -1868,8 +1868,10 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
   }
 
   @Override
-  public void cerrarRuta(Session s, TbRutaAvanceMedicion tbRutaAvanceMedicion) throws RuntimeException {
+  public Integer cerrarRuta(Session s, TbRutaAvanceMedicion tbRutaAvanceMedicion) throws RuntimeException {
     Transaction tx = null;
+    int updatedRow = 0;
+    
     try {
       String idUsuarioCierre = this.servicioUsuario.getDniUsuario();
       TbRutaAvanceMedicionPK tbRutaAvanceMedicionPK = tbRutaAvanceMedicion.getTbRutaAvanceMedicionPK();
@@ -1895,7 +1897,8 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
           .setParameter("idUsuarioCierre", idUsuarioCierre);
       
       tx = Ses.beginTransaction(s);
-      int executeUpdate = mutation.executeUpdate();
+      updatedRow = mutation.executeUpdate();
+      tx.commit();
     } catch (RuntimeException re) {
       verlog.warn(re.getMessage(), re);
       if (tx != null) {
@@ -1903,6 +1906,8 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
       }
       throw re;
     }
+    
+    return updatedRow;
   }
 
   @Override
@@ -2218,8 +2223,7 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
   }
 
   @Override
-  public TbHistoricoLecturas buscarHistoricoLecturas(Session s, Long idHistorico)
-      throws RuntimeException {
+  public TbHistoricoLecturas buscarHistoricoLecturas(Session s, Long idHistorico) throws RuntimeException {
 	  return this.tbHistoricoLecturasTFacadeLocal.find(s, idHistorico);
   }
 
@@ -2236,12 +2240,9 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
         tbAccion.setFechaRegistro(tbHistoricoLecturas.getFechaLectura());
         tbAccion.setIdProvincia(tbHistoricoLecturas.getTbSuministro().getIdProvincia());
         tbAccion.setIdDistrito(tbHistoricoLecturas.getTbSuministro().getIdDistrito());
-        tbAccion.setIdCiclo(
-            tbHistoricoLecturas.getTbSuministro().getTbCiclo().getTbCicloPK().getIdCiclo());
-        tbAccion.setIdPeriodoAnio(
-            tbHistoricoLecturas.getTbPeriodo().getTbPeriodoPK().getIdPeriodoAnio());
-        tbAccion
-            .setIdPeriodoMes(tbHistoricoLecturas.getTbPeriodo().getTbPeriodoPK().getIdPeriodoMes());
+        tbAccion.setIdCiclo(tbHistoricoLecturas.getTbSuministro().getTbCiclo().getTbCicloPK().getIdCiclo());
+        tbAccion.setIdPeriodoAnio(tbHistoricoLecturas.getTbPeriodo().getTbPeriodoPK().getIdPeriodoAnio());
+        tbAccion.setIdPeriodoMes(tbHistoricoLecturas.getTbPeriodo().getTbPeriodoPK().getIdPeriodoMes());
         tbAccion.setIdUsuario(servicioUsuario.getDniUsuario());
         tbAccion.setFechaEnvio(tbHistoricoLecturas.getFechaLectura());
         tbAccion.setCantidad(1);
@@ -2251,8 +2252,7 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
         TbAccionCliente tbAccionCliente = new TbAccionCliente();
         tbAccionCliente.setTbSuministro(tbHistoricoLecturas.getTbSuministro());
         tbAccionCliente.setDireccion(tbHistoricoLecturas.getTbSuministro().getDireccionPredio());
-        tbAccionCliente
-            .setNombreCliente(tbHistoricoLecturas.getTbSuministro().getNombreTitularSuministro());
+        tbAccionCliente.setNombreCliente(tbHistoricoLecturas.getTbSuministro().getNombreTitularSuministro());
         tbAccionCliente.setIdMedidor(tbHistoricoLecturas.getIdMedidor());
         tbAccionCliente.setTbAccion(tbAccion);
         
@@ -2587,10 +2587,9 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
   public boolean generacionPreConsumosUsuariosConMedicion(Session s, final int id_provincia,
       final int id_distrito, final int id_ciclo, final int anio, final int mes, int id_ruta,
       String usuario_responsable) throws Exception {
-	  
+    
     boolean exito = Boolean.TRUE;
     Transaction tx = Ses.beginTransaction(s);
-    TbPeriodo periodo = periodoFacadeLocal.buscarPeriodo(s, anio, mes, false);
     int cantidad_avance_registros = 0;
     int cantidad_total_registros = 0;
     String Nombre_Distrito = "";
@@ -2599,12 +2598,21 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
     Double num;
     Double exceso;
     TbPeriodoEstadoDistrito estadoDistrito = null;
+    
     // ---------------------------Proc Negocio-----------------------------
     // 1.Dif Lect,2 Prom Cons,3.Cons Asignad,4.Consu Minimo,
     try {
+      TbPeriodo periodo = periodoFacadeLocal.buscarPeriodo(s, anio, mes, false);
+      
       estadoDistrito = (TbPeriodoEstadoDistrito) s.get(TbPeriodoEstadoDistrito.class,
-          new TbPeriodoEstadoDistritoPK(periodo.getTbPeriodoPK().getIdPeriodoAnio(),
-              periodo.getTbPeriodoPK().getIdPeriodoMes(), id_provincia, id_distrito, id_ciclo));
+          new TbPeriodoEstadoDistritoPK(
+            periodo.getTbPeriodoPK().getIdPeriodoAnio(),
+            periodo.getTbPeriodoPK().getIdPeriodoMes(), 
+            id_provincia, 
+            id_distrito, 
+            id_ciclo)
+      );
+      
       estadoDistrito.setPorcentajeAvanceProceso(1);
       s.merge(estadoDistrito);
       s.flush();
@@ -2612,9 +2620,7 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
       
       verlog.info("CARGANDO DATOS PREVIOS DE PRECONSUMOS");
       List<me_TableBeanBinding_Suministros_para_Consumos> lista = s
-          .createNamedQuery(
-              "me_TableBeanBinding_Suministros_para_Consumos.getDataSuministrosConsumos",
-              me_TableBeanBinding_Suministros_para_Consumos.class)
+          .createNamedQuery("me_TableBeanBinding_Suministros_para_Consumos.getDataSuministrosConsumos", me_TableBeanBinding_Suministros_para_Consumos.class)
           .setParameter("id_provincia", id_provincia)
           .setParameter("id_distrito", id_distrito)
           .setParameter("id_ciclo", id_ciclo)
@@ -3184,7 +3190,6 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
       tx.commit();
       verlog.info("TERMINO LA GENERACION DE PRECONSUMOS");
     } catch (Exception e) {
-      verlog.warn("EXCEPTION", e);
       if (tx != null) {
         tx.rollback();
         exito = false;
@@ -3198,6 +3203,7 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
       s.close();
       throw e;
     }
+    
     return exito;
   }
 

@@ -18,6 +18,7 @@ import comercial.entity.TbHistoricoLecturas;
 import comercial.entity.TbPeriodoPK;
 import comercial.entity.TbRutaAvanceMedicion;
 import comercial.entity.TbRutaAvanceMedicionPK;
+import comercial.entity.TbRutaLectura;
 import comercial.helper.Parametro;
 import comercial.helper.Sesion;
 import exceptions.ExceptionComercial;
@@ -121,8 +122,7 @@ public class AdministrarLecturasBusiness implements AdministrarLecturasBusinessL
 	}
 
 	@Override
-	public Map<Integer, String> cerrarRutasLectura(int idProvincia, int idDistrito, HashMap<Integer, Integer> rutas,
-			TbPeriodoPK tbPeriodoPK) throws ExceptionComercial, Exception {
+	public Map<Integer, String> cerrarRutasLectura(int idProvincia, int idDistrito, HashMap<Integer, Integer> rutas, TbPeriodoPK tbPeriodoPK) throws ExceptionComercial, Exception {
 		Session s = null;
 		Map<Integer, String> mapa = null;
 		
@@ -171,7 +171,8 @@ public class AdministrarLecturasBusiness implements AdministrarLecturasBusinessL
 			
 			rutas: for (TbRutaAvanceMedicion tbRutaAvanceMedicion1 : listaTbRutaAvanceMedicions) {
 				List<EstadoLectura> estadoLecturas = administrarLecturasDAOLocal.buscarHistoricoLectPorPeriodoRuta(s,
-					tbPeriodoPK.getIdPeriodoAnio(), tbPeriodoPK.getIdPeriodoMes(),
+					tbPeriodoPK.getIdPeriodoAnio(), 
+					tbPeriodoPK.getIdPeriodoMes(),
 					tbRutaAvanceMedicion1.getTbRutaAvanceMedicionPK().getNumCorrRutaLectura(),
 					tbRutaAvanceMedicion1.getTbRutaAvanceMedicionPK().getIdProvinciaCiclo(),
 					tbRutaAvanceMedicion1.getTbRutaAvanceMedicionPK().getIdDistritoCiclo(),
@@ -183,20 +184,30 @@ public class AdministrarLecturasBusiness implements AdministrarLecturasBusinessL
 				 * lecturas:*/
 				for (EstadoLectura estadoLectura : estadoLecturas) {
 					if (estadoLectura.isLecturaFlagCriticada()) {// tipo =5
-						if (estadoLectura.getTipoCritica()
-								.equals(Parametro.IdTipoLecturaCriticaT_DIFERENCIA_NEGATIVA.getVal())) {
-							mapa.put(tbRutaAvanceMedicion1.getTbRutaLectura().getIdRutaLectura(),
-									"CONTIENE SUMINISTROS CON LECTURAS NEGATIVAS");
+						if (estadoLectura.getTipoCritica().equals(Parametro.IdTipoLecturaCriticaT_DIFERENCIA_NEGATIVA.getVal())) {
+							mapa.put(tbRutaAvanceMedicion1.getTbRutaLectura().getIdRutaLectura(), "CONTIENE SUMINISTROS CON LECTURAS NEGATIVAS");
 						} else {
-							mapa.put(tbRutaAvanceMedicion1.getTbRutaLectura().getIdRutaLectura(),
-									"CONTIENE SUMINISTROS CON LECTURAS CRITICADAS NO LEVANTADAS");
+							mapa.put(tbRutaAvanceMedicion1.getTbRutaLectura().getIdRutaLectura(), "CONTIENE SUMINISTROS CON LECTURAS CRITICADAS NO LEVANTADAS");
 						}
 						continue rutas;
 					}
 				}
 				
 				try {
-					administrarPadronLecturasDAOLocal.cerrarRuta(s, tbRutaAvanceMedicion1);
+				  int updatedRow = administrarPadronLecturasDAOLocal.cerrarRuta(s, tbRutaAvanceMedicion1);
+				  
+				  if (updatedRow <= 0) {
+				    int idRutaLectura = Integer.MIN_VALUE;
+				    TbRutaLectura rutaLectura = tbRutaAvanceMedicion1.getTbRutaLectura();
+				    
+				    if (rutaLectura != null) {
+				      idRutaLectura = rutaLectura.getIdRutaLectura();
+				    }
+				    
+				    String msg = String.format("INFO: no se pudo actualizar la siguiente ruta. ID: %s", idRutaLectura);
+				    throw new ExceptionComercial(msg);
+				  }
+				  
 				} catch (RuntimeException re) {
 					mapa.put(tbRutaAvanceMedicion1.getTbRutaAvanceMedicionPK().getNumCorrRutaLectura(), re.getMessage());
 				}

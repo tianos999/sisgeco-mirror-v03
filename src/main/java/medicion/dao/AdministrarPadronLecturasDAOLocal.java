@@ -180,8 +180,7 @@ public interface AdministrarPadronLecturasDAOLocal {
   public List<TbRutaLectura> buscaRutasLecturaRutaIniRutaFinal(Session s, Integer idProvincia,
       Integer idDistrito, Integer idCorrRutaIni, Integer idCorrRutaFin) throws Exception;
 
-  public void cerrarRuta(Session s, TbRutaAvanceMedicion tbRutaAvanceMedicion)
-      throws RuntimeException;
+  public Integer cerrarRuta(Session s, TbRutaAvanceMedicion tbRutaAvanceMedicion) throws RuntimeException;
 
   public void cerrarCicloAvanceMedicion(Session s, TbCicloMedicionPK tbCicloMedicionPK);
 

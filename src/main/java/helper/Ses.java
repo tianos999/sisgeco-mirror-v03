@@ -1,7 +1,10 @@
 package helper;
 
+import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
 import java.io.File;
+import java.io.IOException;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.text.ParseException;
@@ -15,12 +18,18 @@ import org.springframework.security.core.userdetails.UserDetails;
 import comercial.helper.Parametro;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.security.core.context.SecurityContext;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.core.io.Resource;
+import org.springframework.core.io.ResourceLoader;
 import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
 public class Ses {
+  
+  @Autowired
+  private static ResourceLoader resourceLoader;
 
   public static BigDecimal rowBigDec(Object row, int index) {
     if (row instanceof Object[]) {
@@ -232,5 +241,5 @@ public class Ses {
     DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd MMM yyyy, HH:mm:ss");
     return now.format(formatter);
   }
-
+  
 }

@@ -44,24 +44,22 @@ public class TbPeriodoFacade extends AbstractFacade<TbPeriodo> implements TbPeri
   @Override
   public TbPeriodo buscarPeriodo(Session s, int anio, int mes, boolean flagCerrado)
       throws RuntimeException {
-    TbPeriodo tbPeriodo = null;
 
     String hql = """
-        from TbPeriodo as o
-        where o.tbPeriodoPK.idPeriodoAnio = :anio
-        and o.tbPeriodoPK.idPeriodoMes = :mes
-        and o.flagCerrado = .param01
-        order by o.tbPeriodoPK.idPeriodoAnio desc,o.tbPeriodoPK.idPeriodoMes desc
+        from TbPeriodo as o 
+        where o.tbPeriodoPK.idPeriodoAnio = :anio 
+        and o.tbPeriodoPK.idPeriodoMes = :mes 
+        and o.flagCerrado = :param01 
+        order by o.tbPeriodoPK.idPeriodoAnio desc, o.tbPeriodoPK.idPeriodoMes desc 
         limit 1""";
 
     Query<TbPeriodo> query = s.createQuery(hql, TbPeriodo.class)
-        .setParameter("anio", anio)
-        .setParameter("mes", mes)
-        .setParameter("param01", false)
+        .setParameter("anio", anio, Integer.class)
+        .setParameter("mes", mes, Integer.class)
+        .setParameter("param01", false, Boolean.class)
         .setMaxResults(1);
 
-    tbPeriodo = query.uniqueResult();
-    return tbPeriodo;
+    return query.uniqueResult();
   }
 
   @Override

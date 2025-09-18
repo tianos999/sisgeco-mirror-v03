@@ -5,6 +5,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.task.TaskExecutor;
 import org.springframework.stereotype.Service;
 import comercial.sesion.upload.ArchivosAvanceLecturas;
@@ -39,6 +40,9 @@ public class AsyncServiceProcesarAvanceLecturas {
   ServicioSubirFicheros servicioSubirFicheros;
   @Autowired
   ArchivosAvanceLecturas archivosAvanceLecturas;
+  
+  @Value("file:C:/UPLOAD_SISGECO_FOLDER_3/")
+  private String folderPath;
 
   public TaskExecutor getExecutor() {
     return executor;
@@ -55,7 +59,7 @@ public class AsyncServiceProcesarAvanceLecturas {
       @Override
       public void run() {
         try {
-          String folderPath = "file:C:/UPLOAD_SISGECO_FOLDER_3/";
+          
           List<String> fileNames = readContentFromFolder(folderPath);
 
           if (fileNames.isEmpty()) {
@@ -68,6 +72,7 @@ public class AsyncServiceProcesarAvanceLecturas {
                 SesScheduledTask.STATUS_COMPLETED_WITH_ERRORS,
                 SesScheduledTask.STATUS_COMPLETED_SUCCESSFULLY, SesScheduledTask.STATUS_PROCESSING
             };
+            
             SesScheduledTask task = delegateMedicion.searchTaskByNameAndStatuses(fileName, statuses);
 
             if (task != null) {
@@ -131,10 +136,7 @@ public class AsyncServiceProcesarAvanceLecturas {
           if (result <= 0) {
             return;
           }
-
-          // String rutaFisica = "C:\\UPLOAD_SISGECO_FOLDER_3\\" + fileName;
-          String folderPath = "C:\\UPLOAD_SISGECO_FOLDER_3"; // e.g., "src/main/resources/data"
-
+          
           SubirFicheroAvanceLecturas rpta = servicioSubirFicheros.procesarArchivoAvanceLecturas(folderPath, fileName);
 
           if (rpta == null) {

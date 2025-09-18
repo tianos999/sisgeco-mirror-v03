@@ -89,10 +89,11 @@ public class TbRutaAvanceMedicion implements Serializable {
   private String idUsuarioCierre;
   @Column(name = "id_usuario_registro")
   private String idUsuarioRegistro;
-  @JoinColumn(name = "num_corr_ruta_lectura", referencedColumnName = "num_corr_ruta_lectura",
-      insertable = false, updatable = false)
+  
+  @JoinColumn(name = "num_corr_ruta_lectura", referencedColumnName = "num_corr_ruta_lectura", insertable = false, updatable = false)
   @ManyToOne(optional = false, fetch = FetchType.LAZY)
   private TbRutaLectura tbRutaLectura;
+  
   @JoinColumns({
       @JoinColumn(name = "id_periodo_anio", referencedColumnName = "id_periodo_anio",
           insertable = false, updatable = false),
