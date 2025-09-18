@@ -206,7 +206,6 @@ public class ControladorServicioWeb {
             
     @RequestMapping("/test_1.htm") // /test_1.htm = test_1.htm = value = "test_1.htm"
     public String test_1(Model model) {
-        System.out.println("PROBANDO SEDRVICIO PK");
         Calendar now = Calendar.getInstance();
         Fecha actual = new Fecha(now.getTime(),Fecha.DATE_FORMAT_BASIC_1);
         model.addAttribute("fecha", actual.getFecha());
@@ -222,7 +221,6 @@ public class ControladorServicioWeb {
     
     @RequestMapping("/test_3.htm")//F
     public String test_3(Model model, @RequestParam String x_texto) { //Model es opcional
-        System.out.println("texto_obs: " + x_texto);
         model.addAttribute("texto", x_texto);
         return "prueba-respuesta.html";
     }
@@ -247,12 +245,6 @@ public class ControladorServicioWeb {
             @RequestParam(value = "x_btnCon", required = false) Integer x_btnCon, 
             @RequestParam(value = "x_btnInc", required = false) Integer x_btnInc)            
     { //Model es opcional
-        System.out.println("x_obsCon" + x_obsCon);
-        System.out.println("x_obsInc: " + x_obsInc);
-        System.out.println("x_tokCon: " + x_tokCon);
-        System.out.println("x_tokInc: " + x_tokInc);
-        System.out.println("x_btnCon: " + x_btnCon);
-        System.out.println("x_btnInc: " + x_btnInc);
         model.addAttribute("texto", x_obsCon);
         model.addAttribute("texto_1", x_obsInc);
         return "prueba-respuesta.html";
@@ -260,7 +252,6 @@ public class ControladorServicioWeb {
     
     @RequestMapping(value = "/test_7.htm")
     public ResponseEntity<String> test_7() {
-        System.out.println("TEST_7");
         return new ResponseEntity<String>("TEST_7", HttpStatus.OK);
     }
     
@@ -270,7 +261,6 @@ public class ControladorServicioWeb {
     //https://sisgeco.epsgrau.pe/SISGECO/servicioWeb/fraccionamientoMasivo.htm
     @RequestMapping("/fraccionamientoMasivo.htm")//F
     public ResponseEntity<String> fraccionamientoMasivo(Model model) {
-        System.out.println("fraccionamientoMasivo");
         HttpServletRequestSisgecoRemoto remoto = new HttpServletRequestSisgecoRemoto();
         remoto.put("numInscripcion", "00");
         remoto.put("titularSuministro", "");
@@ -282,14 +272,10 @@ public class ControladorServicioWeb {
     //https://sisgeco.epsgrau.pe/SISGECO/servicioWeb/test_8/param1/param2.htm
     @RequestMapping("/test_8/{param1}/{param2}.htm") 
     public String test_8(Model model, @PathVariable (value = "param1") String param1, @PathVariable (value = "param2") String param2) {
-        System.out.println("PROBANDO SEDRVICIO PK 10");
-        System.out.println("param 1 :" + param1);
-        System.out.println("param 2 :" + param2);
         Calendar now = Calendar.getInstance();
         Fecha actual = new Fecha(now.getTime(),Fecha.DATE_FORMAT_BASIC_1);
         model.addAttribute("fecha", param1 + " - " + param2);
         return "pruebas.html"; // SE DEBE ESPECIFICAR LA EXTENSICON CUANDO HAYA MÁS DE UN VIEW RESOLVER
-
     }
     
     //SERVICIO APP ENTREGA DE RECIBO POR QR
@@ -305,15 +291,13 @@ public class ControladorServicioWeb {
         } catch (ExceptionComercial e) {
             rpta.setId(TO_Respuesta.FRACASO);
             rpta.setMensaje(e.toString()); 
-            System.out.println("excepcion : " + e.getMessage());
         } catch (Exception e) {
             rpta.setId(TO_Respuesta.ERROR_EXCEPCION);
             rpta.setMensaje(e.toString());
             verlog.warn("EXCEPTION", e);
         }
-        System.out.println("ERROR=====");
-        return JSONSerializer.toJSON(rpta).toString();
         
+        return JSONSerializer.toJSON(rpta).toString();
     }
     
     //===========================================================    
@@ -324,7 +308,6 @@ public class ControladorServicioWeb {
     String subirArchivo(HttpServletRequest request, @RequestBody String archivoBase64Original) { 
         TO_Respuesta rpta = new TO_Respuesta();
         try {             
-            System.out.println("subirArchivo");  
             String archivoBase64Aux = archivoBase64Original; //Util_Request.getString(request, "archivoBase64");            
             String archivoBase64 = archivoBase64Aux.substring(archivoBase64Aux.indexOf(",") + 1, archivoBase64Aux.length());
             byte[] decodedBytes = Base64.decodeBase64(archivoBase64);
@@ -335,7 +318,6 @@ public class ControladorServicioWeb {
         } catch (ExceptionComercial e) {
             rpta.setId(TO_Respuesta.FRACASO);
             rpta.setMensaje(e.toString());
-            System.out.println("ExceptionComercial: " + e.getMessage());
         } catch (Exception e) {            
             rpta.setId(TO_Respuesta.ERROR_EXCEPCION);
             rpta.setMensaje(e.toString());
@@ -351,18 +333,15 @@ public class ControladorServicioWeb {
     String subirArchivo2(HttpServletRequest request, @RequestBody String archivoBase64Original) { 
         TO_Respuesta rpta = new TO_Respuesta();
         try {             
-            System.out.println("subirArchivo2");             
             String archivoBase64 = archivoBase64Original.substring(archivoBase64Original.indexOf(",") + 1, archivoBase64Original.length());           
             byte[] decodedBytes = Base64.decodeBase64(archivoBase64);
             MultipartFile mf = new BASE64DecodedMultipartFile(decodedBytes, "test.jpeg", "jpeg", "image/jpeg"); 
             String url = huaweiClienteServicio.uploadFileTos3bucketOtass(mf);
-            System.out.println("URL: " + url);            
             rpta.setId(TO_Respuesta.EXITO);
             rpta.setMensaje("CARGO_ARCHIVO: " + url);
         } catch (ExceptionComercial e) {
             rpta.setId(TO_Respuesta.FRACASO);
             rpta.setMensaje(e.toString());
-            System.out.println("ExceptionComercial: " + e.getMessage());
         } catch (Exception e) {
             rpta.setId(TO_Respuesta.ERROR_EXCEPCION);
             rpta.setMensaje(e.toString());
@@ -379,7 +358,6 @@ public class ControladorServicioWeb {
     String subirFotoAppInventario(HttpServletRequest request, @RequestBody String archivoBase64Original) { 
         TO_Respuesta rpta = new TO_Respuesta();
         try {             
-            System.out.println("subirFotoAppInventario");             
             String archivoBase64 = archivoBase64Original.substring(archivoBase64Original.indexOf(",") + 1, archivoBase64Original.length());           
             byte[] decodedBytes = Base64.decodeBase64(archivoBase64);
             MultipartFile mf = new BASE64DecodedMultipartFile(decodedBytes, "foto.jpeg", "jpeg", "image/jpeg"); 
@@ -389,7 +367,6 @@ public class ControladorServicioWeb {
         } catch (ExceptionComercial e) {
             rpta.setId(TO_Respuesta.FRACASO);
             rpta.setMensaje(e.toString());
-            System.out.println("ExceptionComercial: " + e.getMessage());
         } catch (Exception e) {            
             rpta.setId(TO_Respuesta.ERROR_EXCEPCION);
             rpta.setMensaje(e.toString());
@@ -409,14 +386,12 @@ public class ControladorServicioWeb {
     public @ResponseBody String appOtassTest(HttpServletRequest request, @PathVariable (value = "numInscripcion") Long numInscripcion, @PathVariable (value = "longitud") String longitud, @PathVariable (value = "latitud") String latitud, @PathVariable (value = "idPersona") String idPersona, @PathVariable (value = "nombreCompleto") String nombreCompleto, @PathVariable (value = "observacion") String observacion) {
         TO_Respuesta rpta = new TO_Respuesta();        
         try { 
-            System.out.println("SERVICIO_appOtassTest");                                   
             this.otassBusinessLocal.appOtassTest(numInscripcion, longitud, latitud, idPersona, nombreCompleto, observacion);
             rpta.setId(TO_Respuesta.EXITO);
             rpta.setMensaje("SE REGISTRO SATISFACTORIAMENTE");
         } catch (ExceptionComercial e) {
             rpta.setId(TO_Respuesta.FRACASO);
             rpta.setMensaje(e.toString()); 
-            System.out.println("ExceptionComercial: " + e.getMessage());
         } catch (Exception e) {
             rpta.setId(TO_Respuesta.ERROR_EXCEPCION);
             rpta.setMensaje(e.toString());
@@ -433,7 +408,6 @@ public class ControladorServicioWeb {
     public @ResponseBody String buscarSuministro(HttpServletRequest request, @PathVariable (value = "idProyectoOtass") Long idProyectoOtass, @PathVariable (value = "numSuministro") Long numSuministro, @PathVariable (value = "idPersona") String idPersona, @PathVariable (value = "nombreCompleto") String nombreCompleto) {
         TO_Respuesta rpta = new TO_Respuesta();       
         try { 
-            System.out.println("SERVICIO_buscarSuministro: " + numSuministro);                                   
             TO_SuministroDatos to_SuministroDatos = this.otassBusinessLocal.buscarSuministro(idProyectoOtass, numSuministro, idPersona, nombreCompleto);
             rpta.setData(JSONSerializer.toJSON(to_SuministroDatos).toString());
             rpta.setId(TO_Respuesta.EXITO);
@@ -441,7 +415,6 @@ public class ControladorServicioWeb {
         } catch (ExceptionComercial e) {
             rpta.setId(TO_Respuesta.FRACASO);
             rpta.setMensaje(e.toString()); 
-            System.out.println("ExceptionComercial: " + e.getMessage());
         } catch (Exception e) {
             rpta.setId(TO_Respuesta.ERROR_EXCEPCION);
             rpta.setMensaje(e.toString());
@@ -467,7 +440,6 @@ public class ControladorServicioWeb {
         } catch (ExceptionComercial e) {
             rpta.setId(TO_Respuesta.FRACASO);
             rpta.setMensaje(e.toString()); 
-            System.out.println("ExceptionComercial: " + e.getMessage());
         } catch (Exception e) {            
             rpta.setId(TO_Respuesta.ERROR_EXCEPCION);
             rpta.setMensaje(e.toString());
@@ -487,7 +459,6 @@ public class ControladorServicioWeb {
         
         TO_Respuesta rpta = new TO_Respuesta();        
         try { 
-            System.out.println("SERVICIO_registrarVisitaProyectoOtass");
             List<String> listaFotos = new ArrayList<String>();
             listaFotos.add(archivoBase64Original1);
             otassBusinessLocal.registrarVisitaProyectoOtass(numInscripcion, longitud, latitud, idPersona, nombreCompleto, idProyectoOtass, idProyectoOtassZonal, idActividad, idEstadoVisitaT, lectura, numNotificacion, numCompromisoPago, flagUsoQr, observacion, listaFotos);
@@ -496,7 +467,6 @@ public class ControladorServicioWeb {
         } catch (ExceptionComercial e) {
             rpta.setId(TO_Respuesta.FRACASO);
             rpta.setMensaje(e.toString());
-            System.out.println("ExceptionComercial: " + e.getMessage());
         } catch (Exception e) {            
             rpta.setId(TO_Respuesta.ERROR_EXCEPCION);
             rpta.setMensaje(e.toString());
@@ -511,7 +481,6 @@ public class ControladorServicioWeb {
         TO_Respuesta rpta = new TO_Respuesta();
         
         try { 
-            System.out.println("SERVICIO_registrarVisitaI3: " + Util_Request.getString(req, "idPersona"));            
             String versionApp = Util_Request.getString(req, "versionApp");            
             String idTipoOperacionFormularioT = Util_Request.getString(req, "idTipoOperacionFormularioT"); // 1 : REGSITRAR, 2: ACTUALIZAR            
             Long idPadronDetalleVisita = Util_Request.getLong(req, "idPadronDetalleVisita");            
@@ -552,7 +521,6 @@ public class ControladorServicioWeb {
         } catch (ExceptionComercial e) {
             rpta.setId(TO_Respuesta.FRACASO);
             rpta.setMensaje(e.toString());
-            System.out.println("ExceptionComercial: " + e.getMessage());
         } catch (Exception e) {            
             rpta.setId(TO_Respuesta.ERROR_EXCEPCION);
             rpta.setMensaje(e.toString());
@@ -570,7 +538,6 @@ public class ControladorServicioWeb {
         public @ResponseBody String iniciarSesionSisgeco(ModelMap modelo, HttpServletRequest request) {     
         TO_Respuesta rpta = new TO_Respuesta();
         try { 
-            System.out.println("iniciarSesionSisgeco");  
             String id = Util_Request.getString(request, "id");
             String contrasena = Util_Request.getString(request, "contrasena");            
             Long idProyectoOtass = Util_Request.getLong(request, "idProyectoOtass");             
@@ -584,7 +551,6 @@ public class ControladorServicioWeb {
         } catch (ExceptionComercial e) {
             rpta.setId(TO_Respuesta.FRACASO);
             rpta.setMensaje(e.toString()); 
-            System.out.println("ExceptionComercial: " + e.toString()); 
         } catch (Exception e) {
             rpta.setId(TO_Respuesta.ERROR_EXCEPCION); 
             rpta.setMensaje(e.toString());
@@ -602,19 +568,16 @@ public class ControladorServicioWeb {
         
         TO_Respuesta rpta = new TO_Respuesta();        
         try { 
-            System.out.println("SERVICIO_eliminarVisitaProyectoOtass");    
             otassBusinessLocal.eliminarVisitaProyectoOtass(idPadronDetalleVisita, idPersona, nombreCompleto);
             rpta.setId(TO_Respuesta.EXITO);
             rpta.setMensaje("SE ELIMINÓ SATISFACTORIAMENTE");
         } catch (ExceptionComercial e) {
             rpta.setId(TO_Respuesta.FRACASO);
             rpta.setMensaje(e.toString());
-            System.out.println("ExceptionComercial: " + e.getMessage());
         } catch (Exception e) {            
             rpta.setId(TO_Respuesta.ERROR_EXCEPCION);
             rpta.setMensaje(e.toString());
             verlog.warn("EXCEPCION", e);
-            System.out.println("Exception: " + e.getMessage());
         } 
         return JSONSerializer.toJSON(rpta).toString(); 
     }
@@ -625,7 +588,6 @@ public class ControladorServicioWeb {
         
         TO_Respuesta rpta = new TO_Respuesta();        
         try { 
-            System.out.println("SERVICIO_restaurarVisitaProyectoOtass: " + Util_Request.getString(req, "idPersona"));    
             Long idPadronDetalleVisita = Util_Request.getLong(req, "idPadronDetalleVisita");         
             String idPersona = Util_Request.getString(req, "idPersona");         
             String nombreCompleto = Util_Request.getString(req, "nombreCompleto");         
@@ -635,12 +597,10 @@ public class ControladorServicioWeb {
         } catch (ExceptionComercial e) {
             rpta.setId(TO_Respuesta.FRACASO);
             rpta.setMensaje(e.toString());
-            System.out.println("ExceptionComercial: " + e.getMessage());
         } catch (Exception e) {            
             rpta.setId(TO_Respuesta.ERROR_EXCEPCION);
             rpta.setMensaje(e.toString());
             verlog.warn("EXCEPCION", e);
-            System.out.println("Exception: " + e.getMessage());
         } 
         return JSONSerializer.toJSON(rpta).toString(); 
     }  
@@ -653,8 +613,7 @@ public class ControladorServicioWeb {
     @RequestMapping(value= "/consultarCuentaCorriente/{numSuministro}/{idPersona}/{nombreCompleto}.htm", method = RequestMethod.GET)
     public @ResponseBody String consultarCuentaCorriente(HttpServletRequest request, @PathVariable (value = "numSuministro") Long numSuministro, @PathVariable (value = "idPersona") String idPersona, @PathVariable (value = "nombreCompleto") String nombreCompleto) {
         TO_Respuesta rpta = new TO_Respuesta();       
-        try { 
-            System.out.println("SERVICIO_consultarCuentaCorriente");                                   
+        try {
             List<mac_TableBeanBinding_Consulta_Cuenta_Corriente_Detalle> lista = otassBusinessLocal.consultarCuentaCorriente(numSuministro, idPersona, nombreCompleto);
             rpta.setData(JSONSerializer.toJSON(lista).toString());
             rpta.setId(TO_Respuesta.EXITO);
@@ -662,7 +621,6 @@ public class ControladorServicioWeb {
         } catch (ExceptionComercial e) {
             rpta.setId(TO_Respuesta.FRACASO);
             rpta.setMensaje(e.toString()); 
-            System.out.println("ExceptionComercial: " + e.getMessage());
         } catch (Exception e) {
             rpta.setId(TO_Respuesta.ERROR_EXCEPCION);
             rpta.setMensaje(e.toString());
@@ -683,7 +641,6 @@ public class ControladorServicioWeb {
             @PathVariable (value = "tasa") BigDecimal tasa, @PathVariable (value = "cuotaFija") BigDecimal cuotaFija, @PathVariable (value = "numSuministro") Long numSuministro) {
         TO_Respuesta respuesta = new TO_Respuesta();
         try {
-            System.out.println("SERVICIO_generarSimulacionCuotasConvenio");                                   
             TO_SimuladorConvenio tO_SimuladorConvenio= delegateMAC.generarSimulacionCuotasConvenio(cuotaInicial, saldoFinanciar, numCuotas, cuotaFija, tasa, numSuministro);
             otassBusinessLocal.registrarOtassLog(Parametro.idTipoLog_CONSULTAR.getInteger(), "APP", null, null, "generarSimulacionCuotasConvenio("+ cuotaInicial +", "+ saldoFinanciar +", "+ numCuotas +", "+ cuotaFija +", "+tasa+")", null, null, null, null, idPersona, nombreCompleto);
             if (tO_SimuladorConvenio != null && tO_SimuladorConvenio.getListaSimulacionConvenio() != null || tO_SimuladorConvenio.getListaSimulacionConvenio().size() > 0) {
@@ -709,19 +666,16 @@ public class ControladorServicioWeb {
     //http://localhost:8080/SistemaComercialEPS/servicioWeb/registrarAppInOut/45062626/1/123456/99999/samsumg/v1.0/observacion.htm
     //https://6nz7pqzj-8080.brs.devtunnels.ms/SistemaComercialEPS/servicioWeb/registrarAppInOut/45062626/1/123456/99999/samsumg/v1.0/observacion.htm
     //https://sisgeco.epsgrau.pe/SISGECO/servicioWeb/registrarAppInOut/45062626/1/123456/samsumg/v1.0/observacion.htm
-    
     @RequestMapping(value= "/registrarAppInOut/{idPersona}/{nombreCompleto}/{idTipoMovimientoT}/{idCelular}/{ipCelular}/{modeloCelular}/{versionSo}/{observacion}.htm")
     public @ResponseBody String registrarAppInOut(HttpServletRequest request, @PathVariable (value = "idPersona") String idPersona, @PathVariable (value = "nombreCompleto") String nombreCompleto, @PathVariable (value = "idTipoMovimientoT") String idTipoMovimientoT, @PathVariable (value = "idCelular") String idCelular, @PathVariable (value = "ipCelular") String ipCelular, @PathVariable (value = "modeloCelular") String modeloCelular, @PathVariable (value = "versionSo") String versionSo, @PathVariable (value = "observacion") String observacion) {
         TO_Respuesta rpta = new TO_Respuesta();       
-        try { 
-            System.out.println("SERVICIO_registrarAppInOut");                                   
+        try {
             otassBusinessLocal.registrarAppInOut(idPersona, nombreCompleto, idTipoMovimientoT, idCelular, ipCelular, modeloCelular, versionSo, observacion);            
             rpta.setId(TO_Respuesta.EXITO);
             rpta.setMensaje("SE REGISTRÓ LOG DE INGRESO SALIDA");
         } catch (ExceptionComercial e) {
             rpta.setId(TO_Respuesta.FRACASO);
             rpta.setMensaje(e.toString()); 
-            System.out.println("ExceptionComercial: " + e.getMessage());   
         } catch (Exception e) {
             rpta.setId(TO_Respuesta.ERROR_EXCEPCION);
             rpta.setMensaje(e.toString());
@@ -734,8 +688,7 @@ public class ControladorServicioWeb {
     @RequestMapping(value= "/exportarArchivo.htm", method = RequestMethod.POST)
     public @ResponseBody String exportarArchivo(HttpServletRequest req, @RequestParam("archivo") MultipartFile archivo) {        
         TO_Respuesta rpta = new TO_Respuesta();        
-        try { 
-            System.out.println("SERVICIO_exportarArchivo");                        
+        try {
             String idPersona = Util_Request.getString(req, "idPersona");         
             String nombreCompleto = Util_Request.getString(req, "nombreCompleto");         
             Long idProyectoOtass = Util_Request.getLong(req, "idProyectoOtass");                        
@@ -747,7 +700,6 @@ public class ControladorServicioWeb {
         } catch (ExceptionComercial e) {
             rpta.setId(TO_Respuesta.FRACASO);
             rpta.setMensaje(e.toString());
-            System.out.println("ExceptionComercial: " + e.getMessage());
         } catch (Exception e) {            
             rpta.setId(TO_Respuesta.ERROR_EXCEPCION);
             rpta.setMensaje(e.toString());
@@ -772,7 +724,6 @@ public class ControladorServicioWeb {
         TO_Ticket toTicket;
 
         try {
-            System.out.println("SERVICIO_ticket.htm");            
             String provincia = servicioUsuario.getUsuarioLogueadoDescripcionProvincia();
             String distrito = servicioUsuario.getUsuarioLogueadoDescripcionDistrito();
             toTicket = servicioReportes.buscarRecaudacionDiariaTicket(idCorrTicket);
@@ -798,11 +749,9 @@ public class ControladorServicioWeb {
         Boolean duplicado = Util_Request.getBoolean(request, "duplicado");
         TO_Ticket toTicket;
 
-        try { 
-            System.out.println("SERVICIO_impresionTicket_2.htm");
+        try {
             toTicket = servicioReportes.buscarRecaudacionDiariaTicket(idCorrTicket);
             String ticket = obtenerTicket(toTicket, duplicado);
-            System.out.println("ticket: \n" + ticket);
             modelo.put("cadena", ticket);
         } catch (Exception r) {
             verlog.warn(r.toString(), r);
@@ -823,24 +772,19 @@ public class ControladorServicioWeb {
         TO_Ticket toTicket;
         
         try { 
-            System.out.println("SERVICIO_imprimirTicket"); 
             toTicket = servicioReportes.buscarRecaudacionDiariaTicket(idCorrTicket);
             String ticket = obtenerTicket(toTicket, true);
-            System.out.println("ticket: " + ticket);
             String mensaje = imprimirImpresora(ticket);            
             if (mensaje.equals("IMPOK")) { 
                 rpta.setId(TO_Respuesta.EXITO);
                 rpta.setMensaje("TICKET " + idCorrTicket + " IMPRESO CORRECTAMENTE");
-                System.out.println("TICKET " + idCorrTicket + " IMPRESO CORRECTAMENTE");
             } else {
                 rpta.setId(TO_Respuesta.FRACASO);
                 rpta.setMensaje("ERROR AL IMPRIMIR TICKET " + idCorrTicket + ": " + mensaje);
-                System.out.println("ERROR AL IMPRIMIR TICKET " + idCorrTicket + ": " + mensaje);
             }            
         } catch (ExceptionComercial e) {  
             rpta.setId(TO_Respuesta.FRACASO);
             rpta.setMensaje(e.toString()); 
-            System.out.println("ExceptionComercial: " + e.getMessage());   
         } catch (Exception e) {
             rpta.setId(TO_Respuesta.ERROR_EXCEPCION);
             rpta.setMensaje(e.toString());
@@ -942,9 +886,7 @@ public class ControladorServicioWeb {
     public @ResponseBody String obtenerTerminosYCondiciones() {
         TO_Respuesta respuesta = new TO_Respuesta();
         try {
-            System.out.println("======== obtenerTerminosYCondiciones.htm");
             String terminosYCondiciones = servicioParametros.getParametro("TERMINOS_CONDICIONES_PAGO_APP_GOTITA");
-            System.out.println("terminosYCondiciones : " + terminosYCondiciones);
             respuesta.setId(TO_Respuesta.EXITO);       
             respuesta.setData(terminosYCondiciones);            
         } catch (Exception e) {
@@ -962,9 +904,7 @@ public class ControladorServicioWeb {
     public @ResponseBody String obtenerCliente(HttpServletRequest req) { //, @RequestParam("nroinscripcion") Long nroinscripcion) {
         TO_Respuesta respuesta = new TO_Respuesta();    
         try {
-            System.out.println("======== obtenerCliente.htm");      
             Long nroinscripcion = Util_Request.getLong(req, "nroinscripcion");  
-            System.out.println("nroinscripcion : " + nroinscripcion);
             TableBeanBinding_App_Gotita_Cliente tableBeanBinding_App_Gotita_Cliente = delegateRecaudacion.obtenerCliente(nroinscripcion);            
             if(tableBeanBinding_App_Gotita_Cliente == null){
                 respuesta.setId(TO_Respuesta.FRACASO);                         
@@ -986,9 +926,7 @@ public class ControladorServicioWeb {
     public @ResponseBody String obtenerRecibos(HttpServletRequest req) {
         TO_Respuesta respuesta = new TO_Respuesta();    
         try {
-            System.out.println("======== obtenerRecibos.htm");       
             Long nroinscripcion = Util_Request.getLong(req, "nroinscripcion");  
-            System.out.println("nroinscripcion : " + nroinscripcion);
             List<TableBeanBinding_App_Gotita_Recibos> listaRecibos = delegateRecaudacion.obtenerRecibos(nroinscripcion);            
             if(listaRecibos == null || listaRecibos.isEmpty()){
                 respuesta.setId(TO_Respuesta.FRACASO);                         
@@ -1010,9 +948,7 @@ public class ControladorServicioWeb {
     public @ResponseBody String obtenerPagos(HttpServletRequest req) {
         TO_Respuesta respuesta = new TO_Respuesta();    
         try {
-            System.out.println("======== obtenerPagos.htm");       
             Long nroinscripcion = Util_Request.getLong(req, "nroinscripcion");  
-            System.out.println("nroinscripcion : " + nroinscripcion);
             List<TableBeanBinding_App_Gotita_Pagos> listaPagos = delegateRecaudacion.obtenerPagos(nroinscripcion);            
             if(listaPagos == null || listaPagos.isEmpty()){
                 respuesta.setId(TO_Respuesta.FRACASO);                         
@@ -1030,8 +966,6 @@ public class ControladorServicioWeb {
         return JSONSerializer.toJSON(respuesta).toString();  
     }
     
-    
-    
     // ================================================================
     // ======================= INTERVECNION 5 =========================
     // ================================================================
@@ -1046,15 +980,13 @@ public class ControladorServicioWeb {
     public @ResponseBody String consultarFichaCastastral(HttpServletRequest request, @PathVariable (value = "numSuministro") Long numSuministro) {
         TO_Respuesta rpta = new TO_Respuesta();       
         try { 
-            System.out.println("SERVICIO_consultarFichaCastastral");                                   
             TO_FichaCatastral to_FichaCatastral = delegateCatastro.obtenerDatosFichaCatastral(numSuministro);
             rpta.setData(JSONSerializer.toJSON(to_FichaCatastral).toString());
             rpta.setId(TO_Respuesta.EXITO);
             rpta.setMensaje("FICHA CATASTRAL ENCONTRADA");
         } catch (ExceptionComercial e) {
             rpta.setId(TO_Respuesta.FRACASO);
-            rpta.setMensaje(e.toString()); 
-            System.out.println("ExceptionComercial: " + e.getMessage());
+            rpta.setMensaje(e.toString());
         } catch (Exception e) {
             rpta.setId(TO_Respuesta.ERROR_EXCEPCION);
             rpta.setMensaje(e.toString());
@@ -1069,12 +1001,10 @@ public class ControladorServicioWeb {
     // https://sisgeco.epsgrau.pe/SISGECO/servicioWeb/consultarFichaCastastralListas.htm
     // https://pruebas.epsgrau.pe/SISGECO/servicioWeb/consultarFichaCastastralListas.htm
     // https://6nz7pqzj-8080.brs.devtunnels.ms/SistemaComercialEPS/servicioWeb/consultarFichaCastastralListas.htm
-    
     @RequestMapping(value= "/consultarFichaCastastralListas.htm")
     public @ResponseBody String consultarFichaCastastralListas(HttpServletRequest request) {
         TO_Respuesta rpta = new TO_Respuesta();       
-        try { 
-            System.out.println("SERVICIO_consultarFichaCastastralListas");                                   
+        try {
             TO_FichaCatastralListas_Otass fichaCatastralOtassListas = delegateCatastro.obtenerDatosFichaCatastralListas();            
             rpta.setId(TO_Respuesta.EXITO);
             rpta.setData(JSONSerializer.toJSON(fichaCatastralOtassListas).toString());
@@ -1118,9 +1048,7 @@ public class ControladorServicioWeb {
     @RequestMapping(value= "obtenerProvinciasParaUsuario/{idProvinciaUsuario}.htm")
      public @ResponseBody String obtenerProvinciasParaUsuario(@PathVariable (value = "idProvinciaUsuario") Integer idProvinciaUsuario) {    
         JSONArray temp = new JSONArray();        
-        List<TbProvincia> ds = servicioListas.getListadoProvincias();       
-//        Integer idProvinciaUsuario = Util_Request.getInt(request, "idProvinciaUsuario");  // SI SE USA FORMA DATA
-        System.out.println("idProvinciaUsuario: " + idProvinciaUsuario);
+        List<TbProvincia> ds = servicioListas.getListadoProvincias();
         for (TbProvincia d : ds) {
             if (d.getIdProvincia() != 0) {
                 if (d.getIdProvincia() == idProvinciaUsuario) {
@@ -1191,7 +1119,6 @@ public class ControladorServicioWeb {
     public @ResponseBody String registrarVisitaI5(HttpServletRequest req, @RequestParam("foto1") MultipartFile foto1, @RequestParam("foto2") MultipartFile foto2, @RequestParam("foto2") MultipartFile foto3, @RequestParam("foto2") MultipartFile foto4, @RequestParam("foto2") MultipartFile foto5) {        
         TO_Respuesta rpta = new TO_Respuesta();        
         try {             
-            System.out.println("SERVICIO_registrarVisitaI5: " + Util_Request.getString(req, "idPersona"));            
             TO_ProyectoOtassPadronDetalleVisita toProyectoOtassPadronDetalleVisita = new TO_ProyectoOtassPadronDetalleVisita();            
             TO_FichaCatastral_Otass toFichaCatastralOtass = new TO_FichaCatastral_Otass();            
             
@@ -1281,7 +1208,6 @@ public class ControladorServicioWeb {
         } catch (ExceptionComercial e) {
             rpta.setId(TO_Respuesta.FRACASO);
             rpta.setMensaje(e.toString());
-            System.out.println("ExceptionComercial: " + e.getMessage());
         } catch (Exception e) {            
             rpta.setId(TO_Respuesta.ERROR_EXCEPCION);
             rpta.setMensaje(e.toString());
@@ -1296,16 +1222,12 @@ public class ControladorServicioWeb {
     public @ResponseBody String registrarNotificacionRespuestaSunass(HttpServletRequest req, @RequestParam("archivoDocumentoSunass") MultipartFile archivoDocumentoSunass) {  
         TO_Respuesta respuesta = new TO_Respuesta();    
         try {
-            System.out.println("======== registrarNotificacionRespuestaSunass.htm");       
             Long numInscripcion = Util_Request.getLong(req, "numInscripcion");  
             String idTipoAsuntoNotificacionRespuestaSunassT = Util_Request.getString(req, "idTipoAsuntoNotificacionRespuestaSunassT");  
             Long numApelacion = Util_Request.getLong(req, "numApelacion");  
             String numDocumentoNotificacionRespuestaSunass = Util_Request.getString(req, "numDocumentoNotificacionRespuestaSunass");             
             String idUsuarioRegistro = Util_Request.getString(req, "idUsuarioRegistro");             
             String nombreUsuarioRegistro = Util_Request.getString(req, "nombreUsuarioRegistro");             
-            System.out.println("numInscripcion : " + numInscripcion);            
-            System.out.println("numDocumentoNotificacionRespuestaSunass : " + numDocumentoNotificacionRespuestaSunass);            
-            System.out.println("idTipoAsuntoNotificacionRespuestaSunassT : " + idTipoAsuntoNotificacionRespuestaSunassT);            
             delegateMAC.registrarNotificacionRespuestaSunass(numInscripcion, idTipoAsuntoNotificacionRespuestaSunassT, numApelacion, numDocumentoNotificacionRespuestaSunass, idUsuarioRegistro, nombreUsuarioRegistro, archivoDocumentoSunass);            
             respuesta.setId(TO_Respuesta.EXITO);                     
             respuesta.setMensaje("SE REGISTRO CORRECTAMENTE");                                    
@@ -1369,7 +1291,6 @@ public class ControladorServicioWeb {
     public @ResponseBody String buscarPadronDetalleAsignado(HttpServletRequest request, @PathVariable (value = "idProyectoOtass") Long idProyectoOtass, @PathVariable (value = "idPersona") String idPersona, @PathVariable (value = "nombreCompleto") String nombreCompleto) throws Exception {
         TO_Respuesta respuesta = new TO_Respuesta();
         try { 
-            System.out.println("======= buscarPadronDetalleAsigando =========="); 
             List<Ota_TableBeanBinding_Padron_Detalle_Asignado> lista = otassBusinessLocal.buscarPadronDetalleAsignado(idProyectoOtass, idPersona, nombreCompleto);
             if (lista != null && !lista.isEmpty()) {
                 respuesta.setMensaje(lista.size() + " SUMINISTROS ASIGNADOS");
@@ -1392,7 +1313,6 @@ public class ControladorServicioWeb {
     // https://sisgeco.epsgrau.pe/SISGECO/servicioWeb/consultarListaGasfiteroEnLocalidad/7/45062626/NILSON.htm
     @RequestMapping(value = "consultarListaGasfiteroEnLocalidad/{idProyectoOtass}/{idPersona}/{nombreCompleto}.htm")
     public @ResponseBody String consultarListaGasfiteroEnLocalidad(HttpServletRequest request, @PathVariable (value = "idProyectoOtass") Long idProyectoOtass, @PathVariable (value = "idPersona") String idPersona, @PathVariable (value = "nombreCompleto") String nombreCompleto) throws Exception {
-        System.out.println("=========== consultarListaGasfiteroEnLocalidad ================");
         List<Ota_TableBeanBinding_Personal> listaPersonalOtassGasfiterosLocalidad = otassBusinessLocal.consultarListaTbProyectoOtassPersonalGasfiteroEnLocalidadDTO(idProyectoOtass, idPersona, nombreCompleto);            
         JSONArray temp = new JSONArray();        
         for (Ota_TableBeanBinding_Personal gasfitero : listaPersonalOtassGasfiterosLocalidad) {            
@@ -1412,8 +1332,7 @@ public class ControladorServicioWeb {
     @RequestMapping(value = "buscarPadronDetalleAsignadoSuministrosTomaLectura/{idPersona}.htm")
     public @ResponseBody String buscarPadronDetalleAsignadoSuministrosTomaLectura(HttpServletRequest request, @PathVariable (value = "idPersona") String idPersona) throws Exception {
         TO_Respuesta respuesta = new TO_Respuesta();
-        try { 
-            System.out.println("======= buscarPadronDetalleAsignadoTomaLectura =========="); 
+        try {
             List<TableBeanBinding_Padron_Detalle_Asignado_Suministros_Toma_Lectura> lista = delegateMedicion.buscarPadronDetalleAsignadoSuministrosTomaLectura(idPersona);
             if (lista != null && !lista.isEmpty()) {
                 respuesta.setMensaje(lista.size() + " SUMINISTROS ASIGNADOS");
@@ -1437,8 +1356,7 @@ public class ControladorServicioWeb {
     @RequestMapping(value = "buscarSuministrosAsignadosTomaLectura/{idPersona}.htm")
     public @ResponseBody String buscarSuministrosAsignadosTomaLectura(HttpServletRequest request, @PathVariable (value = "idPersona") String idPersona) throws Exception {
         TO_Respuesta respuesta = new TO_Respuesta(); 
-        try { 
-            System.out.println("======= buscarSuministrosAsignadosTomaLectura =========="); 
+        try {
             List<TableBeanBinding_Padron_Detalle_Asignado_Suministros_Toma_Lectura> lista = delegateMedicion.buscarSuministrosAsignadosTomaLectura(idPersona);
             if (lista != null && !lista.isEmpty()) {
                 respuesta.setMensaje(lista.size() + " SUMINISTROS ASIGNADOS");
@@ -1477,7 +1395,6 @@ public class ControladorServicioWeb {
             respuesta.setData(js.toString());
             respuesta.setId(TO_Respuesta.EXITO);
             respuesta.setMensaje("VALIDACION CORRECTA");
-            System.out.println("A");
         } catch (ExceptionComercial ec) {
             respuesta.setId(TO_Respuesta.FRACASO);
             respuesta.setMensaje(ec.toString());

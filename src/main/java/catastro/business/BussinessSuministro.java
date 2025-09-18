@@ -3375,8 +3375,6 @@ public class BussinessSuministro implements BussinessSuministroLocal {
       TbSolicitudServicio tbSolicitudServicioCambioTitular =
           (tbOficioRpta != null) ? tbOficioRpta.getTbSolicitudServicio() : tbSolicitudServicio;
       
-      System.out.println("SE VA A VERIFICAR " + tbSolicitudServicioCambioTitular.getNumSolicitud());
-      
       if (Boolean.TRUE.equals(tbSolicitudServicioCambioTitular.getFlagCambioTitularEjecutado())) {
         throw new ExceptionAdministrarSolicitudes(
             "YA SE HIZO EL CAMBIO DE TITULAR DE LA SOLICITUD Nro "
@@ -7641,7 +7639,7 @@ public class BussinessSuministro implements BussinessSuministroLocal {
       numInscripcionNuevo = administrarSuministroDAOLocal.registrarSuministroReclamo(s,
           numInscripcion, servicioUsuario.getDniUsuario(), idTipoFinalizacionReclamo,
           numDocumentoReclamo, idTipoDocumentoTitular, numDocumentoTitular);
-      System.out.println("numInscripcionNuevo " + numInscripcionNuevo);
+      
       TbSuministro tbSuministroNuevo =
           (TbSuministro) s.get(TbSuministro.class, numInscripcionNuevo);
       datosSuministroRegistrarSuministro.setNumInscripcion(numInscripcionNuevo);
@@ -7704,7 +7702,6 @@ public class BussinessSuministro implements BussinessSuministroLocal {
             cantidadSocial++;
             break;
           default:
-            System.out.println("Categoria no parametrizada =/ ");
             break;
         }
       }
@@ -7763,7 +7760,6 @@ public class BussinessSuministro implements BussinessSuministroLocal {
             cantidadSocial++;
             break;
           default:
-            System.out.println("Categoria no parametrizada =/ ");
             break;
         }
       }
@@ -7819,7 +7815,6 @@ public class BussinessSuministro implements BussinessSuministroLocal {
             cantidadSocial++;
             break;
           default:
-            System.out.println("Categoria no parametrizada =/ ");
             break;
         }
       }
@@ -8247,7 +8242,6 @@ public class BussinessSuministro implements BussinessSuministroLocal {
     fPredio.setFlagCasaSirveNegocio(tbPredioCompl.getFlagCasaSirveNegocio());
     fPredio.setFlagAreaNegocioTienePuntoAgua(tbPredioCompl.getFlagAreaNegocioPuntoAgua());
     TbPredioDireccion tbDireccion = predio.getTbPredioDireccion();
-    System.out.println("tbDireccion: " + tbDireccion.toString());
     TO_PredioDireccion direccion = new TO_PredioDireccion();
     direccion.setIdProvincia(tbDireccion.getIdProvincia());
     direccion
@@ -8863,7 +8857,6 @@ public class BussinessSuministro implements BussinessSuministroLocal {
 
   @Override
   public void registrarConsumoEps(TbConsumoEps consumo) throws Exception {
-    System.out.println("en registrar");
     Session s = null;
     try {
       s = Sesion.getSesionComercial();
@@ -9349,7 +9342,6 @@ public class BussinessSuministro implements BussinessSuministroLocal {
       lista = resultados.stream().map(fila -> new TO_Consulta((String) fila[0], (String) fila[1]))
           .toList();
     } catch (Exception e) {
-      System.out.println("EXCEPTION :::: " + e);
       throw e;
     } finally {
       Sesion.cerrarSession(s);

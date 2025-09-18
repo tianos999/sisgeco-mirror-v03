@@ -252,7 +252,6 @@ public class AdministrarAsientosContabilidadDAO {
             }
             // Para Reclasificacion Haber
             if (cuentaContableHaberReclas > 0) {
-              // System.out.println("Reclasificacion Haber");
               tbAsientosContables =
                   asignaTbAsientosContables(idConcepto, cantidadConcepto, tipoDocumento, anio, mes,
                       serie_documento, numero_documento, verificacion_documento,
@@ -267,7 +266,6 @@ public class AdministrarAsientosContabilidadDAO {
             }
             // Para Reclasificacion Debe
             if (cuentaContableDebeReclas > 0) {
-              // System.out.println("Reclasificacion Debe");
               tbAsientosContables =
                   asignaTbAsientosContables(idConcepto, cantidadConcepto, tipoDocumento, anio, mes,
                       serie_documento, numero_documento, verificacion_documento,
@@ -378,7 +376,6 @@ public class AdministrarAsientosContabilidadDAO {
             }
             // Para Reclasificacion Haber
             if (cuentaContableHaberReclas > 0) {
-              // System.out.println("Reclasificacion Haber");
               tbAsientosContables =
                   asignaTbAsientosContables(idConcepto, cantidadConcepto, tipoDocumento, anio, mes,
                       serie_documento, numero_documento, verificacion_documento,
@@ -393,7 +390,6 @@ public class AdministrarAsientosContabilidadDAO {
             }
             // Para Reclasificacion Debe
             if (cuentaContableDebeReclas > 0) {
-              // System.out.println("Reclasificacion Debe");
               tbAsientosContables =
                   asignaTbAsientosContables(idConcepto, cantidadConcepto, tipoDocumento, anio, mes,
                       serie_documento, numero_documento, verificacion_documento,
@@ -470,7 +466,6 @@ public class AdministrarAsientosContabilidadDAO {
             }
             // Para Reclasificacion Haber
             if (cuentaContableHaberReclas > 0) {
-              // System.out.println("Reclasificacion Haber");
               tbAsientosContables =
                   asignaTbAsientosContables(idConcepto, cantidadConcepto, tipoDocumento, anio, mes,
                       serie_documento, numero_documento, verificacion_documento,
@@ -496,7 +491,6 @@ public class AdministrarAsientosContabilidadDAO {
             }
             // Para Reclasificacion Debe
             if (cuentaContableDebeReclas > 0) {
-              // System.out.println("Reclasificacion Debe");
               tbAsientosContables =
                   asignaTbAsientosContables(idConcepto, cantidadConcepto, tipoDocumento, anio, mes,
                       serie_documento, numero_documento, verificacion_documento,

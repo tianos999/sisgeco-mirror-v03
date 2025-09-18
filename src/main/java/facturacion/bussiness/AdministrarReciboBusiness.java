@@ -365,7 +365,7 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
       s.persist(facturacionTemporales);
       s.flush();
       s.close();
-      System.out.println("*************Inicio de Generar Prefacturacion******************");
+      
       cad = administrarReciboDAOLocal.generarPreFacturacion(dataSourceProceso, anio, mes,
           id_provincia, id_distrito, id_ciclo);
       s = Sesion.getSesionComercial();
@@ -3199,7 +3199,7 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
                     .setParameter("idCorrReccol",
                         tbQuejaResolucionSunassMesesRefacturar.getNumeroDocumento())
                     .uniqueResult();
-            System.out.println(tbReciboColateral.getIdEstadoReciboT() + "-----");
+            
             if (tbReciboColateral.getIdEstadoReciboT() == Parametro.IdEstadoPagoRC_QUEJA.getInt()) {
               if (tbQuejaResolucionSunassMesesRefacturar.getMonto().compareTo(numeroPatron) > 0) {
               } else if (tbQuejaResolucionSunassMesesRefacturar.getVolumen() > 0) {
@@ -3224,7 +3224,6 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
         else
           mensaje = "SE GENERARON NOTAS SATISFACTORIAMENTE.";
       } else {
-        // System.out.println("falta programar por separacion de deuda :(");
         if (!flagSinSeparacionDeuda)
           mensaje = administrarReciboDAOLocal.atenderReclamoConsumoAtribuibleUsuarioAnterior(s,
               suministro.getNumInscripcion(), servicioUsuario.getDniUsuario(),
@@ -3234,8 +3233,7 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
           mensaje = "SE FINALIZÓ QUEJA SATISFACTORIAMENTE.";
       }
       tx.commit();
-      s.close();// Para tener actualizados los atributos de la entidad modificados por SP, cerrar y
-                // abrir sesion
+      s.close();// Para tener actualizados los atributos de la entidad modificados por SP, cerrar y abrir sesion
       s = Sesion.getSesionConsultasComercial();
       tx = s.beginTransaction();
       tbReclamo = (TbReclamo) s.get(TbReclamo.class, tbReclamo.getIdCorrReclamo());
@@ -5166,11 +5164,8 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
             .setParameter("codigoRecibo", listaRecibosConNota.get(i).getCodigoRecibo())
             .uniqueResult();
 
-        System.out.println("se_libero_recibo==>" + i + " " + se_libero_recibo);
-
         if (se_libero_recibo) {
           mensaje = mensaje + " " + listaRecibosConNota.get(i).getCodigoRecibo();
-          System.out.println(mensaje + " mensaje");
         }
       }
 

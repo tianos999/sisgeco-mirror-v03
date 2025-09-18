@@ -381,8 +381,6 @@ public class RegistroSolicitudes implements RegistroSolicitudesLocal {
 		ses.schedule(new Runnable() {
 			@Override
 			public void run() {
-				System.out.println(
-						"fecha_programada_anulacion: " + new Date() + " / solicitud_convenio_anular: " + numSolicitud);
 				bussinessSolicitudesLocal.anularSolicitudServicioConvenioNoConfirmado(numSolicitud);
 			}
 		}, (tiempo), TimeUnit.MINUTES);
@@ -394,8 +392,6 @@ public class RegistroSolicitudes implements RegistroSolicitudesLocal {
 		ses.schedule(new Runnable() {
 			@Override
 			public void run() {
-				System.out.println("fecha_programada_anulacion_solicitud_reclamo: " + new Date()
-						+ " / solicitud_anular: " + numSolicitud);
 				bussinessSolicitudesLocal.anularSolicitudServicioReclamoNoConfirmado(numSolicitud);
 			}
 		}, (tiempo), TimeUnit.MINUTES);
@@ -407,8 +403,6 @@ public class RegistroSolicitudes implements RegistroSolicitudesLocal {
 		ses.schedule(new Runnable() {
 			@Override
 			public void run() {
-				System.out.println("fecha_programada_anulacion_solicitud_factibilidad: " + new Date()
-						+ " / solicitud_anular: " + numSolicitud);
 				bussinessSolicitudesLocal.anularSolicitudServicioFactibilidadNoConfirmado(numSolicitud);
 			}
 		}, (tiempo), TimeUnit.MINUTES);
@@ -420,8 +414,6 @@ public class RegistroSolicitudes implements RegistroSolicitudesLocal {
 		ses.schedule(new Runnable() {
 			@Override
 			public void run() {
-				System.out.println("fecha_programada_anulacion_solicitud_impugnacion: " + new Date()
-						+ " / solicitud_anular: " + numSolicitud);
 				bussinessSolicitudesLocal.anularSolicitudServicioImpugnacionNoConfirmado(numSolicitud);
 			}
 		}, (tiempo), TimeUnit.MINUTES);
@@ -433,8 +425,6 @@ public class RegistroSolicitudes implements RegistroSolicitudesLocal {
 		ses.schedule(new Runnable() {
 			@Override
 			public void run() {
-				System.out.println("fecha_programada_anulacion_solicitud_web: " + new Date() + " / solicitud_anular: "
-						+ numSolicitud);
 				bussinessSolicitudesLocal.anularSolicitudServicioWebNoConfirmado(numSolicitud);
 			}
 		}, (tiempo), TimeUnit.MINUTES);
@@ -902,11 +892,10 @@ public class RegistroSolicitudes implements RegistroSolicitudesLocal {
 			throws Exception {
 		List<TbSolicitudServicioTipoUso> listaTbSolicitudServicioTipoUso = new ArrayList<TbSolicitudServicioTipoUso>(1);
 		List<ServicioSolicitadoTipoUso> listaTipos = orss.getListaServicioTipoUso();
-		System.out.println("listaTipos size = " + listaTipos.size());
 		int n, m;
 		TbSolicitudServicioTipoUso tbTipoUso = null;
+		
 		for (int i = 0; i < listaTipos.size(); i++) {
-			System.out.println("elemento :=" + listaTipos.get(i));
 			tbTipoUso = new TbSolicitudServicioTipoUso();
 			tbTipoUso.setIdTipoUso(listaTipos.get(i).getIdTipoUso());
 			tbTipoUso.setCantidad(listaTipos.get(i).getCantidad());
@@ -920,9 +909,6 @@ public class RegistroSolicitudes implements RegistroSolicitudesLocal {
 		TbSolicitudServicioTipoUso tbSolicitudServiciosSolicitadosTipoUso = new TbSolicitudServicioTipoUso();
 		tbSolicitudServiciosSolicitadosTipoUso.setIdTipoUso(servicioSolicitadoTipoUso.getIdTipoUso());
 		tbSolicitudServiciosSolicitadosTipoUso.setCantidad(servicioSolicitadoTipoUso.getCantidad());
-		System.out.println("servicioSolicitadoTipoUso.getIdTipoUso()= " + servicioSolicitadoTipoUso.getIdTipoUso()
-				+ " servicioSolicitadoTipoUso.getCantidad()=" + servicioSolicitadoTipoUso.getCantidad()
-				+ "  num_solicitud ");
 		return tbSolicitudServiciosSolicitadosTipoUso;
 	}
 
@@ -1577,7 +1563,6 @@ public class RegistroSolicitudes implements RegistroSolicitudesLocal {
 		Map<String, Object> parametrosEmail = new HashMap<String, Object>();
 
 		try {
-
 			String anexoTituloMensaje = "NOTIFICACIÓN ELECTRÓNICA DE SOLICITUD DE RECLAMO N° "
 					+ respuestaData.getNumReclamo() + " A PARTIR DE LA SOLICITUD N° " + respuestaData.getNumSolicitud();
 			String cuerpo = "El correo " + respuestaData.getEmailSolicitante() + " perteneciente al señor(a) "
@@ -1586,9 +1571,6 @@ public class RegistroSolicitudes implements RegistroSolicitudesLocal {
 					+ " y confirmado " + respuestaData.getFechaEmailConfirmado();
 
 			String emailZonal = respuestaData.getEmailEPS();
-			// parametrosEmail.put("MENSAJE", Constantes.PR_MENSAJE_CUERPO_EMAIL_REGISTRO +
-			// tbProblema.getIdCorrTbProblemas() + desNumInscripcion + " DE " +
-			// descProvincia + " - " + descDistrito);
 			parametrosEmail.put("titulo", anexoTituloMensaje);
 			parametrosEmail.put("cuerpo", cuerpo);
 			parametrosEmail.put("destinatario", respuestaData.getEmailSolicitante());
@@ -1599,15 +1581,7 @@ public class RegistroSolicitudes implements RegistroSolicitudesLocal {
 			if (!mensajero.sendEmailDesdeNuevoCorreo(Constantes.CORREO_SISGECO, Constantes.CONTRASENIA_CORREO_SISGECO,
 					emailZonal, anexoTituloMensaje, mensaje, null, null, null, null))
 				throw new ExceptionComercial("OCURRIÓ UN PROBLEMA AL ENVIAR CORREO");
-			// if(Parametro.idTipoPlataformaT_SISGECO.getInt() ==
-			// tbProblema.getIdTipoPlataformaT()) if
-			// (!mensajero.sendEmail(servicioUsuario.getEmailZonal(tbProblema.getIdProvincia(),
-			// tbProblema.getIdDistrito()), tituloEmailAMac, mensaje, null,
-			// nombreArchivoEnviar, archivo)) throw new ExceptionComercial("OCURRIÓ UN
-			// PROBLEMA AL ENVIAR CORREO");
-
 		} catch (Exception ex) {
-			System.out.println("JRException_enviarProblemaPorEmail: " + ex.toString());
 			throw ex;
 		}
 	}
@@ -1856,7 +1830,6 @@ public class RegistroSolicitudes implements RegistroSolicitudesLocal {
 
 		tbComprobantePago.setFechaEmision(Calendar.getInstance().getTime());
 		tbComprobantePago.setIdTipoDocumentoT(Parametro.idTipoDocumentoFE_RUC.getVal());
-
 		tbComprobantePago.setReccolVerificacion("01");
 		tbComprobantePago.setIdEstadoReciboT(Parametro.idEstadoReciboFE_PENDIENTE.getShort());
 		tbComprobantePago.setIdProvinciaGeneracion(tbSolicitudServicio.getIdProvincia());
@@ -1874,15 +1847,16 @@ public class RegistroSolicitudes implements RegistroSolicitudesLocal {
 		tbComprobantePago.setTotalPendiente(tbSolicitudServicio.getTotal());
 		tbComprobantePago.setIdAreaSiguienteT(tbSolicitudServicio.getIdAreaSiguienteT());
 		TbSuministro tbSuministro = tbSolicitudServicio.getTbSuministro();
+		
 		if (tbSuministro != null) {
 			tbComprobantePago.setNumInscripcion(tbSuministro.getNumInscripcion());
 		}
+		
 		tbComprobantePago.setTbUbigeo(new TbUbigeo(1025));
 		tbComprobantePago.setTbComprobantePagoDetalleCollection(obtenerDetalleComprobante(orss, tbComprobantePago, s));
 		montoBrutoComprobante = tbComprobantePago.getMontoPendiente()
 				.add(tbComprobantePago.getMontoPendienteNoImponible()).add(tbComprobantePago.getIgvCalculado());
 		tbComprobantePago.setRedondeo(tbComprobantePago.getTotalPendiente().subtract(montoBrutoComprobante));
-		System.out.println("tbComprobantePago: " + tbComprobantePago.toString());
 		return tbComprobantePago;
 	}
 

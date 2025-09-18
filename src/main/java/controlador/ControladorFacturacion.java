@@ -2243,7 +2243,7 @@ public class ControladorFacturacion {
     try {
       TbPeriodoEstadoDistrito estadoDistrito =
           delegateFacturacion.buscarPeriodoEstado(id_provincia, id_distrito, id_ciclo, anio, mes);
-      // System.out.println(">>>>>>>>>>>paso1");
+      
       if (estadoDistrito != null) {
         if (estadoDistrito
             .getIdEstadoFacturacion() == Parametro.idEstadoFacturacion_GENERANDO_FACTURACION
@@ -2270,7 +2270,6 @@ public class ControladorFacturacion {
           rpta.setId(TO_Respuesta.FRACASO);
           rpta.setMensaje("A&UacuteN NO SE HA GENERADO LA PREFACTURACI&Oacute;N");
         } else {
-          // System.out.println(">>>>>>>>>>>paso2");
           String salida = delegateFacturacion.eliminarPreFacturacion(anio, mes, id_provincia,
               id_distrito, id_ciclo);
           rpta.setId(TO_Respuesta.EXITO);
@@ -2279,9 +2278,7 @@ public class ControladorFacturacion {
       } else {
         rpta.setId(TO_Respuesta.FRACASO);
         rpta.setMensaje("EL PERIODO EN ESTE DISTRITO NO EXITE");
-
       }
-
     } catch (Exception e) {
       verlog.warn(e.toString(), e);
       rpta.setId(TO_Respuesta.ERROR_EXCEPCION);
@@ -2712,12 +2709,10 @@ public class ControladorFacturacion {
     } catch (ExceptionComercial ec) {
       respuesta.setId(TO_Respuesta.FRACASO);
       respuesta.setMensaje(ec.toString());
-      // System.out.println("error 1");
       verlog.warn("detalleReciboFacturacionNota.htm --------- " + ec.getMessage(), ec);
     } catch (Exception ex) {
       respuesta.setId(TO_Respuesta.ERROR_EXCEPCION);
       respuesta.setMensaje("EXCEPCIÓN:" + ex.toString());
-      // System.out.println("error 2");
       verlog.warn(ex.toString(), ex);
     }
     return JSONSerializer.toJSON(respuesta).toString();
@@ -2979,7 +2974,6 @@ public class ControladorFacturacion {
                   + numDocumento);
           break;
         case 4:
-          System.out.println("-------------------" + numDocumento);
           visualizarReporteWeb(parametros, "Rep_Mac_Notas_Recibos_Refacturados_Queja", req, res,
               mensaje + " NOTAS GENERADAS DE  RECIBOS REFACTURADOS DE QUEJA " + numDocumento);
           break;
@@ -3293,8 +3287,6 @@ public class ControladorFacturacion {
             throw new ExceptionComercial(
                 "NO PUEDE REFACTURAR. RECIBOS EN ESTADO: " + param.getDescripcion());
           }
-          // System.out.println("toTemp.getIdEstadoOriginalReciboT(): " +
-          // toTemp.getIdEstadoOriginalReciboT());
           if (toTemp.getIdEstadoOriginalReciboT()
               .equals(Parametro.IdEstadoPagoRF_PENDIENTE.getVal())) {
             canRecRefEstadoPendiente++;
@@ -3831,8 +3823,6 @@ public class ControladorFacturacion {
   public @ResponseBody String duplicadoReciboFacturacionByIdCorrRecfac(ModelMap modelo,
       HttpServletRequest request, HttpServletResponse res) {
     try {
-
-      System.out.println("duplicadoReciboFacturacionByIdCorrRecfac");
       Long id_corr_recfac = Util_Request.getLong(request, "id_corr_recfac");
       boolean duplicado = Boolean.TRUE;
       String archivo = "";
@@ -3854,14 +3844,9 @@ public class ControladorFacturacion {
       archivo = bd.substring(0, bd.lastIndexOf('/')) + "/";
       archivo = inicioRemoto.obtenerRecibo("PDF", "MUL", "NOR", archivo, bd, nis, duplicado,
           suministroTieneDesagueIndustrialFacturado);
-
-      // String archivo = delegateFacturacion.bajarRecibosFacturacionParaImpresion(idProvincia,
-      // idDistrito, idCiclo, anio, mes);
+      
       if (archivo != null && archivo.trim().length() > 0) {
         File miDir = new File(archivo);
-        System.out.println("archivo: " + archivo);
-        System.out.println("miDir.getAbsolutePath(): " + miDir.getAbsolutePath());
-        System.out.println("bd: " + bd);
         enviarDuplicadoReciboArchivoWeb(request, res, miDir.getAbsolutePath(), nuevoNombreArchivo);
         miDir.delete();// ELIMINANDO ARCHIVO PDF
         File archivoSqlite = new File(bd);// ELIMINANDO ARCHIVO SQLITE
@@ -3876,9 +3861,8 @@ public class ControladorFacturacion {
   @RequestMapping(value = "duplicadoReciboFacturacionByIdCorrRecfacEnReclamoTest.htm")
   public @ResponseBody String duplicadoReciboFacturacionByIdCorrRecfacEnReclamoTest(ModelMap modelo,
       HttpServletRequest request, HttpServletResponse res) {
+    
     try {
-
-      System.out.println("duplicadoReciboFacturacionByIdCorrRecfacEnReclamoTest");
       Long idCorrReclamo = Util_Request.getLong(request, "idCorrReclamo");
       Long id_corr_recfac = Util_Request.getLong(request, "id_corr_recfac");
       boolean duplicado = Boolean.TRUE;
@@ -3888,15 +3872,10 @@ public class ControladorFacturacion {
       boolean suministroTieneDesagueIndustrialFacturado2 = Boolean.FALSE;
       List<Long> nis = new ArrayList<Long>(1);
       List<Long> nis2 = new ArrayList<Long>(1);
-      // List<TO_ReciboFacturacion> to_ReciboFacturacion =
-      // delegateReclamos.buscarRecibosFacturacionPorReclamo(idCorrReclamo);
       TbReciboFacturacion tbReciboFacturacion = delegateMAC.buscarReciboFacturacion(id_corr_recfac); // 25876528
       TbReciboFacturacion tbReciboFacturacion2 = delegateMAC.buscarReciboFacturacion(24867484L); //
       String nuevoNombreArchivo =
           tbReciboFacturacion.getTbSuministro().getNumInscripcion().toString();
-      System.out.println(
-          "NumInscripcion() : " + tbReciboFacturacion.getTbSuministro().getNumInscripcion()); // 76055394
-      System.out.println("NumInscripcion() : " + 76030309L);
       nis.add(tbReciboFacturacion.getTbSuministro().getNumInscripcion());
       nis2.add(76030309L);
       String bd = delegateFacturacion.bajarRecibosFacturacionPeriodoSuministrosParaImpresion(
@@ -3923,14 +3902,9 @@ public class ControladorFacturacion {
       archivo2 = inicioRemoto.obtenerRecibo("PDF", "MUL", "NOR", archivo2, bd2, nis2, duplicado,
           suministroTieneDesagueIndustrialFacturado2);
 
-      // String archivo = delegateFacturacion.bajarRecibosFacturacionParaImpresion(idProvincia,
-      // idDistrito, idCiclo, anio, mes);
       if (archivo != null && archivo.trim().length() > 0) {
         File miDir = new File(archivo);
         File miDir2 = new File(archivo2);
-        System.out.println("archivo: " + archivo);
-        System.out.println("miDir.getAbsolutePath(): " + miDir.getAbsolutePath());
-        System.out.println("bd: " + bd);
         enviarDuplicadoReciboArchivoWebTest(request, res, archivo, miDir2.getAbsolutePath(),
             nuevoNombreArchivo);
         miDir.delete();// ELIMINANDO ARCHIVO PDF
@@ -3949,8 +3923,6 @@ public class ControladorFacturacion {
   private void enviarDuplicadoReciboArchivoWebTest(HttpServletRequest req, HttpServletResponse res,
       String fileName, String fileName2, String nombreAlternativoArchivo) {
     try {
-      System.out.println("fileName: " + fileName);
-      System.out.println("fileName2: " + fileName2);
       File miFile = new File(fileName);
       File miFile2 = new File(fileName2);
       if (req.getQueryString().indexOf("&visorpdf") == -1) {
@@ -3966,7 +3938,6 @@ public class ControladorFacturacion {
 
       ByteArrayOutputStream baos = new ByteArrayOutputStream();
       FileInputStream fis = new FileInputStream(miFile);
-      System.out.println("IMPRESION_RECIBO_10");
       FileInputStream fis2 = new FileInputStream(miFile2);
       PDFMergerUtility merger = new PDFMergerUtility();
       merger.setDestinationStream(baos);
@@ -3987,9 +3958,6 @@ public class ControladorFacturacion {
   public @ResponseBody String duplicadoReciboFacturacionByIdCorrRecfacEnReclamo(ModelMap modelo,
       HttpServletRequest request, HttpServletResponse res) {
     try {
-
-      System.out.println("duplicadoReciboFacturacionByIdCorrRecfacEnReclamo_01");
-
       Long idCorrReclamo = Util_Request.getLong(request, "idCorrReclamo");
       boolean suministroTieneDesagueIndustrialFacturado = Boolean.FALSE;
       List<String> archivos = new ArrayList<String>();
@@ -4000,8 +3968,6 @@ public class ControladorFacturacion {
 
       for (TO_ReciboFacturacion tO_ReciboFacturacion : listaReciboFacturacion) {
         List<Long> nis = new ArrayList<Long>(1);
-        // TbReciboFacturacion tbReciboFacturacion =
-        // delegateMAC.buscarReciboFacturacion(tO_ReciboFacturacion.getIdCorrRecFac());
         Long numInscripcion = tO_ReciboFacturacion.getNumInscripcion();
         nis.add(numInscripcion);
         String bd = delegateFacturacion.bajarRecibosFacturacionPeriodoSuministrosParaImpresion(
@@ -4016,9 +3982,6 @@ public class ControladorFacturacion {
             nis, true, suministroTieneDesagueIndustrialFacturado);
         String archivoNuevo =
             archivoOriginal.replace(".pdf", "_" + tO_ReciboFacturacion.getIdCorrRecFac() + ".pdf");
-        System.out.println("archivoOriginal: " + archivoOriginal);
-        System.out.println("archivoNuevo: " + archivoNuevo);
-        System.out.println("bd: " + bd);
         File miFileOriginal = new File(archivoOriginal);
         File miFileNuevo = new File(archivoNuevo);
         miFileOriginal.renameTo(miFileNuevo);
@@ -4045,9 +4008,6 @@ public class ControladorFacturacion {
   private void enviarDuplicadoReciboArchivoWebLista(HttpServletRequest req, HttpServletResponse res,
       List<String> archivos, String nombreArchivo) {
     try {
-
-      System.out.println("IMPRESION_RECIBO");
-
       if (req.getQueryString().indexOf("&visorpdf") == -1)
         res.setHeader("Content-Disposition", "attachment; filename=\"" + nombreArchivo + ".pdf\";");
       else
@@ -4065,7 +4025,6 @@ public class ControladorFacturacion {
       }
       merger.mergeDocuments();
       baos.writeTo(res.getOutputStream());
-
     } catch (Exception e) {
       e.printStackTrace();
     }
@@ -4101,13 +4060,10 @@ public class ControladorFacturacion {
           + suministroTieneDesagueIndustrialFacturado);
       archivo = inicioRemoto.obtenerRecibo("PDF", "MUL", "NOR", archivo, bd, nis, duplicado,
           suministroTieneDesagueIndustrialFacturado);
-      // String archivo = delegateFacturacion.bajarRecibosFacturacionParaImpresion(idProvincia,
-      // idDistrito, idCiclo, anio, mes);
+      
       if (archivo != null && archivo.trim().length() > 0) {
         File miDir = new File(archivo);
         enviarDuplicadoReciboArchivoWeb(request, res, miDir.getAbsolutePath(), nuevoNombreArchivo);
-        // System.out.println("miDir.getAbsolutePath(): " + miDir.getAbsolutePath());
-        // System.out.println("bd: " + bd);
         miDir.delete();// ELIMINANDO ARCHIVO PDF
         File archivoSqlite = new File(bd);// ELIMINANDO ARCHIVO SQLITE
         archivoSqlite.delete();
@@ -4602,14 +4558,10 @@ public class ControladorFacturacion {
   @RequestMapping(value = "verificarProcesoQR.htm")
   public @ResponseBody String verificarProcesoQR(ModelMap modelo, HttpServletRequest request) {
     TO_Respuesta respuesta = new TO_Respuesta();
-    // String idProceso = Util_Request.getString(request, "idProceso");
-    // String resp = null;
     try {
       respuesta.setId(TO_Respuesta.EXITO);
       respuesta.setData("");
       respuesta.setMensaje("MANTENIENDO SESIÓN ACTIVA ..." + Fecha.cambiarFormatoInmediato(
-          Calendar.getInstance().getTime(), Fecha.DATE_DESCRIPTA_CON_HORA));
-      System.out.println("MANTENIENDO SESIÓN ACTIVA ..." + Fecha.cambiarFormatoInmediato(
           Calendar.getInstance().getTime(), Fecha.DATE_DESCRIPTA_CON_HORA));
     } catch (ExceptionComercial ec) {
       respuesta.setId(TO_Respuesta.FRACASO);
@@ -4710,7 +4662,6 @@ public class ControladorFacturacion {
           File miDir = new File(archivo);
           enviarDuplicadoReciboArchivoWeb(request, res, miDir.getAbsolutePath(), null);
           miDir.delete();// ELIMINANDO ARCHIVO PDF
-
           File archivoSqlite = new File(bd);// ELIMINANDO ARCHIVO SQLITE
           archivoSqlite.delete();
         }
@@ -4948,12 +4899,9 @@ public class ControladorFacturacion {
             .toString());
         respuesta.setId(TO_Respuesta.EXITO);
         respuesta.setMensaje("SE REGISTRO PEDIDO DE AFILIACIÓN CON EXITO");
-        System.out.println("SE REGISTRO PEDIDO DE AFILIACIÓN CON EXITO "
-            + afiliado.getIdCorrAfiliadoPagoProgramadoVisanet());
       } else {
         respuesta.setId(TO_Respuesta.FRACASO);
         respuesta.setMensaje("ERROR AL ASIGNAR PEDIDO DE AFILIACIÓN");
-        System.out.println("ERROR AL ASIGNAR PEDIDO DE AFILIACIÓN" + afiliado.getNumInscripcion());
       }
     } catch (ExceptionComercial ec) {
       respuesta.setId(TO_Respuesta.FRACASO);
@@ -4986,13 +4934,9 @@ public class ControladorFacturacion {
             .toString());
         respuesta.setId(TO_Respuesta.EXITO);
         respuesta.setMensaje("SE AFILIÓ CORRECTAMENTE");
-        System.out.println(
-            "SE AFILIÓ CORRECTAMENTE PEDIDO " + afiliado.getIdCorrAfiliadoPagoProgramadoVisanet());
       } else {
         respuesta.setId(TO_Respuesta.FRACASO);
         respuesta.setMensaje("ERROR AL AFILIAR");
-        System.out.println(
-            "ERROR AL AFILIAR CON PEDIDO" + afiliado.getIdCorrAfiliadoPagoProgramadoVisanet());
       }
     } catch (ExceptionComercial ec) {
       respuesta.setId(TO_Respuesta.FRACASO);
@@ -5741,7 +5685,6 @@ public class ControladorFacturacion {
   public @ResponseBody String verificarDesabastecimientos(HttpServletRequest request) {
     TO_Respuesta rpta = new TO_Respuesta();
     try {
-      System.out.println("==== eliminarDesabastecimientos");
       int idPeriodoMes = Util_Request.getInt(request, "idPeriodoMes");
       int idPeriodoAnio = Util_Request.getInt(request, "idPeriodoAnio");
       int idProvincia = Util_Request.getInt(request, "idProvincia");
@@ -5766,10 +5709,6 @@ public class ControladorFacturacion {
       @RequestParam("archivo") MultipartFile archivo) {
     TO_Respuesta rpta = new TO_Respuesta();
     try {
-      System.out.println("==== cargarDesabastecimientos");
-      System.out.println("getName: " + archivo.getName());
-      System.out.println("getOriginalFilename: " + archivo.getOriginalFilename());
-      System.out.println("getContentType: " + archivo.getContentType());
       int idPeriodoMes = Util_Request.getInt(request, "idPeriodoMes");
       int idPeriodoAnio = Util_Request.getInt(request, "idPeriodoAnio");
       int idProvincia = Util_Request.getInt(request, "idProvincia");
@@ -5781,27 +5720,22 @@ public class ControladorFacturacion {
       Integer codigo = (Integer) listaConCodigo[0];
       List<Desabastecimientos> lista = (List<Desabastecimientos>) listaConCodigo[1];
       if (codigo == 1) { // HAY SUMINISTROS OBSE1VADOS
-        System.out.println("=== hay SuministrosObservados");
         rpta.setId(TO_Respuesta.FRACASO);
         rpta.setData(JSONSerializer.toJSON(lista).toString());
         rpta.setMensaje("SE ENCONTRO " + lista.size() + " SUMINISTRO(S) OBSERVADO(S)");
       } else {
-        System.out.println("=== no hay SuministrosObservados");
         rpta.setId(TO_Respuesta.EXITO);
         rpta.setData(JSONSerializer.toJSON(lista).toString());
         rpta.setMensaje("SE CARGARON CORRECTAMENTE " + lista.size() + " DESABASTECIMIENTOS");
       }
 
       Date horaFin = Calendar.getInstance().getTime();
-      System.out.println("TIEMPO : " + Fecha.getDiff(horaFin, horaInicio, Fecha.CHAR_SECOND));
 
     } catch (ExceptionComercial e) {
-      System.out.println("ExceptionComercial_pk");
       rpta.setId(TO_Respuesta.FRACASO);
       rpta.setData(e.getIdExcepcion());
       rpta.setMensaje(e.toString());
     } catch (Exception e) {
-      System.out.println("Exception_pk");
       rpta.setId(TO_Respuesta.ERROR_EXCEPCION);
       rpta.setMensaje(e.toString());
       verlog.warn("EXCEPTION", e);
@@ -5813,7 +5747,6 @@ public class ControladorFacturacion {
   public @ResponseBody String eliminarDesabastecimientos(HttpServletRequest request) {
     TO_Respuesta rpta = new TO_Respuesta();
     try {
-      System.out.println("==== eliminarDesabastecimientos");
       int idPeriodoMes = Util_Request.getInt(request, "idPeriodoMes");
       int idPeriodoAnio = Util_Request.getInt(request, "idPeriodoAnio");
       int idProvincia = Util_Request.getInt(request, "idProvincia");
@@ -5837,28 +5770,14 @@ public class ControladorFacturacion {
   public @ResponseBody String informeFaturacionByIdCorrRecfacEnReclamo(ModelMap modelo,
       HttpServletRequest req, HttpServletResponse res) {
     try {
-
-      System.out.println("informeFaturacionByIdCorrRecfacEnReclamo_03");
-
       Long idCorrReclamo = Util_Request.getLong(req, "idCorrReclamo");
-
-      System.out.println("idCorrReclamo: " + idCorrReclamo);
-      TableBeanBinding_Reclamo tableBeanBinding_Reclamo =
-          delegateReclamos.buscarReclamo(idCorrReclamo);
-      System.out.println("tableBeanBinding_Reclamo.getFecha_reclamo(): "
-          + tableBeanBinding_Reclamo.getFecha_reclamo());
-      // List<TO_ReciboFacturacion> listaReciboFacturacion =
-      // delegateReclamos.buscarRecibosFacturacionPorReclamo(idCorrReclamo,
-      // Parametro.idTipoSession_SESION_COMERCIAL.getVal());
+      TableBeanBinding_Reclamo tableBeanBinding_Reclamo = delegateReclamos.buscarReclamo(idCorrReclamo);
       List<TO_ReciboFacturacion> listaReciboFacturacion =
           delegateReclamos.buscarRecibosFacturacionPorReclamo(idCorrReclamo,
               Parametro.idTipoSession_SESION_CONSULTAS_COMERCIAL.getVal());
-      System.out.println("listaReciboFacturacion.size(): " + listaReciboFacturacion.size());
       List<JasperPrint> listaJasper = new ArrayList<JasperPrint>();
       for (TO_ReciboFacturacion tO_ReciboFacturacion : listaReciboFacturacion) {
         Map parametrosJasper = new HashMap();
-        // TbReciboFacturacion tbReciboFacturacion =
-        // delegateMAC.buscarReciboFacturacion(tO_ReciboFacturacion.getIdCorrRecFac());
         parametrosJasper.put("SUBREPORT_DIR", helper.Utiles_Recursos.getSUBREPORT_DIR());
         parametrosJasper.put("num_inscripcion", tO_ReciboFacturacion.getNumInscripcion());
         parametrosJasper.put("mes", tO_ReciboFacturacion.getMesFacturacion());

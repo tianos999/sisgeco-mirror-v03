@@ -2090,7 +2090,6 @@ public class ServicioSubirFicheros {
                     } else {
                         temp.setFlagRetiroCaja(null);
                     }
-                    System.out.println("temp.getFlagRetiroCaja() = "+temp.getFlagRetiroCaja());
                 }
                 break;
             case 40:
@@ -2522,7 +2521,6 @@ public class ServicioSubirFicheros {
         verlog.info("SUMINISTROS BUEN FORMATO: " + cadenaSuministrosCorrectos);
                         
         for (ParseExcelException parseExcelException : suministrosConMalFormato) {
-            System.out.println("suministrosConMalFormato: " + suministrosConMalFormato.toString());
             suministrosMalFormato += parseExcelException.getMessage() + ", ";
         }                    
         verlog.info("SUMINISTROS MAL FORMATO: " + suministrosMalFormato);
@@ -2583,14 +2581,11 @@ public class ServicioSubirFicheros {
     }
     // INICIO SUBIR FICHERO GESTION COBRANZA
     public synchronized void procesarSubidaFicheroSuministroGestionCobranza(SubirFicheroSuministroGestionCobranza subirFicheroSuministroGestionCobranza) {        
-        System.out.println("procesarSubidaFicheroSuministroGestionCobranza_inicio");
         if (subirFicheroSuministroGestionCobranza == null || subirFicheroSuministroGestionCobranza.getNombreNeoFile() == null) {
-            System.out.println("subirFicheroSuministroGestionCobranza == null || subirFicheroSuministroGestionCobranza.getNombreNeoFile() == null");
             eliminaricheroSuministroGestionCobranza(subirFicheroSuministroGestionCobranza);
             return;
         }        
         procesarFicheroSuministroGestionCobranza(subirFicheroSuministroGestionCobranza);
-        System.out.println("SubirFicheroSuministroGestionCobranza.toString()_Fin " + subirFicheroSuministroGestionCobranza.toString());
     }
 
     private void eliminaricheroSuministroGestionCobranza(SubirFicheroSuministroGestionCobranza subirFicheroSuministroGestionCobranza) {
@@ -2673,7 +2668,7 @@ public class ServicioSubirFicheros {
         for (int i = 1; i < hoja.getRows(); i++) {
             Long temp = null;
             Cell celdaVerificacion = hoja.getCell(0, i);
-            System.out.println("celdaVerificacion: " + celdaVerificacion.getContents());
+            
             for (int j = 0; j < hoja.getColumns(); j++) {
                 Cell celda = hoja.getCell(j, i);
                 try {
@@ -2682,7 +2677,7 @@ public class ServicioSubirFicheros {
                     suministrosConMalFormato.add(pee);
                 }
             }
-            verlog.info("**************SUMINISTRO: " + temp);
+            
             if(temp != null){
                 boolean add = hs.add(temp);
                 if (!add) {
@@ -2706,7 +2701,6 @@ public class ServicioSubirFicheros {
             int columna = celdaCol.getColumn();
             Character caracter = (char) (64 + columna + 1);
             mapaColumnaNombre.put(caracter.toString(), contents);
-            System.out.print("contents: " + contents + " / Columna: " + columna + " / Caracter: " + caracter);
         }
         EvaluacionFicheroSuministroGestionCobranza evaluacionFicheroSuministroGestionCobranza = new EvaluacionFicheroSuministroGestionCobranza();
         evaluacionFicheroSuministroGestionCobranza.setSuministrosConMalFormato(suministrosConMalFormato);
@@ -2733,11 +2727,9 @@ public class ServicioSubirFicheros {
         ArrayList<SuministroRechazadoInconsistencia> suministroRechazadoInconsistencia = suministrosRechazados.getListaSuministroRechazadoInconsistencia();               
         suministrosRechazados.setMapaColumnaNombre(mapaColumnaNombre);
         
-        System.out.println("mapaColumnaNombre: ");
         for (Map.Entry<String, String> entry : mapaColumnaNombre.entrySet()) {
             String key = entry.getKey();
             String value = entry.getValue();
-            System.out.println("key: " + key + " - value: " + value);
         }        
         
         if (!suministrosConMalFormato.isEmpty() || !suministroRechazadoInconsistencia.isEmpty()) {
@@ -2796,11 +2788,8 @@ public class ServicioSubirFicheros {
                 try {
                     evaluarSuministrosConBuenFormato(numSuministro, s);
                 } catch (ExceptionSuministroRechazado esr) {
-//                    SuministroRechazadoInconsistencia suministroRechazadoInconsistencia = new SuministroRechazadoInconsistencia(numSuministro, Integer.parseInt(esr.getErrorSuministro().getVal()));
                     SuministroRechazadoInconsistencia suministroRechazadoInconsistencia = new SuministroRechazadoInconsistencia(numSuministro, esr.getErrorSuministro().ordinal());
                     listaSuministroRechazadoInconsistencia.add(suministroRechazadoInconsistencia);
-                    System.out.println("ExceptionSuministroRechazado : " + numSuministro + " - " + esr.getMessage());
-                    System.out.println("suministroRechazadoInconsistencia : " + suministroRechazadoInconsistencia.toString());
                 }
             }
             suministrosRechazados.setListaSuministroRechazadoInconsistencia(listaSuministroRechazadoInconsistencia);
@@ -2910,7 +2899,7 @@ public class ServicioSubirFicheros {
         ArrayList<ParseExcelException> suministrosConMalFormato = new ArrayList<ParseExcelException>(1);
         HashMap<String, String> mapNombreColumnas = new HashMap<String, String>();
         int inicioNombreColumnas = 0;
-        System.out.println("Rows : " + hoja.getRows() + " - columns: " + hoja.getColumns());
+        
         for (int i = 1; i < hoja.getRows(); i++) {
             Long temp = null;
             Cell celdaVerificacion = hoja.getCell(0, i);
@@ -2944,7 +2933,7 @@ public class ServicioSubirFicheros {
             String contents = celdaNombreCol.getContents();
             int columna = celdaNombreCol.getColumn();
             Character caracter = (char) (64 + columna + 1);
-            System.out.println("contents: " + contents + " - columna: " + columna + " - caracter: " + caracter);
+            
             if (contents == null || contents.isEmpty()) {
                 continue;
             }            
@@ -2980,7 +2969,6 @@ public class ServicioSubirFicheros {
         verlog.info("SUMINISTROS BUEN FORMATO: " + cadenaSuministrosCorrectos);
                         
         for (ParseExcelException parseExcelException : suministrosConMalFormato) {
-            System.out.println("suministrosConMalFormato: " + suministrosConMalFormato.toString());
             suministrosMalFormato += parseExcelException.getMessage() + ", ";
         }                    
         verlog.info("SUMINISTROS MAL FORMATO: " + suministrosMalFormato);

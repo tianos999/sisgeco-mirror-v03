@@ -140,7 +140,6 @@ public class OtassDAO implements OtassDAOLocal {
 					if (tbUsuario.getContrasena().trim().equals(Funciones.convierteToMD5(contrasema).trim()))
 						if (!tbUsuario.getFlagSesionIniciada())
 							if (tbUsuario.getFlagHabilitado()) {
-								System.out.println("id: " + id);
 								TbProyectoOtassPersonal tbProyectoOtassPersonal = s
 										.createNamedQuery("TbProyectoOtassPersonal.findByIdPersonaByIdProyectoOtass",
 												TbProyectoOtassPersonal.class)
@@ -323,7 +322,7 @@ public class OtassDAO implements OtassDAOLocal {
 			String idPersona, String nombreCompleto, Long idProyectoOtass, Long idProyectoOtassZonal,
 			Integer idActividad, Integer idEstadoVisitaT, Integer lectura, Long numNotificacion, Long numCompromisoPago,
 			Boolean flagUsoQr, String observacion, List<String> listaFotos) throws Exception {
-		System.out.println("registrarVisitaProyectoOtass =================");
+	  
 		TbProyectoOtassPadronDetalleVisita tbProyectoOtassPadronDetalleVisita = new TbProyectoOtassPadronDetalleVisita();
 		Long idPadronDetalleVisita = Funciones.getSiguienteCorrelativoTabla(s, "TbProyectoOtassPadronDetalleVisita",
 				"idPadronDetalleVisita");
@@ -355,17 +354,15 @@ public class OtassDAO implements OtassDAOLocal {
 		s.persist(tbProyectoOtassPadronDetalleVisita);
 
 		String urls = "";
-		System.out.println("listaFotos.size(): " + listaFotos.size());
+		
 		if (listaFotos.size() > 0) {
 			for (String foto : listaFotos) {
 				MultipartFile multipartFile = obtenerMultipartFileDesdeBase64(foto, numInscripcion);
 				String url = huaweiClienteServicio.uploadFileTos3bucketOtassIntervencionesIntervencion3(multipartFile);
-				System.out.println("URL. " + url);
 				urls = url + ",";
 				TbProyectoOtassPadronDetalleVisitaDocumentosAdjuntos tbProyectoOtassPadronDetalleVisitaDocumentosAdjuntos = new TbProyectoOtassPadronDetalleVisitaDocumentosAdjuntos();
 				Long idDocumentoAdjunto = Funciones.getSiguienteCorrelativoTabla(s,
 						"TbProyectoOtassPadronDetalleVisitaDocumentosAdjuntos", "idDocumentoAdjunto");
-				System.out.println("idDocumentoAdjunto: " + idDocumentoAdjunto);
 				tbProyectoOtassPadronDetalleVisitaDocumentosAdjuntos.setIdDocumentoAdjunto(idDocumentoAdjunto);
 				tbProyectoOtassPadronDetalleVisitaDocumentosAdjuntos
 						.setTbProyectoOtassPadronDetalleVisita(tbProyectoOtassPadronDetalleVisita);
@@ -379,7 +376,7 @@ public class OtassDAO implements OtassDAOLocal {
 				s.persist(tbProyectoOtassPadronDetalleVisitaDocumentosAdjuntos);
 			}
 		}
-		System.out.println("URLS. " + urls);
+		
 		tbProyectoOtassPadronDetalleVisita.setUrls(urls);
 		tbProyectoOtassPadronDetalleVisita.setNumDocumentosAdjuntos(listaFotos.size());
 		s.flush();
@@ -398,7 +395,7 @@ public class OtassDAO implements OtassDAOLocal {
 			Long numPapeleta, String idTipoDocumentoResponsablePredioT, String numDocumentoResponsablePredio,
 			String nombreCompletoResponsablePredio, String numCelulaResponsablePredio, String emailResponsablePredio,
 			Boolean flagUsoQr, String observacion, List<MultipartFile> listaFotos) throws Exception {
-		System.out.println("registrarVisitaProyectoOtass =================");
+	  
 		if (!servicioParametros.getParametro("VERSION_APP_SISGECO_OTASS").equals(versionApp))
 			throw new ExceptionComercial("APP DESACTUALIZADA. INSTALE LA VERSION MAS RECIENTE");
 
@@ -417,11 +414,6 @@ public class OtassDAO implements OtassDAOLocal {
 				.clone(tbProyectoOtassPadronDetalleVisita);
 
 		if (idTipoOperacionFormularioT.equals("1")) { // REGISTRAR
-			System.out.println("REGISTRAR");
-			// TbProyectoOtassPadronDetalleVisita tbProyectoOtassPadronDetalleVisita = new
-			// TbProyectoOtassPadronDetalleVisita();
-			// Long idPadronDetalleVisita = Funciones.getSiguienteCorrelativoTabla(s,
-			// "TbProyectoOtassPadronDetalleVisita", "idPadronDetalleVisita");
 			TbSuministro tbSuministro = (TbSuministro) s.get(TbSuministro.class, numInscripcion);
 			TbProyectoOtassActividad tbProyectoOtassActividad = (TbProyectoOtassActividad) s
 					.get(TbProyectoOtassActividad.class, idActividad);
@@ -487,19 +479,17 @@ public class OtassDAO implements OtassDAOLocal {
 			s.persist(tbProyectoOtassPadronDetalleVisita);
 
 			String urls = "";
-			System.out.println("listaFotos.size(): " + listaFotos.size());
 			Integer cantidadFotos = 0;
+			
 			if (listaFotos.size() > 0) {
 				for (MultipartFile foto : listaFotos) {
 					if (foto.getOriginalFilename().trim().length() > 0) {
-						System.out.println("(foto != null)");
 						String url = huaweiClienteServicio.uploadFileTos3bucketOtassIntervencionesIntervencion3(foto,
 								numInscripcion + "_" + idPersona + "_" + foto.getOriginalFilename());
 						urls = urls + url + ",";
 						TbProyectoOtassPadronDetalleVisitaDocumentosAdjuntos tbProyectoOtassPadronDetalleVisitaDocumentosAdjuntos = new TbProyectoOtassPadronDetalleVisitaDocumentosAdjuntos();
 						Long idDocumentoAdjunto = Funciones.getSiguienteCorrelativoTabla(s,
 								"TbProyectoOtassPadronDetalleVisitaDocumentosAdjuntos", "idDocumentoAdjunto");
-						System.out.println("idDocumentoAdjunto: " + idDocumentoAdjunto);
 						tbProyectoOtassPadronDetalleVisitaDocumentosAdjuntos.setIdDocumentoAdjunto(idDocumentoAdjunto);
 						tbProyectoOtassPadronDetalleVisitaDocumentosAdjuntos
 								.setTbProyectoOtassPadronDetalleVisita(tbProyectoOtassPadronDetalleVisita);
@@ -517,18 +507,17 @@ public class OtassDAO implements OtassDAOLocal {
 					}
 				}
 			}
-			// System.out.println("urls. " + urls);
+			
 			tbProyectoOtassPadronDetalleVisita.setUrls(urls.length() > 0 ? urls.substring(0, urls.length() - 1) : urls);
 			tbProyectoOtassPadronDetalleVisita.setNumDocumentosAdjuntos(cantidadFotos);
 			s.flush();
-			System.out.println("SE_REGISTRO_VISITA: " + numInscripcion);
+			
 			registrarOtassLog(s, Parametro.idTipoLog_REGISTRAR.getInteger(), "APP",
 					"tb_proyecto_otass_padron_detalle_visita",
 					tbProyectoOtassPadronDetalleVisita.getIdPadronDetalleVisita(), null, null,
 					tbProyectoOtassPadronDetalleVisita.toString(), null, null, idPersona, nombreCompleto);
 
 			// ENVIAR CORREO SI HAY CORTE O REAPERTURA
-
 			if (idActividad >= 9 && idActividad <= 14) {
 				if (idEstadoVisitaT >= 1 && idEstadoVisitaT <= 3) {
 					String descripcionActividad = tbProyectoOtassActividad.getDescripcion();
@@ -551,28 +540,21 @@ public class OtassDAO implements OtassDAOLocal {
 				}
 			}
 		} else { // EDITAR SOLO FOTOS
-
-			System.out.println("ACTUALIZAR");
-
 			String urlsActual = tbProyectoOtassPadronDetalleVisita.getUrls();
 			Integer cantidadFotosActual = tbProyectoOtassPadronDetalleVisita.getNumDocumentosAdjuntos();
 			Integer numEdiciones = tbProyectoOtassPadronDetalleVisita.getNumEdiciones();
-			System.out.println("numEdiciones:: " + numEdiciones);
 			String urls = "";
-			System.out.println("listaFotos.size(): " + listaFotos.size());
 			Integer cantidadFotos = 0;
+			
 			if (listaFotos.size() > 0) {
 				for (MultipartFile foto : listaFotos) {
 					if (foto.getOriginalFilename().trim().length() > 0) {
-						System.out.println("(foto != null)");
 						String url = huaweiClienteServicio.uploadFileTos3bucketOtassIntervencionesIntervencion3(foto,
 								numInscripcion + "_" + idPersona + "_" + foto.getOriginalFilename());
 						urls = urls + url + ",";
-						// System.out.println("URL: " + url);
 						TbProyectoOtassPadronDetalleVisitaDocumentosAdjuntos tbProyectoOtassPadronDetalleVisitaDocumentosAdjuntos = new TbProyectoOtassPadronDetalleVisitaDocumentosAdjuntos();
 						Long idDocumentoAdjunto = Funciones.getSiguienteCorrelativoTabla(s,
 								"TbProyectoOtassPadronDetalleVisitaDocumentosAdjuntos", "idDocumentoAdjunto");
-						System.out.println("idDocumentoAdjunto: " + idDocumentoAdjunto);
 						tbProyectoOtassPadronDetalleVisitaDocumentosAdjuntos.setIdDocumentoAdjunto(idDocumentoAdjunto);
 						tbProyectoOtassPadronDetalleVisitaDocumentosAdjuntos
 								.setTbProyectoOtassPadronDetalleVisita(tbProyectoOtassPadronDetalleVisita);
@@ -590,7 +572,7 @@ public class OtassDAO implements OtassDAOLocal {
 					}
 				}
 			}
-			// System.out.println("urls. " + urls);
+			
 			if (urls.length() > 0) {
 				tbProyectoOtassPadronDetalleVisita.setUrls((urlsActual.trim().length() > 0 ? urlsActual + "," : "")
 						+ urls.substring(0, urls.length() - 1));
@@ -599,13 +581,9 @@ public class OtassDAO implements OtassDAOLocal {
 				tbProyectoOtassPadronDetalleVisita.setFechaEdicionUltima(Calendar.getInstance().getTime());
 				tbProyectoOtassPadronDetalleVisita.setIdPersonaEdicionUltima(idPersona);
 				tbProyectoOtassPadronDetalleVisita.setNumEdiciones(++numEdiciones);
-				System.out.println("tbProyectoOtassPadronDetalleVisita.getNumEdiciones: "
-						+ tbProyectoOtassPadronDetalleVisita.getNumEdiciones());
-
 				s.flush();
 			}
-
-			System.out.println("SE_ACTUALIO_VISITA: " + numInscripcion);
+			
 			registrarOtassLog(s, Parametro.idTipoLog_ACTUALIZAR.getInteger(), "APP",
 					"tb_proyecto_otass_padron_detalle_visita",
 					tbProyectoOtassPadronDetalleVisita.getIdPadronDetalleVisita(), null,
@@ -677,7 +655,6 @@ public class OtassDAO implements OtassDAOLocal {
 	@Override
 	public void restaurarVisitaProyectoOtass(Session s, Long idPadronDetalleVisita, String idPersona,
 			String nombreCompleto) throws Exception {
-		System.out.println("=========== restaurarVisitaProyectoOtass");
 		TbProyectoOtassPadronDetalleVisita tbProyectoOtassPadronDetalleVisita = (TbProyectoOtassPadronDetalleVisita) s
 				.get(TbProyectoOtassPadronDetalleVisita.class, idPadronDetalleVisita);
 		tbProyectoOtassPadronDetalleVisita.setFlagAnulado(Boolean.FALSE);
@@ -847,7 +824,6 @@ public class OtassDAO implements OtassDAOLocal {
 
 	@Override
 	public void eliminarProyectoOtassZonal(Session s, Long idProyectoOtassZonal) throws Exception {
-		System.out.println("eliminarProyectoOtassZonal =================");
 		TbProyectoOtassZonal tbProyectoOtassZonal = s
 				.createNamedQuery("TbProyectoOtassZonal.findByIdProyectoOtassZonal", TbProyectoOtassZonal.class)
 				.setParameter("idProyectoOtassZonal", idProyectoOtassZonal).uniqueResultOptional().orElse(null);
@@ -1402,7 +1378,7 @@ public class OtassDAO implements OtassDAOLocal {
 			s.flush();
 			cont++;
 		}
-		System.out.println("tbProyectoOtassPadron.getIdPadron(): " + tbProyectoOtassPadron.getIdPadron());
+		
 		tbProyectoOtassPadron.setTotalSuministros(cont);
 		registrarOtassLog(s,
 				(registrarActualizar.equals("1")) ? Parametro.idTipoLog_REGISTRAR.getInteger()
@@ -1494,7 +1470,6 @@ public class OtassDAO implements OtassDAOLocal {
 	@Override
 	public List<Ota_TableBeanBinding_Excel> cargarArchivoExcelParaGenerarPatron(Session s, List<Long> listaSuministros)
 			throws Exception {
-		System.out.println("cargarArchivoExcelParaGenerarPatron");
 		String suministosString = StringUtils.join(listaSuministros, ',');
 		List<Ota_TableBeanBinding_Excel> lista = s
 				.createNamedQuery("Ota_TableBeanBinding_Excel.sp_ota_cargar_datos_suministros_desde_excel", Ota_TableBeanBinding_Excel.class)
@@ -1645,7 +1620,6 @@ public class OtassDAO implements OtassDAOLocal {
 		String url = archivo == null ? null
 				: huaweiClienteServicio.uploadFileTos3bucketOtassIntervencionesDocumentoSustento(archivo,
 						(archivo.getOriginalFilename().replace("N", "N").replace("n", "n")));
-		System.out.println("url: " + url);
 
 		tbProyectoOtassDocumentoSustento.setIdTipoDocumentoSustentoT(idTipoDocumentoSustentoT);
 		tbProyectoOtassDocumentoSustento.setDesTipoDocumentoSustentoT(ServicioListas
@@ -1822,7 +1796,6 @@ public class OtassDAO implements OtassDAOLocal {
 
 	@Override
 	public void eliminarBienesServicios(Session s, Long idBienServicio) throws Exception {
-		System.out.println("eliminarBienesServicios =================");
 		TbProyectoOtassBienesServicios tbProyectoOtassBienesServicios = s
 				.createNamedQuery("TbProyectoOtassBienesServicios.findByIdBienServicio",
 						TbProyectoOtassBienesServicios.class)
@@ -1974,7 +1947,7 @@ public class OtassDAO implements OtassDAOLocal {
 		registrarOtassLog(s, Parametro.idTipoLog_EXPORTAR.getInteger(), "APP",
 				"tb_proyecto_otass_padron_detalle_visita", null, null, null, null, url, null, idPersona,
 				nombreCompleto);
-		System.out.println("url: " + url);
+		
 		return url;
 	}
 
@@ -2054,7 +2027,6 @@ public class OtassDAO implements OtassDAOLocal {
 
 	@Override
 	public void eliminarSaldo(Session s, Long idSaldo) throws Exception {
-		System.out.println("eliminarSaldo =================");
 		TbProyectoOtassSaldo tbProyectoOtassSaldo = s
 				.createNamedQuery("TbProyectoOtassSaldo.findByIdSaldo", TbProyectoOtassSaldo.class)
 				.setParameter("idSaldo", idSaldo).uniqueResult();
@@ -2070,7 +2042,7 @@ public class OtassDAO implements OtassDAOLocal {
 //    @Override
 	public void registrarVisitaI5(Session s, String versionApp, String idTipoOperacionFormularioT,
 			Long idPadronDetalleVisita, TO_FichaCatastral_Otass toFichaCatastralOtass) throws Exception {
-		System.out.println("registrarVisitaI5 =================");
+	  
 		if (!servicioParametros.getParametro("VERSION_APP_SISGECO_OTASS").equals(versionApp))
 			throw new ExceptionComercial("APP DESACTUALIZADA. INSTALE LA VERSION MAS RECIENTE");
 		TbProyectoOtassPadronDetalleVisita proyecto2 = s
@@ -2095,12 +2067,9 @@ public class OtassDAO implements OtassDAOLocal {
 
 	public Ota_TableBeanBinding_Documento_Sustento pruebaSubirArchivoObs(@RequestParam("archivo") MultipartFile archivo)
 			throws IOException {
-
-		System.out.println("========== SE VA A GUARDAR LA FOTO");
 		String urlOBS = archivo == null ? null
 				: huaweiClienteServicio.uploadFileTos3bucketOtassIntervencionesDocumentoSustento(archivo,
 						(archivo.getOriginalFilename().replace("N", "N").replace("n", "n")));
-		System.out.println(">>> OBS url: " + urlOBS);
 		return null;
 	}
 }

@@ -344,7 +344,6 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 		Long idCorrNegociacionUltima = Long.valueOf(valoresResolucionUltimo[2]);
 		Long idCorrReclamoResolucionUltima = Long.valueOf(valoresResolucionUltimo[3]);
 		String fechaResolucionUltimaAux = valoresResolucionUltimo[4];
-		System.out.println("fechaResolucionUltimaAux: " + fechaResolucionUltimaAux);
 		Date fechaResolucionUltima = new Fecha(fechaResolucionUltimaAux, Fecha.DATE_FORMAT_BD_2).getDate();
 		
 		dataSolicitudImpugnacion.setIdTipoDocumentoNegociacionUltima(idTipoDocumentoNegociacionUltima);
@@ -1106,7 +1105,6 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 		tbReclamo.setFechaHoraInicioAtencion(pojoReclamo.getFechaHoraInicioAtencion());
 		obtenerFechaHoraNegociacionInspeccion(s, tbReclamo, null, tbReclamo.getFlagSolicitaInspeccion());
 
-		System.out.println("pojoReclamo.getRequiereInspeccion(): " + pojoReclamo.getRequiereInspeccion());
 		BigInteger numeroNotificacionAudiencia = reclamoDaoLocal.obtenerCorrelativoNotificacionAudiencia(s);
 		tbReclamo.setNumeroNotificacionAudiencia(numeroNotificacionAudiencia);
 		
@@ -1341,7 +1339,6 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 
 	private TbDiasNegociacion obtenerDiaHoraNegociacionValido(TbDiasNegociacion diasNegociacion,
 			TbLocalidadParametros localidadParametros) throws ExceptionComercial {
-		System.out.println("obtenerDiaHoraNegociacionValido : " + diasNegociacion.getDia());
 
 		TbDiasNegociacion tbDiasNegociacion = null;
 		if (diasNegociacion.getNumeroNegociadores() > 0) {
@@ -1415,7 +1412,6 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 
 	private TbDiasNegociacion obtenerDiaHoraInspeccionValido(TbDiasNegociacion diasInspeccion,
 			TbLocalidadParametros localidadParametros) throws ExceptionComercial, Exception {
-		System.out.println("obtenerDiaHoraInspeccionValido : " + diasInspeccion.getDia());
 
 		TbDiasNegociacion tbDiasInspeccion = null;
 		if (diasInspeccion.getNumeroInspectores() > 0) {
@@ -4301,8 +4297,6 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 		List<BigInteger> lista = null;
 		try {
 			s = Sesion.getSesionComercial();
-			System.out.println("idProvincia " + idProvincia);
-			System.out.println("idDistrito " + idDistrito);
 			String wherePovincia = idProvincia == 0 ? "true" : "id_provincia_suministro = " + idProvincia;
 			String whereDistrito = idDistrito == 0 ? "true" : "id_distrito_suministro = " + idDistrito;
 			String sql = "select id_corr_reclamo from tb_reclamo where " + wherePovincia + " and " + whereDistrito
@@ -4600,7 +4594,6 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 	}
 
 	public void verificarSuministroTieneReclamoPendienteRegistradoOficinaVirtual(Session s, Long numInscripcion) {
-		System.out.println("verificarSuministroTieneReclamoPendienteRegistradoOficinaVirtual");
 		int numReclamosActivosIngresadoOV = s.createNativeQuery(
 				"select count(*) from tb_reclamo where num_inscripcion = :numInscripcion and id_tipo_plataforma_t = :idTipoPlataformaT_PAGINA_WEB and flag_reclamo_finalizado = :flag", Integer.class)
 				.setParameter("numInscripcion", numInscripcion)

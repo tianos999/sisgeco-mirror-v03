@@ -1476,7 +1476,6 @@ public class ControladorRecaudacion {
             parametros.put("fecha", fecha);
             parametros.put("id_provincia", id_provincia);
             parametros.put("id_distrito", id_distrito);
-            //System.out.println(">>>>>>>>>>>>>>>" + num_liquidacion);        
             parametros.put("SUBREPORT_DIR", helper.Utiles_Recursos.getSUBREPORT_DIR());
             visualizarReporteWeb("pdf", parametros, "Rep_Rec_Liquidacion_Cobranza_Diaria_Diferenciada", req, res, "LIQUIDACION DIARA NUM: " + num_liquidacion);
         } catch (Exception e) {
@@ -1854,14 +1853,11 @@ public class ControladorRecaudacion {
             parametros.put("flag_excel", format.equals("xls"));
             switch (nro_rep) {
                 case 1:
-//                    parametros.put("id_usuario", dni_usuario);
                     cerrado = delegateRecaudacion.isCajeroCerradoFecha(parametros.get("id_usuario").toString(), (Date) parametros.get("fecha_recaudacion"));
-//                    System.out.println("caja cerrada" + oficinaCerrada);
                     parametros.put("cerrado", cerrado);
                     visualizarReporteWeb("pdf", parametros, "Rep_Rec_Recaudacion_Diaria_x_Usuario", req, res, "RESUMEN DE RECAUDACION DIARIA POR USUARIO");//num_insc
                     break;
                 case 2:
-//                    parametros.put("id_oficina", id_oficina);
                     oficinaCerrada = delegateRecaudacion.isOficinaCerrada(Integer.parseInt(parametros.get("id_oficina").toString()), (Date) parametros.get("fecha_recaudacion"));
                     parametros.put("oficina_cerrada", oficinaCerrada);
                     visualizarReporteWeb("pdf", parametros, "Rep_Rec_Recaudacion_Diaria_x_Oficina", req, res, "RESUMEN DE RECAUDACION DIARIA POR OFICINA");//oficina
@@ -1929,7 +1925,6 @@ public class ControladorRecaudacion {
             }
         } catch (Exception e) {
             verlog.warn(e.toString(), e);
-//            System.out.println("Error" + e.toString());
         }
         return "#";
     }
@@ -2644,7 +2639,6 @@ public class ControladorRecaudacion {
         Map parametros = new HashMap();
         parametros.put("id_oficina", id_oficina);
         parametros.put("dia", fecha);
-        //System.out.println(">>>>>>>>>>>>>>>" + num_liquidacion);
         try {
             parametros.put("SUBREPORT_DIR", helper.Utiles_Recursos.getSUBREPORT_DIR());
             visualizarReporteWeb("pdf", parametros, "Rep_Rec_Cajeros_Cerrados", req, res, "RESUMEN CIERRES OFICINA: " + id_oficina + " DIA " + fecha);
@@ -5787,9 +5781,7 @@ public class ControladorRecaudacion {
         TO_Respuesta respuesta = new TO_Respuesta();
         
         try {
-            System.out.println("======== obtenerCliente.htm");
             Long nroinscripcion = Util_Request.getLong(req, "nroinscripcion");
-            System.out.println("nroinscripcion : " + nroinscripcion);
             TableBeanBinding_App_Gotita_Cliente tableBeanBinding_App_Gotita_Cliente = delegateRecaudacion.obtenerCliente(nroinscripcion);
             if (tableBeanBinding_App_Gotita_Cliente == null) {
                 respuesta.setId(TO_Respuesta.FRACASO);
@@ -5814,10 +5806,9 @@ public class ControladorRecaudacion {
         TO_Respuesta respuesta = new TO_Respuesta();
         
         try {
-            System.out.println("======== obtenerCliente.htm");
             Long nroinscripcion = Util_Request.getLong(req, "nroinscripcion");
-            System.out.println("nroinscripcion : " + nroinscripcion);
             List<TableBeanBinding_App_Gotita_Recibos> listaRecibos = delegateRecaudacion.obtenerRecibos(nroinscripcion);
+            
             if (listaRecibos == null || listaRecibos.isEmpty()) {
                 respuesta.setId(TO_Respuesta.FRACASO);
                 respuesta.setMensaje("NO SE ENCONTRÓ DATOS DE SUMINISTRO");
@@ -5840,9 +5831,7 @@ public class ControladorRecaudacion {
         TO_Respuesta respuesta = new TO_Respuesta();
         
         try {
-            System.out.println("======== obtenerPagos.htm");
             Long nroinscripcion = Util_Request.getLong(req, "nroinscripcion");
-            System.out.println("nroinscripcion : " + nroinscripcion);
             List<TableBeanBinding_App_Gotita_Pagos> listaPagos = delegateRecaudacion.obtenerPagos(nroinscripcion);
             
             if (listaPagos == null || listaPagos.isEmpty()) {
@@ -5898,7 +5887,6 @@ public class ControladorRecaudacion {
         try {
             Long idCorrTicket = Util_Request.getLong(reques, "idCorrTicket");
             String dniRecaudador=Util_Request.getString(reques, "dniRecaudador");
-            System.out.println(idCorrTicket+".............."+dniRecaudador);
             delegateRecaudacion.cambiarTicketPagoCambioRecaudador(idCorrTicket,dniRecaudador);
             rpta.setId(TO_Respuesta.EXITO);
             rpta.setMensaje("SE ACTUALIZÓ EL RECAUDADOR DEL TICKET Nro "+idCorrTicket);

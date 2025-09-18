@@ -873,14 +873,11 @@ public class AdministrarMedidorDAO implements AdministrarMedidorDAOLocal {
           .setIdTipoCertificadoAprobacionT(tbVerificacionMedidor.getIdTipoCertificadoAprobacionT());
       toVerificacionMedidor.setNumCertificado(tbVerificacionMedidor.getNumCertificado());
       toVerificacionMedidor.setRazonSocial(tbVerificacionMedidor.getRazonSocial());
-      System.out.println(
-          "tbVerificacionMedidor.getFechaEmision() = " + tbVerificacionMedidor.getFechaEmision());
       toVerificacionMedidor.setFechaEmision(tbVerificacionMedidor.getFechaEmision());
       toVerificacionMedidor.setDireccion(tbVerificacionMedidor.getDireccion());
       toVerificacionMedidor.setNumExpediente(tbVerificacionMedidor.getNumExpediente());
       toVerificacionMedidor.setLugarInspeccion(tbVerificacionMedidor.getLugarInspeccion());
       toVerificacionMedidor.setNmpResultado(tbVerificacionMedidor.getNmpResultado());
-      // toVerificacionMedidor.setFechaEnsayoPresionEstatica(tbVerificacionMedidor.getFechaEnsayoPresionEstatica());
       toVerificacionMedidor
           .setPresionEnsayoPresionEstatica(tbVerificacionMedidor.getPresionEnsayoPresionEstatica());
       toVerificacionMedidor
@@ -891,7 +888,6 @@ public class AdministrarMedidorDAO implements AdministrarMedidorDAOLocal {
           tbVerificacionMedidor.getRequisitoEnsayoPresionEstatica());
       toVerificacionMedidor.setConclusionEnsayoPresionEstatica(
           tbVerificacionMedidor.getConclusionEnsayoPresionEstatica());
-      // toVerificacionMedidor.setFechaEnsayoErroresIndicacion(tbVerificacionMedidor.getFechaEnsayoErroresIndicacion());
       toVerificacionMedidor.setCaudalEnsayo1ErroresIndicacion(
           tbVerificacionMedidor.getCaudalEnsayo1ErroresIndicacion());
       toVerificacionMedidor.setPresionEntrada1ErroresIndicacion(
@@ -946,12 +942,10 @@ public class AdministrarMedidorDAO implements AdministrarMedidorDAOLocal {
           tbVerificacionMedidor.getIdentificacionEquipos1Trazabilidad());
       toVerificacionMedidor.setDocumentosCalibracion1Trazabilidad(
           tbVerificacionMedidor.getDocumentosCalibracion1Trazabilidad());
-      // toVerificacionMedidor.setFechaCalibracion1Trazabilidad(tbVerificacionMedidor.getFechaCalibracion1Trazabilidad());
       toVerificacionMedidor.setIdentificacionEquipos2Trazabilidad(
           tbVerificacionMedidor.getIdentificacionEquipos2Trazabilidad());
       toVerificacionMedidor.setDocumentosCalibracion2Trazabilidad(
           tbVerificacionMedidor.getDocumentosCalibracion2Trazabilidad());
-      // toVerificacionMedidor.setFechaCalibracion2Trazabilidad(tbVerificacionMedidor.getFechaCalibracion2Trazabilidad());
       toVerificacionMedidor.setObservaciones(tbVerificacionMedidor.getObservaciones());
     }
     return toVerificacionMedidor;
@@ -1056,10 +1050,8 @@ public class AdministrarMedidorDAO implements AdministrarMedidorDAOLocal {
       tbVerificacionInicial.setIdUsuarioRegistro(servicioUsuario.getDniUsuario());
       Date hoyDate = Calendar.getInstance().getTime();
       tbVerificacionInicial.setFechaRegistro(hoyDate);
-      System.out.println(">>>>> Se procedera a guardar");
       session.saveOrUpdate(tbVerificacionInicial);
       session.flush();
-      System.out.println(">>>>> Se guardo");
     }
   }
 
@@ -1067,10 +1059,6 @@ public class AdministrarMedidorDAO implements AdministrarMedidorDAOLocal {
   public List<TO_VerificacionMedidor> buscarListaVerificacionPosterior(Session session,
       String idMedidor) throws RuntimeException {
     List<TO_VerificacionMedidor> listaVerificacionPosterior = null;
-    // List<TbVerificacionInicial> listaTbVerificacionMedidor = (TbVerificacionInicial)
-    // session.createCriteria(TbVerificacionInicial.class).add(Restrictions.eq("idMedidor",
-    // idMedidor))
-    // .list();
     return listaVerificacionPosterior;
   }
 
@@ -1079,7 +1067,7 @@ public class AdministrarMedidorDAO implements AdministrarMedidorDAOLocal {
     Object objectSuministroAsignado = null;
     Long numSuministroAsignado = null;
     objectSuministroAsignado =
-        s.createNamedQuery("select * from sp_cmed_buscarsuministroasignado_medidor(:idMedidor)")
+        s.createNativeQuery("select * from sp_cmed_buscarsuministroasignado_medidor(:idMedidor)", Long.class)
             .setParameter("idMedidor", idMedidor).uniqueResult();
 
     if (objectSuministroAsignado != null) {
@@ -1101,11 +1089,10 @@ public class AdministrarMedidorDAO implements AdministrarMedidorDAOLocal {
         	:idMedidorPasar,
         	:numSuministroNeo,
         	:dniOperadorSistema
-        	)
-        """;
+        	)""";
 
     objectMedidorAsignado =
-        s.createNamedQuery(sql)
+        s.createNativeQuery(sql, String.class)
             .setParameter("numSuministroAnterior", numSuministroAnterior)
             .setParameter("idMedidorPasar", idMedidorPasar)
             .setParameter("numSuministroNeo", numSuministroNeo)

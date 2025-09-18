@@ -975,8 +975,6 @@ public class ControladorCAS {
       tbFileExcelPadronMuestreo.setFlagProcesado(Boolean.FALSE);
 
       if (this.delegateCAS.guardarTbFileExcelPadronMuestreo(tbFileExcelPadronMuestreo)) {
-        // System.out.println("tbFileExcelPadronLecturas.getIdArchivo(): " +
-        // tbFileExcelPadronLecturas.getIdArchivo());
         Label etiquetaIdentificadorArchivo = new Label(5, 2,
             tbFileExcelPadronMuestreo.getIdArchivo().toString(), WritableWorkbook.HIDDEN_STYLE);
         sheet.addCell(etiquetaIdentificadorArchivo);
@@ -1607,7 +1605,6 @@ public class ControladorCAS {
         anulados = true;
       }
 
-      // System.out.println("" + anulados);
       List<cas_TableBeanBinding_BuscarAccionesConImpedimento> lista = null;
       List<cas_TableBeanBinding_BuscarAccionesConImpedimento> listaFiltrada = null;
       JSONObject resp = new JSONObject();
@@ -1958,10 +1955,6 @@ public class ControladorCAS {
       @RequestParam("archivo") MultipartFile archivo) {
     TO_Respuesta rpta = new TO_Respuesta();
     try {
-      System.out.println("==== levantarImpedimentosMasivo");
-      System.out.println("getName: " + archivo.getName());
-      System.out.println("getOriginalFilename: " + archivo.getOriginalFilename());
-      System.out.println("getContentType: " + archivo.getContentType());
       int idProvincia = Util_Request.getInt(request, "idProvincia");
       Date horaInicio = Calendar.getInstance().getTime();
 
@@ -1969,19 +1962,16 @@ public class ControladorCAS {
       Integer codigo = (Integer) listaConCodigo[0];
       List<Desabastecimientos> lista = (List<Desabastecimientos>) listaConCodigo[1];
       if (codigo == 1) { // HAY SUMINISTROS OBSE1VADOS
-        System.out.println("=== hay SuministrosObservados");
         rpta.setId(TO_Respuesta.FRACASO);
         rpta.setData(JSONSerializer.toJSON(lista).toString());
         rpta.setMensaje("SE ENCONTRO " + lista.size() + " SUMINISTRO(S) OBSERVADO(S)");
       } else {
-        System.out.println("=== no hay SuministrosObservados");
         rpta.setId(TO_Respuesta.EXITO);
         rpta.setData(JSONSerializer.toJSON(lista).toString());
         rpta.setMensaje("SE LEVANTARON CORRECTAMENTE " + lista.size() + " IMPEDIMENTOS");
       }
 
       Date horaFin = Calendar.getInstance().getTime();
-      System.out.println("TIEMPO : " + Fecha.getDiff(horaFin, horaInicio, Fecha.CHAR_SECOND));
 
     } catch (ExceptionComercial e) {
       rpta.setId(TO_Respuesta.FRACASO);

@@ -1741,13 +1741,11 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
 					estanPasandoRecibosEnConvenioANuevoConvenio = Boolean.TRUE;
 				}
 			}
-			System.out.println("totalDeudaARefinanciar : " + totalDeudaARefinanciar);
 		}
 		saldoSuministro = tbSuministroFacadeLocal.getSaldoSuministroCtaCte(s, tbSuministro.getNumInscripcion());
 		// SUMAR NO NEGOCIABLE PENDIENTE
 		BigDecimal montoPendienteNoNegociable = administrarSuministroDAOLocal.montoPendienteNoNegociable(s,
 				tbSuministro.getNumInscripcion());
-		System.out.println("montoPendienteNoNegociable : " + montoPendienteNoNegociable);
 		saldoSuministro = saldoSuministro.subtract(montoPendienteNoNegociable);
 		verlog.info("===VERIFICACION 1: totalDeudaSuministro: " + totalDeudaSuministro + " , totalDeudaARefinanciar: "
 				+ totalDeudaARefinanciar + " , totalDeudaConvenioFraccionamientoDU: "
@@ -1768,7 +1766,6 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
 		/* Verifica si el monto de las cuotas coincide con el total de deuda */
 		if (listCuotas != null && !listCuotas.isEmpty()) {
 			for (TbConvenioCuotas cuota : listCuotas) {
-				System.out.println("TbConvenioCuotas: " + cuota.getMonto());
 				totalCuotas = totalCuotas.add(cuota.getMonto());
 			}
 		}
@@ -1837,38 +1834,22 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
 					nota = recConv.getTbNota();
 					notcob = recConv.getTbNotaCobranza();
 					convrecneo = new TbConvenioRecibos(recConv);
-					// System.out.println("=======================");
-					// System.out.println("monto_pendiente_actual: " +
-					// convrecneo.getMontoPendienteActual().subtract(montoCargoRestar) + "(" +
-					// convrecneo.getMontoPendienteActual() + "-"+ montoCargoRestar + ")" );
-					// System.out.println("monto_pendiente_orginal: " +
-					// convrecneo.getMontoPendienteOriginal().subtract(montoCargoRestar) + "(" +
-					// convrecneo.getMontoPendienteOriginal() + "-"+ montoCargoRestar + ")" );
 					convrecneo.setMontoPendienteActual(convrecneo.getMontoPendienteActual().subtract(montoCargoRestar));
 					convrecneo.setMontoPendienteOriginal(
 							convrecneo.getMontoPendienteOriginal().subtract(montoCargoRestar));
 					listRecibosConvenio.add(convrecneo);
 					if (recfac != null) {
 						mapListaConvenioRecibosCargosFacturacion.put(recfac, listCargosNeo);
-						// System.out.println("RF: " + recfac.getIdCorrRecfac() + " - " +
-						// recfac.getReccolCodigo());
 					}
 					if (reccol != null) {
 						mapListaConvenioRecibosCargosFacturacion.put(reccol, listCargosNeo);
-						// System.out.println("RC: " + reccol.getIdCorrReccol()+ " - " +
-						// reccol.getReccolCodigo());
 					}
 					if (nota != null) {
 						mapListaConvenioRecibosCargosFacturacion.put(nota, listCargosNeo);
-						// System.out.println("N: " + nota.getIdCorrTbNota()+ " - " +
-						// nota.getNotaCodigo());
 					}
 					if (notcob != null) {
 						mapListaConvenioRecibosCargosFacturacion.put(notcob, listCargosNeo);
-						// System.out.println("NC: " + notcob.getIdCorrNcob()+ " - " +
-						// notcob.getNcobCodigo());
 					}
-
 				} else {
 					verlog.info("Recibo IdCorrDocumento " + recConv.getIdCorrConvenioDocumentos()
 							+ " ya ha sido cancelado");
@@ -2951,7 +2932,6 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
 	}
 
 	private TO_DataConvenio obtenerTO_DataConvenio(Session s, TbConvenio tbConvenio, TbSuministro tbSuministro) {
-//        System.out.println("tbConvenio.idCorrConvenio=" + tbConvenio.getIdCorrConvenios());
 		TO_DataConvenio dataConvenio = null;
 		List<TbConvenioCuotas> listaTbCuotas = (List<TbConvenioCuotas>) tbConvenio.getTbConvenioCuotasCollection();
 		List<TO_RecibosConvenio> listaRecibosConvenio = null;
@@ -3817,7 +3797,6 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
 			for (int i = 0; i < numCuotas.intValue(); i++) {
 				sc = new SimulacionConvenio();
 				sc.setId(String.format("%03d", (i + 1)));
-				// System.out.println("ID = " + sc.getId());
 				sc.setNum_cuota("CUOTA " + (i + 1));
 				fecha = new Fecha(fecha.sumarMesesFecha(fecha.getDate(), 1));
 				sc.setPeriodo(String.format("%02d", (fecha.getMes() + 1)) + "/" + fecha.getAnio());
@@ -5426,9 +5405,6 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
 			BigDecimal montoSumatoriaRecibosParaFraccionamiento = BigDecimal.ZERO;
 			BigDecimal bigDecimalZero = BigDecimal.ZERO;
 			for (TO_ReciboFacturacion tO_ReciboFacturacion : listaTOReciboFacturacion) {
-				System.out.println("CodigoRecibo: " + tO_ReciboFacturacion.getCodigoRecibo() + ", CodigoNota: "
-						+ tO_ReciboFacturacion.getCodigoNota() + ", MontoTotal: "
-						+ tO_ReciboFacturacion.getMontoTotal());
 				montoSumatoriaRecibosParaFraccionamiento = montoSumatoriaRecibosParaFraccionamiento
 						.add(tO_ReciboFacturacion.getMontoTotal());
 			}

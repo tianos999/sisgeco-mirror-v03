@@ -99,7 +99,6 @@ public class ControladorOTASS {
     public @ResponseBody String subirArchivo(HttpServletRequest request) { 
         TO_Respuesta rpta = new TO_Respuesta();
         try {             
-            System.out.println("======== subirArchivo"); 
             String archivoBase64Aux = Util_Request.getString(request, "archivoBase64");            
             String archivoBase64 = archivoBase64Aux.substring(archivoBase64Aux.indexOf(",") + 1, archivoBase64Aux.length());
             String nombreArchivo = Util_Request.getString(request, "nombreArchivo");
@@ -107,8 +106,7 @@ public class ControladorOTASS {
             String contentType = Util_Request.getString(request, "contentType");
             byte[] decodedBytes = Base64.decodeBase64(archivoBase64);
             MultipartFile mf = new BASE64DecodedMultipartFile(decodedBytes, nombreArchivo, extension, contentType); 
-            String url = huaweiClienteServicio.uploadFileTos3bucketOtass(mf);
-            System.out.println(url);            
+            String url = huaweiClienteServicio.uploadFileTos3bucketOtass(mf);      
             rpta.setId(TO_Respuesta.EXITO);
             rpta.setMensaje(url);
         } catch (ExceptionComercial e) {
@@ -127,10 +125,7 @@ public class ControladorOTASS {
     public @ResponseBody String subirArchivoFormData(HttpServletRequest request, @RequestParam("archivo") MultipartFile archivo) { 
         TO_Respuesta rpta = new TO_Respuesta();
         try {             
-            System.out.println("subirArchivoFormData");
-            System.out.println("getName: " + archivo.getName()); System.out.println("getOriginalFilename: " + archivo.getOriginalFilename()); System.out.println("getContentType: " + archivo.getContentType());
-            String url = huaweiClienteServicio.uploadFileTos3bucketOtass(archivo);
-            System.out.println(url);            
+            String url = huaweiClienteServicio.uploadFileTos3bucketOtass(archivo);      
             rpta.setId(TO_Respuesta.EXITO);
             rpta.setMensaje(url);
         } catch (ExceptionComercial e) {
@@ -149,26 +144,18 @@ public class ControladorOTASS {
     public @ResponseBody String subirArchivoPadrones(HttpServletRequest request, @RequestParam("archivo") MultipartFile archivo) { 
         TO_Respuesta rpta = new TO_Respuesta();
         try {             
-            System.out.println("subirArchivoPadrones");
             InputStream inputStream = archivo.getInputStream();
             Workbook workbook = new XSSFWorkbook(inputStream);
-            System.out.println("workbook.getNumberOfSheets(): " + workbook.getNumberOfSheets());
             for (int i = 0; i < workbook.getNumberOfSheets(); i++) {
                 Sheet sheet = workbook.getSheetAt(i);
-                System.out.println("sheet.getPhysicalNumberOfRows(): " + sheet.getPhysicalNumberOfRows());
                 for (int j = 1; j < sheet.getPhysicalNumberOfRows(); j++) { // j = 1 para que no coja el nombre de la columna
                     Row row = sheet.getRow(j);
                     // Acceder a las celdas
                     Integer valorCelda1 = (int) Math.round(row.getCell(0).getNumericCellValue());
-//                    String valorCelda1 = String.valueOf(row.getCell(0).getNumericCellValue());
-                    System.out.println("valorCelda1 : " + valorCelda1);
-//                    String valorCelda12 = row.getCell(1).getStringCellValue();
-//                    System.out.println("valorCelda2 : " + valorCelda12);
                 }
             }       
             
             String url = huaweiClienteServicio.uploadFileTos3bucketOtass(archivo);
-            System.out.println(url);            
             rpta.setId(TO_Respuesta.EXITO);
             rpta.setMensaje(url);       
         } catch (Exception e) {            
@@ -184,15 +171,11 @@ public class ControladorOTASS {
     public @ResponseBody String cargarArchivoExcelParaCartaNotificacion(@RequestParam("archivo") MultipartFile archivo) { 
         TO_Respuesta rpta = new TO_Respuesta();
         try {             
-            System.out.println("==== cargarArchivoExcelParaCartaNotificacion");
-            System.out.println("getName: " + archivo.getName()); System.out.println("getOriginalFilename: " + archivo.getOriginalFilename()); System.out.println("getContentType: " + archivo.getContentType());
             List<Ota_TableBeanBinding_Excel> lista = new ArrayList<Ota_TableBeanBinding_Excel>();
             InputStream inputStream = archivo.getInputStream();
             Workbook workbook = new XSSFWorkbook(inputStream);
-            System.out.println("workbook.getNumberOfSheets(): " + workbook.getNumberOfSheets());
             for (int i = 0; i < workbook.getNumberOfSheets(); i++) {
                 Sheet sheet = workbook.getSheetAt(i);
-                System.out.println("sheet.getPhysicalNumberOfRows(): " + sheet.getPhysicalNumberOfRows());
                 for (int j = 1; j < sheet.getPhysicalNumberOfRows(); j++) {                                        
                     Row row = sheet.getRow(j);
                     Ota_TableBeanBinding_Excel ota_TableBeanBinding_Excel = new Ota_TableBeanBinding_Excel();
@@ -204,14 +187,6 @@ public class ControladorOTASS {
                             case 2: ota_TableBeanBinding_Excel.setDireccionPredio(cell.getStringCellValue()); break;
                             default:throw new AssertionError();
                         }                        
-//                        if (cell.getCellType() == Cell.CELL_TYPE_NUMERIC) {
-//                            Integer valorCelda = (int) Math.round(cell.getNumericCellValue());
-//                            System.out.println("Columna " + k + ": " + valorCelda);
-//                        } else 
-//                            if (cell.getCellType() == Cell.CELL_TYPE_STRING) {
-//                            String valorCelda = cell.getStringCellValue();
-//                            System.out.println("Columna " + k + ": " + valorCelda);
-//                        }
                     }
                     lista.add(ota_TableBeanBinding_Excel);
                 }
@@ -235,10 +210,6 @@ public class ControladorOTASS {
             String numInscripciones = Util_Request.getString(req, "numInscripcion"); 
             String cuerpoCarta = Util_Request.getString(req, "cuerpoCarta"); 
             String [] arrayNumInscripciones = numInscripciones.split(",");
-            System.out.println("======== generarReporteCartasNotificacionTest");           
-            
-            // FORMA 2
-//            Long [] suministros = {76032728L, 7111553L, 76021989L};
             
             List<JasperPrint> listaJasper = new ArrayList<JasperPrint>();
             for (String numInscripcion : arrayNumInscripciones) {                
@@ -261,8 +232,8 @@ public class ControladorOTASS {
     @RequestMapping(value = "generarReporteCartasNotificacion.htm")
     public @ResponseBody
     String generarReporteCartasNotificacion(HttpServletRequest req, HttpServletResponse res) {
+      
         try {
-            System.out.println("======== generarReporteCartasNotificacion");
             String parametros_request = Util_Request.getString(req, "parametros");
             String format = Util_Request.getString(req, "format");
             String asuntoCarta = Util_Request.getString(req, "asuntoCarta");
@@ -272,10 +243,7 @@ public class ControladorOTASS {
             String desActividad = Util_Request.getString(req, "desActividad");            
             JSONArray array_parametros = JSONArray.fromObject(parametros_request);
             List<JasperPrint> listaJasper = new ArrayList<JasperPrint>();  
-            
-            System.out.println("cuerpoCartaTmp: " + cuerpoCartaTmp);
             String cuerpoCarta = URLDecoder.decode(cuerpoCartaTmp, "UTF-8");
-            System.out.println("cuerpoCartaUtf8: " + cuerpoCarta); 
             
             for (int i = 0; i < array_parametros.size(); i++) {
                 JSONObject jSONObject = array_parametros.getJSONObject(i);
@@ -296,8 +264,6 @@ public class ControladorOTASS {
                 cuerpoCartaAux = cuerpoCartaAux.replace("{numInscripcion}", numInscripcion.toString());
                 cuerpoCartaAux = cuerpoCartaAux.replace("{nombreTitular}", nombreTitular);
                 cuerpoCartaAux = cuerpoCartaAux.replace("{direccionPredio}", direccionPredio); 
-                
-                System.out.println("cuerpoCartaAux: " + cuerpoCartaAux);   
                 
                 parametros.put("SUBREPORT_DIR", helper.Utiles_Recursos.getSUBREPORT_DIR());
                 parametros.put("numInscripcion", numInscripcion);                 
@@ -333,8 +299,8 @@ public class ControladorOTASS {
             Long numInscripcion = Util_Request.getLong(request, "numInscripcion");            
             Date fechaInicio = Util_Request.getDate(request, "fechaInicio");            
             Date fechaFin = Util_Request.getDate(request, "fechaFin");                        
-            System.out.println("idProyectoOtass : " + idProyectoOtass + " / fechaInicio: " + fechaInicio + " / fechaFin: " + fechaFin);            
             List<Ota_TableBeanBinding_Padron_Visitas> listaPadronVisita = otassBusinessLocal.buscarVisitas(idProvincia, idDistrito, idProyectoOtass, idActividad, idPersona, numInscripcion, fechaInicio, fechaFin);
+            
             if (listaPadronVisita != null && !listaPadronVisita.isEmpty()) {
                 JsonConfig x = new JsonConfig();
                 JSON_Util.registrarValorPorDefecto(x, Long.class, "");
@@ -358,8 +324,8 @@ public class ControladorOTASS {
     @RequestMapping(value = "exportarReporteVisitas.htm")
     public @ResponseBody String exportarReporteVisitas(HttpServletRequest request, HttpServletResponse response) { 
         TO_Respuesta rpta = new TO_Respuesta();
+        
         try {             
-            System.out.println("========= exportarReporteVisitas"); 
             String format = Util_Request.getString(request, "format");
             Integer idProvincia = Util_Request.getInt(request, "idProvincia");
             Integer idDistrito = Util_Request.getInt(request, "idDistrito");            
@@ -369,8 +335,8 @@ public class ControladorOTASS {
             Long numInscripcion = Util_Request.getLong(request, "numInscripcion");                                    
             Date fechaInicio = Util_Request.getDate(request, "fechaInicio");            
             Date fechaFin = Util_Request.getDate(request, "fechaFin");                        
-            System.out.println("idProyectoOtass : " + idProyectoOtass + " / idProvincia: " + idProvincia + " / idDistrito: " + idDistrito);            
             Map parametros = new HashMap();
+            
             if (format.equalsIgnoreCase("xls")) parametros.put("flagExcel", true);
             else if (format.equalsIgnoreCase("pdf")) parametros.put("flagExcel", false);            
             parametros.put("SUBREPORT_DIR", helper.Utiles_Recursos.getSUBREPORT_DIR());            
@@ -384,7 +350,6 @@ public class ControladorOTASS {
             parametros.put("fechaFin", fechaFin);            
             utiles_Reporte.generarReporteWeb(format, parametros, null, "Rep_Ota_Monitoreo_Proyecto_Otass_Visitas.jasper", request, response, "REPORTE VISITAS INTERVENCION " + idProyectoOtass);
             otassBusinessLocal.registrarOtassLog(Parametro.idTipoLog_EXPORTAR.getInteger(), "MONITOREO DE PROYECTOS OTASS", null, null, "sp_ota_visitas("+ idProvincia +", "+ idDistrito +", "+ idProyectoOtass + ", "+ idActividad + ", "+ idPersona + ", "+ numInscripcion + ", "+  Fecha.cambiarFormatoInmediato(fechaInicio, Fecha.DATE_FORMAT_DEFAULT) + ", "+  Fecha.cambiarFormatoInmediato(fechaFin, Fecha.DATE_FORMAT_DEFAULT) + ")", null, null, null, null, null, null);
-                                
         } catch (ExceptionComercial e) {
             rpta.setId(TO_Respuesta.FRACASO);
             rpta.setMensaje(e.toString());
@@ -433,14 +398,14 @@ public class ControladorOTASS {
     @RequestMapping(value = "exportarReportePagosSuministros.htm")
     public @ResponseBody String exportarReportePagosSuministros(HttpServletRequest request, HttpServletResponse response) { 
         TO_Respuesta rpta = new TO_Respuesta();
+        
         try {             
-            System.out.println("========= exportarReportePagosSuministros"); 
             String format = Util_Request.getString(request, "format");        
             Long idPadron = Util_Request.getLong(request, "idPadron");                                    
             Date fechaInicio = Util_Request.getDate(request, "fechaInicio");            
             Date fechaFin = Util_Request.getDate(request, "fechaFin");                        
-            System.out.println("numPadron : " + idPadron + " / fechaInicio: " + fechaInicio + " / fechaFin: " + fechaFin);            
             Map parametros = new HashMap();
+            
             if (format.equalsIgnoreCase("xls")) parametros.put("flagExcel", true); 
             else if (format.equalsIgnoreCase("pdf")) parametros.put("flagExcel", false);            
             parametros.put("SUBREPORT_DIR", helper.Utiles_Recursos.getSUBREPORT_DIR());            
@@ -449,7 +414,6 @@ public class ControladorOTASS {
             parametros.put("fechaFin", fechaFin);            
             utiles_Reporte.generarReporteWeb(format, parametros, null, "Rep_Ota_Monitoreo_Proyecto_Otass_Pagos_Suministros.jasper", request, response, "REPORTE PAGOS DE PADRON Nro " + idPadron);
             otassBusinessLocal.registrarOtassLog(Parametro.idTipoLog_EXPORTAR.getInteger(), "MONITOREO DE PROYECTOS OTASS", null, null, "sp_ota_pagos_suministros("+ idPadron +", "+ Fecha.cambiarFormatoInmediato(fechaInicio, Fecha.DATE_FORMAT_DEFAULT)  +", "+ Fecha.cambiarFormatoInmediato(fechaFin, Fecha.DATE_FORMAT_DEFAULT)  + ")", null, null, null, null, null, null);
-                                
         } catch (ExceptionComercial e) {
             rpta.setId(TO_Respuesta.FRACASO);
             rpta.setMensaje(e.toString());
@@ -466,8 +430,8 @@ public class ControladorOTASS {
     @RequestMapping(value = "registrarActualizarProyectoOtass.htm")
     public @ResponseBody String registrarActualizarProyectoOtass(HttpServletRequest request) { 
         TO_Respuesta rpta = new TO_Respuesta();
+        
         try {             
-            System.out.println("======= registrarActualizarProyectoOtass");
             String registrarActualizar = Util_Request.getString(request, "registrarActualizar");            
             Long idProyectoOtass = Util_Request.getLong(request, "idProyectoOtass");            
             String nombreProyectoOtass = Util_Request.getString(request, "nombreProyectoOtass");            
@@ -493,7 +457,6 @@ public class ControladorOTASS {
     public @ResponseBody String buscarProyectoOtass(HttpServletRequest request) { 
         TO_Respuesta rpta = new TO_Respuesta();
         try {
-            System.out.println("========= buscarProyectoOtass");
             Long idProyectoOtass = Util_Request.getLong(request, "idProyectoOtass");            
             Ota_TableBeanBinding_Proyecto_Otass ota_TableBeanBinding_Proyecto_Otass = otassBusinessLocal.buscarProyectoOtass(idProyectoOtass);
             rpta.setId(TO_Respuesta.EXITO);
@@ -514,7 +477,6 @@ public class ControladorOTASS {
     public @ResponseBody String eliminarProyectoOtass(HttpServletRequest request) { 
         TO_Respuesta rpta = new TO_Respuesta();
         try {
-            System.out.println("========= eliminarProyectoOtass");
             Long idProyectoOtass = Util_Request.getLong(request, "idProyectoOtass");
             otassBusinessLocal.eliminarProyectoOtass(idProyectoOtass);            
             rpta.setId(TO_Respuesta.EXITO);
@@ -537,8 +499,8 @@ public class ControladorOTASS {
     @RequestMapping(value = "registrarActualizarProyectoOtassZonal.htm")
     public @ResponseBody String registrarActualizarProyectoOtassZonal(HttpServletRequest request) { 
         TO_Respuesta rpta = new TO_Respuesta();
+        
         try {             
-            System.out.println("======= registrarActualizarProyectoOtassZonal");
             String registrarActualizar = Util_Request.getString(request, "registrarActualizar");            
             Long idProyectoOtassZonal = Util_Request.getLong(request, "idProyectoOtassZonal");            
             Long idProyectoOtass = Util_Request.getLong(request, "idProyectoOtass");            
@@ -563,7 +525,6 @@ public class ControladorOTASS {
     public @ResponseBody String buscarProyectoOtassZonal(HttpServletRequest request) { 
         TO_Respuesta rpta = new TO_Respuesta();
         try {
-            System.out.println("========= buscarProyectoOtassZonal");
             Long idProyectoOtassZonal = Util_Request.getLong(request, "idProyectoOtassZonal");            
             Ota_TableBeanBinding_Proyecto_Otass_Zonal ota_TableBeanBinding_Proyecto_Otass_Zonal = otassBusinessLocal.buscarProyectoOtassZonal(idProyectoOtassZonal);
             rpta.setId(TO_Respuesta.EXITO);
@@ -584,7 +545,6 @@ public class ControladorOTASS {
     public @ResponseBody String eliminarProyectoOtassZonal(HttpServletRequest request) { 
         TO_Respuesta rpta = new TO_Respuesta();
         try {
-            System.out.println("eliminarProyectoOtassZonal");
             Long idProyectoOtassZonal = Util_Request.getLong(request, "idProyectoOtassZonal");
             otassBusinessLocal.eliminarProyectoOtassZonal(idProyectoOtassZonal);
             rpta.setId(TO_Respuesta.EXITO);
@@ -608,7 +568,6 @@ public class ControladorOTASS {
         List<TO_ObjetoTipo> listaActividadesOtass = null;
         try {
             listaActividadesOtass = otassBusinessLocal.buscarActividadesOtassParaAutoCom(idProyectoOtass);
-            System.out.println("SIZE. ACTIVIDADES: " + listaActividadesOtass.size());
         } catch (Exception ex) {
             verlog.warn(ex.toString());
         }
@@ -621,7 +580,6 @@ public class ControladorOTASS {
     public @ResponseBody String registrarActualizarPadron(HttpServletRequest request) { 
         TO_Respuesta rpta = new TO_Respuesta();
         try {             
-            System.out.println("======= registrarActualizarPadron _ pk");
             String registrarActualizar = Util_Request.getString(request, "registrarActualizar");            
             Long idPadron = Util_Request.getLong(request, "idPadron");            
             Long idProyectoOtassZonal = Util_Request.getLong(request, "idProyectoOtassZonal");            
@@ -647,7 +605,6 @@ public class ControladorOTASS {
     public @ResponseBody String buscarPadron(HttpServletRequest request) { 
         TO_Respuesta rpta = new TO_Respuesta();
         try {
-            System.out.println("========= buscarPadron");
             Long idPadron = Util_Request.getLong(request, "idPadron");            
             Ota_TableBeanBinding_Padron ota_TableBeanBinding_Padron = otassBusinessLocal.buscarPadron(idPadron);
             rpta.setId(TO_Respuesta.EXITO);
@@ -766,15 +723,12 @@ public class ControladorOTASS {
         TO_Respuesta rpta = new TO_Respuesta();
         List<Ota_TableBeanBinding_Excel> lista = null;
         try {             
-            System.out.println("==== cargarArchivoExcel");
-            System.out.println("getName: " + archivo.getName()); System.out.println("getOriginalFilename: " + archivo.getOriginalFilename()); System.out.println("getContentType: " + archivo.getContentType());            
             List<Long> listaSuministros = new ArrayList<Long>();
             InputStream inputStream = archivo.getInputStream();
             Workbook workbook = new XSSFWorkbook(inputStream);
-            System.out.println("workbook.getNumberOfSheets(): " + workbook.getNumberOfSheets());
+            
             for (int i = 0; i < workbook.getNumberOfSheets(); i++) {
                 Sheet sheet = workbook.getSheetAt(i);
-                System.out.println("sheet.getPhysicalNumberOfRows(): " + sheet.getPhysicalNumberOfRows());
                 for (int j = 1; j < sheet.getPhysicalNumberOfRows(); j++) {                                        
                     Row row = sheet.getRow(j);
                     for (int k = 0; k < row.getPhysicalNumberOfCells(); k++) {
@@ -801,15 +755,12 @@ public class ControladorOTASS {
     public @ResponseBody String cargarArchivoExcelParaGenerarPatron_OLD(@RequestParam("archivo") MultipartFile archivo) { 
         TO_Respuesta rpta = new TO_Respuesta();
         try {             
-            System.out.println("==== cargarArchivoExcel");
-            System.out.println("getName: " + archivo.getName()); System.out.println("getOriginalFilename: " + archivo.getOriginalFilename()); System.out.println("getContentType: " + archivo.getContentType());
             List<Ota_TableBeanBinding_Excel> lista = new ArrayList<Ota_TableBeanBinding_Excel>();
             InputStream inputStream = archivo.getInputStream();
             Workbook workbook = new XSSFWorkbook(inputStream);
-            System.out.println("workbook.getNumberOfSheets(): " + workbook.getNumberOfSheets());
+            
             for (int i = 0; i < workbook.getNumberOfSheets(); i++) {
                 Sheet sheet = workbook.getSheetAt(i);
-                System.out.println("sheet.getPhysicalNumberOfRows(): " + sheet.getPhysicalNumberOfRows());
                 for (int j = 1; j < sheet.getPhysicalNumberOfRows(); j++) {                                        
                     Row row = sheet.getRow(j);
                     Ota_TableBeanBinding_Excel ota_TableBeanBinding_Excel = new Ota_TableBeanBinding_Excel();
@@ -822,13 +773,7 @@ public class ControladorOTASS {
                         ota_TableBeanBinding_Excel.setDireccionPredio(tbSuministro.getDireccionPredio());
                         ota_TableBeanBinding_Excel.setProvincia(servicioUsuario.getDescripcionProvincia(tbSuministro.getIdProvincia()));
                         ota_TableBeanBinding_Excel.setDistrito(servicioUsuario.getDescripcionDistrito(tbSuministro.getIdProvincia(), tbSuministro.getIdDistrito()));
-                        ota_TableBeanBinding_Excel.setDescCategoria(tbSuministro.getDescCategoria());
-                        /*switch (k) {
-                            case 0: ota_TableBeanBinding_Excel.setNumInscripcion((long)((int) Math.round(cell.getNumericCellValue()))); break;
-                            case 1: ota_TableBeanBinding_Excel.setNombreTitular(cell.getStringCellValue());
-                            case 2: ota_TableBeanBinding_Excel.setDireccionPredio(cell.getStringCellValue()); break;
-                            default:throw new AssertionError();
-                        }*/                       
+                        ota_TableBeanBinding_Excel.setDescCategoria(tbSuministro.getDescCategoria());                    
                     }
                     lista.add(ota_TableBeanBinding_Excel);
                 }
@@ -845,12 +790,10 @@ public class ControladorOTASS {
     }
     
     //=============== PERSONAL OTASS ===============
-    
     @RequestMapping(value = "buscarPersonaOtass.htm")
     public @ResponseBody String buscarPersonaOtass(HttpServletRequest request) { 
         TO_Respuesta rpta = new TO_Respuesta();
         try {
-            System.out.println("========= buscarPersonaOtass");
             String dni = Util_Request.getString(request, "dni");            
             TO_PersonaOtass tO_PersonaOtass = otassBusinessLocal.buscarPersonaOtass(dni);
             rpta.setId(TO_Respuesta.EXITO);
@@ -936,7 +879,6 @@ public class ControladorOTASS {
     public @ResponseBody String consultarPersonaOtass(ModelMap modelo, HttpServletRequest request) throws Exception {
         TO_Respuesta respuesta = new TO_Respuesta();
         try {
-            System.out.println("consultarPersonaOtass");
             String idPersona = Util_Request.getString(request, "idPersona");
             Ota_TableBeanBinding_Personal otatableBeanBindingPersonal = otassBusinessLocal.consultarTbProyectoOtassPersonalDTO(idPersona);            
             respuesta.setId(TO_Respuesta.EXITO); 
@@ -955,7 +897,6 @@ public class ControladorOTASS {
         TO_Respuesta rpta = new TO_Respuesta();
         try {             
             String dni = Util_Request.getString(request, "dni");
-            System.out.println("dni: " + dni);            
             TO_UserSistema tO_UserSistema = otassBusinessLocal.buscarUsuarioSisgeco(dni);
             rpta.setId(TO_Respuesta.EXITO);
             rpta.setData(JSONSerializer.toJSON(tO_UserSistema).toString());
@@ -977,7 +918,6 @@ public class ControladorOTASS {
         TO_Respuesta respuesta = new TO_Respuesta();
         List<Ota_TableBeanBinding_Metas> listaMetas = null;
         try {
-            System.out.println("consultarMetasJQG.htm"); 
             listaMetas = otassBusinessLocal.consultarMetas();
             respuesta.setMensaje(listaMetas.size() + " META(S) ENCONTRADO(S)");
             respuesta.setId(TO_Respuesta.EXITO); 
@@ -995,7 +935,6 @@ public class ControladorOTASS {
         TO_Respuesta respuesta = new TO_Respuesta();
         Ota_TableBeanBinding_Metas_Total ota_TableBeanBinding_Metas_Total = null;
         try {            
-            System.out.println("buscarMetasTotal.htm"); 
             Integer idProvincia = Util_Request.getInt(request, "idProvincia");
             Integer idDistrito = Util_Request.getInt(request, "idDistrito");            
             Long idProyectoOtass = Util_Request.getLong(request, "idProyectoOtass");            
@@ -1016,7 +955,6 @@ public class ControladorOTASS {
         TO_Respuesta respuesta = new TO_Respuesta();
         List<Ota_TableBeanBinding_Metas> listaMetas = null;
         try {            
-            System.out.println("buscarMetas.htm"); 
             Integer idProvincia = Util_Request.getInt(request, "idProvincia");
             Integer idDistrito = Util_Request.getInt(request, "idDistrito");            
             Long idProyectoOtass = Util_Request.getLong(request, "idProyectoOtass");
@@ -1039,7 +977,6 @@ public class ControladorOTASS {
         List<Ota_TableBeanBinding_Meta_Detalle> listaMetaDetalle = null;
         Boolean jqgrid = null;
         try {
-            System.out.println("buscarMetaDetalles"); 
             jqgrid = Util_Request.getBoolean(request, "jqgrid");
             Long idMeta = Util_Request.getLong(request, "idMeta");
             listaMetaDetalle = otassBusinessLocal.buscarMetaDetalles(idMeta);
@@ -1061,7 +998,6 @@ public class ControladorOTASS {
     public @ResponseBody String consultarListaTbProyectoOtassPersonalMetas(ModelMap modelo, HttpServletRequest request) throws Exception {
         TO_Respuesta respuesta = new TO_Respuesta();
         try {
-            System.out.println("consultarListaTbProyectoOtassPersonalMetas"); 
             List<TbProyectoOtassPersonalMeta> listaMetas = otassBusinessLocal.obtenerListaTbProyectoOtassPersonalMeta();
             respuesta.setMensaje(listaMetas.size() + " META(S) ENCONTRADO(S)");
             respuesta.setId(TO_Respuesta.EXITO); 
@@ -1080,11 +1016,8 @@ public class ControladorOTASS {
         List<Ota_TableBeanBinding_Meta_Detalle> listaMetaDetalle = null; 
         String json = "";
         try {
-            System.out.println("buscarMetaDetalles2"); 
             Long idMeta = Util_Request.getLong(request, "idMeta");
             listaMetaDetalle = otassBusinessLocal.buscarMetaDetalles(idMeta);
-//            json = "[{\"avanceFinanciero\":120,\"avanceFisico\":12,\"diasPlazo\":30,\"idMetaDetalle\":1,\"metaFinanciera\":1000,\"metaFisica\":100,\"porcentajeAvance\":\"12.00 %\"}]";            
-//            System.out.println("JSON: " + json);
         } catch (Exception ex) {
             respuesta.setId(TO_Respuesta.ERROR_EXCEPCION);
             respuesta.setMensaje(ex.toString());            
@@ -1118,8 +1051,8 @@ public class ControladorOTASS {
         TO_Respuesta rpta = new TO_Respuesta();
         Ota_TableBeanBinding_Meta_Detalle ota_TableBeanBinding_Meta_Detalle = null;
         Boolean jqgrid = null;
+        
         try {             
-            System.out.println("registrarActualizarMetaDetalle");
             jqgrid = Util_Request.getBoolean(request, "jqgrid");
             String registrarActualizar = Util_Request.getString(request, "oper");                                    
             Long idMeta = Util_Request.getLong(request, "idMeta");
@@ -1128,9 +1061,7 @@ public class ControladorOTASS {
             Double metaFinanciera = Util_Request.getDouble(request, "metaFinanciera");                        
             Integer diasPlazo = Util_Request.getInt(request, "diasPlazo");                                    
             Date fechaInicio = Util_Request.getDate(request, "fechaInicio");                                    
-            Date fechaFin = Util_Request.getDate(request, "fechaFin");   
-            System.out.println("registrarActualizar: " + registrarActualizar);
-            System.out.println("idMetaDetalle: " + idMetaDetalle);
+            Date fechaFin = Util_Request.getDate(request, "fechaFin");
             ota_TableBeanBinding_Meta_Detalle  = otassBusinessLocal.registrarActualizarMetaDetalle(registrarActualizar, idMeta, idMetaDetalle, metaFisica,  metaFinanciera, diasPlazo, fechaInicio, fechaFin);
             rpta.setId(TO_Respuesta.EXITO);
             rpta.setData(JSONSerializer.toJSON(ota_TableBeanBinding_Meta_Detalle).toString());
@@ -1150,7 +1081,6 @@ public class ControladorOTASS {
     public @ResponseBody String buscarMetaDetalle(HttpServletRequest request) {
         TO_Respuesta rpta = new TO_Respuesta();
         try {
-            System.out.println("========= buscarMetaDetalle");
             Long idMetaDetalle = Util_Request.getLong(request, "idMetaDetalle");
             Ota_TableBeanBinding_Meta_Detalle ota_TableBeanBinding_Meta_Detalle = otassBusinessLocal.buscarMetaDetalle(idMetaDetalle);
             rpta.setId(TO_Respuesta.EXITO);
@@ -1190,15 +1120,15 @@ public class ControladorOTASS {
     @RequestMapping(value = "exportarReporteEstadisticoEstadoSituacionalFinaciero2.htm")
     public @ResponseBody String exportarReporteEstadisticoEstadoSituacionalFinaciero2(HttpServletRequest request, HttpServletResponse response) { 
         TO_Respuesta rpta = new TO_Respuesta();
+        
         try {             
-            System.out.println("========= exportarReporteEstadisticoEstadoSituacionalFinaciero2"); 
             String format = Util_Request.getString(request, "format");
             String fileName = Util_Request.getString(request, "fileName");
             Integer idProvincia = Util_Request.getInt(request, "idProvincia");
             Integer idDistrito = Util_Request.getInt(request, "idDistrito");            
             Long idProyectoOtass = Util_Request.getLong(request, "idProyectoOtass");                                  
-            System.out.println("idProyectoOtass : " + idProyectoOtass + " / idProvincia: " + idProvincia + " / idDistrito: " + idDistrito);            
              Map parametros = new HashMap();
+             
             if (format.equals("xls")) parametros.put("flagExcel", true);
             else if (format.equals("pdf")) parametros.put("flagExcel", false);            
             parametros.put("SUBREPORT_DIR", helper.Utiles_Recursos.getSUBREPORT_DIR());            
@@ -1207,7 +1137,6 @@ public class ControladorOTASS {
             parametros.put("idProyectoOtass", idProyectoOtass);   
             utiles_Reporte.generarReporteWeb(format, parametros, null, "Rep_Ota_Estado_Situacional_Financiero_2.jasper", request, response, fileName);
             otassBusinessLocal.registrarOtassLog(Parametro.idTipoLog_EXPORTAR.getInteger(), "MANTENIMIENTO DE METAS", null, null, "sp_ota_estadisticos_estado_situacional_financiero_2("+ idProvincia +", "+ idDistrito +", "+ idProyectoOtass + ")", null, null, null, null, null, null);
-                                
         } catch (ExceptionComercial e) {
             rpta.setId(TO_Respuesta.FRACASO);
             rpta.setMensaje(e.toString());
@@ -1223,16 +1152,16 @@ public class ControladorOTASS {
     public @ResponseBody String exportarReporteEstadisticoEstadoSituacionalFinaciero3(HttpServletRequest request, HttpServletResponse response) { 
         TO_Respuesta rpta = new TO_Respuesta();
         try {             
-            System.out.println("========= exportarReporteEstadisticoEstadoSituacionalFinaciero3"); 
             String format = Util_Request.getString(request, "format");
             String fileName = Util_Request.getString(request, "fileName");
             Integer idProvincia = Util_Request.getInt(request, "idProvincia");
             Integer idDistrito = Util_Request.getInt(request, "idDistrito");            
             Long idProyectoOtass = Util_Request.getLong(request, "idProyectoOtass");                                  
-            System.out.println("idProyectoOtass : " + idProyectoOtass + " / idProvincia: " + idProvincia + " / idDistrito: " + idDistrito);            
+            
              Map parametros = new HashMap();
             if (format.equals("xls")) parametros.put("flagExcel", true);
-            else if (format.equals("pdf")) parametros.put("flagExcel", false);            
+            else if (format.equals("pdf")) parametros.put("flagExcel", false);
+            
             parametros.put("SUBREPORT_DIR", helper.Utiles_Recursos.getSUBREPORT_DIR());            
             parametros.put("idProvincia", idProvincia);
             parametros.put("idDistrito", idDistrito);
@@ -1256,8 +1185,8 @@ public class ControladorOTASS {
     public @ResponseBody String buscarBienesServiciosMetas(ModelMap modelo, HttpServletRequest request) throws Exception {
         TO_Respuesta respuesta = new TO_Respuesta();
         List<Ota_TableBeanBinding_Bienes_Servicios_Metas> listaMetas = null;
+        
         try {            
-            System.out.println("buscarBienesServiciosMetas.htm"); 
             Integer idProvincia = Util_Request.getInt(request, "idProvincia");
             Integer idDistrito = Util_Request.getInt(request, "idDistrito");            
             Long idProyectoOtass = Util_Request.getLong(request, "idProyectoOtass");
@@ -1279,7 +1208,6 @@ public class ControladorOTASS {
         List<Ota_TableBeanBinding_Bienes_Servicios_Meta_Detalle> listaMetaBienesServiciosDetalle = null;
         Boolean jqgrid = null;
         try {
-            System.out.println("buscarMetaBienesServiciosDetalles"); 
             jqgrid = Util_Request.getBoolean(request, "jqgrid");
             Long idBienServicio = Util_Request.getLong(request, "idBienServicio");
             listaMetaBienesServiciosDetalle = otassBusinessLocal.buscarBienesServiciosMetaDetalles(idBienServicio);
@@ -1300,7 +1228,6 @@ public class ControladorOTASS {
         Ota_TableBeanBinding_Bienes_Servicios_Meta_Detalle ota_TableBeanBinding_Bienes_Servicios_Meta_Detalle = null;
         Boolean jqgrid = null;
         try {             
-            System.out.println("registrarActualizarMetaDetalle");
             jqgrid = Util_Request.getBoolean(request, "jqgrid");
             String registrarActualizar = Util_Request.getString(request, "oper");                                                
             Long idBienServicio = Util_Request.getLong(request, "idBienServicio");
@@ -1331,7 +1258,6 @@ public class ControladorOTASS {
     public @ResponseBody String buscarBienesServiciosMetaDetalle(HttpServletRequest request) {
         TO_Respuesta rpta = new TO_Respuesta();
         try {
-            System.out.println("========= buscarBienesServiciosMetaDetalle");
             Long idBienServicioDetalle = Util_Request.getLong(request, "idBienServicioDetalle");
             Ota_TableBeanBinding_Meta_Detalle ota_TableBeanBinding_Meta_Detalle = otassBusinessLocal.buscarMetaDetalle(idBienServicioDetalle);
             rpta.setId(TO_Respuesta.EXITO);
@@ -1376,8 +1302,6 @@ public class ControladorOTASS {
         //RequestParam = request.getParameter(name); | @RequestParam("archivo") MultipartFile archivo: es con 
         TO_Respuesta rpta = new TO_Respuesta();
         try {
-            System.out.println("======= registrarActualizarDocumentoSustento");
-            System.out.println("getName: " + archivo.getName()); System.out.println("getOriginalFilename: " + archivo.getOriginalFilename()); System.out.println("getContentType: " + archivo.getContentType());
             String registrarActualizar = Util_Request.getString(request, "registrarActualizar");
             Integer idTipoDocumentoSustentoT = Util_Request.getInt(request, "idTipoDocumentoSustentoT");
             String codigoDocumentoSustento = Util_Request.getString(request, "codigoDocumentoSustento");
@@ -1409,7 +1333,6 @@ public class ControladorOTASS {
     public @ResponseBody String buscarDocumentoSustento(HttpServletRequest request) {
         TO_Respuesta rpta = new TO_Respuesta();
         try {
-            System.out.println("========= buscarDocumentoSustento");
             Long idDocumentoSustento = Util_Request.getLong(request, "idDocumentoSustento");
             Ota_TableBeanBinding_Documento_Sustento ota_TableBeanBinding_Documento_Sustento = otassBusinessLocal.buscarDocumentoSustento(idDocumentoSustento);
             rpta.setId(TO_Respuesta.EXITO);
@@ -1430,7 +1353,6 @@ public class ControladorOTASS {
     public @ResponseBody String buscarUltimoDocumentoSustento(HttpServletRequest request) {
         TO_Respuesta rpta = new TO_Respuesta();
         try {
-            System.out.println("========= buscarUltimoDocumentoSustento");
             Long idMetaDetalle = Util_Request.getLong(request, "idMetaDetalle");
             Long idBienServicioDetalle = Util_Request.getLong(request, "idBienServicioDetalle");
             Ota_TableBeanBinding_Documento_Sustento ota_TableBeanBinding_Documento_Sustento = otassBusinessLocal.buscarUltimoDocumentoSustento(idMetaDetalle, idBienServicioDetalle);
@@ -1457,7 +1379,6 @@ public class ControladorOTASS {
     public @ResponseBody String eliminarDocumentoSustento(HttpServletRequest request) {
         TO_Respuesta rpta = new TO_Respuesta();
         try {
-            System.out.println("========= eliminarDocumentoSustento");
             Long idDocumentoSustento = Util_Request.getLong(request, "idDocumentoSustento");
             otassBusinessLocal.eliminarDocumentoSustento(idDocumentoSustento);
             rpta.setId(TO_Respuesta.EXITO);
@@ -1479,7 +1400,6 @@ public class ControladorOTASS {
         TO_Respuesta respuesta = new TO_Respuesta();
         List<Ota_TableBeanBinding_Estadisticos_Estado_Situacional_Financiero_1> lista = null;
         try {            
-            System.out.println("estadisticosEstadoSituacionalFinanciero1.htm"); 
             Integer idProvincia = Util_Request.getInt(request, "idProvincia");
             Integer idDistrito = Util_Request.getInt(request, "idDistrito");            
             Long idProyectoOtass = Util_Request.getLong(request, "idProyectoOtass");            
@@ -1500,7 +1420,6 @@ public class ControladorOTASS {
         TO_Respuesta respuesta = new TO_Respuesta();
         List<Ota_TableBeanBinding_Estadisticos_Estado_Situacional_Financiero_2> lista = null;
         try {            
-            System.out.println("estadisticosEstadoSituacionalFinanciero2.htm"); 
             Integer idProvincia = Util_Request.getInt(request, "idProvincia");
             Integer idDistrito = Util_Request.getInt(request, "idDistrito");            
             Long idProyectoOtass = Util_Request.getLong(request, "idProyectoOtass");            
@@ -1521,7 +1440,6 @@ public class ControladorOTASS {
         TO_Respuesta respuesta = new TO_Respuesta();
         List<Ota_TableBeanBinding_Estadisticos_Estado_Situacional_Financiero_3> lista = null;
         try {            
-            System.out.println("estadisticosEstadoSituacionalFinanciero3.htm"); 
             Integer idProvincia = Util_Request.getInt(request, "idProvincia");
             Integer idDistrito = Util_Request.getInt(request, "idDistrito");            
             Long idProyectoOtass = Util_Request.getLong(request, "idProyectoOtass");            
@@ -1538,12 +1456,10 @@ public class ControladorOTASS {
     }
     
     //======= TbProyectoOtassBienesServicios =========
-
     @RequestMapping(value = "registrarActualizarBienesServicios.htm")
     public @ResponseBody String registrarActualizarBienesServicios(HttpServletRequest request) {
         TO_Respuesta rpta = new TO_Respuesta();
         try {
-            System.out.println("======= registrarActualizarBienesServicios");
             String registrarActualizar = Util_Request.getString(request, "registrarActualizar");
             Long idBienServicio = Util_Request.getLong(request, "idBienServicio");
             Integer idTipoBienServcioT = Util_Request.getInt(request, "idTipoBienServcioT");
@@ -1571,7 +1487,6 @@ public class ControladorOTASS {
     public @ResponseBody String buscarBienesServicios(HttpServletRequest request) {
         TO_Respuesta rpta = new TO_Respuesta();
         try {
-            System.out.println("========= buscarBienesServicios");
             Long idBienServicio = Util_Request.getLong(request, "idBienServicio");
             Ota_TableBeanBinding_Bienes_Servicios ota_TableBeanBinding_Bienes_Servicios = otassBusinessLocal.buscarBienesServicios(idBienServicio);
             rpta.setId(TO_Respuesta.EXITO);
@@ -1592,7 +1507,6 @@ public class ControladorOTASS {
     public @ResponseBody String eliminarBienesServicios(HttpServletRequest request) {
         TO_Respuesta rpta = new TO_Respuesta();
         try {
-            System.out.println("========= eliminarBienesServicios");
             Long idBienServicio = Util_Request.getLong(request, "idBienServicio");
             otassBusinessLocal.eliminarBienesServicios(idBienServicio);
             rpta.setId(TO_Respuesta.EXITO);
@@ -1615,7 +1529,6 @@ public class ControladorOTASS {
     public @ResponseBody String registrarActualizarSaldo(HttpServletRequest request) {
         TO_Respuesta rpta = new TO_Respuesta();
         try {
-            System.out.println("======= registrarActualizarSaldo");
             String registrarActualizar = Util_Request.getString(request, "registrarActualizar");
             Long idSaldo = Util_Request.getLong(request, "idSaldo");
             Integer idTipoSaldoT = Util_Request.getInt(request, "idTipoSaldoT");
@@ -1645,7 +1558,6 @@ public class ControladorOTASS {
     public @ResponseBody String buscarSaldos(HttpServletRequest request) {
         TO_Respuesta rpta = new TO_Respuesta();
         try {
-            System.out.println("========= buscarSaldos");            
             List<Ota_TableBeanBinding_Saldo> lista_ota_TableBeanBinding_Saldo = otassBusinessLocal.buscarSaldos();
             rpta.setId(TO_Respuesta.EXITO);
             rpta.setData(JSONSerializer.toJSON(lista_ota_TableBeanBinding_Saldo).toString());
@@ -1665,7 +1577,6 @@ public class ControladorOTASS {
     public @ResponseBody String buscarSaldo(HttpServletRequest request) {
         TO_Respuesta rpta = new TO_Respuesta();
         try {
-            System.out.println("========= buscarSaldo");
             Long idSaldo = Util_Request.getLong(request, "idSaldo");
             Ota_TableBeanBinding_Saldo ota_TableBeanBinding_Saldo = otassBusinessLocal.buscarSaldo(idSaldo);
             rpta.setId(TO_Respuesta.EXITO);
@@ -1686,7 +1597,6 @@ public class ControladorOTASS {
     public @ResponseBody String eliminarSaldo(HttpServletRequest request) {
         TO_Respuesta rpta = new TO_Respuesta();
         try {
-            System.out.println("========= eliminarSaldo");
             Long idSaldo = Util_Request.getLong(request, "idSaldo");
             otassBusinessLocal.eliminarSaldo(idSaldo);
             rpta.setId(TO_Respuesta.EXITO);
@@ -1704,17 +1614,11 @@ public class ControladorOTASS {
     }
     
     //=============================================================
-    
-    
-//    @RequestMapping(value = "registrarActualizarDocumentoSustento.htm")
     @RequestMapping(value = "pruebaSubirArchivoObs.htm")
     public @ResponseBody String pruebaSubirArchivoObs(HttpServletRequest request, @RequestParam("archivo") MultipartFile archivo) {
-    //public @ResponseBody String registrarActualizarDocumentoSustento(HttpServletRequest request) {
-        //RequestParam = request.getParameter(name); | @RequestParam("archivo") MultipartFile archivo: es con 
         TO_Respuesta rpta = new TO_Respuesta();
+        
         try {
-            System.out.println("======= pruebaSubirArchivoObs");
-            System.out.println("getName: " + archivo.getName()); System.out.println("getOriginalFilename: " + archivo.getOriginalFilename()); System.out.println("getContentType: " + archivo.getContentType()); 
             Ota_TableBeanBinding_Documento_Sustento ota_TableBeanBinding_Documento_Sustento = otassBusinessLocal.pruebaSubirArchivoObs(archivo);
             rpta.setId(TO_Respuesta.EXITO);
             rpta.setData(JSONSerializer.toJSON(ota_TableBeanBinding_Documento_Sustento).toString());
@@ -1729,5 +1633,4 @@ public class ControladorOTASS {
         }
         return JSONSerializer.toJSON(rpta).toString();
     }
-    
 }

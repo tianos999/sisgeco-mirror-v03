@@ -1046,7 +1046,6 @@ public class AdministrarTablasBusiness implements AdministrarTablasBusinessLocal
         if (listaTbCargos != null && !listaTbCargos.isEmpty()) {
           suministroCargo.setCargos(
               helper.Utiles_Convert_Entidad_TO.convierteCargosATO(listaTbCargos));
-          System.out.println("suministro" + tbSuministro.getNombreTitularSuministro());
         } else {
           throw new ExceptionComercial("SUMINISTRO NO TIENE CARGOS PENDIENTES POR FACTURAR");
         }
@@ -1399,7 +1398,6 @@ public class AdministrarTablasBusiness implements AdministrarTablasBusinessLocal
           comportamientoComercial.setIdUsuarioRegistro(servicioUsuario.getDniUsuario());
           comportamientoComercial.setValorNuevo(tbConcepto.getIdConcepto().toString());
           s.persist(comportamientoComercial);
-          System.out.println("se registró comportamiento comercial de cargo a suministro");
         }
       }
       s.flush();
@@ -1872,9 +1870,7 @@ public class AdministrarTablasBusiness implements AdministrarTablasBusinessLocal
     try {
       s = Sesion.getSesionComercial();
       transaction = Ses.beginTransaction(s);
-      listaSuministrosObservados = encontrasObservacionesEnSuministrosParaDesabatecimientos(s,
-          idPeriodoMes, idPeriodoAnio, idProvincia, archivo);
-      System.out.println("listaSuministrosRepetidos.size(): " + listaSuministrosObservados.size());
+      listaSuministrosObservados = encontrasObservacionesEnSuministrosParaDesabatecimientos(s, idPeriodoMes, idPeriodoAnio, idProvincia, archivo);
       transaction.commit();
     } catch (Exception e) {
       if (transaction != null) {
@@ -1925,7 +1921,6 @@ public class AdministrarTablasBusiness implements AdministrarTablasBusinessLocal
         s.persist(tbDescuentosDesabastecimientoPadronDetalle);
 //                s.flush();                  
         c++;
-        System.out.println("REGISTRANDO DESABASTECIMIENTOS: " + c);
       }
       tbDescuentosDesabastecimientoPadron.setTotalSuministros(c);
       transaction.commit();
@@ -1975,10 +1970,9 @@ public class AdministrarTablasBusiness implements AdministrarTablasBusinessLocal
       Set<Long> numInscripcionSet = new HashSet<Long>();
       InputStream inputStream = archivo.getInputStream();
       Workbook workbook = new XSSFWorkbook(inputStream);
-      System.out.println("workbook.getNumberOfSheets(): " + workbook.getNumberOfSheets());
+      
       for (int i = 0; i < workbook.getNumberOfSheets(); i++) {
         Sheet sheet = workbook.getSheetAt(i);
-        System.out.println("sheet.getPhysicalNumberOfRows(): " + sheet.getPhysicalNumberOfRows());
         for (int j = 1; j < sheet.getPhysicalNumberOfRows(); j++) {
           Row row = sheet.getRow(j);
           Long numInscripcion = null;
@@ -2026,25 +2020,22 @@ public class AdministrarTablasBusiness implements AdministrarTablasBusinessLocal
                 s.persist(tbDescuentosDesabastecimientoPadronDetalle);
 //                                    s.flush();     
                 c++;
-                System.out.println("NUMERO DE DESABASTECIMIENTO: " + c);
               }
             }
           }
         }
       }
-      System.out.println("TERMINO RECORRER EL EXCEL");
+      
       if (!listaSuministrosObservados.isEmpty()) {
         lista = listaSuministrosObservados;
         codigo = 1;
         transaction.rollback();
-        System.out.println("listaSuministrosObservados");
       } else {
         if (!desabastecimientos.isEmpty()) {
           tbDescuentosDesabastecimientoPadron.setTotalSuministros(c);
           lista = desabastecimientos;
           codigo = 2;
           transaction.commit();
-          System.out.println("tbDescuentosDesabastecimientoPadron");
         } else {
           throw new ExceptionComercial("VALOR NO ESPERADO AL REGISTRAR DESABASTECIMIENTOS");
         }
@@ -2089,13 +2080,13 @@ public class AdministrarTablasBusiness implements AdministrarTablasBusinessLocal
       desabastecimientos = new ArrayList<Desabastecimientos>();
       InputStream inputStream = archivo.getInputStream();
       Workbook workbook = new XSSFWorkbook(inputStream);
-      System.out.println("workbook.getNumberOfSheets(): " + workbook.getNumberOfSheets());
+      
       for (int i = 0; i < workbook.getNumberOfSheets(); i++) {
         Sheet sheet = workbook.getSheetAt(i);
-        System.out.println("sheet.getPhysicalNumberOfRows(): " + sheet.getPhysicalNumberOfRows());
+        
         for (int j = 1; j < sheet.getPhysicalNumberOfRows(); j++) {
           Row row = sheet.getRow(j);
-//                    Desabastecimientos desabastecimiento = new Desabastecimientos("REGISTRADO CORRECTAMENTE");
+          //Desabastecimientos desabastecimiento = new Desabastecimientos("REGISTRADO CORRECTAMENTE");
           Long numInscripcion = null;
           BigDecimal porcentajeDescuento = null;
           for (int k = 0; k < row.getPhysicalNumberOfCells(); k++) {
@@ -2121,7 +2112,6 @@ public class AdministrarTablasBusiness implements AdministrarTablasBusinessLocal
           s.persist(tbDescuentosDesabastecimientoPadronDetalle);
           //                s.flush();
           c++;
-          System.out.println("DESABASTECIMIENTOS 3: " + c);
         }
       }
       tbDescuentosDesabastecimientoPadron.setTotalSuministros(c);
@@ -2149,13 +2139,12 @@ public class AdministrarTablasBusiness implements AdministrarTablasBusinessLocal
       s = Sesion.getSesionComercial();
       transaction = Ses.beginTransaction(s);
 
-      System.out.println("VERIFICAR_PK_01");
       StringBuilder csvData = new StringBuilder();
       InputStream inputStream = archivo.getInputStream();
       Workbook workbook = new XSSFWorkbook(inputStream);
 
       Sheet sheet = workbook.getSheetAt(0);
-      System.out.println("sheet.getPhysicalNumberOfRows(): " + sheet.getPhysicalNumberOfRows());
+      
       for (int j = 1; j < sheet.getPhysicalNumberOfRows(); j++) {
         Row row = sheet.getRow(j);
         Long numInscripcion = 0L;
@@ -2176,7 +2165,6 @@ public class AdministrarTablasBusiness implements AdministrarTablasBusinessLocal
         csvData.append(numInscripcion.toString()).append(",").append(porcentajeDescuento.toString())
             .append(";");
       }
-      System.out.println("csvData: " + csvData);
       
       String sql = """
               SELECT * 
@@ -2189,8 +2177,6 @@ public class AdministrarTablasBusiness implements AdministrarTablasBusinessLocal
           .setParameter("idProvincia", idProvincia)
           .setParameter("csvData", csvData.substring(0, csvData.length() - 1))
           .uniqueResult();
-      
-      System.out.println("resultado: " + resultado);
 
       listaSuministrosObservados = new ArrayList<Desabastecimientos>();
       if (resultado.length() > 0) {
@@ -2203,8 +2189,6 @@ public class AdministrarTablasBusiness implements AdministrarTablasBusinessLocal
                   suministrosObservado[2]));
         }
       }
-      System.out.println("listaSuministrosRepetidos.size(): " + listaSuministrosObservados.size());
-
       transaction.commit();
     } catch (Exception e) {
       if (transaction != null) {
@@ -2229,13 +2213,12 @@ public class AdministrarTablasBusiness implements AdministrarTablasBusinessLocal
       s = Sesion.getSesionComercial();
       transaction = Ses.beginTransaction(s);
 
-      System.out.println("VERIFICAR_PK_01");
       StringBuilder csvData = new StringBuilder();
       InputStream inputStream = archivo.getInputStream();
       Workbook workbook = new XSSFWorkbook(inputStream);
 
       Sheet sheet = workbook.getSheetAt(0);
-      System.out.println("sheet.getPhysicalNumberOfRows(): " + sheet.getPhysicalNumberOfRows());
+      
       for (int j = 1; j < sheet.getPhysicalNumberOfRows(); j++) {
         Row row = sheet.getRow(j);
         Long numInscripcion = 0L;
@@ -2277,7 +2260,6 @@ public class AdministrarTablasBusiness implements AdministrarTablasBusinessLocal
         codigo = Integer.parseInt(arrayListaConCodigo[0]);
 
         if (codigo == 1) {
-          System.out.println("LISTA_SUMINISTROS_OBSERVADOS");
           String[] arraySuministrosObservados = arrayListaConCodigo[1].split(";");
           for (String arraySuministroObservado : arraySuministrosObservados) {
             String[] suministrosObservado = arraySuministroObservado.split(",");
@@ -2286,7 +2268,6 @@ public class AdministrarTablasBusiness implements AdministrarTablasBusinessLocal
                 suministrosObservado[2]));
           }
         } else if (codigo == 2) {
-          System.out.println("LISTA_SUMINISTROS_REGISTRADOS");
           String[] arraySuministrosRegistrados = arrayListaConCodigo[1].split(";");
           for (String arraySuministroRegistrado : arraySuministrosRegistrados) {
             String[] suministrosObservado = arraySuministroRegistrado.split(",");
@@ -2295,7 +2276,6 @@ public class AdministrarTablasBusiness implements AdministrarTablasBusinessLocal
           }
         }
       }
-      System.out.println("lista.size(): " + lista.size());
 
       transaction.commit();
     } catch (Exception e) {
@@ -2337,7 +2317,7 @@ public class AdministrarTablasBusiness implements AdministrarTablasBusinessLocal
         .list();
 
     Boolean hayPeriodosPorFacturar = !tbPeriodoEstadoDistrito.isEmpty();
-    System.out.println("hayPeriodosPorFacturar: " + hayPeriodosPorFacturar);
+    
     if (tbDescuentosDesabastecimientoPadron != null) {
       if (tbDescuentosDesabastecimientoPadron.getIdEstadoPadronDesabastecimientoT()
           == Parametro.idEstadoPadronDesabastecimientoT_CARGADO.getInteger()) {
@@ -2383,10 +2363,10 @@ public class AdministrarTablasBusiness implements AdministrarTablasBusinessLocal
     Set<Long> numInscripcionSet = new HashSet<Long>();
     InputStream inputStream = archivo.getInputStream();
     Workbook workbook = new XSSFWorkbook(inputStream);
-    System.out.println("workbook.getNumberOfSheets(): " + workbook.getNumberOfSheets());
+    
     for (int i = 0; i < workbook.getNumberOfSheets(); i++) {
       Sheet sheet = workbook.getSheetAt(i);
-      System.out.println("sheet.getPhysicalNumberOfRows(): " + sheet.getPhysicalNumberOfRows());
+      
       for (int j = 1; j < sheet.getPhysicalNumberOfRows(); j++) {
         Row row = sheet.getRow(j);
         Long numInscripcion = null;
@@ -2434,7 +2414,6 @@ public class AdministrarTablasBusiness implements AdministrarTablasBusinessLocal
   public boolean verificarProvinciaDeSuministroEsIgualAProvinciaSeleccionada(Session s,
       Long numInscripcion, int idProvincia) throws Exception {
     TbSuministro tbSuministro = (TbSuministro) s.get(TbSuministro.class, numInscripcion);
-//        System.out.println("numInscripcion: " + numInscripcion + " | ifProvinciaSel: " + idProvincia + " | tbSuministro.getIdProvincia(): " + tbSuministro.getIdProvincia());
     return tbSuministro.getIdProvincia() == idProvincia;
   }
 
@@ -2459,10 +2438,10 @@ public class AdministrarTablasBusiness implements AdministrarTablasBusinessLocal
     List<Desabastecimientos> desabastecimientos = new ArrayList<Desabastecimientos>();
     InputStream inputStream = archivo.getInputStream();
     Workbook workbook = new XSSFWorkbook(inputStream);
-    System.out.println("workbook.getNumberOfSheets(): " + workbook.getNumberOfSheets());
+    
     for (int i = 0; i < workbook.getNumberOfSheets(); i++) {
       Sheet sheet = workbook.getSheetAt(i);
-      System.out.println("sheet.getPhysicalNumberOfRows(): " + sheet.getPhysicalNumberOfRows());
+      
       for (int j = 1; j < sheet.getPhysicalNumberOfRows(); j++) {
         Row row = sheet.getRow(j);
         Desabastecimientos desabastecimiento = new Desabastecimientos();
@@ -2505,8 +2484,6 @@ public class AdministrarTablasBusiness implements AdministrarTablasBusinessLocal
       if (tbDescuentosDesabastecimientoPadron == null) {
         throw new ExceptionComercial("YA EXISTEN DESABASTECIMIENTOS PARA ANULAR");
       } else {
-        System.out.println("tbDescuentosDesabastecimientoPadron: "
-            + tbDescuentosDesabastecimientoPadron.toString());
         tbDescuentosDesabastecimientoPadron.setIdEstadoPadronDesabastecimientoT(
             Parametro.idEstadoPadronDesabastecimientoT_ANULADO.getInteger());
         tbDescuentosDesabastecimientoPadron.setIdUsuarioAnulacion(servicioUsuario.getDniUsuario());

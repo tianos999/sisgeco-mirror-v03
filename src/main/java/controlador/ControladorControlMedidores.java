@@ -1725,7 +1725,7 @@ public class ControladorControlMedidores {
         List<TableBeanBinding_EstadisticosConsumos> lista = null;
 
         total = this.gestionDelegate.getCantidadEstadisticosDetalle(provincia, distrito, sector, zona, via, subgrupo, categoria, volumen, fec_instalacion, periodo, prob_sub);
-        //System.out.println("total getCantidadEstadisticosDetalle:\t" + total);
+        
         if (total > 0) {
             double d = Math.ceil((double) (total) / (double) (limit));
             total_pages = (int) (d);
@@ -1751,7 +1751,6 @@ public class ControladorControlMedidores {
         try {
             lista = this.gestionDelegate.getEstadisticosDetalle(intpage, limit, parametro_orden, orden, provincia, distrito, sector, zona, via, subgrupo, categoria, volumen, fec_instalacion, periodo, prob_sub);
             try {
-                //System.out.println("listaConsultarAnalisisEstadistico:\t" + lista.size());
                 for (int i = 0; i < lista.size(); i++) {
                     JSONObject json = new JSONObject();
                     json.put("num_inscripcion", (lista.get(i).getNum_inscripcion().intValue() == 0) ? "" : "" + lista.get(i).getNum_inscripcion());
@@ -2265,9 +2264,8 @@ public class ControladorControlMedidores {
 
         TO_Respuesta rpta = new TO_Respuesta();
         try {
-            //System.out.println("anio"+anio+"-meses"+ meses+"-id_marca"+ id_marca+"-id_diametro"+id_diametro+"-id_provincia"+ id_provincia+"-id_distrito"+id_distrito+"-anio_inst"+ anio_inst+"-cod_sector"+ cod_sector+"-cod_zona"+cod_zona+"-cod_via"+ cod_via+"-cod_subgrupo"+cod_subgrupo+"-cod_cate"+cod_cate+"-obser"+obser+"-volumen"+volumen+"-cantidad"+ cantidad);
             res = this.gestionDelegate.obtenerNumMedidorPlanMantenimientoActual(listProvincias, listDistritos, cod_sector, cod_cate, cod_urba, cod_calle, meses, anio, id_marca, id_diametro, volumen, id_grupo, cantidad);
-            //  res = this.gestionDelegate.obtenerNumMedidorPlanMantenimientoActual(-1, -1, "-1","-1", 1, 0, 0, 0, 0, 0, 0, 0, "", 0, 50);
+            
             if (res > 0) {
                 rpta.setId(TO_Respuesta.EXITO);
                 rpta.setMensaje("SE OBTUVIERON RESULTADOS, " + res + " MEDIDORES AFECTADOS");
@@ -3773,8 +3771,7 @@ public class ControladorControlMedidores {
                     toVerificacionMedidor.setPmaMedidor(tbMedidor.getPmaMedidor());
                     toVerificacionMedidor.setTmaMedidor(tbMedidor.getTmaMedidor());
                     toVerificacionMedidor.setIdSensibilidadMedidorT(tbMedidor.getIdSensibilidadMedidorT());
-
-                    System.out.println("JSONSerializer.toJSON(toVerificacionMedidor).toString() = " + JSONSerializer.toJSON(toVerificacionMedidor).toString());
+                    
                     respuesta.setId(TO_Respuesta.EXITO);
                     respuesta.setData(JSONSerializer.toJSON(toVerificacionMedidor).toString());
                     respuesta.setMensaje(mensaje.length() == 0 ? "MEDIDOR ENCONTRADO, PROCEDA A REGISTRAR VERIFICACIÓN INICIAL." : mensaje);
@@ -3791,9 +3788,6 @@ public class ControladorControlMedidores {
                 respuesta.setId(TO_Respuesta.ERROR_EXCEPCION);
                 respuesta.setMensaje("EXCEPCI&Oacute;N: " + ex.toString());
                 verlog.warn("obtenerDataVerificacionInicial.htm", ex);
-                System.out.println("ex Cau::" + ex.getCause());
-                System.out.println("ex Tos::" + ex.toString());
-
             }
         }
         return JSONSerializer.toJSON(respuesta).toString();
@@ -3810,13 +3804,8 @@ public class ControladorControlMedidores {
             String toVerificacion = Util_Request.getString(request, "toVerificacionMedidor");
             jsono = JSONObject.fromObject(toVerificacion);
             toVerificacionMedidor = (TO_VerificacionMedidor) JSONObject.toBean(jsono, getJsonConfigVerificacionMedidor());
-            System.out.println("toVerificacionMedidor.getIdCorrVerificacionInicial() = " + toVerificacionMedidor.getIdCorrVerificacionInicial());
             gestionDelegate.guardarVerificacionInicial(toVerificacionMedidor);
-            if (toVerificacionMedidor.getIdCorrVerificacionInicial() != null) {
-                System.out.println("Existe verificacion Inicial");
-            } else {
-                System.out.println("No existe verificacion Inicial");
-            }
+            
             respuesta.setId(TO_Respuesta.EXITO);
             respuesta.setData(JSONSerializer.toJSON(toVerificacionMedidor).toString());
             respuesta.setMensaje("SE GUARDÓ CORRECTAMENTE LA VERIFICACION INICIAL");

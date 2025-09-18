@@ -329,16 +329,13 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
         TbNota tbNota = query.uniqueResult();
         if (tbNota != null) {
           long reccolCodigo = Long.parseLong(tbNota.getNotaCodigo());
-          System.out.println("reccolCodigo: " + reccolCodigo);
           reccolCodigo = reccolCodigo + 1;
           siguiente = "" + reccolCodigo;
         }
       }
     } catch (HibernateException ex) {
-      System.out.println("EXCEPTION_getSiguienteCodNota: " + ex.getMessage());
       throw ex;
     } finally {
-      System.out.println("siguiente : " + siguiente);
       String siguienteReccolCodigo = "00000000" + siguiente;
       siguiente = siguienteReccolCodigo.substring(siguienteReccolCodigo.length() - 8);
       return siguiente;
@@ -363,17 +360,14 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
         TbNota tbNota = query.uniqueResult();
         if (tbNota != null) {
           long reccolCodigo = Long.parseLong(tbNota.getNotaCodigo());
-          System.out.println("reccolCodigo: " + reccolCodigo);
           reccolCodigo = reccolCodigo + 1;
           siguiente = "" + reccolCodigo;
         }
       }
     } catch (HibernateException ex) {
-      System.out.println("EXCEPTION_getSiguienteCodNotaDevolucion: " + ex.getMessage());
       throw ex;
     } finally {
       String siguienteReccolCodigo = "00000000" + siguiente;
-      System.out.println("siguienteReccolCodigo: " + siguienteReccolCodigo);
       siguiente = siguienteReccolCodigo.substring(siguienteReccolCodigo.length() - 8);
       return siguiente;
     }
@@ -528,11 +522,10 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
 
       registrarAsientoContableNota(s, tbNota);
       registrarNotaEnCtaCte(s, tbNota, now);
-      registrarComportamientoComercialEmitirNota(s, tbNota,
-          Parametro.IdAnexo_EMITIR_NOTA_REGULARIZACION_IMPORTE, now);
+      registrarComportamientoComercialEmitirNota(s, tbNota, Parametro.IdAnexo_EMITIR_NOTA_REGULARIZACION_IMPORTE, now);
+      
       // NOTA DE DEVOLUCION
       if (tbNota.getIdFormaDevolucionT() != null) {
-        System.out.println("DEVOLUCION RECIBO FACTURACION");
         TbNota tbNotaDevolucion = (TbNota) tbNota.clone();
         tbNotaDevolucion.setNotaSerie(servicioParametros.getSerie_nota_devolucion());
         tbNotaDevolucion.setNotaCodigo(getSiguienteCodNotaDevolucion(s));
@@ -564,7 +557,6 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
                     ? Parametro.idMomento_NOTA_DEVOLUCION_COMPENSACION
                     : null);
         for (TbNotaDetalleCargos tbNotaDetalleCargos : tbNotaDetalleCargosCollection) {
-          System.out.println("VERIFICA CONCEPTO RF 1");
           verificarConceptoTieneAsientoContableEnMomento(s, momentoNotaDevolucion,
               tbNotaDetalleCargos.getTbConceptos());
           TbNotaDetalleCargos tbNotaDevolucionDetalleCargos =
@@ -584,8 +576,6 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
           .setParameter("numSolicitud", tbNota.getNumSolicitud()).uniqueResult();
         
         TbConceptos tbConceptos = s.get(TbConceptos.class, idTbConceptos);
-
-        System.out.println("VERIFICA CONCEPTO RF 2");
         verificarConceptoTieneAsientoContableEnMomento(s, momentoNotaDevolucion, tbConceptos);
         tbNota.setIdCorrTbNotaDevolucion(tbNotaDevolucion.getIdCorrTbNota());
         tbNotaDevolucion.setIdConceptoDevolucion(tbConceptos.getIdConcepto());
@@ -655,7 +645,6 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
       
       // NOTA DE DEVOLUCION
       if (tbNota.getIdFormaDevolucionT() != null) {
-        System.out.println("DEVOLUCION RECIBO COLATERAL");
         TbNota tbNotaDevolucion = (TbNota) tbNota.clone();
         tbNotaDevolucion.setNotaSerie(servicioParametros.getSerie_nota_devolucion());
         tbNotaDevolucion.setNotaCodigo(getSiguienteCodNotaDevolucion(s));
@@ -686,7 +675,6 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
                     ? Parametro.idMomento_NOTA_DEVOLUCION_COMPENSACION
                     : null);
         for (TbNotaDetalleCargos tbNotaDetalleCargos : tbNotaDetalleCargosCollection) {
-          System.out.println("VERIFICA CONCEPTO RC 1");
           verificarConceptoTieneAsientoContableEnMomento(s, momentoNotaDevolucion,
               tbNotaDetalleCargos.getTbConceptos());
           TbNotaDetalleCargos tbNotaDevolucionDetalleCargos =
@@ -697,7 +685,6 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
           s.flush();
         }
         
-        System.out.println("VERIFICA CONCEPTO RC 2");
         tbNotaDevolucion.setTbNotaDetalleCargosCollection(tbNotaDetalleCargosNotaDevolucion);
         
         String sql = """
@@ -737,9 +724,6 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
 
   public void verificarConceptoTieneAsientoContableEnMomento(Session s, Parametro momento,
       TbConceptos tbConceptos) {
-    
-    System.out.println("momento: " + momento.getInt() + " - " + momento.getDescripcion());
-    System.out.println("TbConceptos: " + tbConceptos.getIdConcepto().toString());
     
     String sql = """
             select * 
@@ -849,8 +833,6 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
   }
 
   private void registrarAsientoContableNota(Session s, TbNota tbNota) throws Exception {
-    System.out.println("tbNota : " + tbNota.getIdCorrTbNota() + " / " + tbNota.getNotaSerie() + "-"
-        + tbNota.getNotaCodigo());
     int idTipoDocumentoSustento = 0;
     int idMomentoAsientoContable = 0;
     Integer anioOrigen = null;
@@ -886,7 +868,6 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     Long numAsientoContableGenerado =
         administrarAsientosContabilidadDAO.insertarNumeroAsientoContable(s);
     Parametro parametroTipoNota = Parametro.getTipoNota(tbNota.getIdTipoNota());
-    System.out.println("parametroTipoNota: " + parametroTipoNota.getDescripcion());
     
     switch (parametroTipoNota) {
       case IdTipoNotaT_PAGO:
@@ -931,8 +912,6 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     // SE GENERARA EL ASIENTO PARA CUANDO LA NOTA SEA POR DEVOLUCION
     if (parametroTipoNota.equals(Parametro.IdTipoNotaT_DEVOLUCION_CHEQUE)
         || parametroTipoNota.equals(Parametro.IdTipoNotaT_DEVOLUCION_COMPENSACON)) {
-      System.out.println("ASIENTOS PARA DEVOLUCION");
-      System.out.println("tbNota.getIdConceptoDevolucion(): " + tbNota.getIdConceptoDevolucion());
       administrarAsientosContabilidadDAO.guardarAsientoContable(s, tbNota.getIdConceptoDevolucion(),
           1, idTipoDocumentoSustento, new Fecha(tbNota.getFechaEmision()).getAnio(),
           new Fecha(tbNota.getFechaEmision()).getMes() + 1, tbNota.getNotaSerie(),
@@ -1457,7 +1436,6 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
       final BigDecimal consumo_area, final String codUsuario, final Long numSolicitud)
       throws Exception {
     String mensaje = null;
-    System.out.println("numSolicitud = " + numSolicitud);
     final String[] msj = {null};
     try {
       session.doWork(new Work() {
@@ -2259,7 +2237,7 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
               tbConsumo.setIdPuntoQuiebre(28);
             } else {
               int dif_lecturas = lectura.getLect_actual() - lectura.getLect_anterior();
-              System.out.println("dif_lecturas: " + dif_lecturas);
+              
               if (dif_lecturas >= 0) {
                 if (lectura.getId_tipo_lectura() == Parametro.idTipoLectura_MEDICION_NORMAL.getInt()
                     || lectura.getId_tipo_lectura() == Parametro.idTipoLectura_MEDICION_INICIAL
@@ -2617,20 +2595,12 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
 
         }
 
-        // ---------
         if (tbConsumo.getConsumoAguaReal() > -1) {
-          
-          System.out.println("Suministro: " + lectura.getNum_inscrip()
-              + "****tbConsumo.getIdOrigenConsumoT()-tbConsumo.getIdPuntoQuiebre(): "
-              + tbConsumo.getIdOrigenConsumoT() + "-" + tbConsumo.getIdPuntoQuiebre());
-          
           if (tbConsumo.getIdOrigenConsumoT().equals(Parametro.IdOrigenConsumo_Promedio.getVal())) {
             tbConsumo.setIdTipoVolumenPromedioT(suministro.getIdTipoVolumenPromedioT());
           }
         } else if (tbConsumo.getIdOrigenConsumoT()
-            .equals(Parametro.IdOrigenConsumo_Promedio.getVal())) {// -1 se daria ke el consumo es
-                                                                   // el promedio;pero no tiene
-                                                                   // promedio
+            .equals(Parametro.IdOrigenConsumo_Promedio.getVal())) {// -1 se daria ke el consumo es el promedio;pero no tiene promedio
           if (lectura.getId_tipo_suministro() != Parametro.IdTipoSuministroT_MULTIFAMILIAR_PRINCIPAL
               .getInt()
               && lectura

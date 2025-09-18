@@ -301,10 +301,6 @@ public class ControladorVMA {
         jsono1.put("idCorrDesagueIndustrialInspeccion",
             tbDesagueIndustrialInspeccion.getIdCorrDesagueIndustrialInspeccion());
         o.put("tbDesIndIns", JSONSerializer.toJSON(jsono1.toString()).toString());
-        // System.out.println("tbDesagueIndustrialInspeccion: " +
-        // tbDesagueIndustrialInspeccion.toString());
-        // System.out.println("tbDesagueIndustrialInspeccionAnexo02(): " +
-        // tbDesagueIndustrialInspeccion.getTbDesagueIndustrialInspeccionAnexo02());
         TbDesagueIndustrialInspeccionAnexo02 tbDesagueIndustrialInspeccionAnexo02 =
             tbDesagueIndustrialInspeccion.getTbDesagueIndustrialInspeccionAnexo02();
         if (tbDesagueIndustrialInspeccionAnexo02 != null) {
@@ -573,7 +569,6 @@ public class ControladorVMA {
   @RequestMapping(value = "GenerarReporteVMA.htm")
   public @ResponseBody String GenerarReporteVMA(ModelMap modelo, HttpServletRequest req,
       HttpServletResponse res) throws ParseException, Exception {
-    // System.out.println("*****: "+req.getParameter("nro_rep"));
     int nro_rep = Util_Request.getInt(req, "nro_rep");
     String parametros_request = Util_Request.getString(req, "parametros");
     JSONArray array_parametros = JSONArray.fromObject(parametros_request);
@@ -1696,7 +1691,7 @@ public class ControladorVMA {
       ap.setFlagEntregoDocumentos(flagEntregaDocumentos);
       ap.setIdEstadoSituacional(idEstadoSituacional);
       ap.setObservacion(observacion);
-      System.out.println("============================>>>>>>>" + idTipoControl);
+      
       Long idAmplicacion = this.delegateVMA.registrarAsignacionPlazoUnd(ap);
       rpta.setId(TO_Respuesta.EXITO);
       rpta.setMensaje("SE REGISTRÓ LA AMPLIACIÓN DE PLAZO Nro " + idAmplicacion);
@@ -1719,7 +1714,6 @@ public class ControladorVMA {
       TO_Usuario_Potencial_Asignacion_Plazos ap = new TO_Usuario_Potencial_Asignacion_Plazos();
       Date fechaNotificacion = Util_Request.getDate(request, "fechaNotificacion");
       Integer dias = Util_Request.getInt(request, "dias");
-      System.out.println(fechaNotificacion + "----------------" + dias);
       Date fecha = this.delegateVMA.obtenerFechaDiasHabiles(fechaNotificacion, dias);
       rpta.setId(TO_Respuesta.EXITO);
       rpta.setMensaje("SE OBTUVO CORRECTAMENTE EL PLAZO MÁXIMO " + fecha);
@@ -1785,7 +1779,6 @@ public class ControladorVMA {
       Long numAsignacionPlazo = Util_Request.getLong(request, "numAsignacionPlazo");
       TO_Usuario_Potencial_Asignacion_Plazos upap =
           this.delegateVMA.buscarAsignacionPlazoUnd(numAsignacionPlazo);
-      System.out.println("''''''''''''''''''''''''''" + upap.getFechaNotificacion());
       rpta.setId(TO_Respuesta.EXITO);
       rpta.setMensaje("BÚSQUEDA EXITOSA");
       rpta.setData(JSONSerializer.toJSON(upap).toString());
@@ -1885,7 +1878,6 @@ public class ControladorVMA {
     Integer opcion = Util_Request.getInt(request, "opcion");
     try {
       Boolean upap = this.delegateVMA.verificarCartaUsuarioUnd(numSuministro, opcion);
-      System.out.println("''''''''''''''''''''''''''" + upap);
       rpta.setId(TO_Respuesta.EXITO);
       rpta.setMensaje("BÚSQUEDA EXITOSA");
       rpta.setData(upap.toString());

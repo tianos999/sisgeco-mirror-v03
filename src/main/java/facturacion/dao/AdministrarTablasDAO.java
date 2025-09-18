@@ -1323,7 +1323,6 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
 
       String tokenSeguridad = VisanetUtil.crearTokenSeguridad(tbDatosConexionQr.getSecurityApi(),
           tbDatosConexionQr.getAccessKey(), tbDatosConexionQr.getSecretKey());
-      System.out.println(" tokenSeguridad = |" + tokenSeguridad + "|");
 
       Map condiciones = new HashMap();
       condiciones.put("mesFacturacion", mes);
@@ -1353,7 +1352,6 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
       long offset, cantRegistrosPaginado, cantRegistros;
       int limit, cantidadTotalRegistros;
       cantRegistros = lista.size();
-      System.out.println("cantRegistros Total Registros = " + cantRegistros);
       offset = 0;
       cantidadTotalRegistros = 0;
       tbPeticionCodigoQr = new TbPeticionCodigoQr();
@@ -1387,15 +1385,13 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
           cantRegistrosPaginado = Math.round(cantRegistros / maximoPartes);
           limit = (int) cantRegistrosPaginado;
           while (offset < cantRegistros) {
-            System.out.println("offset = " + offset);
             lista = s.createNamedQuery("QrReciboFacturacion.getQrReciboFacturacionPaginado", QrReciboFacturacion.class)
                 .setParameter("fechaEmision", (new Fecha(fechaEmision)).getDate())
                 .setParameter("idEstadoImagenCodigoQR", Parametro.idEstadoImagenCodigoQR_NO_GENERADA.getVal())
                 .setParameter("offset", offset)
                 .setParameter("limit", limit)
                 .list();
-
-            System.out.println("lista.size() = " + lista.size());
+            
             cantidadTotalRegistros += lista.size();
             for (QrReciboFacturacion recibo : lista) {
               String fila = "DYNAMIC|" + recibo.getIdCorrRecfac() + "|604|"
@@ -1421,9 +1417,8 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
               .setParameter("limit", limit)
               .list();
 
-          System.out.println("lista.size() = " + lista.size());
           cantidadTotalRegistros += lista.size();
-          System.out.println("cantidadTotalRegistros = " + cantidadTotalRegistros);
+          
           for (QrReciboFacturacion recibo : lista) {
             String fila = "DYNAMIC|" + recibo.getIdCorrRecfac() + "|604|"
                 + (recibo.getTotalPendiente().add(recibo.getSaldoReciboAnteriores())).setScale(2,
@@ -1437,19 +1432,16 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
             bw.flush();
           }
         }
-        System.out.println("cantidadTotalRegistros = " + cantidadTotalRegistros);
       }
       bw.close();
       if (cantidadTotalRegistros == 0) {
         throw new ExceptionComercial(
             "NO SE ENVIÓ PETICIÓN, CANTIDAD DE RECIBOS ENCONTRADOS ES 0(CERO)");
       }
-      System.out.println("Fin Creacion Archivo Txt");
       ZipOutputStream zous =
           new ZipOutputStream(new FileOutputStream(directorio_tmp + nombreArchivo + ".zip"));
       ZipEntry entrada = new ZipEntry(fileQrs.getName());
       zous.putNextEntry(entrada);
-      System.out.println("Comprimiendo en ZIP.....");
       // obtiene el archivo para irlo comprimiendo
       String fileEncodeBase64String;
       FileInputStream fis = new FileInputStream(ruta);
@@ -1466,7 +1458,6 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
       byte[] bytes = IOUtils.toByteArray(fis);
       fileEncodeBase64String = Base64.encodeBase64String(bytes);
       IOUtils.closeQuietly(fis);
-      System.out.println("Fin Compresion");
       ResponseQRVisa responseQRVisa;
       tbPeticionCodigoQr.setOriginEnvio(tbDatosConexionQr.getOrigin().toString());
       tbPeticionCodigoQr.setMerchantEnvio(tbDatosConexionQr.getMerchant());
@@ -1486,11 +1477,11 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
       idProceso = responseQRVisa.getIdProcess();
       File archivoTxt = new File(directorio_tmp + nombreArchivo + ".txt");
       if (archivoTxt.exists()) {
-        System.out.println("SE ELIMIN&Oacute; ARCHIVO TEXT TEMPORAL: " + archivoTxt.delete());
+        
       }
       File archivoZip = new File(directorio_tmp + nombreArchivo + ".zip");
       if (archivoZip.exists()) {
-        System.out.println("SE ELIMIN&Oacute; ARCHIVO ZIP TEMPORAL: " + archivoZip.delete());
+        
       }
     } catch (Exception e) {
       e.printStackTrace();
@@ -1516,16 +1507,11 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
 
       String tokenSeguridad = VisanetUtil.crearTokenSeguridad(tbDatosConexionQr.getSecurityApi(),
           tbDatosConexionQr.getAccessKey(), tbDatosConexionQr.getSecretKey());
-      System.out.println("id Proceso = |" + idProceso + "|");
       ResponseQRVisa responseQRVisa;
       // Leyendo archivo
 
       responseQRVisa = VisanetUtil.obtenerRespuestaQR(tbDatosConexionQr.getResponseqrApi(),
           idProceso, tokenSeguridad);
-      System.out.println("statusCode = " + responseQRVisa.getStatusCode());
-      System.out.println("idProcess = " + responseQRVisa.getIdProcess());
-      System.out.println("descripcion = " + responseQRVisa.getDescription());
-      System.out.println("Status = " + responseQRVisa.getStatus());
 
       String hql2 = """
         from TbPeticionCodigoQr tbPeticionCodigoQr
@@ -1553,7 +1539,6 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
           fos.close();
           ZipInputStream zis = new ZipInputStream(new FileInputStream(
               directorio_tmp + tbPeticionCodigoQr.getNameFileProcessEnvio() + ".zip"));
-          System.out.println("Archivo ZIP Decodificado");
           ZipEntry salida = zis.getNextEntry();
           FileOutputStream archivoTxt = new FileOutputStream(directorio_tmp + salida.getName());
           int leer;
@@ -1563,7 +1548,6 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
           }
           archivoTxt.close();
           zis.closeEntry();
-          System.out.println("Fin Extracción de Archivo del ZIP : " + salida.getName());
           String cadena;
           FileReader f = new FileReader(directorio_tmp + salida.getName());
           BufferedReader b = new BufferedReader(f);
@@ -1595,11 +1579,11 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
           s.flush();
           File archivoTxtE = new File(directorio_tmp + salida.getName() + ".txt");
           if (archivoTxtE.exists()) {
-            System.out.println("SE ELIMIN&Oacute; ARCHIVO TEXT TEMPORAL: " + archivoTxtE.delete());
+            
           }
           File archivoZip = new File(directorio_tmp + salida.getName() + ".zip");
           if (archivoZip.exists()) {
-            System.out.println("SE ELIMIN&Oacute; ARCHIVO ZIP TEMPORAL: " + archivoZip.delete());
+            
           }
         } else {
           respuesta = "STATUS DE PROCESO : " + responseQRVisa.getStatus();
@@ -1655,17 +1639,12 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
           VisanetUtil.crearTokenSeguridad(tbDatosConexionPagoProgramado.getUrlSecurity(),
               tbDatosConexionPagoProgramado.getAccessKey(),
               tbDatosConexionPagoProgramado.getSecretKey());
-      System.out.println(" tokenSeguridad = |" + tokenSeguridad + "|");
-      System.out.println("*********************************************");
 
       String sesionVisa = VisanetUtil.crearSesionVisa(tbDatosConexionPagoProgramado.getUrlSesion()
           + tbDatosConexionPagoProgramado.getMerchant(), tokenSeguridad);
-      System.out.println(" sesionVisa = |" + sesionVisa + "|");
       JSONObject jsonObject = JSONObject.fromObject(sesionVisa);
       String sessionKey = jsonObject.getString("sessionKey");
       Long expirationTime = jsonObject.getLong("expirationTime");
-      System.out.println("sessionKey = " + sessionKey);
-      System.out.println("expirationTime = " + expirationTime);
 
       Object correlativo = s
           .createNativeQuery(
@@ -1673,7 +1652,6 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
           .uniqueResult();
 
       long idPedido = ((Long) correlativo).longValue();
-      System.out.println("idPedido = " + idPedido);
 
       afiliacion.setIdPedido("" + idPedido);
       afiliacion.setMerchantId(tbDatosConexionPagoProgramado.getMerchant());
@@ -1694,8 +1672,7 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
 
       String hql = """
           from TbDatosConexionPagoProgramado tbDatosConexionPagoProgramado
-          where tbDatosConexionPagoProgramado.flagHabilitado = :flagHabilitado
-          """;
+          where tbDatosConexionPagoProgramado.flagHabilitado = :flagHabilitado""";
 
       TbDatosConexionPagoProgramado tbDatosConexionPagoProgramado =
           (TbDatosConexionPagoProgramado) s.createQuery(hql, TbDatosConexionPagoProgramado.class)

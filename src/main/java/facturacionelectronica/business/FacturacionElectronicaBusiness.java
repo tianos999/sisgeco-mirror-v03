@@ -107,14 +107,7 @@ public class FacturacionElectronicaBusiness {
             
             tbComprobantePago = obtenerComprobantePago(datosComprobante, s);
             if (tbComprobantePago.esNota()) {
-                System.out.println("A");
-                if (tbComprobantePago.getTbComprobantePago() != null) {
-                    System.out.println("tbComprobantePago.getIdCorrComprobanteAfectado(: " + tbComprobantePago.getTbComprobantePago().getIdCorrComprobante());
-                }
-                
-                System.out.println("tbComprobantePago.getIdCorrComprobante(): " + tbComprobantePago.getIdCorrComprobante());
                 esTotalNotaValido = esTotalNotaValido(tbComprobantePago, s);
-                System.out.println("esTotalNotaValido(tbComprobantePago, s): " + esTotalNotaValido);
                 if (tbComprobantePago.getTbComprobantePago() != null && esTotalNotaValido) {
                     s.persist(tbComprobantePago);
                     agregandoCuotaPagoCreditoParaNC(tbComprobantePago, s);
@@ -156,9 +149,7 @@ public class FacturacionElectronicaBusiness {
             
             if (totalNota != null) {
                 totalNota = totalNota.add(tbComprobantePago.getTotalPendiente());
-                System.out.println("tbComprobantePago.getTotalPendiente(): " + tbComprobantePago.getTotalPendiente());
                 totalComprobante = facturacionElectronicaDAO.obtenerTotalComprobante(tbComprobantePago.getTbComprobantePago().getIdCorrComprobante(), s);
-                System.out.println("totalComprobante: " + totalComprobante);
                 if (totalNota.compareTo(totalComprobante) == 1) {
                     throw new ExceptionFactElectronica("IMPORTE TOTAL DE NOTAS: S/. " + totalNota + ", ES MAYOR AL IMPORTE DE LA FACTURA ELECTRÓNICA: S/. " + totalComprobante + ". YA NO PUEDE GENERARLE MÁS NOTAS DE CRÉDITO");
                 }
@@ -285,7 +276,6 @@ public class FacturacionElectronicaBusiness {
                     Funciones.escribirArchivo(estructuraEnvio, rutaSunat, obtenerNombreArchivoReciboServicioPublico(idTipoEnvio, 1, fechaFormateadaParaNombreArchivo), Boolean.FALSE);
                 }
                 String mensajeConfirmacion = facturacionElectronicaDAO.marcarFlagArchivoGeneradoRecibosServiciosPublicos(s, idTipoComprobanteEnviar, fechaInicio, fechaFin, fechaEmision, periodoAnio, periodoMes);
-                System.out.println("*********mensajeConfirmacion: " + mensajeConfirmacion);
             } else {
                 throw new ExceptionFactElectronica("ERROR AL CREAR DIRECTORIO DE SUNAT");
             }
@@ -390,7 +380,6 @@ public class FacturacionElectronicaBusiness {
         tbComprobantePago.setIdUsuarioGeneracion(servicioUsuario.getDniUsuario());
         tbComprobantePago.setIgvCalculado(datosComprobante.getIgv());
         tbComprobantePago.setIgvUtilizado(datosComprobante.getIgvUtilizado());
-        System.out.println("datosComprobante.getIdComprobanteAfectado(): " + datosComprobante.getIdComprobanteAfectado());
         tbComprobantePago.setTbComprobantePago(datosComprobante.getIdComprobanteAfectado() == null ? null : (TbComprobantePago) s.get(TbComprobantePago.class, datosComprobante.getIdComprobanteAfectado()));
         
         if (datosComprobante.getNumSolicitud() != null) {
@@ -461,7 +450,6 @@ public class FacturacionElectronicaBusiness {
         }
         montoBrutoComprobante = tbComprobantePago.getMontoPendiente().add(tbComprobantePago.getMontoPendienteNoImponible()).add(tbComprobantePago.getIgvCalculado());
         tbComprobantePago.setRedondeo(tbComprobantePago.getTotalPendiente().subtract(montoBrutoComprobante));
-        System.out.println("tbComprobantePago: " + tbComprobantePago.toString());
         return tbComprobantePago;
     }
 

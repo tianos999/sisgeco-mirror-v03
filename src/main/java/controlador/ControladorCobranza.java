@@ -607,11 +607,9 @@ public class ControladorCobranza {
 				if (tbReclamo != null) {
 					rpta.setId(TO_Respuesta.EXITO);
 					rpta.setMensaje("NUM. DE RECLAMO ENCONTRADO.");
-					System.out.println("exito");
 				} else {
 					rpta.setId(TO_Respuesta.FRACASO);
 					rpta.setMensaje("NUM. RECLAMO NO ENCONTRADO");
-					System.out.println("falso");
 				}
 				break;
 			case 20:
@@ -3535,8 +3533,6 @@ public class ControladorCobranza {
 				descTipoDoc = "TRANSFERENCIA";
 				codigoGenerado = "TR" + idCorrCheque;
 				break;
-			default:
-				System.out.println("****DOCUMENTO NO VÁLIDO****");
 			}
 
 			TO_ChequeTransferencia to_ChequeTransferencia = delegateCobranza
@@ -3582,9 +3578,8 @@ public class ControladorCobranza {
 				descTipoDoc = "TRANSFERENCIA";
 				codigoGenerado = "TR" + idCorrCheque;
 				break;
-			default:
-				System.out.println("****DOCUMENTO NO VÁLIDO****");
 			}
+			
 			TO_ChequeTransferencia to_ChequeTransferencia = delegateCobranza
 					.buscarChequeTransferenciaCodigoGeneradoTO(codigoGenerado);
 			if (to_ChequeTransferencia.getMontoUtilizado().equals(new BigDecimal(0))) {
@@ -3646,7 +3641,6 @@ public class ControladorCobranza {
 		int contNoCerradas = 0;
 
 		try {
-			System.out.println("generarReaperturasSuministrosGRS_COB.htm");
 			String string = Util_Request.getString(request, "suministrosParaReaperturas_COB");
 			JSONArray jsona = JSONArray.fromObject(string);
 			int idProvincia = Util_Request.getInt(request, "idProvincia");

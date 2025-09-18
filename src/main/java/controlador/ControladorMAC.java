@@ -1634,7 +1634,6 @@ public class ControladorMAC {
 	public @ResponseBody String GenerarReporteMAC(ModelMap modelo, HttpServletRequest req, HttpServletResponse res)
 			throws ParseException, Exception {
 		int nro_rep = Util_Request.getInt(req, "nro_reporte");
-		System.out.println("GenerarReporteMAC");
 		String parametros_request = Util_Request.getString(req, "parametros");
 		verlog.debug(parametros_request);
 		JSONArray array_parametros = JSONArray.fromObject(parametros_request);
@@ -1794,7 +1793,6 @@ public class ControladorMAC {
 
 			List<BigInteger> lista311 = delegateReclamos.obtenerReclamosParaImprimirFormato2Masivo(idProvincia311,
 					idDistrito311, fechaInicio311, fechaFin311);
-			System.out.println("lista : " + lista311.size());
 
 			if (!lista311.isEmpty()) {
 				List<JasperPrint> listaJasper = new ArrayList<JasperPrint>();
@@ -2154,7 +2152,6 @@ public class ControladorMAC {
 	@RequestMapping(value = "ImprimirFormato2Horizontal.htm")
 	public @ResponseBody String ImprimirFormato2Horizontal(ModelMap modelo, HttpServletRequest req,
 			HttpServletResponse res) {
-		System.out.println("ImprimirFormato2Horizontal");
 		String cad = "";
 		Map parametros = new HashMap();
 		Long numInscripcion = Util_Request.getLong(req, "num_inscripcion");
@@ -5463,18 +5460,8 @@ public class ControladorMAC {
 			int nroRecibos = Util_Request.getInt(req, "nro_recbos");
 			Boolean flagPermiteUnRecibo = Util_Request.getBoolean(req, "flag_permite_un_recibo");
 			BigDecimal totalDeuda = Util_Request.getBigDecimal(req, "total_deuda");
-			// System.out.println("categoria: " + categoria + " / nroRecibos: " + nroRecibos
-			// + " /
-			// flagPermiteUnRecibo: " + flagPermiteUnRecibo + "totalDeuda: "+ totalDeuda);
 			TO_ParametroCarteraDetalle parametroCarteraDetalle = delegateMAC.buscarTO_CarteraDetalle(categoria,
 					nroRecibos, flagPermiteUnRecibo, totalDeuda);
-			// System.out.println("parametroCarteraDetalle: num_max_cuotas: " +
-			// parametroCarteraDetalle.getNumeroCuotasMaximo() + " / cuota_minima: " +
-			// parametroCarteraDetalle.getMontoCuotaInicialMinima() + " /
-			// PorcentajeCuotaInicialMinima:" +
-			// parametroCarteraDetalle.getPorcentajeCuotaInicialMinima() + " / tasa: " +
-			// parametroCarteraDetalle.getTasa() + " / tam: " +
-			// parametroCarteraDetalle.getTam());
 			respuesta.setData(JSONSerializer.toJSON(parametroCarteraDetalle).toString());
 			respuesta.setMensaje("VALIDACIÓN CORRECTA");
 
@@ -7789,13 +7776,12 @@ public class ControladorMAC {
 		Date horaFinNegociacion = new Fecha(now.getTime(), Fecha.DATE_FORMAT_HOUR).getDate();
 
 		TO_Negociacion toNegociacion = new TO_Negociacion();
-		toNegociacion.setIdCorrNegociacion(idCorrNegociacion);// si es null registro de neg, si no es
-																// edicion
+		toNegociacion.setIdCorrNegociacion(idCorrNegociacion);
+		// si es null registro de neg, si no es edicion
 		toNegociacion.setFechaNegociacion(Fecha.cambiarFormatoInmediato(now.getTime(), Fecha.DATE_FORMAT_DEFAULT));
 		toNegociacion.setFlagClienteDesacuerdo(clienteDesacuerdoTotal);
 		toNegociacion.setFlagClienteDesacuerdoParcial(clienteDesacuerdoParcial);
 		toNegociacion.setFlagClientePresente(clientePresente);
-		System.out.println("reclamoFundado: " + reclamoFundado);
 		toNegociacion.setFlagFundado(reclamoFundado);
 		toNegociacion.setFlagImprocedente(reclamoImprocedente);
 		toNegociacion.setFlagNegociacionAFavorEps(negoFavorEPS);
@@ -8483,7 +8469,6 @@ public class ControladorMAC {
 		TO_Respuesta respuesta = new TO_Respuesta();
 		try {
 			Long numApelacion = Util_Request.getLong(request, "numApelacion");
-			System.out.println("numApelacion: " + numApelacion);
 			ReclamoAtencion ra = delegateReclamos.buscarDatosApelacionParaDerivarASunass(numApelacion);
 			JsonConfig x = new JsonConfig();
 			JSON_Util.registrarValorPorDefecto(x, Long.class, null); // los valores null no pasen como
@@ -8505,13 +8490,8 @@ public class ControladorMAC {
 	}
 
 	@RequestMapping(value = "enviarRecursoApelacionASunass.htm")
-	public @ResponseBody String enviarRecursoApelacionASunass(ModelMap modelo, HttpServletRequest request) {// Enviar
-																											// apelacion
-																											// a Sunass
-																											// es muy
-																											// similar a
-																											// derivar
-																											// apelacion
+	public @ResponseBody String enviarRecursoApelacionASunass(ModelMap modelo, HttpServletRequest request) {
+	  // Enviar apelacion a Sunass es muy similar a derivar apelacion
 		TO_Respuesta respuesta = new TO_Respuesta();
 		try {
 			Long numApelacion = Util_Request.getLong(request, "numApelacion");
@@ -12735,9 +12715,8 @@ public class ControladorMAC {
 	// Remoto
 	public String evaluarRefinanciamientoConvenioDecretoUrgencia(HttpServletRequest request) {
 		TO_Respuesta respuesta = new TO_Respuesta();
+		
 		try {
-			System.out.println("EVALUACION_REFINANCIAMIENTO");
-			;
 			long numInscripcion = Util_Request.getLong(request, "numInscripcion");
 			String titularSuministro = Util_Request.getString(request, "titularSuministro");
 			String numeroRUC = Util_Request.getString(request, "numeroRUC");
@@ -13003,7 +12982,7 @@ public class ControladorMAC {
 			objetoRegistrarSolicitudServicio.setAreaDerivar(datosSolicitud.getAreaDerivar());
 			objetoRegistrarSolicitudServicio.setSolicitudConvenio(datosSolicitud.getSolicitudConvenio());
 			delegateMAC.registrarSolicitudConvenio(objetoRegistrarSolicitudServicio);
-			System.out.println("SOLICITUD_CON_REGISTRADA: " + tbSolicitudServicio.getNumSolicitud());
+			
 			respuesta.setId(TO_Respuesta.EXITO);
 			respuesta.setData("" + datosSolicitud.getSolicitudConvenio().getToken_confirmacion() + ","
 					+ servicioParametros.getParametro("MAX_MINUTOS_CONFIRMAR_SOLICITUD_CONVENIO"));
@@ -13653,13 +13632,12 @@ public class ControladorMAC {
 			objetoRegistrarSolicitudServicio.setTbSolicitudServicioReclamoRecibosCollection(
 					datosSolicitud.getTbSolicitudServicioReclamoRecibosCollection());
 			delegateMAC.registrarSolicitudServicioReclamo(objetoRegistrarSolicitudServicio);
-			System.out.println("SOLICITUD_REC_REGISTRADA: " + tbSolicitudServicio.getNumSolicitud());
+			
 			respuesta.setId(TO_Respuesta.EXITO);
 			respuesta.setData("" + datosSolicitud.getTbSolicitudServicioReclamo().getTokenConfirmacion() + ","
 					+ servicioParametros.getParametro("MAX_MINUTOS_CONFIRMAR_SOLICITUD_CONVENIO"));
 			respuesta.setMensaje("SE HA REGISTRADO SATISFACTORIAMENTE LA SOLICITUD DE CONVENIO  Nro"
 					+ tbSolicitudServicio.getNumSolicitud());
-
 		} catch (ExceptionAdministrarSolicitudes e) {
 			respuesta.setId(TO_Respuesta.FRACASO);
 			respuesta.setMensaje("" + e.toString());
@@ -15467,13 +15445,12 @@ public class ControladorMAC {
 			objetoRegistrarSolicitudServicio.setTbSolicitudServicioImpugnacionRecibosCollection(
 					datosSolicitud.getTbSolicitudServicioImpugnacionRecibosCollection());
 			delegateMAC.registrarSolicitudServicioImpugnacion(objetoRegistrarSolicitudServicio);
-			System.out.println("SOLICITUD_REC_REGISTRADA: " + tbSolicitudServicio.getNumSolicitud());
+			
 			respuesta.setId(TO_Respuesta.EXITO);
 			respuesta.setData("" + datosSolicitud.getTbSolicitudServicioImpugnacion().getTokenConfirmacion() + ","
 					+ servicioParametros.getParametro("MAX_MINUTOS_CONFIRMAR_SOLICITUD_CONVENIO"));
 			respuesta.setMensaje("SE HA REGISTRADO SATISFACTORIAMENTE LA SOLICITUD DE CONVENIO  Nro"
 					+ tbSolicitudServicio.getNumSolicitud());
-			// }
 		} catch (ExceptionAdministrarSolicitudes e) {
 			respuesta.setId(TO_Respuesta.FRACASO);
 			respuesta.setMensaje("" + e.toString());
@@ -16706,7 +16683,6 @@ public class ControladorMAC {
 			objetoRegistrarSolicitudServicio.setTbSolicitudServicioWebDocumentosAdjuntosCollection(
 					datosSolicitud.getTbSolicitudServicioWebDocumentosAdjuntosCollection());
 			delegateMAC.registrarSolicitudServicioCambioTitular(objetoRegistrarSolicitudServicio);
-			System.out.println("SOLICITUD_SERV_WEB_REGISTRADA: " + tbSolicitudServicio.getNumSolicitud());
 			respuesta.setId(TO_Respuesta.EXITO);
 			respuesta.setData("" + datosSolicitud.getTbSolicitudServicioReclamo().getTokenConfirmacion() + ","
 					+ servicioParametros.getParametro("MAX_MINUTOS_CONFIRMAR_SOLICITUD_CONVENIO"));
@@ -17288,7 +17264,6 @@ public class ControladorMAC {
 			for (int i = 0; i < jsonListaDocumentosAdjuntos.size(); i++) {
 				JSONObject documento = jsonRecibos.getJSONObject(i);
 				String nombreArchivo = documento.getString("nombreArchivo");
-				System.out.println("nombreArchivo: " + nombreArchivo);
 			}
 
 			JSONArray recibosSele = new JSONArray();

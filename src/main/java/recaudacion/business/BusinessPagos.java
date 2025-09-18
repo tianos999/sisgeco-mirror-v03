@@ -953,7 +953,6 @@ public class BusinessPagos implements BusinessPagosLocal {
     short idEstadoColateralT =
         Short.parseShort(Long.toString(tbReciboColateral.getIdEstadoReciboT()));
     Parametro estadoPagoRC = Parametro.getEstadoPagoRC(idEstadoColateralT);
-    System.out.println("estadoPagoRC : " + estadoPagoRC.getDescripcion());
 
     switch (estadoPagoRC) {
       case IdEstadoPagoRC_PENDIENTE:
@@ -1607,8 +1606,8 @@ public class BusinessPagos implements BusinessPagosLocal {
     Integer numCuota;
     Long idCorrConvenios;
     TbConvenioCuotas cuota = null;
+    
     if (recFac != null) {
-      // System.out.println("recFac" + recFac.getIdCorrRecfac());
       for (TbReciboFacturacionCargos rfcargo : recFac.getTbReciboFacturacionCargosCollection()) {
         if (Parametro.IdConcepto_FONAVI.compare("" + rfcargo.getTbConceptos().getIdConcepto())) {
           numCuota = rfcargo.getNumCuota();
@@ -2002,7 +2001,6 @@ public class BusinessPagos implements BusinessPagosLocal {
         BigDecimal rebaja = aplicarNotaCobranzaDesdeRecaudacion(s,
             (TbNotaCobranza) s.get(TbNotaCobranza.class, pr.getIdCorr()), numeroAsiento, oficina,
             pr, idCorrTicketPrimerRecibo, dniRecaudador, now);
-        // System.out.println("Rebaja: " + rebaja + " - CAJA: " + montoCaja);
         montoCaja = montoCaja.subtract(rebaja);
       }
       
@@ -2058,14 +2056,10 @@ public class BusinessPagos implements BusinessPagosLocal {
       }
       
       if (dp != null) {
-        System.out.println("PagoRecibo: " + pagoRecibo.toString());
-        System.out.println("MONTOS (" + pagoRecibo.getTotalAPagar() + " / " + montoCaja + ")");
         if (Boolean.TRUE.equals(suministro.getFlagNuevoRedondeo())
             || pagoRecibo.getTotalAPagar().equals(montoCaja)) {
-          System.out.println("TOTAL A PAGAR ES IGUAL A CAJA!!!");
           if (listaDocumentosPagados.size() == 1) { 
            // Hay que identificar si es un documento unico o multiples
-            System.out.println("solo un pago: ");
             administrarPagosLocal.registrarAsientoCajaPorPagoDocumento(s, 1,
                 dp.getIdTipoDocumentoSustento(), dp.getSerie(), dp.getCodigo(), dp.getVerficacion(),
                 montoCaja, provinciaDoc, distritoDoc, suministro.getNumInscripcion(), numeroAsiento,
@@ -2080,7 +2074,6 @@ public class BusinessPagos implements BusinessPagosLocal {
             }
 
           } else {
-            System.out.println("Multiples pagos");
             administrarPagosLocal.registrarAsientoCajaPorPagoDocumento(s, 1, -1, "", "", "",
                 montoCaja, provinciaDoc, distritoDoc, suministro.getNumInscripcion(), numeroAsiento,
                 provinciaPagoDoc, distritoPagoDoc);
@@ -2412,11 +2405,6 @@ public class BusinessPagos implements BusinessPagosLocal {
 
   public BigDecimal montoTotalAplicandoNuevoRedondeo(BigDecimal totalPendiente,
       BigDecimal redondeoDeDocumentoAPagar, Integer cantidadDocumentosPago) {
-    // System.out.println("METODO REDONDEAR");
-    // System.out.println("totalPendiente: " + totalPendiente + " / redondeoDeDocumentoAPagar: " +
-    // redondeoDeDocumentoAPagar + " / RedondeoAcumulado: " + redondeoAcumulado + " / Cantidad
-    // recibos: " + cantidadDocumentosPago + " / Cantidad recibos Aux: " +
-    // this.cantidadDocumentosPagoAux);
     this.cantidadDocumentosPagoAux++;
     BigDecimal total = totalPendiente;
     Boolean esDocumentoParaPagar = (totalPendiente.compareTo(BigDecimal.ZERO) > 0);
@@ -2430,11 +2418,7 @@ public class BusinessPagos implements BusinessPagosLocal {
             .compareTo(redondeoRestante.abs()) <= 0;
     Boolean esElUltimoRecibo = (cantidadDocumentosPagoAux.equals(cantidadDocumentosPago));
     Boolean hayRedondeoPorAplicar = (redondeoAcumulado.abs()).compareTo(redondeoPago) < 0;
-    // System.out.println( "redondeoPago: " + redondeoPago + " / redondeoRecibo: " + redondeoRecibo
-    // + " redondeoRestante: " + redondeoRestante);
-    // System.out.println( "x: " + ((esDocumentoParaPagar) ? redondeoRecibo:redondeoRecibo.negate())
-    // + " / y: " + redondeoPago.subtract(redondeoAcumulado.abs()) + " y: " +
-    // (redondeoAcumulado.abs()).compareTo(redondeoPago));
+    
     // SE APLICA REDONDEO AL PRIMER RF QUE LO NECESITE, SI ES EL ULTIMO RECIBO SE
     // APLICA EL REDONDEO RESTANTE
     if (((reciboTieneRedondeo && redondeoReciboEsMenorARedondeoRestante) || esElUltimoRecibo)
@@ -2723,7 +2707,6 @@ public class BusinessPagos implements BusinessPagosLocal {
                     ? this.redondeoDeDocumentoAPagar
                     : BigDecimal.ZERO);
       } else { // NULL SI ES POR PAGO ELECTRONICO O SI ES PAGO POR SALDO A FAVOR
-        // System.out.println("2");
         recaudacionDiaria.setMontoRecaudado(tbNota.getTotalPagoUsuario());
         recaudacionDiaria.setMontoRedondeo(BigDecimal.ZERO); // PARA PAGO CON VISA Y POR SALDO A
                                                              // FAVOR NO SE
@@ -2752,7 +2735,6 @@ public class BusinessPagos implements BusinessPagosLocal {
   // USADO PARA PAGOS POR SALDO A FAVOR, POR VENTANILLA Y WEB
   public TbRecaudacionDiaria getTbRecaudacionDiaria_PagoNotaDebito(Session s, TbNota tbNota,
       TbOficinaRecaudacion tbOficinaRecaudacion, PagoRecibo pagoRecibo, Long idCorrTicket) {
-    // System.out.println("PAGO_ND: pagoRecibo: " + pagoRecibo.toString());
     Long secuencia = obtenerSecuenciaTbRecaudacionDiaria(s);
     TbRecaudacionDiaria recaudacionDiaria = new TbRecaudacionDiaria();
     recaudacionDiaria.setIdCorrRecaudacionDiaria(secuencia);
@@ -4927,11 +4909,9 @@ public class BusinessPagos implements BusinessPagosLocal {
         if (Parametro.idTipoComprobanteFE_FACTURA.compare(re.getIdTipoComprobanteT())
             || Parametro.idTipoComprobanteFE_BOLETA_VENTA.compare(re.getIdTipoComprobanteT())
             || Parametro.idTipoComprobanteFE_NOTA_DEBITO.compare(re.getIdTipoComprobanteT())) {
-          // System.out.println("recibosElectronicos**");
           monto = re.getTotalPendiente();
           recibosPagar.add(getReciboAPagar(re));
         } else if (Parametro.idTipoComprobanteFE_NOTA_CREDITO.compare(re.getIdTipoComprobanteT())) {
-          // System.out.println("recibosElectronicos**");
           monto = re.getTotalPendiente().negate();
           recibosAplicar.add(getReciboAPagar(re));
         } else {
@@ -5346,7 +5326,6 @@ public class BusinessPagos implements BusinessPagosLocal {
               pagoRecibo, idCorrTicket, idUsuario, now);
           break;
         case IdTipoDocumentoSustento_NCE:
-          System.out.println("PagoRecibo: " + pagoRecibo.toString());
           TbComprobantePago tbComprobantePago =
               administrarPagosLocal.buscarReciboElectonicoXIdCorrRecEle(s, pagoRecibo.getIdCorr());
           aplicarNotaCreditoElectronicoSaldoAFavor(s, tbComprobantePago, numAsiento,
@@ -5903,7 +5882,6 @@ public class BusinessPagos implements BusinessPagosLocal {
       } else {
         String[] nombreHostPermitidoArray = nombreHostPermitido.split(",");
         for (String nombreHost : nombreHostPermitidoArray) {
-          // System.out.println("nombre: "+ nombreHost);
           if ((nombreHost.trim()).equals(nombreHostActual)) {
             nombreHostAccesoPermitido = Boolean.TRUE;
             break;
@@ -6096,8 +6074,7 @@ public class BusinessPagos implements BusinessPagosLocal {
           }
         }
       }
-      // System.out.println("montoPagoElectronico: "+montoPagoElectronico);
-      // System.out.println("montoRecibosAPagar: "+montoRecibosAPagar);
+      
       if (montoRecibosAPagar.compareTo(BigDecimal.ZERO) <= 0) {// GENERAR NOTA DE COBRANZA POR PAGO
                                                                // ANTICIPADO
         generarNotaCobranzaPagoElectronico(s, Parametro.IdTipoOrigenNotaCobranza_PAGO_ANTICIPO,
@@ -7044,7 +7021,7 @@ public class BusinessPagos implements BusinessPagosLocal {
     List<TbAfiliadoPagoProgramadoVisanet> listaTbAfiliadoPagoProgramadoVisanet;
     List<TbAfiliadoPagoProgramadoVisanetAutorizacion> listaAutorizacionesPendientesPago = null;
     Fecha hoy = null;
-    System.out.println("Intentamos pagar pago programado");
+    
     try {
       s = Sesion.getSesionComercial();
       hoy = new Fecha();
@@ -7108,8 +7085,7 @@ public class BusinessPagos implements BusinessPagosLocal {
         autorizacion.setIdCorrAfiliadoPagoProgramadoVisanet(afiliado);
         autorizacion.setFechaRegistro(hoy.getDate());
         autorizacion.setIdUsuarioRegistro("99999999");
-        System.out.println(
-            "NUM_INSCRIPCION " + afiliado.getNumInscripcion() + " DIA " + afiliado.getDiaPago());
+        
         // Verificamos Token Tarjeta
         String tokenVisa =
             VisanetUtil.crearTokenSeguridad(tbDatosConexionPagoProgramado.getUrlSecurity(),
@@ -7155,8 +7131,7 @@ public class BusinessPagos implements BusinessPagosLocal {
               Boolean montoMaximoSuperiorADeuda = ((montoMaximo.compareTo(BigDecimal.ZERO) > 0)
                   ? (montoMaximo.compareTo(deudaSuministro) >= 0)
                   : true);
-              System.out.println(
-                  "montoMaximoSuperiorADeuda = " + (montoMaximoSuperiorADeuda ? "SI" : "NO"));
+              
               // Buscamos si ya fue debitado en el mes
               Integer mesActual = hoy.getMes();
               Integer anioActual = hoy.getAnio();
@@ -7194,14 +7169,13 @@ public class BusinessPagos implements BusinessPagosLocal {
                       .setMaxResults(1).uniqueResult();
 
               Boolean sinIntentoHoy = (autorizacionIntentoAutorizadoHoy == null);
-              System.out.println("SE HA REALIZADO PEDIDO HOY = " + (!sinIntentoHoy ? "SI" : "NO"));
+              
               if (deudaClienteMayorCero && montoMaximoSuperiorADeuda && noDebitadoMesEnCurso
                   && sinIntentoHoy) {
                 // Generamos idpedido
                 Long idPedido = s.createNativeQuery(
                     "SELECT nextval('tb_afiliado_pago_programado_v_id_corr_afiliado_pago_progra_seq1')",
                     Long.class).uniqueResultOptional().orElse(0L);
-                System.out.println("idPedido = " + idPedido);
                 autorizacion.setIdCorrAfiliadoPagoProgramadoVisanetAutorizacion(idPedido);
                 ResponsePagoAutorizacion respuesta = null;
                 try {
@@ -7212,7 +7186,6 @@ public class BusinessPagos implements BusinessPagosLocal {
                   if (respuesta.getOrder() != null) {
                     JSONObject order = respuesta.getOrder();
                     String purchaseNumber = order.getString("purchaseNumber");
-                    System.out.println("purchaseNumber = " + purchaseNumber);
                     Double authorizedAmount = order.getDouble("authorizedAmount");
                     String authorizationCode = order.getString("authorizationCode");
                     String actionCode = order.getString("actionCode");
@@ -7245,21 +7218,14 @@ public class BusinessPagos implements BusinessPagosLocal {
                     enviarEmailDebitoAutomaticoNiubiz(s,
                         Parametro.idTipoAsuntoEmailNiubiz_DEUDA_SUPERA_MONTO_MAXIMO, autorizacion,
                         deudaSuministro.toString());
-                  } else {
-                    System.out.println("NO SE ENVIO CORREO");
                   }
                 }
               }
-            } else {
-              System.out.println("TOKEN PERTENECE A TARJETA DIFERENTE A TARJETA REGISTRADA");
             }
           } else {
             enviarEmailDebitoAutomaticoNiubiz(s, Parametro.idTipoAsuntoEmailNiubiz_TARJETA_VENCIDA,
                 autorizacion, diaFinMesFTA.toString());
-            System.out.println("TARJETA SE ENCUENTRA VENCIDA");
           }
-        } else {
-          System.out.println("NO SE PUEDE OBTENER TARJETA TOKENIZADA A PARTIR DE TOKEN");
         }
       }
       // Procedemos a dar por cancelado los montos
@@ -7387,8 +7353,8 @@ public class BusinessPagos implements BusinessPagosLocal {
                 urlConsultarPedido + "/"
                     + autorizado.getIdCorrAfiliadoPagoProgramadoVisanetAutorizacion(),
                 tokenVisa, autorizado.getIdCorrAfiliadoPagoProgramadoVisanetAutorizacion() + "");
+            
             if (pagoAutorizado.getDataMap() != null) {
-              System.out.println("getDataMap = " + pagoAutorizado.getDataMap());
               JSONObject dataMap = pagoAutorizado.getDataMap();
               String authorizationCode = dataMap.getString("AUTHORIZATION_CODE");
               String actionCode = dataMap.getString("ACTION_CODE");
@@ -7615,8 +7581,6 @@ public class BusinessPagos implements BusinessPagosLocal {
         mensajeMailIntermedio += "<br><br>" + campoAdicional;
         tbEmailDebitoAutomatico.setDescripcion(campoAdicional);
         break;
-      default:
-        System.out.println("CASO NO CONTEMPLADO");
     }
     s.persist(tbEmailDebitoAutomatico);
     s.flush();
@@ -8793,7 +8757,7 @@ public class BusinessPagos implements BusinessPagosLocal {
       if (tbRecaudacionDiaria == null) {
         throw new ExceptionRecaudacion("TICKET DE PAGO NO ENCONTRADO");
       }
-      System.out.println("");
+      
       oficinaRecaudacionCerrada = this.isOficinaCerrada(
           Integer.parseInt(tbRecaudacionDiaria.getIdCorrOficinaRecaudacion() + ""),
           tbRecaudacionDiaria.getFecha());
