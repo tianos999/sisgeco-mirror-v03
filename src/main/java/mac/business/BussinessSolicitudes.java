@@ -2,18 +2,7 @@ package mac.business;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
-import java.util.ArrayList;
-import java.util.Calendar;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.Comparator;
-import java.util.Date;
-import java.util.GregorianCalendar;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 
 import org.hibernate.Session;
 import org.hibernate.Transaction;
@@ -1150,9 +1139,11 @@ public class BussinessSolicitudes implements BussinessSolicitudesLocal {
           administrarSolicitudesDAOLocal.buscarIdAreaActual_Solicitud(s, numSolicitud);
       Parametro areaActual = Parametro.getArea(String.valueOf(idAreaActual_Solicitud));
       if (idArea != idAreaActual_Solicitud) {
-        throw new ExceptionAdministrarSolicitudes("LA SOLICITUD NUM. " + numSolicitud
-            + " NO PUEDE SER ATENDIDA POR ESTA ÁREA. SOLICITUD SE ENCUENTRA EN "
-            + areaActual.getDescripcion());
+          String desc = Optional.ofNullable(areaActual)
+                  .map(Parametro::getDescripcion)
+                  .orElse("ÁREA DESCONOCIDA");
+          throw new ExceptionAdministrarSolicitudes("LA SOLICITUD NUM. " + numSolicitud
+                  + " NO PUEDE SER ATENDIDA POR ESTA ÁREA. SOLICITUD SE ENCUENTRA EN " + desc);
       }
 
       // TbFactibilidad tbFactibilidad = tbSolicitudServicio.getTbFactibilidad(); no

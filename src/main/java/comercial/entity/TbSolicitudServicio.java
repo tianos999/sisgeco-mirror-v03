@@ -198,7 +198,7 @@ public class TbSolicitudServicio implements Serializable {
   @Column(name = "monto_uvm")
   private BigDecimal montoUVM;
   @Column(name = "flag_genero_factura_electronica")
-  private boolean flagGeneroFacturaElectronica;
+  private Boolean flagGeneroFacturaElectronica;
   @OneToMany(cascade = CascadeType.ALL, mappedBy = "tbSolicitudServicio", fetch = FetchType.LAZY)
   private Collection<TbSolicitudDatosComplementarios> tbSolicitudDatosComplementariosCollection;
   @OneToMany(cascade = CascadeType.ALL, mappedBy = "tbSolicitudServicio")

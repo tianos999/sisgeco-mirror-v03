@@ -133,18 +133,8 @@ import java.net.URISyntaxException;
 import java.net.URL;
 import java.sql.SQLException;
 import java.text.ParseException;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Calendar;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.Comparator;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
-import java.util.StringTokenizer;
+import java.util.*;
+
 import jakarta.annotation.PostConstruct;
 import jakarta.persistence.NoResultException;
 import jakarta.servlet.ServletOutputStream;
@@ -4418,21 +4408,26 @@ public class ControladorMAC {
 		TO_Respuesta respuesta = new TO_Respuesta();
 		try {
 			long numsolicitud = Util_Request.getLong(request, "numSolicitud");
-			todas = delegateMAC.buscarServicios_Solicitud(numsolicitud);
-			if (todas != null) {
-				if (todas.getListaDatosAdjuntosSolicitud().size() > 0) {
-					respuesta.setId(TO_Respuesta.EXITO);
-					respuesta.setData(JSONSerializer.toJSON(todas).toString());
-					respuesta.setMensaje("SE ENCONTR&Oacute; DOCUMENTOS DE LA SOLICITUD");
-				} else {
-					respuesta.setId(TO_Respuesta.FRACASO);
-					respuesta.setMensaje("LA SOLICITUD NO REQUIERE DOCUMENTOS ADJUNTOS");
-				}
-			} else {
-				respuesta.setId(TO_Respuesta.FRACASO);
-				respuesta.setMensaje("NO SE ENCONTR&Oacute; DOCUMENTOS DE LA SOLICITUD");
-			}
-		} catch (ExceptionComercial ec) {
+            Optional.ofNullable(delegateMAC.buscarServicios_Solicitud(numsolicitud))
+                    .map(to -> Optional.ofNullable(to.getListaDatosAdjuntosSolicitud())
+                            .filter(lista -> !lista.isEmpty())
+                            .map(lista -> {
+                                respuesta.setId(TO_Respuesta.EXITO);
+                                respuesta.setData(JSONSerializer.toJSON(to).toString());
+                                respuesta.setMensaje("SE ENCONTR&Oacute; DOCUMENTOS DE LA SOLICITUD");
+                                return true;
+                            })
+                            .orElseGet(() -> {
+                                respuesta.setId(TO_Respuesta.FRACASO);
+                                respuesta.setMensaje("LA SOLICITUD NO REQUIERE DOCUMENTOS ADJUNTOS");
+                                return false;
+                            }))
+                    .orElseGet(() -> {
+                        respuesta.setId(TO_Respuesta.FRACASO);
+                        respuesta.setMensaje("NO SE ENCONTR&Oacute; DOCUMENTOS DE LA SOLICITUD");
+                        return false;
+                    });
+        } catch (ExceptionComercial ec) {
 			respuesta.setId(TO_Respuesta.FRACASO);
 			respuesta.setMensaje(ec.toString());
 			verlog.warn("buscaDocumentosAdjuntosSolicitud.htm --------- " + ec.getMessage(), ec);

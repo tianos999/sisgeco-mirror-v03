@@ -140,16 +140,8 @@ import helperWeb.NombreTabla;
 import jakarta.persistence.NoResultException;
 import java.math.BigDecimal;
 import java.text.SimpleDateFormat;
-import java.util.ArrayList;
-import java.util.Calendar;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.Comparator;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
+
 import mac.dao.AdministrarContratoDAOLocal;
 import mac.dao.AdministrarSolicitudesDAOLocal;
 import mac.dao.ConsultaMACDAOLocal;
@@ -6959,15 +6951,14 @@ public class BussinessSuministro implements BussinessSuministroLocal {
       }
       
       TbSuministroTitular tbSuministroTitular = null;
-      
-      for (TbSuministroTitular tbst : tbSuministroTitularCollection) {
-        if (tbst.getHabilitado()) {
-          if (Parametro.IdTipoResponsableT_PROPIETARIO.compare(tbst.getIdTipoResponsableT())) {
-            tbSuministroTitular = tbst;
-            break;
-          }
-        }
-      }
+
+      tbSuministroTitular = tbSuministroTitularCollection.stream()
+              .filter(TbSuministroTitular::getHabilitado)
+              .filter(t -> Optional.ofNullable(t.getIdTipoResponsableT())
+                      .map(Parametro.IdTipoResponsableT_PROPIETARIO::compare)
+                      .orElse(false))
+              .findFirst()
+              .orElse(null);
 
       TO_Direccion direccionPredio = getTODireccionPredio(tbSuministro);
       TO_Direccion direccionTitular = getTODireccionTitular(tbSuministroTitular);
