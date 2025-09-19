@@ -50,8 +50,6 @@ public class TbPeriodo implements Serializable {
   @OneToMany(cascade = CascadeType.ALL, mappedBy = "tbPeriodo", fetch = FetchType.LAZY)
   private Collection<TbCicloMedicion> tbCicloMedicionCollection;
   @OneToMany(cascade = CascadeType.ALL, mappedBy = "tbPeriodo", fetch = FetchType.LAZY)
-  private Collection<TbHistoricoFacturacionesXConsumo> tbHistoricoFacturacionesXConsumoCollection;
-  @OneToMany(cascade = CascadeType.ALL, mappedBy = "tbPeriodo", fetch = FetchType.LAZY)
   private Collection<TbHistoricoLecturas> tbHistoricoLecturasCollection;
   @OneToMany(cascade = CascadeType.ALL, mappedBy = "tbPeriodo", fetch = FetchType.LAZY)
   private Collection<TbHistoricoConsumos> tbHistoricoConsumosCollection;
@@ -110,16 +108,6 @@ public class TbPeriodo implements Serializable {
 
   public void setTbCicloMedicionCollection(Collection<TbCicloMedicion> tbCicloMedicionCollection) {
     this.tbCicloMedicionCollection = tbCicloMedicionCollection;
-  }
-
-  @XmlTransient
-  public Collection<TbHistoricoFacturacionesXConsumo> getTbHistoricoFacturacionesXConsumoCollection() {
-    return tbHistoricoFacturacionesXConsumoCollection;
-  }
-
-  public void setTbHistoricoFacturacionesXConsumoCollection(
-      Collection<TbHistoricoFacturacionesXConsumo> tbHistoricoFacturacionesXConsumoCollection) {
-    this.tbHistoricoFacturacionesXConsumoCollection = tbHistoricoFacturacionesXConsumoCollection;
   }
 
   @XmlTransient

@@ -2572,7 +2572,7 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
       final int id_distrito, final int id_ciclo, final int anio, final int mes, int id_ruta,
       String usuario_responsable) throws Exception {
     
-    boolean exito = Boolean.TRUE;
+    boolean exito = Boolean.FALSE;
     Transaction tx = Ses.beginTransaction(s);
     int cantidad_avance_registros = 0;
     int cantidad_total_registros = 0;
@@ -2596,6 +2596,10 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
             id_distrito, 
             id_ciclo)
       );
+      
+      if (estadoDistrito == null) {
+        return exito;
+      }
       
       estadoDistrito.setPorcentajeAvanceProceso(1);
       tx = Ses.beginTransaction(s);
@@ -3178,6 +3182,7 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
       s.clear();
       tx.commit();
       verlog.info("TERMINO LA GENERACION DE PRECONSUMOS");
+      exito = true;
     } catch (Exception e) {
       if (tx != null) {
         tx.rollback();

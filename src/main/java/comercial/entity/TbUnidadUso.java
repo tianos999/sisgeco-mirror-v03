@@ -85,20 +85,8 @@ public class TbUnidadUso implements Serializable {
   @Column(name = "duracion")
   private int duracion;
   @JoinColumn(name = "num_inscripcion", referencedColumnName = "num_inscripcion")
-  // @IndexColumn(name="num_inscripcion",base=1,columnDefinition="num_inscripcion")
-  // @LazyCollection(LazyCollectionOption.EXTRA)
-  // @Fetch(FetchMode.SUBSELECT)
-  // @ManyToOne(fetch= FetchType.LAZY,optional = false)
   @ManyToOne(fetch = FetchType.LAZY, optional = false)
   private TbSuministro tbSuministro;
-  // @JoinColumn(name = "id_subcategoria", referencedColumnName = "id_subcategoria")
-  // @ManyToOne(optional = false)
-  // private TbSubcategoria tbSubcategoria;
-  @OneToMany(mappedBy = "tbUnidadUso")
-  @LazyCollection(LazyCollectionOption.EXTRA)
-  private Collection<TbHistoricoFacturacionesXConsumo> tbHistoricoFacturacionesXConsumoCollection;
-  // @OneToMany(cascade = CascadeType.ALL, mappedBy = "tbUnidadUso")
-  // private Collection<TbHistoricoConsumos> tbHistoricoConsumosCollection;
   @OneToMany(cascade = CascadeType.ALL, mappedBy = "tbUnidadUso")
   @LazyCollection(LazyCollectionOption.EXTRA)
   private Collection<TbUnidadUsoCliente> tbUnidadUsoClienteCollection;
@@ -134,8 +122,6 @@ public class TbUnidadUso implements Serializable {
   public void setTbCategoria(TbCategoria tbCategoria) {
     this.tbCategoria = tbCategoria;
   }
-
-
 
   public Long getNumUnidadUso() {
     return numUnidadUso;
@@ -234,33 +220,7 @@ public class TbUnidadUso implements Serializable {
     this.tbAmbitoTarifarioCategoriaVolumenesAsignados =
         tbAmbitoTarifarioCategoriaVolumenesAsignados;
   }
-
-  // public TbSubcategoria getTbSubcategoria() {
-  // return tbSubcategoria;
-  // }
-  //
-  // public void setTbSubcategoria(TbSubcategoria tbSubcategoria) {
-  // this.tbSubcategoria = tbSubcategoria;
-  // }
-  @XmlTransient
-  public Collection<TbHistoricoFacturacionesXConsumo> getTbHistoricoFacturacionesXConsumoCollection() {
-    return tbHistoricoFacturacionesXConsumoCollection;
-  }
-
-  public void setTbHistoricoFacturacionesXConsumoCollection(
-      Collection<TbHistoricoFacturacionesXConsumo> tbHistoricoFacturacionesXConsumoCollection) {
-    this.tbHistoricoFacturacionesXConsumoCollection = tbHistoricoFacturacionesXConsumoCollection;
-  }
-
-  // @XmlTransient
-  // public Collection<TbHistoricoConsumos> getTbHistoricoConsumosCollection() {
-  // return tbHistoricoConsumosCollection;
-  // }
-  //
-  // public void setTbHistoricoConsumosCollection(Collection<TbHistoricoConsumos>
-  // tbHistoricoConsumosCollection) {
-  // this.tbHistoricoConsumosCollection = tbHistoricoConsumosCollection;
-  // }
+  
   @XmlTransient
   public Collection<TbUnidadUsoCliente> getTbUnidadUsoClienteCollection() {
     return tbUnidadUsoClienteCollection;

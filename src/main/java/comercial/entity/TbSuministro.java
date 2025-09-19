@@ -193,8 +193,6 @@ public class TbSuministro implements Serializable {
   private Date fechaCorte;
   @Column(name = "num_conexiones_secundarias")
   private Integer numConexionesSecundarias;
-  // @Max(value=?) @Min(value=?)//if you know range of your decimal fields consider using these
-  // annotations to enforce field validation
   @Column(name = "saldo_anterior")
   private Double saldoAnterior;
   @Column(name = "saldo_facturado_pendiente")
@@ -217,10 +215,6 @@ public class TbSuministro implements Serializable {
   private Integer volumenPendiente;
   @Column(name = "saldo_pendiente")
   private Double saldoPendiente;
-  // @JoinColumn(name = "id_corr_categoria_volumen_asignado", referencedColumnName =
-  // "id_corr_categoria_volumen_asignado")
-  // @ManyToOne
-  // private TbCategoriaVolumenesAsignados tbCategoriaVolumenesAsignados;
   @Basic(optional = false)
   @Column(name = "flag_facturacion_desague_industrial")
   private boolean flagFacturacionDesagueIndustrial;
@@ -281,9 +275,6 @@ public class TbSuministro implements Serializable {
   private Collection<TbUnidadUso> tbUnidadUsoCollection;
   @OneToMany(cascade = CascadeType.ALL, mappedBy = "tbSuministro")
   @LazyCollection(LazyCollectionOption.EXTRA)
-  private Collection<TbHistoricoFacturacionesXConsumo> tbHistoricoFacturacionesXConsumoCollection;
-  @OneToMany(cascade = CascadeType.ALL, mappedBy = "tbSuministro")
-  @LazyCollection(LazyCollectionOption.EXTRA)
   private Collection<TbSecuenciaReparto> tbSecuenciaRepartoCollection;
   @OneToMany(cascade = CascadeType.ALL, mappedBy = "tbSuministro")
   @LazyCollection(LazyCollectionOption.EXTRA)
@@ -293,8 +284,6 @@ public class TbSuministro implements Serializable {
   @OneToMany(cascade = CascadeType.ALL, mappedBy = "tbSuministro")
   @LazyCollection(LazyCollectionOption.EXTRA)
   private Collection<TbSuministroTitular> tbSuministroTitularCollection;
-  // @OneToMany(cascade = CascadeType.ALL, mappedBy = "tbSuministro")
-  // private Collection<TbHistoricoConsumos> tbHistoricoConsumosCollection;
   @OneToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL, mappedBy = "tbSuministro")
   private TbCuentaCorriente tbCuentaCorriente;
   @OneToMany(cascade = CascadeType.ALL, mappedBy = "tbSuministro", fetch = FetchType.LAZY)
@@ -310,11 +299,6 @@ public class TbSuministro implements Serializable {
   @OneToMany(cascade = CascadeType.ALL, mappedBy = "tbSuministro")
   @LazyCollection(LazyCollectionOption.EXTRA)
   private Collection<TbHisconsfac> tbHisconsfacCollection;
-  // @JoinColumn(name = "id_corr_categoria_volumen_asignado", referencedColumnName =
-  // "id_corr_categoria_volumen_asignado", insertable = false, updatable = false)
-  // @ManyToOne
-  // private TbAmbitoTarifarioCategoriaVolumenesAsignados
-  // tbAmbitoTarifarioCategoriaVolumenesAsignados;
   @OneToOne(cascade = CascadeType.ALL, mappedBy = "tbSuministro")
   private TbDescuentoPlanilla tbDescuentoPlanilla;
   @OneToMany(mappedBy = "tbSuministro")
@@ -872,16 +856,6 @@ public class TbSuministro implements Serializable {
 
   public void setTbUnidadUsoCollection(Collection<TbUnidadUso> tbUnidadUsoCollection) {
     this.tbUnidadUsoCollection = tbUnidadUsoCollection;
-  }
-
-  @XmlTransient
-  public Collection<TbHistoricoFacturacionesXConsumo> getTbHistoricoFacturacionesXConsumoCollection() {
-    return tbHistoricoFacturacionesXConsumoCollection;
-  }
-
-  public void setTbHistoricoFacturacionesXConsumoCollection(
-      Collection<TbHistoricoFacturacionesXConsumo> tbHistoricoFacturacionesXConsumoCollection) {
-    this.tbHistoricoFacturacionesXConsumoCollection = tbHistoricoFacturacionesXConsumoCollection;
   }
 
   @XmlTransient
