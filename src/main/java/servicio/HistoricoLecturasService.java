@@ -27,7 +27,7 @@ public class HistoricoLecturasService {
 		
 		List<PadronLecturasDTO> lst = null;
 		
-		try {
+		try {								
 			lst = delegateHistoricoLecturas.obtenerPadronLecturasHistoricoPorPeriodoYGrupo(
 				anio, mes, provincia,
 				distrito, ciclo, tipoCliente

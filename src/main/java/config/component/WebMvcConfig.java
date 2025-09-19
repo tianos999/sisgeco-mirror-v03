@@ -60,7 +60,9 @@ import org.thymeleaf.templateresolver.ClassLoaderTemplateResolver;
 	"tesoreria",
 	"to",
 	"vma",
-	"lemmap"
+	"lemmap",
+	"cortes",
+	"rehabilitaciones"
 })
 @Configuration
 @EnableWebMvc

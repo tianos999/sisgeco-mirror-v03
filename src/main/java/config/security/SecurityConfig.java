@@ -62,7 +62,9 @@ import seguridad.servicios.MyAuthenticationSuccessHandler;
 	"tesoreria",
 	"to",
 	"vma",
-	"lemmap"
+	"lemmap",
+	"cortes",
+	"rehabilitaciones"
 })
 @Configuration
 @EnableWebSecurity
