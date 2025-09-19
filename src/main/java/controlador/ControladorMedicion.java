@@ -35,8 +35,6 @@ import facturacion.delegate.DelegateFacturacion;
 import helper.Fecha;
 import helper.Funciones;
 import helper.JSON_Util;
-import helper.Ses;
-import helper.SubirFicheroAvanceLecturas;
 import helper.Util_Request;
 import helper.Utiles_Convert_Entidad_TO;
 import helper.Utiles_Varios;
@@ -44,10 +42,12 @@ import helperWeb.HelperCadenas;
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileInputStream;
+import java.io.FileNotFoundException;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.io.InputStream;
 import java.math.BigDecimal;
+import java.nio.file.FileSystemException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -2165,7 +2165,7 @@ public class ControladorMedicion {
           directorioTmp = carpetaTmp.getAbsolutePath() + "/";
       }
 
-    String fileName = "";
+      String fileName = "";
 
       try {
       List<me_TableBeanBinding_EmitirPadronLecturas> lista = null;
@@ -3301,6 +3301,7 @@ public class ControladorMedicion {
       sheetSetting.setScaleFactor(50);
       workbook.write();
       workbook.close();
+      
       if (enviarRed) {
         res.setHeader("Content-Disposition", "attachment; filename=\"" + miFile.getName() + "\";");
         res.setContentType("application/vnd.ms-excel");
@@ -3314,36 +3315,40 @@ public class ControladorMedicion {
         res.getOutputStream().flush();
         res.getOutputStream().close();
         fis.close();
+        
         if (miFile.exists()) {
           verlog.debug("SE ELIMIN&Oacute; ARCHIVO EXCEL TEMPORAL: " + miFile.delete());
         }
       }
-
     } catch (Exception e) {
       verlog.warn("EXCEPTION en archivoExcelPadronLecturas(): ", e);
     }
   }
 
-  private void archivoComprimidoDirectorioPadronLecturas(HttpServletRequest req,
-      HttpServletResponse res, String fileName) {
+  private void archivoComprimidoDirectorioPadronLecturas(HttpServletRequest req, HttpServletResponse res, String fileName) {
+    
     try {
       File miFile = new File(fileName);
+      
       res.setHeader("Content-Disposition", "attachment; filename=\"" + miFile.getName() + "\";");
       res.setContentType("application/x-gzip");
 
       FileInputStream fis = new FileInputStream(miFile);
       byte[] band = new byte[4096];
       int leidos = -1;
+      
       while ((leidos = fis.read(band)) != -1) {
         res.getOutputStream().write(band, 0, leidos);
       }
       res.getOutputStream().flush();
       res.getOutputStream().close();
       fis.close();
+      
       if (miFile.exists()) {
         verlog.debug("SE ELIMIN&Oacute; ARCHIVO COMPRIMIDO TEMPORAL: " + miFile.delete());
       }
-
+    } catch (FileNotFoundException e) {
+      verlog.warn("FileNotFoundException: no se encontro el archivo (A001): " + fileName);
     } catch (Exception e) {
       verlog.warn("EXCEPTION en archivoComprimidoDirectorioPadronLecturas(): ", e);
     }
@@ -4304,31 +4309,53 @@ public class ControladorMedicion {
     archivosAvanceLecturas.asignarParte(p_nombre, p_parte, p_datos_decodificado);
     
     if (!archivosAvanceLecturas.verificarCompleto(p_nombre)) {
-      return "PROCESANDO";
+      return "PROCESSING";
     }
     
     try {
-      Path path = Paths.get(archivosAvanceLecturas.obtenerRutaFisica(p_nombre));
+      String folderPath = archivosAvanceLecturas.getFolderPath();
+      
+      if (StringUtils.isBlank(p_nombre) || StringUtils.isBlank(folderPath)) {
+        archivosAvanceLecturas.liberarMemoriaArchivo(p_nombre);
+        return "ERROR: al subir EXCEL al servidor (A001)";
+      }
+      
+      File file = new File(folderPath);
+      file.mkdirs();
+      
+      if (!file.exists() || !file.canWrite()) {
+        String msg = String.format("uploadArchivoAvanceLecturas1.htm (A002): No se pudo crear el FOLDER o No se puede escribir en la Ruta: %s", folderPath);
+        verlog.warn(msg);
+        return msg;
+      }
+      
+      String fullPath = String.format("%s/%s", folderPath, p_nombre);
+      Path path = Paths.get(fullPath);
       
       if (path == null) {
         archivosAvanceLecturas.liberarMemoriaArchivo(p_nombre);
-        return "ERROR: al subir EXCEL al servidor";
+        return "ERROR: al subir EXCEL al servidor (A003)";
       }
       
-      Files.createDirectories(path.getParent());
       byte[] todos = archivosAvanceLecturas.todos(p_nombre);
       
-      if (todos == null) {
-        return "ERROR: al subir EXCEL al servidor";
+      if (todos == null || todos.length <= 0) {
+        return "ERROR: al subir EXCEL al servidor (A004)";
       }
       
       Files.write(path, todos, StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING);
+    } catch (FileSystemException ex) {
+      archivosAvanceLecturas.liberarMemoriaArchivo(p_nombre);
+      verlog.warn("[FILE_SYSTEM_EXCEPTION] uploadArchivoAvanceLecturas1.htm: " + ex.getMessage(), ex.getMessage());
     } catch (IOException ex) {
         archivosAvanceLecturas.liberarMemoriaArchivo(p_nombre);
-        verlog.warn("uploadArchivoAvanceLecturas1.htm", ex);
+        verlog.warn("[IO_EXCEPTION] uploadArchivoAvanceLecturas1.htm: " + ex.getMessage(), ex.getMessage());
+    } catch (Exception ex) {
+      archivosAvanceLecturas.liberarMemoriaArchivo(p_nombre);
+      verlog.warn("[EXCEPTION] uploadArchivoAvanceLecturas1.htm: " + ex.getMessage(), ex.getMessage());
     }
     
-    return "TERMINADO";
+    return "FINISHED";
   }
   
   @RequestMapping(value = "uploadArchivoAvanceLecturas2.htm")

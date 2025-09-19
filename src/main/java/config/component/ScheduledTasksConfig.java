@@ -16,13 +16,13 @@ public class ScheduledTasksConfig {
   private AsyncServiceProcesarAvanceLecturas asyncService01;
   
   @Async
-  @Scheduled(fixedDelay = 60, timeUnit = TimeUnit.SECONDS)
+  @Scheduled(fixedDelay = 3, timeUnit = TimeUnit.MINUTES)
   public void scheduledTaskEnqueueProcesarAvanceLecturas() {
     asyncService01.executeAsyncTaskExcelEnqueue();
   }
   
   @Async
-  @Scheduled(fixedDelay = 2, timeUnit = TimeUnit.MINUTES)
+  @Scheduled(fixedDelay = 4, timeUnit = TimeUnit.MINUTES)
   public void scheduledTaskProcessingProcesarAvanceLecturas() {
     asyncService01.executeAsyncTaskExcelProcessing();
   }

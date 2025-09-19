@@ -16,97 +16,90 @@ import java.io.File;
 @Scope(value = "singleton")
 public class ArchivosAvanceLecturas {
 
-    @Value("${upload_preview_excel}")
-    private String upload_preview_excel;
+  @Value("${upload_preview_excel}")
+  private String upload_preview_excel;
 
-    private HashMap<String, ArchivoAvanceLecturas> listadoArchivos = new HashMap();
-    private HashMap<String, String> listadoRutas = new HashMap();
+  private HashMap<String, ArchivoAvanceLecturas> listadoArchivos = new HashMap();
+  private HashMap<String, String> listadoRutas = new HashMap();
 
-    public String generaArchivo(Integer partes, String extension) {
-        
-        String directorio = upload_preview_excel != null ? upload_preview_excel : "";
-        
-        ArchivoAvanceLecturas archivo = new ArchivoAvanceLecturas();
-        String nombre_archivo = Calendar.getInstance().getTimeInMillis() + "." + extension;
-        String ruta_archivo = directorio + nombre_archivo;
-        archivo.generaArchivo(partes, extension);
-        listadoArchivos.put(nombre_archivo, archivo);
-        listadoRutas.put(nombre_archivo, ruta_archivo);
-        return nombre_archivo;
-    }
-    
-    public String generaArchivoBancos(String planillaEntFin, Integer partes, String extension) {
-        ArchivoAvanceLecturas archivo = new ArchivoAvanceLecturas();
-        String nombre_archivo = planillaEntFin+"_"+Calendar.getInstance().getTimeInMillis() + "." + extension;
-        String ruta_archivo = upload_preview_excel + nombre_archivo;
-        archivo.generaArchivo(partes, extension);
-        listadoArchivos.put(nombre_archivo, archivo);
-        listadoRutas.put(nombre_archivo, ruta_archivo);
-        return nombre_archivo;
-    }
+  public String generaArchivo(Integer partes, String extension) {
 
-    public void asignarParte(String nombre, Integer parte, byte[] datos) {
-      
-      if (StringUtils.isBlank(nombre) || parte == null) {
-        return;
-      }
-      
-      ArchivoAvanceLecturas aal = listadoArchivos.get(nombre);
-      
-      if (aal == null) {
-        return;
-      }
-      
-      byte[][] binario = aal.getArchivoBinario();
-      
-      if (binario != null) {
-        binario[parte] = datos;
-      }
+    String directorio = upload_preview_excel != null ? upload_preview_excel : "";
+
+    ArchivoAvanceLecturas archivo = new ArchivoAvanceLecturas();
+    String nombre_archivo = Calendar.getInstance().getTimeInMillis() + "." + extension;
+    String ruta_archivo = directorio + nombre_archivo;
+    archivo.generaArchivo(partes, extension);
+    listadoArchivos.put(nombre_archivo, archivo);
+    listadoRutas.put(nombre_archivo, ruta_archivo);
+    return nombre_archivo;
+  }
+
+  public String generaArchivoBancos(String planillaEntFin, Integer partes, String extension) {
+    ArchivoAvanceLecturas archivo = new ArchivoAvanceLecturas();
+    String nombre_archivo =
+            planillaEntFin + "_" + Calendar.getInstance().getTimeInMillis() + "." + extension;
+    String ruta_archivo = upload_preview_excel + nombre_archivo;
+    archivo.generaArchivo(partes, extension);
+    listadoArchivos.put(nombre_archivo, archivo);
+    listadoRutas.put(nombre_archivo, ruta_archivo);
+    return nombre_archivo;
+  }
+
+  public void asignarParte(String nombre, Integer parte, byte[] datos) {
+
+    if (StringUtils.isBlank(nombre) || parte == null) {
+      return;
     }
 
-    public boolean verificarCompleto(String nombre) {
-      
-      ArchivoAvanceLecturas aal = listadoArchivos.get(nombre);
-      
-      if (aal != null) {
-        return aal.verificarCompleto();
-      }
-      
-        return false;
+    ArchivoAvanceLecturas aal = listadoArchivos.get(nombre);
+
+    if (aal == null) {
+      return;
     }
 
-    public String obtenerRutaFisica(String nombre) {
-        return listadoRutas.get(nombre);
+    byte[][] binario = aal.getArchivoBinario();
+
+    if (binario != null) {
+      binario[parte] = datos;
+    }
+  }
+
+  public boolean verificarCompleto(String nombre) {
+
+    if (StringUtils.isBlank(nombre)) {
+      return false;
     }
 
-    public String getPhysicalRoute(String nombre) {
-        String rutaPrincipal = upload_preview_excel != null ? upload_preview_excel : "";
-        File carpeta = new File(rutaPrincipal);
+    ArchivoAvanceLecturas o = listadoArchivos.get(nombre);
 
-        if (!carpeta.exists() || !carpeta.canWrite()) {
-            rutaPrincipal = System.getProperty("java.io.tmpdir") + "/padron.upload/";
-            carpeta = new File(rutaPrincipal);
-            carpeta.mkdirs();
-        }
-
-        String rutaFinal = rutaPrincipal + nombre;
-        listadoRutas.put(nombre, rutaFinal);
-        return rutaFinal;
+    if (o != null) {
+      return o.verificarCompleto();
     }
 
+    return false;
+  }
 
-    public byte[] todos(String nombre) {
-      
-      ArchivoAvanceLecturas aal = listadoArchivos.get(nombre);
-      
-      if (aal != null) {
-        return aal.todos();
-      }
-      
-        return null;
+  public String obtenerRutaFisica(String nombre) {
+    return listadoRutas.get(nombre);
+  }
+
+  public String getFolderPath() {
+    return String.format("%s/%s", System.getProperty("java.io.tmpdir"), upload_preview_excel);
+  }
+
+  public byte[] todos(String nombre) {
+
+    ArchivoAvanceLecturas aal = listadoArchivos.get(nombre);
+
+    if (aal != null) {
+      return aal.todos();
     }
 
-    public void liberarMemoriaArchivo(String nombre) {
-        listadoArchivos.remove(nombre);
-    }
+    return null;
+  }
+
+  public void liberarMemoriaArchivo(String nombre) {
+    listadoArchivos.remove(nombre);
+  }
 }

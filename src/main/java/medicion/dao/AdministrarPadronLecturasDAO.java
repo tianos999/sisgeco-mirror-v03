@@ -2598,6 +2598,7 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
       );
       
       estadoDistrito.setPorcentajeAvanceProceso(1);
+      tx = Ses.beginTransaction(s);
       s.merge(estadoDistrito);
       s.flush();
       tx.commit();
@@ -2624,6 +2625,7 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
       BigDecimal miBigDecimal;
       verlog.info("EMPEZO LA GENERACION DE PRECONSUMOS");
       
+      int updatedRow = 0; // COUNT TESTING
       for (me_TableBeanBinding_Suministros_para_Consumos lectura : lista) {
         TbSuministro suministro = (TbSuministro) s.get(TbSuministro.class, lectura.getNum_inscrip());
         cantidad_avance_registros++;
@@ -2973,7 +2975,6 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
           case 60: {
           }
             break;
-
         }
 
         if (tbPreConsumo.getConsumoAguaReal() > -1) {
@@ -3104,30 +3105,37 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
         }
 
         bloques++;
-        if (bloques > 800) {
+        if (bloques > 100) {
+        //if (bloques > 800) {
           int porc = (cantidad_avance_registros * 100) / cantidad_total_registros;
           estadoDistrito.setPorcentajeAvanceProceso(porc);
+          
+          tx = Ses.beginTransaction(s);
           s.merge(estadoDistrito);
           verlog.info("Porc:" + porc);
           s.flush();
           s.clear();
           bloques = 0;
-
           tx.commit();
         }
+        
         // VARIABLES DE AYUDA PARA CONSUMO RESTANTE, GUARDAR SUMINISTRO EVALUADO Y
         // CANTIDAD UNIDADES DE USO AUX
         consumoRestante = consumoRestante - consumo_redondeado;
         numInscripcionAnte = numInscripcionAEvaluar;
         cantidadUnidadesUsoAux++;
-      } // ********************************FIN FOR**************************
-        // **************************************INSERTANDO LOS RESTANTES PRECONSUMOS
-        // GENERADOS**************************
+        updatedRow++;
+      }
+      // ********************************FIN FOR**************************
+      // **************************************INSERTANDO LOS RESTANTES PRECONSUMOS GENERADOS**************************
+      
       if (bloques > 0) {
+        tx = Ses.beginTransaction(s);
         s.flush();
         s.clear();
         tx.commit();
       }
+      
       // **************************************INSERTANDO LOS PRECONSUMOS A LOS
       // SUMINISTROS SIN MEDICIÓN**************************
       s.doWork(new Work() {
@@ -3160,9 +3168,10 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
 
       estadoDistrito.setPorcentajeAvanceProceso(100);
       estadoDistrito.setFechaGeneracionPreconsumos(fechaGeneracionPreconsumos);
+      
+      tx = Ses.beginTransaction(s);
       s.merge(estadoDistrito);
-      TbDistrito distrito =
-          (TbDistrito) s.get(TbDistrito.class, new TbDistritoPK(id_provincia, id_distrito));
+      TbDistrito distrito = (TbDistrito) s.get(TbDistrito.class, new TbDistritoPK(id_provincia, id_distrito));
       Nombre_Distrito = distrito.getDescripcionDistrito();
       Nombre_Provincia = distrito.getTbProvincia().getDescripcionProvincia();
       s.flush();
@@ -3173,7 +3182,6 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
       if (tx != null) {
         tx.rollback();
         exito = false;
-
       }
       s.close();
       s = Sesion.getSesionComercial();

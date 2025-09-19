@@ -5,7 +5,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.task.TaskExecutor;
 import org.springframework.stereotype.Service;
 import comercial.sesion.upload.ArchivosAvanceLecturas;
@@ -40,9 +39,6 @@ public class AsyncServiceProcesarAvanceLecturas {
   ServicioSubirFicheros servicioSubirFicheros;
   @Autowired
   ArchivosAvanceLecturas archivosAvanceLecturas;
-  
-  @Value("file:C:/UPLOAD_SISGECO_FOLDER_3/")
-  private String folderPath;
 
   public TaskExecutor getExecutor() {
     return executor;
@@ -60,7 +56,21 @@ public class AsyncServiceProcesarAvanceLecturas {
       public void run() {
         try {
           
-          List<String> fileNames = readContentFromFolder(folderPath);
+          String folderPath = archivosAvanceLecturas.getFolderPath();
+          
+          if (StringUtils.isBlank(folderPath)) {
+            return;
+          }
+          
+          File file = new File(folderPath);
+          
+          if (!file.exists() || !file.canWrite()) {
+            return;
+          }
+          
+          String fullPath = String.format("file:%s", folderPath);
+          
+          List<String> fileNames = readContentFromFolder(fullPath);
 
           if (fileNames.isEmpty()) {
             return;
@@ -102,6 +112,12 @@ public class AsyncServiceProcesarAvanceLecturas {
     executor.execute(new Runnable() {
       @Override
       public void run() {
+        
+        String folderPath = archivosAvanceLecturas.getFolderPath();
+        
+        if (StringUtils.isBlank(folderPath)) {
+          return;
+        }
 
         SesScheduledTask task = delegateMedicion.getFirstEnqueueTask();
 
@@ -137,7 +153,8 @@ public class AsyncServiceProcesarAvanceLecturas {
             return;
           }
           
-          SubirFicheroAvanceLecturas rpta = servicioSubirFicheros.procesarArchivoAvanceLecturas(folderPath, fileName);
+          String fullPath = String.format("file:%s/", folderPath);
+          SubirFicheroAvanceLecturas rpta = servicioSubirFicheros.procesarArchivoAvanceLecturas(fullPath, fileName);
 
           if (rpta == null) {
             String msg01 = String.format("PROCESO STATUS: ocurrio un error al procesar el excel (A002). [%s]", Ses.getCurrentDatetime());

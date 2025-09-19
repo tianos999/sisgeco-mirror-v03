@@ -1,6 +1,7 @@
 package seguridad.servicios;
 
 import comercial.entity.TbDistrito;
+import comercial.entity.TbDistritoPK;
 import comercial.entity.TbLocalidad;
 import comercial.entity.TbProvincia;
 import comercial.entity.TbZonal;
@@ -11,16 +12,14 @@ import helper.Ses;
 import jakarta.servlet.http.HttpServletRequest;
 import java.util.Collection;
 import java.util.List;
+import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Lazy;
-import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
-import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 import pojo.Usuario;
 import servicio.ServicioListas;
@@ -152,19 +151,40 @@ public class ServicioUsuario {
 
   public String getZonalUsuarioLogueado() {
     String rpta = "SIN ZONAL";
+    
     try {
       String idUser = getIdUsuarioLogueadoTipoPlataforma();
       TbUsuarioZonal zonal = delegate.buscarZonalUsuario(idUser);
+      
+      if (zonal == null) {
+        return rpta;
+      }
+      
       List<TbDistrito> listadoDistritos = servicioListas.getListadoDistritos();
+      
+      if (listadoDistritos == null || listadoDistritos.isEmpty()) {
+        return rpta;
+      }
+      
       for (TbDistrito tbDistrito : listadoDistritos) {
-        if (tbDistrito.getTbDistritoPK().getIdProvincia() == zonal.getIdProvincia()
-                && tbDistrito.getTbDistritoPK().getIdDistrito() == zonal.getIdDistrito()) {
+        
+        TbDistritoPK PK = tbDistrito.getTbDistritoPK();
+        
+        if (PK == null) {
+          continue;
+        }
+        
+        boolean condition01 = PK.getIdProvincia() == zonal.getIdProvincia();
+        boolean condition02 = PK.getIdDistrito() == zonal.getIdDistrito();
+        
+        if (condition01 && condition02) {
           rpta = tbDistrito.getDescripcionDistrito().trim();
         }
       }
     } catch (Exception ex) {
       verlog.warn("getZonalUsuarioLogueado()", ex);
     }
+    
     return rpta;
   }
 
@@ -172,16 +192,30 @@ public class ServicioUsuario {
     boolean modificada = false;
     String rpta = getZonalUsuarioLogueado();
     List<TbDistrito> listadoDistritos = servicioListas.getListadoDistritos();
+    
+    if (listadoDistritos == null || listadoDistritos.isEmpty()) {
+      return rpta;
+    }
+    
     for (TbDistrito tbDistrito : listadoDistritos) {
       if (tbDistrito.getDescripcionDistrito().trim().equals(rpta.trim())) {
-        rpta = Integer.toString(tbDistrito.getTbDistritoPK().getIdProvincia());
+        
+        TbDistritoPK PK = tbDistrito.getTbDistritoPK();
+        
+        if (PK == null) {
+          continue;
+        }
+        
+        rpta = Integer.toString(PK.getIdProvincia());
         modificada = true;
         break;
       }
     }
+    
     if (!modificada) {
       rpta = "-1";
     }
+    
     return rpta;
   }
 
@@ -189,9 +223,20 @@ public class ServicioUsuario {
     Integer rpta = null;
 
     List<TbDistrito> listadoDistritos = servicioListas.getListadoDistritos();
+    
+    if (listadoDistritos == null || listadoDistritos.isEmpty()) {
+      return rpta;
+    }
+    
     for (TbDistrito tbDistrito : listadoDistritos) {
       if (tbDistrito.getDescripcionDistrito().trim().equalsIgnoreCase(distrito)) {
-        rpta = tbDistrito.getTbDistritoPK().getIdProvincia();
+        TbDistritoPK PK = tbDistrito.getTbDistritoPK();
+        
+        if (PK == null) {
+          continue;
+        }
+        
+        rpta = PK.getIdProvincia();
         break;
       }
     }
@@ -201,10 +246,28 @@ public class ServicioUsuario {
   public int getIdProvinciaUsuario() throws Exception {
     int rpta = -1;
     List<TbDistrito> listadoDistritos = servicioListas.getListadoDistritos();
+    
+    if (listadoDistritos == null || listadoDistritos.isEmpty()) {
+      return rpta;
+    }
+    
     for (TbDistrito tbDistrito : listadoDistritos) {
-      if (tbDistrito.getDescripcionDistrito().trim()
-              .equals(getUsuarioLogueadoDescripcionDistrito())) {
-        rpta = tbDistrito.getTbDistritoPK().getIdProvincia();
+      
+      String descDistrito = tbDistrito.getDescripcionDistrito();
+      
+      if (StringUtils.isBlank(descDistrito)) {
+        continue;
+      }
+      
+      if (descDistrito.trim().equals(getUsuarioLogueadoDescripcionDistrito())) {
+        
+        TbDistritoPK PK = tbDistrito.getTbDistritoPK();
+        
+        if (PK == null) {
+          continue;
+        }
+        
+        rpta = PK.getIdProvincia();
         break;
       }
     }
@@ -214,8 +277,13 @@ public class ServicioUsuario {
   public String getDescripcionProvincia(int idProvincia) {
     String rpta = "NO ENCONTRADA";
     List<TbProvincia> listadoProvincias = servicioListas.getListadoProvincias();
+    
+    if (listadoProvincias == null || listadoProvincias.isEmpty()) {
+      return rpta;
+    }
+    
     for (TbProvincia tbProvincia : listadoProvincias) {
-      if (tbProvincia.getIdProvincia() == idProvincia) {
+      if (tbProvincia != null && tbProvincia.getIdProvincia() == idProvincia) {
         rpta = tbProvincia.getDescripcionProvincia();
         break;
       }
@@ -251,9 +319,23 @@ public class ServicioUsuario {
   public String getDescripcionDistrito(int idProvincia, int idDistrito) {
     String rpta = "NO ENCONTRADO";
     List<TbDistrito> listadoDistritos = servicioListas.getListadoDistritos();
+    
+    if (listadoDistritos == null || listadoDistritos.isEmpty()) {
+      return rpta;
+    }
+    
     for (TbDistrito tbDistrito : listadoDistritos) {
-      if (tbDistrito.getTbDistritoPK().getIdProvincia() == idProvincia
-              && tbDistrito.getTbDistritoPK().getIdDistrito() == idDistrito) {
+      
+      TbDistritoPK PK = tbDistrito.getTbDistritoPK();
+      
+      if (PK == null) {
+        continue;
+      }
+      
+      boolean condition01 = PK.getIdProvincia() == idProvincia;
+      boolean condition02 = PK.getIdDistrito() == idDistrito;
+      
+      if (condition01 && condition02) {
         rpta = tbDistrito.getDescripcionDistrito();
         break;
       }
@@ -266,14 +348,28 @@ public class ServicioUsuario {
     long idZonal = 0;
     List<TbZonal> listadoZonales = servicioListas.getListaZonales();
     List<TbDistrito> listadoDistritos = servicioListas.getListadoDistritos();
+    
+    if (listadoDistritos == null || listadoDistritos.isEmpty()) {
+      return rpta;
+    }
+    
     for (TbDistrito tbDistrito : listadoDistritos) {
-      if (tbDistrito.getTbDistritoPK().getIdDistrito() == idDistrito
-              && tbDistrito.getTbDistritoPK().getIdProvincia() == idProvincia) {
+      TbDistritoPK PK = tbDistrito.getTbDistritoPK();
+      
+      if (PK == null) {
+        continue;
+      }
+      
+      boolean condition01 = PK.getIdDistrito() == idDistrito;
+      boolean condition02 = PK.getIdProvincia() == idProvincia;
+      
+      if (condition01 && condition02) {
         idZonal = tbDistrito.getIdCorrZonal();
         break;
       }
     }
-    if (idZonal != 0) {
+    
+    if (idZonal != 0 && !listadoZonales.isEmpty()) {
       for (TbZonal tbZonal : listadoZonales) {
         if (tbZonal.getIdCorrZonal() == idZonal) {
           rpta = tbZonal.getAbreviatura();
@@ -281,6 +377,7 @@ public class ServicioUsuario {
         }
       }
     }
+    
     return rpta;
   }
 
@@ -464,13 +561,28 @@ public class ServicioUsuario {
   public long getIdLocalidad(int idProvincia, int idDistrito) throws Exception {
     long rpta = -1;
     List<TbDistrito> listadoDistritos = servicioListas.getListadoDistritos();
+    
+    if (listadoDistritos == null || listadoDistritos.isEmpty()) {
+      return rpta;
+    }
+    
     for (TbDistrito tbDistrito : listadoDistritos) {
-      if (tbDistrito.getTbDistritoPK().getIdProvincia() == idProvincia
-              && tbDistrito.getTbDistritoPK().getIdDistrito() == idDistrito) {
+      
+      TbDistritoPK PK = tbDistrito.getTbDistritoPK();
+      
+      if (PK == null) {
+        continue;
+      }
+      
+      boolean condition01 = PK.getIdProvincia() == idProvincia;
+      boolean condition02 = PK.getIdDistrito() == idDistrito;
+      
+      if (condition01 && condition02) {
         rpta = tbDistrito.getIdCorrLocalidad();
         break;
       }
     }
+    
     return rpta;
   }
 
@@ -490,9 +602,23 @@ public class ServicioUsuario {
   public long getIdZonal(int idProvincia, int idDistrito) {
     long rpta = -1;
     List<TbDistrito> listadoDistritos = servicioListas.getListadoDistritos();
+    
+    if (listadoDistritos == null || listadoDistritos.isEmpty()) {
+      return rpta;
+    }
+    
     for (TbDistrito tbDistrito : listadoDistritos) {
-      if (tbDistrito.getTbDistritoPK().getIdProvincia() == idProvincia
-              && tbDistrito.getTbDistritoPK().getIdDistrito() == idDistrito) {
+      
+      TbDistritoPK PK = tbDistrito.getTbDistritoPK();
+      
+      if (PK == null) {
+        continue;
+      }
+      
+      boolean condition01 = PK.getIdProvincia() == idProvincia;
+      boolean condition02 = PK.getIdDistrito() == idDistrito;
+      
+      if (condition01 && condition02) {
         rpta = tbDistrito.getIdCorrZonal();
         break;
       }
@@ -503,9 +629,23 @@ public class ServicioUsuario {
   public long getIdZonal(int idProvincia) {
     long rpta = -1;
     List<TbDistrito> listadoDistritos = servicioListas.getListadoDistritos();
+    
+    if (listadoDistritos == null || listadoDistritos.isEmpty()) {
+      return rpta;
+    }
+    
     for (TbDistrito tbDistrito : listadoDistritos) {
-      if (tbDistrito.getTbDistritoPK().getIdProvincia() == idProvincia
-              && tbDistrito.getIdCorrZonal() != null) {
+      
+      TbDistritoPK PK = tbDistrito.getTbDistritoPK();
+      
+      if (PK == null) {
+        continue;
+      }
+      
+      boolean condition01 = PK.getIdProvincia() == idProvincia;
+      boolean condition02 = tbDistrito.getIdCorrZonal() != null;
+      
+      if (condition01 && condition02) {
         rpta = tbDistrito.getIdCorrZonal();
         break;
       }

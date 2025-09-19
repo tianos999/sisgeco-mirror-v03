@@ -2355,14 +2355,14 @@ public class ServicioSubirFicheros {
         SubirFicheroAvanceLecturas subirFicheroAvanceLecturas = new SubirFicheroAvanceLecturas();
         
         try {
-          File archivo = findFileFromFolder(folderPath, fileName);
+          File file = findFileFromFolder(folderPath, fileName);
           
-          if (archivo == null || !archivo.exists()) {
+          if (file == null || !file.exists()) {
               eliminarArchivoAvanceLecturas(subirFicheroAvanceLecturas);
               return subirFicheroAvanceLecturas;
           }
           
-          InputStream in = new FileInputStream(archivo);
+          InputStream in = new FileInputStream(file);
           libro = Workbook.getWorkbook(in);
           Sheet hoja = libro.getSheet(0);
           CabeceraFicheroAvanceLecturas cfal = obtenerCabeceraFicheroAvanceLecturas(hoja);
@@ -2409,7 +2409,7 @@ public class ServicioSubirFicheros {
                       }
                       
                       // EXISTE EXCEL PADRON? -- COMENTADO DURANTE TESTING :: 009977A
-                      //evaluarTbFileExcelPadronLecturas(tbFileExcelPadronLecturas);
+                      evaluarTbFileExcelPadronLecturas(tbFileExcelPadronLecturas);
                       
                       verlog.info("evaluar registros del excel");
                       EvaluacionAvanceLecturas evaluacionAvanceLecturas = obtenerEvaluacionAvanceLecturas(hoja);
