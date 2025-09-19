@@ -41,8 +41,9 @@ import org.apache.poi.ss.usermodel.FormulaEvaluator;
 @Service
 public class ConsultaCASBusiness implements ConsultaCASBusinessLocal {
 
-    
+    @Autowired
     private ConsultaCASDAOLocal consultaCASDAOLocal;
+
     @Autowired
     private ServicioUsuario servicioUsuario;
     

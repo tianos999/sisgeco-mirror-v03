@@ -17,29 +17,29 @@
             <script src="resources/js/jsp/cas_anularAcciones.js?1.0.9" type="text/javascript"></script>
         </security:authorize>
     </security:authorize>
-    <security:authorize access = "hasRole('PERFIL_CAS_CARTRA')">
-        <security:authorize access = "hasRole('PERFIL_CAS_GENARCHCARGATRABAJO')">
+    <security:authorize access="hasAuthority('PERFIL_CAS_CARTRA')">
+        <security:authorize access="hasAuthority('PERFIL_CAS_GENARCHCARGATRABAJO')">
             <script src="resources/js/jsp/cas_generarArchivoCargaTrabajo.js?1.0.9" type="text/javascript"></script>
         </security:authorize>
-        <security:authorize access = "hasRole('PERFIL_CAS_CONSULTARCARGATRABAJO')">
+        <security:authorize access="hasAuthority('PERFIL_CAS_CONSULTARCARGATRABAJO')">
             <script src="resources/js/jsp/cas_consultarCargaTrabajo.js?1.0.9" type="text/javascript"></script>
         </security:authorize>
-        <security:authorize access = "hasRole('PERFIL_CAS_SEGCARTRA')">
+        <security:authorize access="hasAuthority('PERFIL_CAS_SEGCARTRA')">
             <script src="resources/js/jsp/cas_seguimientoCargaTrabajo.js?1.0.9" type="text/javascript"></script>
             <script src="resources/js/jsp/cas_detalleSegCargaTrabajo.js?1.0.9" type="text/javascript"></script>
         </security:authorize>
     </security:authorize>
-    <security:authorize access = "hasRole('PERFIL_CAS_IMPEDIMENTOS')">
-        <security:authorize access = "hasRole('PERFIL_CAS_LEVANT_IMPED_PERMANENTES')">
+    <security:authorize access="hasAuthority('PERFIL_CAS_IMPEDIMENTOS')">
+        <security:authorize access="hasAuthority('PERFIL_CAS_LEVANT_IMPED_PERMANENTES')">
             <script src="resources/js/jsp/cas_impedimentosSuministro.js?1.0.9" type="text/javascript"></script>
             <script src="resources/js/jsp/cas_impedimentoPermanenteDetalle.js?1.0.9" type="text/javascript"></script>
         </security:authorize>
-        <security:authorize access = "hasRole('PERFIL_CAS_LEVANT_IMPED_PERMANENTES_MASIVO')">
+        <security:authorize access="hasAuthority('PERFIL_CAS_LEVANT_IMPED_PERMANENTES_MASIVO')">
             <script src="resources/js/jsp/cas_impedimentosSuministroMasivo.js?1.0.9" type="text/javascript"></script>
         </security:authorize>
     </security:authorize>
-     <security:authorize access = "hasRole('PERFIL_CAS_INCIDENCIAS_OPERACIONALES')">
-        <security:authorize access = "hasRole('PERFIL_CAS_REGINCIDENCIAS_OPE')">
+     <security:authorize access="hasAuthority('PERFIL_CAS_INCIDENCIAS_OPERACIONALES')">
+        <security:authorize access="hasAuthority('PERFIL_CAS_REGINCIDENCIAS_OPE')">
             <script src="resources/js/jsp/cas_registrarIncidenciasOpe.js?1.0.9" type="text/javascript"></script>
         </security:authorize>
     </security:authorize>        
