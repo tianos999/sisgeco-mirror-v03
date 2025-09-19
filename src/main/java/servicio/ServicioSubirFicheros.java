@@ -51,14 +51,7 @@ import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
-import java.util.ArrayList;
-import java.util.Calendar;
-import java.util.Collections;
-import java.util.Comparator;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import jxl.Cell;
 import jxl.Sheet;
 import jxl.Workbook;
@@ -73,10 +66,10 @@ import org.hibernate.Transaction;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.ResourceLoader;
 import org.springframework.stereotype.Service;
-
 import pojo.CAS_TableBeanBindingFileExcelResultadoAcciones;
 import pojo.LecturaSuministroError;
 import pojo.LevantaLecturaRechazo;
@@ -116,16 +109,22 @@ import to.TO_CuotasConvenioEncargo;
 import to.TO_ResultadoArchivoCobradoEntidadFinanciera;
 import to.TO_SuministroDatos;
 import to.TableBeanBindingFileExcelCriticas;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Optional;
 
 /**
  *
  * @author cesar
  */
-@Service
+@Service("myServicioSubida")
 public class ServicioSubirFicheros {
 	
 	private static Logger verlog = LoggerFactory.getLogger(ServicioSubirFicheros.class);
-	
+
+    @Value("${carpeta_tmp}")
+    private String directorioLibroResultadoAcciones;
+
 	private String directorioDestino;
 	private String directorioImagenesImpedimentosCas;
 	private String directorioFileSqlite;
@@ -1764,19 +1763,21 @@ public class ServicioSubirFicheros {
 
     public String guardaryReadFicheroResultadoAcciones(SubirFicheroResultadoAcciones subirFicheroResultadoAcciones) {
         Workbook libro = null;
+        verlog.debug("inicio guardaryReadFicheroResultadoAcciones");
+        verlog.info("inicio guardaryReadFicheroResultadoAcciones");
         if (existeArchivoResultadoAcciones(subirFicheroResultadoAcciones)) {
             try {
                 libro = obtenerLibroResultadoAcciones(subirFicheroResultadoAcciones);
                 Sheet hoja = libro.getSheet(0);
                 verificarFicheroResultadoAcciones(hoja);
                 try {
-                    verlog.debug("buscar");
+                    verlog.info("buscar");
                     EvaluacionResultadoAcciones evaluacionResultadoAcciones = obtenerEvaluacionResultadoAcciones(hoja);
-                    verlog.debug("evaluar inconsistencias resultado de acciones");
+                    verlog.info("evaluar inconsistencias resultado de acciones");
                     evaluarInconsistenciasRegistrosResultadoAcciones(evaluacionResultadoAcciones, subirFicheroResultadoAcciones);
-                    verlog.debug("cargar resultado de acciones");
+                    verlog.info("cargar resultado de acciones");
                     cargarAvanceResultadoAcciones(evaluacionResultadoAcciones, subirFicheroResultadoAcciones);
-                    verlog.debug("fin");
+                    verlog.info("fin");
 
                 } catch (RuntimeException ex) {                    
                     subirFicheroResultadoAcciones.setArchivoProcesado(false);
@@ -1800,24 +1801,58 @@ public class ServicioSubirFicheros {
         return subirFicheroResultadoAcciones != null && subirFicheroResultadoAcciones.getNombreNeoFile() != null;
     }
 
-    private void eliminarArchivoResultadoAcciones(SubirFicheroResultadoAcciones subirFicheroResultadoAcciones) {
-        File file = new File(directorioDestino + subirFicheroResultadoAcciones.getNombreNeoFile());
-        file.delete();
-        subirFicheroResultadoAcciones.setMensaje("ARCHIVO NULO (code D05)");
-        subirFicheroResultadoAcciones.setSubidaExitosa(false);
+    private void eliminarArchivoResultadoAcciones(SubirFicheroResultadoAcciones bean) {
+        String nombreArchivo = bean.getNombreNeoFile();
+
+        Path rutaPrincipal = Optional.ofNullable(directorioLibroResultadoAcciones)
+                .map(dir -> Path.of(dir, nombreArchivo))
+                .orElse(null);
+
+        boolean rutaValida = rutaPrincipal != null && Files.exists(rutaPrincipal) && Files.isWritable(rutaPrincipal);
+        Path rutaFinal = rutaValida ? rutaPrincipal : Path.of(System.getProperty("java.io.tmpdir"), nombreArchivo);
+
+        try {
+            boolean eliminado = Files.deleteIfExists(rutaFinal);
+            verlog.info("Intento de eliminación: {} → {}", rutaFinal.toAbsolutePath(), eliminado ? "OK" : "NO EXISTÍA o bloqueado");
+        } catch (IOException e) {
+            verlog.warn("No se pudo eliminar archivo: {} → {}", rutaFinal.toAbsolutePath(), e.getMessage());
+        }
+
+        bean.setMensaje("ARCHIVO NULO (code D05)");
+        bean.setSubidaExitosa(false);
     }
 
-    private Workbook obtenerLibroResultadoAcciones(SubirFicheroResultadoAcciones subirFicheroResultadoAcciones) throws FileNotFoundException, Exception {
-        Workbook libro = null;
-        FileItem fileItem = subirFicheroResultadoAcciones.getFileItem();
-        String nombreArchivo = directorioDestino + subirFicheroResultadoAcciones.getNombreNeoFile();
-        File f = new File(nombreArchivo);
-        fileItem.write(f);
-        InputStream in = new FileInputStream(nombreArchivo);
-        libro = Workbook.getWorkbook(in);
-        subirFicheroResultadoAcciones.setSubidaExitosa(true);
-        subirFicheroResultadoAcciones.setMensaje("SE CARG&Oacute; ARCHIVO SATISFACTORIAMENTE");
-        return libro;
+    private Workbook obtenerLibroResultadoAcciones(SubirFicheroResultadoAcciones bean) throws Exception {
+        return Optional.ofNullable(bean.getArchivoSubirFicheroResultadoAcciones())
+                .filter(file -> !file.isEmpty())
+                .map(file -> {
+
+                    String nombreArchivo = bean.getNombreNeoFile();
+                    Path rutaPrincipal = Path.of(directorioLibroResultadoAcciones, nombreArchivo);
+
+                    Path rutaFinal = Optional.ofNullable(rutaPrincipal.getParent())
+                            .filter(Files::exists)
+                            .filter(Files::isWritable)
+                            .map(parent -> rutaPrincipal)
+                            .orElse(Path.of(System.getProperty("java.io.tmpdir"), nombreArchivo));
+
+                    try {
+                        Files.createDirectories(rutaFinal.getParent());
+                        file.transferTo(rutaFinal.toFile());
+                        try (InputStream in = Files.newInputStream(rutaFinal)) {
+                            Workbook libro = Workbook.getWorkbook(in);
+                            bean.setSubidaExitosa(true);
+                            bean.setMensaje("SE CARGÓ ARCHIVO SATISFACTORIAMENTE");
+                            return libro;
+                        }
+                    } catch (Exception e) {
+                        bean.setSubidaExitosa(false);
+                        bean.setMensaje("ERROR AL LEER ARCHIVO: " + e.getMessage());
+                        throw new RuntimeException(e);
+                    }
+
+                })
+                .orElseThrow(() -> new IllegalArgumentException("Archivo no proporcionado o vacío"));
     }
 
     private EvaluacionResultadoAcciones obtenerEvaluacionResultadoAcciones(Sheet hoja) {
