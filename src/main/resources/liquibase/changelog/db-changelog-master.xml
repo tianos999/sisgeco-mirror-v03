@@ -1,0 +1,27 @@
+
+<databaseChangeLog
+	xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+    http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.33.xsd">
+
+	<changeSet id="HM-001-CREATE-TABLE-GATO-09202025-2100-V02" author="jafeth.bendezu@sesitdigital.com">
+		<preConditions onFail="MARK_RAN">
+			<not>
+				<tableExists tableName="tb_scheduled_tasks_v01" />
+			</not>
+		</preConditions>
+		<sql>
+			CREATE TABLE IF NOT EXISTS tb_scheduled_tasks_v01 (
+			id_scheduled_tasks SERIAL PRIMARY KEY,
+			name VARCHAR(100) NOT NULL,
+			descripcion VARCHAR(150) NOT NULL,
+			process_output TEXT NULL,
+			status VARCHAR(100) NOT NULL,
+			updated_at DATE DEFAULT CURRENT_DATE,
+			created_at DATE DEFAULT CURRENT_DATE
+			);
+		</sql>
+	</changeSet>
+
+</databaseChangeLog>
