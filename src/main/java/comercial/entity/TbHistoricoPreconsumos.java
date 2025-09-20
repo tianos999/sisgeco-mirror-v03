@@ -71,11 +71,10 @@ public class TbHistoricoPreconsumos implements Serializable {
   @Id
   @Basic(optional = false)
   @Column(name = "num_historico_preconsumo")
-  @GeneratedValue(strategy = GenerationType.SEQUENCE,
-      generator = "myGeneradorTbHistoricoPreconsumos")
-  @SequenceGenerator(name = "myGeneradorTbHistoricoPreconsumos",
-      sequenceName = "tb_historico_preconsumos_num_historico_preconsumo_seq", allocationSize = 1)
+  @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "myGeneradorTbHistoricoPreconsumos")
+  @SequenceGenerator(name = "myGeneradorTbHistoricoPreconsumos", sequenceName = "tb_historico_preconsumos_num_historico_preconsumo_seq", allocationSize = 1)
   private Long numHistoricoPreconsumo;
+  
   @Basic(optional = false)
   @Column(name = "unidad_uso_subcategoria")
   private String unidadUsoSubcategoria;

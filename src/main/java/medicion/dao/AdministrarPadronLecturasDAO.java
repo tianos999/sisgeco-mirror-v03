@@ -2629,13 +2629,12 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
       BigDecimal miBigDecimal;
       verlog.info("EMPEZO LA GENERACION DE PRECONSUMOS");
       
-      int updatedRow = 0; // COUNT TESTING
       for (me_TableBeanBinding_Suministros_para_Consumos lectura : lista) {
         TbSuministro suministro = (TbSuministro) s.get(TbSuministro.class, lectura.getNum_inscrip());
         cantidad_avance_registros++;
-        verlog.debug("suministro.getNumInscripcion(): " + suministro.getNumInscripcion());
         numInscripcionAEvaluar = suministro.getNumInscripcion();
         Integer cantidadUnidadesUsoDelsuministro = lectura.getCantidadUnidadesUsoSuministro();
+        
         TbHistoricoPreconsumos tbPreConsumo = new TbHistoricoPreconsumos();
         
         switch (lectura.getId_origen_lect()) {
@@ -2964,21 +2963,6 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
             }
           }
             break;
-          case 20: {
-          }
-            break;
-          case 30: {
-          }
-            break;
-          case 40: {
-          }
-            break;
-          case 50: {
-          }
-            break;
-          case 60: {
-          }
-            break;
         }
 
         if (tbPreConsumo.getConsumoAguaReal() > -1) {
@@ -3128,7 +3112,6 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
         consumoRestante = consumoRestante - consumo_redondeado;
         numInscripcionAnte = numInscripcionAEvaluar;
         cantidadUnidadesUsoAux++;
-        updatedRow++;
       }
       // ********************************FIN FOR**************************
       // **************************************INSERTANDO LOS RESTANTES PRECONSUMOS GENERADOS**************************
