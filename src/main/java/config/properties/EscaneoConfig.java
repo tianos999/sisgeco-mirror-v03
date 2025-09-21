@@ -11,10 +11,14 @@ import java.io.InputStream;
 
 @Configuration
 @PropertySource("classpath:config/escaneo.properties")
+@PropertySource("classpath:config/archivos.properties")
 public class EscaneoConfig {
 
     @Value("${carpeta_tmp}")
     private String carpetaTmp;
+
+    @Value("${formato.convenio_encargatura}")
+    private String convenioEncargatura;
 
     @PostConstruct
     public void verificarCargaDePropiedades() {

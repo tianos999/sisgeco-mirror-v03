@@ -2,8 +2,11 @@ package sisgeco.seguridad.dao;
 
 import helper.Ses;
 import java.util.List;
+import java.util.Optional;
+
 import org.hibernate.Session;
 import org.hibernate.Transaction;
+import org.hibernate.query.MutationQuery;
 import org.hibernate.query.Query;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -370,14 +373,17 @@ public class DaoSeguridad implements DaoSeguridadLocal {
 
   @Override
   public void eliminaRolesRolPredeterminado(Session s, Integer numRolPredeterminado) {
-    Query<Object> createQuery = s.createQuery(
-        "DELETE FROM TbRolesPredeterminadosRoles t WHERE t.tbRolesPredeterminadosRolesPK.numRolPredeterminado = :numRolPredeterminado",
-        Object.class);
-    createQuery.setParameter("numRolPredeterminado", numRolPredeterminado);
-    createQuery.executeUpdate();
+      Optional.ofNullable(numRolPredeterminado).filter(n -> n > 0).ifPresent(n -> {
+          MutationQuery query = s.createMutationQuery(
+                  "DELETE FROM TbRolesPredeterminadosRoles t WHERE t.tbRolesPredeterminadosRolesPK.numRolPredeterminado = :numRolPredeterminado"
+          );
+          query.setParameter("numRolPredeterminado", n);
+          query.executeUpdate();
+      });
   }
 
-  @Override
+
+    @Override
   public TbRolesPredeterminados buscarTbRolPredeterminado(Session s,
       int idRolPredeterminado) {
     TbRolesPredeterminados tbRolesPredeterminados;

@@ -2,15 +2,7 @@ package mac.business;
 
 import java.math.BigDecimal;
 import java.text.SimpleDateFormat;
-import java.util.ArrayList;
-import java.util.Calendar;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.Comparator;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 import org.hibernate.Session;
 import org.hibernate.Transaction;
@@ -1911,7 +1903,11 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
       spcpd.setNumInscripcion(tbSuministro.getNumInscripcion());
       spcpd.setTitular(tbSuministro.getNombreTitularSuministro());
       spcpd.setTipoSuministro(
-          Parametro.getTipoSuministro(tbSuministro.getIdTipoSuministroT()).getDescripcion());
+              Optional.ofNullable(tbSuministro.getIdTipoSuministroT())
+                        .map(Parametro::getTipoSuministro)
+                        .map(Parametro::getDescripcion)
+                        .orElse("")
+      );
       if (tcdpa != null) {
         spcpd.setFlagAutorizaCuotaInicial(tcdpa.getFlagAutorizaCuotaInicial());
         spcpd.setFlagAutorizaNumeroCuotas(tcdpa.getFlagAutorizaNumeroCuotas());

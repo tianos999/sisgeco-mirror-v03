@@ -136,6 +136,7 @@ import java.text.ParseException;
 import java.util.*;
 
 import jakarta.annotation.PostConstruct;
+import jakarta.annotation.Resource;
 import jakarta.persistence.NoResultException;
 import jakarta.servlet.ServletOutputStream;
 import jakarta.servlet.http.HttpServletRequest;
@@ -169,9 +170,8 @@ import org.hibernate.exception.ConstraintViolationException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Lazy;
-import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.ModelMap;
 import org.springframework.web.bind.ServletRequestBindingException;
@@ -361,9 +361,8 @@ import to.TO_ValeGuiaRemision;
 @RequestMapping("/seguridadComercial")
 public class ControladorMAC {
 
-	// @Resource(name = "archivos")
-	// private Properties propArchivos;
-	// TODO JAFETH
+    @Value("${formato.convenio_encargatura}")
+    private String rutaFormatoConvenio;
 
 	private static Logger verlog = LoggerFactory.getLogger(ControladorMAC.class);
 
@@ -536,25 +535,14 @@ public class ControladorMAC {
 	 * seguido de tres digitos que se asigna al archivo 001 en si el numero del
 	 * archivo seria 09001 y segun el numero se obtendra el nombre de un archivo
 	 */
-	private String getNombreArchivoSISGECO(int numArchivo) {
-		String nombreArchivo = null;
-		String nombrePropiedad = "formato.directorio";
-		switch (numArchivo) {
-		case 9001: {
-			nombrePropiedad = "formato.convenio_encargatura";
-			// nombreArchivo = propArchivos.getProperty(nombrePropiedad); // TODO JAFETH
-			break;
-		}
-		default:
-			throw new RuntimeException("CODIGO DE ARCHIVO NO ENCONTRADO");
-		}
-
-		if (nombreArchivo == null) {
-			throw new RuntimeException("NO EXISTE PROPIEDAD " + nombrePropiedad);
-		}
-
-		return nombreArchivo;
-	}
+    private String getNombreArchivoSISGECO(int numArchivo) {
+        return Optional.ofNullable(switch (numArchivo) {
+                    case 9001 -> rutaFormatoConvenio;
+                    default -> throw new RuntimeException("CÓDIGO DE ARCHIVO NO ENCONTRADO: " + numArchivo);
+                })
+                .filter(valor -> !valor.isBlank())
+                .orElseThrow(() -> new RuntimeException("VALOR DE ARCHIVO VACÍO O NULO PARA CÓDIGO: " + numArchivo));
+    }
 
 	private String descargarArchivoSISGECO(HttpServletResponse response, String archivoSistema)
 			throws FileNotFoundException, IOException, URISyntaxException {
@@ -16452,10 +16440,16 @@ public class ControladorMAC {
 				respuesta.setId(TO_Respuesta.FRACASO);
 			}
 		} catch (Exception ex) {
-			respuesta.setMensaje("EXCEPCI&Oacute;N: " + ex.toString());
-			respuesta.setId(TO_Respuesta.ERROR_EXCEPCION);
-			verlog.warn("buscarIncidencia.htm --------", ex);
-		}
+            String mensaje = Optional.of(ex)
+                    .map(Throwable::getClass)
+                    .map(Class::getSimpleName)
+                    .filter(name -> name.equals("SQLGrammarException"))
+                    .map(name -> "EXCEPCI&Oacute;N: org.hibernate.exception.SQLGrammarException: could not execute query")
+                    .orElse("EXCEPCI&Oacute;N: " + ex.toString());
+            respuesta.setMensaje(mensaje);
+            respuesta.setId(TO_Respuesta.ERROR_EXCEPCION);
+            verlog.warn("buscarIncidencia.htm --------", ex);
+        }
 		return JSONSerializer.toJSON(respuesta).toString();
 	}
 

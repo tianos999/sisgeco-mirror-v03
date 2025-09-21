@@ -46,10 +46,10 @@ public class TbCompraValesFacade extends AbstractFacade<TbCompraVales> implement
         
         String hql = """
         	FROM TbCompraVales cv
-        	WHERE cv.tbSolicitudServicio.numInscripcion = :numInscripcion
+        	WHERE cv.tbSolicitudServicio.tbSuministro.numInscripcion = :numInscripcion
 			AND cv.flagRecupero = :flagRecupero
 			AND cv.flagRecuperoRecuperado = :flagRecuperoRecuperado
-			ORDER BY cv.fechaCreacion DESC""";
+			ORDER BY cv.fechaCompra DESC""";
         
         Query<TbCompraVales> criteria = s.createQuery(hql, TbCompraVales.class);
         //criteria.setFetchMode("tbSolicitudServicio", FetchMode.JOIN); // TODO JAFETH

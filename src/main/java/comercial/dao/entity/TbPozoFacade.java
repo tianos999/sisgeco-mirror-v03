@@ -29,7 +29,6 @@ public class TbPozoFacade extends AbstractFacade<TbPozo> implements TbPozoFacade
         List list = s.createQuery(hql, TbPozo.class)
     		.setParameter("idProvincia", idProvincia)
     		.setParameter("idDistrito", idDistrito)
-    		.setParameter("habilitado", true)
     		.list();
         
         if (list != null) {

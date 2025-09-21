@@ -40,7 +40,7 @@ import jakarta.persistence.Transient;
     // (b)... esta esta en uso
     @NamedNativeQuery(
         name = "ca_TableBeanBinding_ReclamosPendientes.getApelacionesPendientesByProvinciaDistritoFechaiFechaf",
-        query = "select * from sp_mac_buscar_apelaciones_pendientes_by_p_d_fi_ff(:idProvincia,:idDistrito,:numDoc,:idArea,:fechaI,:fechaF",
+        query = "select * from sp_mac_buscar_apelaciones_pendientes_by_p_d_fi_ff(:idProvincia,:idDistrito,:numDoc,:idArea,:fechaI,:fechaF)",
         resultSetMapping = "mappingReclamosPendientes"),
     // --deja de usarse por ...(c)
     /*
