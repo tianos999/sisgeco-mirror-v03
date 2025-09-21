@@ -2651,7 +2651,7 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
       s.persist(tbSuministroUsuarioAlta);
       s.flush();
       
-      // al usar metodo 'MERGE' toma bastaste tiempo, se cambio a query Nativo - JAFETH
+      // al usar metodo 'MERGE' toma bastaste tiempo, se cambio a createMutationQuery - JAFETH
       //tbSuministroUsuarioBaja.setIdUsuarioRegistroBaja(servicioUsuario.getDniUsuario());
       //s.merge(tbSuministroUsuarioBaja);
       //s.flush();

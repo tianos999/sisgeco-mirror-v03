@@ -236,9 +236,9 @@ public class CalidadDAO {
       SET cantidad = :cantidad 
       WHERE numero_programa = :idPrograma""";
 
-    MutationQuery query = s.createMutationQuery(sql);
-    query.setParameter("cantidad", cantidad);
-    query.setParameter("idPrograma", idPrograma);
+    MutationQuery query = s.createMutationQuery(sql)
+     .setParameter("cantidad", cantidad)
+     .setParameter("idPrograma", idPrograma);
 
     return query.executeUpdate();
   }

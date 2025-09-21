@@ -2588,10 +2588,17 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
     try {
       TbPeriodo periodo = periodoFacadeLocal.buscarPeriodo(s, anio, mes, false);
       
+      if (periodo == null) {
+        return exito;
+      }
+      
+      int idPeriodoAnio = periodo.getTbPeriodoPK().getIdPeriodoAnio();
+      int idPeriodoMes = periodo.getTbPeriodoPK().getIdPeriodoMes();
+      
       estadoDistrito = (TbPeriodoEstadoDistrito) s.get(TbPeriodoEstadoDistrito.class,
           new TbPeriodoEstadoDistritoPK(
-            periodo.getTbPeriodoPK().getIdPeriodoAnio(),
-            periodo.getTbPeriodoPK().getIdPeriodoMes(), 
+            idPeriodoAnio,
+            idPeriodoMes, 
             id_provincia, 
             id_distrito, 
             id_ciclo)
@@ -2603,7 +2610,12 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
       
       estadoDistrito.setPorcentajeAvanceProceso(1);
       tx = Ses.beginTransaction(s);
-      s.merge(estadoDistrito);
+      // al usar metodo 'MERGE' toma bastaste tiempo, se cambio a createMutationQuery - JAFETH
+      //En vez de: "s.merge(estadoDistrito)" se esta usando "updatePeriodoEstadoDistrito()"
+      // s.merge(estadoDistrito);
+      updatePeriodoEstadoDistrito(s, estadoDistrito, idPeriodoAnio, 
+        idPeriodoMes, id_provincia, id_distrito, id_ciclo);
+      
       s.flush();
       tx.commit();
       
@@ -3096,10 +3108,15 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
         if (bloques > 100) {
         //if (bloques > 800) {
           int porc = (cantidad_avance_registros * 100) / cantidad_total_registros;
-          estadoDistrito.setPorcentajeAvanceProceso(porc);
+          estadoDistrito.setPorcentajeAvanceProceso(porc); 
           
           tx = Ses.beginTransaction(s);
-          s.merge(estadoDistrito);
+          // al usar metodo 'MERGE' toma bastaste tiempo, se cambio a createMutationQuery - JAFETH
+          //En vez de: "s.merge(estadoDistrito)" se esta usando "updatePeriodoEstadoDistrito()"
+          // s.merge(estadoDistrito);
+          updatePeriodoEstadoDistrito(s, estadoDistrito, idPeriodoAnio, 
+            idPeriodoMes, id_provincia, id_distrito, id_ciclo);
+          
           verlog.info("Porc:" + porc);
           s.flush();
           s.clear();
@@ -3157,10 +3174,15 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
       estadoDistrito.setFechaGeneracionPreconsumos(fechaGeneracionPreconsumos);
       
       tx = Ses.beginTransaction(s);
-      s.merge(estadoDistrito);
+      // al usar metodo 'MERGE' toma bastaste tiempo, se cambio a createMutationQuery - JAFETH
+      //En vez de: "s.merge(estadoDistrito)" se esta usando "updatePeriodoEstadoDistrito()"
+      updatePeriodoEstadoDistrito(s, estadoDistrito, idPeriodoAnio, 
+        idPeriodoMes, id_provincia, id_distrito, id_ciclo);
+      
       TbDistrito distrito = (TbDistrito) s.get(TbDistrito.class, new TbDistritoPK(id_provincia, id_distrito));
       Nombre_Distrito = distrito.getDescripcionDistrito();
       Nombre_Provincia = distrito.getTbProvincia().getDescripcionProvincia();
+      
       s.flush();
       s.clear();
       tx.commit();
@@ -3181,6 +3203,32 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
     }
     
     return exito;
+  }
+  
+  private void updatePeriodoEstadoDistrito(Session s, TbPeriodoEstadoDistrito o, 
+    int anio, int mes, int idProvincia, int idDistrito, int ciclo) {
+    String sql = """
+    UPDATE TbPeriodoEstadoDistrito 
+    SET porcentajeAvanceProceso = :porcentajeAvanceProceso,
+    fechaGeneracionPreconsumos = :fechaGeneracionPreconsumos  
+    WHERE 
+    tbPeriodoEstadoDistritoPK.idPeriodoAnio = :anio 
+    and tbPeriodoEstadoDistritoPK.idPeriodoMes = :mes 
+    and tbPeriodoEstadoDistritoPK.idProvinciaCiclo = :idProvincia 
+    and tbPeriodoEstadoDistritoPK.idDistritoCiclo = :idDistrito 
+    and tbPeriodoEstadoDistritoPK.idCiclo = :ciclo""";
+    
+    MutationQuery mutation = s.createMutationQuery(sql)
+      .setParameter("anio", anio)
+      .setParameter("mes", mes)
+      .setParameter("idProvincia", idProvincia)
+      .setParameter("idDistrito", idDistrito)
+      .setParameter("ciclo", ciclo)
+      .setParameter("porcentajeAvanceProceso", o.getPorcentajeAvanceProceso())
+      .setParameter("fechaGeneracionPreconsumos", o.getFechaGeneracionPreconsumos())
+    ;
+    
+    int updatedCount = mutation.executeUpdate();
   }
 
   @Override
