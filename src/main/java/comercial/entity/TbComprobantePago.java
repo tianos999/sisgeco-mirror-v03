@@ -30,7 +30,7 @@ import jakarta.xml.bind.annotation.XmlTransient;
  * @author jacostap
  */
 @Entity
-@Table(name = "facturacion_electronica.tb_comprobante_pago")
+@Table(name = "tb_comprobante_pago", schema = "facturacion_electronica")
 @XmlRootElement
 @NamedQueries({
     @NamedQuery(name = "TbComprobantePago.findAll", query = "SELECT t FROM TbComprobantePago t"),
@@ -109,9 +109,11 @@ public class TbComprobantePago implements Serializable {
   private static final long serialVersionUID = 1L;
   
   @Id
-  @SequenceGenerator(name = "myGeneradorTbComprobantePago",
-      sequenceName = "facturacion_electronica.tb_comprobante_pago_id_corr_comprobante_seq",
-      allocationSize = 1)
+  @SequenceGenerator(
+      name = "myGeneradorTbComprobantePago",
+      sequenceName = "tb_comprobante_pago_id_corr_comprobante_seq",
+      allocationSize = 1
+  )
   @GeneratedValue(generator = "myGeneradorTbComprobantePago", strategy = GenerationType.SEQUENCE)
   @Basic(optional = false)
   @Column(name = "id_corr_comprobante")

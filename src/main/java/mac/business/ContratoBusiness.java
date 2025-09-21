@@ -971,6 +971,7 @@ public class ContratoBusiness implements ContratoBusinessLocal {
     @Autowired
 	private ConsultaMACDAOLocal consultaMACDAOLocal;
 
+    @Autowired
 	private ServicioDescObjetoTipo servicioDescObjetoTipo;
 
 	@Autowired
