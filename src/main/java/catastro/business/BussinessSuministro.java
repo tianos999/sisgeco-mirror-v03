@@ -5913,24 +5913,25 @@ public class BussinessSuministro implements BussinessSuministroLocal {
       if (suministro == null) {
         throw new ExceptionAdministrarSuministro("SUMINISTRO NO EXISTE");
       }
-      cadenaCategoriasAbreviatVigente = beanBindingRecaudacionDAOLocal
-          .obtenerCategoriasAbreviatVigenteSuministro(s, numInscripcion);
-      List<ca_TableBeanBinding_Suministros_Hijos> listSuministrosDependientes =
-          new ArrayList<ca_TableBeanBinding_Suministros_Hijos>();
-      if (Parametro.IdTipoSuministroT_MULTIFAMILIAR_PRINCIPAL
-          .compare(suministro.getIdTipoSuministroT())) {
-        listSuministrosDependientes =
-            administrarSuministroDAOLocal.buscarSuministrosHijos(s, numInscripcion);
+      cadenaCategoriasAbreviatVigente = beanBindingRecaudacionDAOLocal.obtenerCategoriasAbreviatVigenteSuministro(s, numInscripcion);
+      List<ca_TableBeanBinding_Suministros_Hijos> listSuministrosDependientes = new ArrayList<ca_TableBeanBinding_Suministros_Hijos>();
+      if (Parametro.IdTipoSuministroT_MULTIFAMILIAR_PRINCIPAL.compare(suministro.getIdTipoSuministroT())) {
+        listSuministrosDependientes = administrarSuministroDAOLocal.buscarSuministrosHijos(s, numInscripcion);
       } else {
-        ca_TableBeanBinding_Suministros_Hijos caSuministro =
-            new ca_TableBeanBinding_Suministros_Hijos();
+        ca_TableBeanBinding_Suministros_Hijos caSuministro = new ca_TableBeanBinding_Suministros_Hijos();
         caSuministro.setNum_inscrip(suministro.getNumInscripcion());
         caSuministro.setCod_catastral(suministro.getIdProvincia() + "-" + suministro.getIdDistrito()
             + "-" + suministro.getIdSector() + "-" + suministro.getIdManzana() + "-"
             + suministro.getLote() + "-" + suministro.getSublote());
         caSuministro.setNombre_cli(suministro.getNombreTitularSuministro());
+
         caSuministro.setDesc_tipo_suministro(
-            Parametro.getTipoSuministro(suministro.getIdTipoSuministroT()).getDescripcion());
+                Optional.ofNullable(suministro.getIdTipoSuministroT())
+                          .map(Parametro::getTipoSuministro)
+                          .map(Parametro::getDescripcion)
+                          .orElse("")
+        );
+
         caSuministro.setDireccion(suministro.getDireccionPredio());
         caSuministro.setCategoria_suministro(cadenaCategoriasAbreviatVigente);
 
@@ -5942,8 +5943,14 @@ public class BussinessSuministro implements BussinessSuministroLocal {
       tops.setNumInscripcion(numInscripcion);
       tops.setPromedioVolumen(suministro.getVolumenPromUlt());
       tops.setHabilitado(suministro.getHabilitado());
+
       tops.setDescTipoSuministro_t(
-          Parametro.getTipoSuministro(suministro.getIdTipoSuministroT()).getDescripcion());
+                Optional.ofNullable(suministro.getIdTipoSuministroT())
+                        .map(Parametro::getTipoSuministro)
+                        .map(Parametro::getDescripcion)
+                        .orElse("")
+      );
+
       if (cadenaCategoriasAbreviatVigente != null) {
         tops.setCategoriaSuministro(cadenaCategoriasAbreviatVigente);
       }

@@ -3583,19 +3583,14 @@ public class ControladorMedicion {
     
     try {
       Long numInscripcion = Util_Request.getLong(req, "numInscripcion");
-      TO_PromedioSuministro promedioSuministro =
-          delegateCatastro.buscarPromedioSuministro(numInscripcion);
+      TO_PromedioSuministro promedioSuministro = delegateCatastro.buscarPromedioSuministro(numInscripcion);
       if (promedioSuministro != null) {
-        if (promedioSuministro
-            .getPromedioVolumen() == Parametro.idVolumenPromedio_NO_TIENE_PROMEDIO_VALIDO
-                .getInt()) {
-          promedioSuministro.setVolumenPromedio(
-              Parametro.idVolumenPromedio_NO_TIENE_PROMEDIO_VALIDO.getDescripcion());
+        if (promedioSuministro.getPromedioVolumen() == Parametro.idVolumenPromedio_NO_TIENE_PROMEDIO_VALIDO.getInt()) {
+          promedioSuministro.setVolumenPromedio(Parametro.idVolumenPromedio_NO_TIENE_PROMEDIO_VALIDO.getDescripcion());
         } else {
           promedioSuministro.setVolumenPromedio("" + promedioSuministro.getPromedioVolumen());
         }
-        respuesta.setMensaje("El promedio del Suministro " + numInscripcion + " es: "
-            + promedioSuministro.getPromedioVolumen());
+        respuesta.setMensaje("El promedio del Suministro " + numInscripcion + " es: " + promedioSuministro.getPromedioVolumen());
         respuesta.setId(TO_Respuesta.EXITO);
         respuesta.setData(JSONSerializer.toJSON(promedioSuministro).toString());
       }
