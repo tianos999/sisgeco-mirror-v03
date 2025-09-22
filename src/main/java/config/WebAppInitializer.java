@@ -90,7 +90,10 @@ public class WebAppInitializer implements WebApplicationInitializer {
 			"tesoreria", 
 			"to", 
 			"vma",
-			"lemmap"
+			"lemmap",
+			"cortes",
+			"rehabilitaciones",
+			"repartorecibos"
 		);
 		
 		servletContext.addListener(new ContextLoaderListener(rootContext));

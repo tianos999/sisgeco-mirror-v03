@@ -62,7 +62,8 @@ import org.thymeleaf.templateresolver.ClassLoaderTemplateResolver;
 	"vma",
 	"lemmap",
 	"cortes",
-	"rehabilitaciones"
+	"rehabilitaciones",
+	"repartorecibos"
 })
 @Configuration
 @EnableWebMvc

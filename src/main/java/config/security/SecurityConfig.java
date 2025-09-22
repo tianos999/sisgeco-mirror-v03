@@ -64,7 +64,8 @@ import seguridad.servicios.MyAuthenticationSuccessHandler;
 	"vma",
 	"lemmap",
 	"cortes",
-	"rehabilitaciones"
+	"rehabilitaciones",
+	"repartorecibos"
 })
 @Configuration
 @EnableWebSecurity

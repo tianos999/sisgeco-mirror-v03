@@ -109,11 +109,9 @@ public class TbComprobantePago implements Serializable {
   private static final long serialVersionUID = 1L;
   
   @Id
-  @SequenceGenerator(
-      name = "myGeneradorTbComprobantePago",
-      sequenceName = "tb_comprobante_pago_id_corr_comprobante_seq",
-      allocationSize = 1
-  )
+  @SequenceGenerator(name = "myGeneradorTbComprobantePago",
+		    sequenceName = "tb_comprobante_pago_id_corr_comprobante_seq",
+		    allocationSize = 1)
   @GeneratedValue(generator = "myGeneradorTbComprobantePago", strategy = GenerationType.SEQUENCE)
   @Basic(optional = false)
   @Column(name = "id_corr_comprobante")
