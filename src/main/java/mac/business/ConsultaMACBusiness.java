@@ -1943,7 +1943,11 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
       toSuministro.setNumInscripcion(tbSuministro.getNumInscripcion());
       toSuministro.setNombreCliente(tbSuministro.getNombreTitularSuministro());
       toSuministro.setDescTipoSuministro(
-          Parametro.getTipoSuministro(tbSuministro.getIdTipoSuministroT()).getDescripcion());
+              Optional.ofNullable(tbSuministro.getIdTipoSuministroT())
+                      .map(Parametro::getTipoSuministro)
+                      .map(Parametro::getDescripcion)
+                      .orElse("")
+      );
       toSuministro.setIdTipoSuministro(tbSuministro.getIdTipoSuministroT());
       toSuministro.setDireccionPredio(tbSuministro.getDireccionPredio());
       toSuministro.setIdTipoServicio(tbSuministro.getIdTipoServicioT());

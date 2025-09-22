@@ -79,7 +79,7 @@
                         <tr>
                             <td>(*)TELEFONO</td>
                             <td>
-                                <input type="text" id="txtTelefonoMRP_Mac" name="txtTelefonoMRP_Mac" class="w95" class="textUpper" value="${responsable.telefonoResponsable}" onkeydown="return permiteOnkeyDown(event, 'car')" />
+                                <input type="text" id="txtTelefonoMRP_Mac" name="txtTelefonoMRP_Mac" class="w95" class="textUpper" value="${responsable.telefonoResponsable}" onkeydown="return permiteOnkeyDown(event, 'num')" />
                             </td>
                         </tr>
                     </tbody>

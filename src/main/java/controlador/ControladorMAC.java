@@ -16130,9 +16130,12 @@ public class ControladorMAC {
 		TO_Respuesta respuesta = new TO_Respuesta();
 		TO_ConveniosPorSuministro conveniosPorSuministro = null;
 		TO_DataConvenio dataConvenio = null;
-		Long numConvenio = Util_Request.getLong(request, "numConvenio");
 
 		try {
+
+            Long numConvenio = Optional.ofNullable(Util_Request.getLong(request, "numConvenio"))
+                    .orElseThrow(() -> new IllegalArgumentException("INGRESE NÚMERO FRACCIONAMIENTO"));
+
 			// falta lanzar excepcion si ya esta anulado
 			dataConvenio = delegateMAC.obtenerDataConvenioPorConvenio(numConvenio);
 			Parametro paramEstadoConvenio = Parametro.getEstadoConvenio(dataConvenio.getEstadoConvenio().getId());
@@ -16199,7 +16202,7 @@ public class ControladorMAC {
 			verlog.warn("obtenerDatosConvenio.htm --------- " + ec.getMessage(), ec);
 		} catch (Exception ex) {
 			respuesta.setId(TO_Respuesta.ERROR_EXCEPCION);
-			respuesta.setMensaje(ex.toString());
+			respuesta.setMensaje(ex.getMessage());
 			verlog.warn(ex.toString(), ex);
 		}
 		return JSONSerializer.toJSON(respuesta).toString();
