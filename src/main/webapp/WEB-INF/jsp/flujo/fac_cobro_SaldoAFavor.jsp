@@ -71,7 +71,7 @@
     </div>
 </div>
 <style>
-    .ui-progressbar .ui-progressbar-value { background-image: url(imagenes/progress_bar.gif); }
+    .ui-progressbar .ui-progressbar-value { background-image: url(resources/imagenes/progress_bar.gif); }
 </style>
 
 <div id="dialog-procesar_CSAF_Fac"></div>

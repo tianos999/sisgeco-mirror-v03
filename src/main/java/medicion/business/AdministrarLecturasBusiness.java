@@ -229,20 +229,26 @@ public class AdministrarLecturasBusiness implements AdministrarLecturasBusinessL
 		TbRutaAvanceMedicionPK tbRutaAvanceMedicionPK = null;
 		
 		for (Integer ciclo : ciclos) {
-			TbCicloMedicionPK tbCicloMedicionPK = new TbCicloMedicionPK(tbPeriodoPK.getIdPeriodoAnio(),
-					tbPeriodoPK.getIdPeriodoMes(), idProvincia, idDistrito, ciclo);
+			TbCicloMedicionPK tbCicloMedicionPK = new TbCicloMedicionPK(
+			  tbPeriodoPK.getIdPeriodoAnio(),
+			  tbPeriodoPK.getIdPeriodoMes(), 
+			  idProvincia, 
+			  idDistrito, 
+			  ciclo);
 			cicloMedicion = beanBindingMedicionLocal.buscarCicloMedicion(tbCicloMedicionPK);
+			
 			if (cicloMedicion == null) {
 				mapa.put(ciclo, "NO EXITE CICLO DE MEDICI&Oacute;N");
 				continue;
 			}
 
-			if (cicloMedicion.getFlagCierre()) {
+			if (isFlagCierre(cicloMedicion)) {
 				mapa.put(ciclo, "CICLO DE MEDICI&Oacute;N CERRADA");
 				continue;
 			}
 			listaTbCicloMedicion.add(cicloMedicion);
 		}
+		
 		ciclos: for (TbCicloMedicion tbCicloMedicion : listaTbCicloMedicion) {
 			tbRutaAvanceMedicionPK = new TbRutaAvanceMedicionPK();
 			tbRutaAvanceMedicionPK.setIdCiclo(tbCicloMedicion.getTbCicloMedicionPK().getIdCiclo());
@@ -254,8 +260,7 @@ public class AdministrarLecturasBusiness implements AdministrarLecturasBusinessL
 			
 			rutas: for (TbRutaAvanceMedicion tbRutaAvanceMedicion : tbRutaAvanceMedicions) {
 				if (!tbRutaAvanceMedicion.getFlagCerrada()) {
-					mapa.put(tbCicloMedicion.getTbCicloMedicionPK().getIdCiclo(),
-							"CONTIENE RUTAS QUE NO ESTAN CERRADAS");
+					mapa.put(tbCicloMedicion.getTbCicloMedicionPK().getIdCiclo(), "CONTIENE RUTAS QUE NO ESTAN CERRADAS");
 					continue ciclos;
 				}
 			}
@@ -268,6 +273,16 @@ public class AdministrarLecturasBusiness implements AdministrarLecturasBusinessL
 		}
 		
 		return mapa;
+	}
+	
+	private Boolean isFlagCierre(TbCicloMedicion cicloMedicion) {
+	  Boolean flagCierre = cicloMedicion.getFlagCierre();
+	  
+	  if (flagCierre == null) {
+	    return Boolean.FALSE;
+	  }
+	  
+	  return flagCierre;
 	}
 
 	@Override

@@ -97,7 +97,7 @@
     <div id="id_div_Tabla_GenerarConsumos_Med" align='center'></div>
 </div>
 <style>
-	.ui-progressbar .ui-progressbar-value { background-image: url(imagenes/progress_bar.gif); }
+	.ui-progressbar .ui-progressbar-value { background-image: url(resources/imagenes/progress_bar.gif); }
 	</style>
 <script type="text/javascript">
     $(document).ready(function(){

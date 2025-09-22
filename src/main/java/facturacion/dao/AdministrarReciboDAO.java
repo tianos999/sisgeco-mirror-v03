@@ -1215,8 +1215,8 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
       SELECT count(*) 
       from(
       select s.num_inscripcion 
-      FROM tb_historico_consumos as hc " 
-      inner join tb_suministro as s on hc.num_inscripcion=s.num_inscripcion 
+      FROM tb_historico_consumos as hc 
+      inner join tb_suministro as s on hc.num_inscripcion = s.num_inscripcion 
       and hc.id_periodo_anio = :anio 
       and hc.id_periodo_mes = :mes 
       and s.id_provincia = :id_provincia 
@@ -1225,11 +1225,11 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
       group by s.num_inscripcion ) as t""";
     
     int cantidad = s.createNativeQuery(sql, Integer.class)
-        .setParameter("anio", anio)
-        .setParameter("mes", mes)
-        .setParameter("id_provincia", id_provincia)
-        .setParameter("id_distrito", id_distrito)
-        .setParameter("id_ciclo", id_ciclo)
+        .setParameter("anio", anio, Integer.class)
+        .setParameter("mes", mes, Integer.class)
+        .setParameter("id_provincia", id_provincia, Integer.class)
+        .setParameter("id_distrito", id_distrito, Integer.class)
+        .setParameter("id_ciclo", id_ciclo, Integer.class)
         .uniqueResult();
         
     return cantidad;

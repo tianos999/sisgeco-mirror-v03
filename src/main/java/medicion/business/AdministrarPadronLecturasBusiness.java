@@ -729,18 +729,15 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
   }
 
   @Override
-  public boolean generacionConsumos(int id_provincia, int id_distrito, int id_ciclo, int anio,
-      int mes, String usuario_responsable) throws Exception {
+  public boolean generacionConsumos(int id_provincia, int id_distrito, int id_ciclo, int anio, int mes, String usuario_responsable) throws Exception {
     Session s = null;
     boolean exito = false;
 
     try {
       s = Sesion.getSesionProcesosComerciales();
-      exito = administrarPadronLecturasDAOLocal.generacionConsumos(s, id_provincia, id_distrito,
-          id_ciclo, anio, mes, -1, usuario_responsable);
+      exito = administrarPadronLecturasDAOLocal.generacionConsumos(s, id_provincia, id_distrito, id_ciclo, anio, mes, -1, usuario_responsable);
       if (exito) {
-        exito = administrarPadronLecturasDAOLocal.cerrarRutasAvanceMedicion(s, anio, mes,
-            id_provincia, id_distrito, id_ciclo);
+        exito = administrarPadronLecturasDAOLocal.cerrarRutasAvanceMedicion(s, anio, mes, id_provincia, id_distrito, id_ciclo);
       }
     } finally {
       Sesion.cerrarSession(s);

@@ -79,7 +79,7 @@
     </div>
 </div>
 <style>
-    .ui-progressbar .ui-progressbar-value { background-image: url(imagenes/progress_bar.gif); }
+    .ui-progressbar .ui-progressbar-value { background-image: url(resources/imagenes/progress_bar.gif); }
 </style>
 <div id="dialog-generar_prefacturacion_Pre_Fac"></div>
 <div id="dialog-eliminar_Pre_Fac"></div>

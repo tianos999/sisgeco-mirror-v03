@@ -153,7 +153,8 @@ public class SeudoTO {
             o.setNumAtipicasLevantadas(temp.getNroAtipLevantadas() != null ? temp.getNroAtipLevantadas() : 0);
             o.setFlagCierre(temp.getFlagCierre() != null ? temp.getFlagCierre() : false);
             o.setIdCicloMediCompleto(o.getIdProvincia()+"-"+o.getIdDistrito()+"-"+o.getIdCiclo());
-            if(id_provincia_user==0){                
+            
+            if(id_provincia_user==0){
                 listaSend.add(o);
             }else{
                 if(id_distrito_user==0){

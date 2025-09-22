@@ -216,33 +216,25 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
 
   @Override
   public List<TbCategoria> obtenerTodasCategoria(Session s) {
-    List<TbCategoria> listTbCategoria = null;
-
     String hql = """
         from TbCategoria
         inner join fetch tbCategoria.tbCategoriaVolumenMinimo
         where habilitado = true
-        order by idCorrCategoria
-        """;
+        order by idCorrCategoria""";
 
-    listTbCategoria = s.createQuery(hql, TbCategoria.class).list();
-
-    return listTbCategoria;
+    return s.createQuery(hql, TbCategoria.class).list();
   }
 
   @Override
   public TbCategoria buscarTbCategoria(Session s, long categoria) throws RuntimeException {
-    TbCategoria tbCategoria = null;
     String hql = """
-          		from TbCategoria
-          		where idCorrCategoria = :idCorrCategoria
-          		and habilitado = true
-        """;
+		from TbCategoria
+		where idCorrCategoria = :idCorrCategoria
+		and habilitado = true""";
 
-    tbCategoria = (TbCategoria) s.createQuery(hql, TbCategoria.class)
-        .setParameter("idCorrCategoria", categoria).uniqueResult();
-
-    return tbCategoria;
+    return s.createQuery(hql, TbCategoria.class)
+        .setParameter("idCorrCategoria", categoria)
+        .uniqueResult();
   }
 
   @Override
@@ -253,34 +245,28 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
   @Override
   public TbAmbitoTarifario buscarAmbitoTarifario(Session s, long idAmbitoTarifario)
       throws RuntimeException {
-    TbAmbitoTarifario tbAmbitoTarifario = null;
 
     String hql = """
-              	from TbAmbitoTarifario
-          		where idAmbitoTarifario = :idAmbitoTarifario
-        	and habilitado = true
-        """;
+      from TbAmbitoTarifario
+      where idAmbitoTarifario = :idAmbitoTarifario
+      and habilitado = true""";
 
-    tbAmbitoTarifario = (TbAmbitoTarifario) s.createQuery(hql, TbAmbitoTarifario.class)
-        .setParameter("idAmbitoTarifario", idAmbitoTarifario).uniqueResult();
-
-    return tbAmbitoTarifario;
+    return s.createQuery(hql, TbAmbitoTarifario.class)
+        .setParameter("idAmbitoTarifario", idAmbitoTarifario)
+        .uniqueResult();
   }
 
   @Override
   public List<TbAmbitoTarifario> obtenerTodosAmbitosTarifarios(Session s) throws RuntimeException {
-    List<TbAmbitoTarifario> listTbAmbitoTarifario = null;
 
     String hql = """
-          		from TbAmbitoTarifario
-          		where habilitado = :habilitado
-          		Order by idAmbitoTarifario ASC
-        """;
+		from TbAmbitoTarifario
+		where habilitado = :habilitado
+		Order by idAmbitoTarifario ASC""";
 
-    listTbAmbitoTarifario =
-        s.createQuery(hql, TbAmbitoTarifario.class).setParameter("habilitado", true).list();
-
-    return listTbAmbitoTarifario;
+    return s.createQuery(hql, TbAmbitoTarifario.class)
+      .setParameter("habilitado", true)
+      .list();
   }
 
   @Override
@@ -289,17 +275,16 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
     List<TbAmbitoTarifarioCategoria> listTbAmbitoTarifarioCategoria = null;
     try {
 
-      String hql =
-          """
-              	from TbAmbitoTarifarioCategoria tbAmbitoTarifarioCategoria
-              	inner join fetch tbAmbitoTarifarioCategoria.tbCategoria
-              	where tbAmbitoTarifarioCategoria.tbAmbitoTarifario.idAmbitoTarifario = :tbAmbitoTarifario.idAmbitoTarifario
-              	and tbAmbitoTarifarioCategoria.habilitado = true
-              	order by tbAmbitoTarifarioCategoria.ambitoTarifarioCategoria ASC
-              """;
+      String hql = """
+    	from TbAmbitoTarifarioCategoria tbAmbitoTarifarioCategoria
+    	inner join fetch tbAmbitoTarifarioCategoria.tbCategoria
+    	where tbAmbitoTarifarioCategoria.tbAmbitoTarifario.idAmbitoTarifario = :tbAmbitoTarifario.idAmbitoTarifario
+    	and tbAmbitoTarifarioCategoria.habilitado = true
+    	order by tbAmbitoTarifarioCategoria.ambitoTarifarioCategoria ASC""";
 
       listTbAmbitoTarifarioCategoria = s.createQuery(hql, TbAmbitoTarifarioCategoria.class)
-          .setParameter("tbAmbitoTarifario.idAmbitoTarifario", idAmbitoTarifario).list();
+      .setParameter("tbAmbitoTarifario.idAmbitoTarifario", idAmbitoTarifario)
+      .list();
 
     } catch (Exception ex) {
       throw ex;
@@ -320,44 +305,34 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
   @Override
   public TbAmbitoTarifarioTarifa buscarAmbTarifarioTarifa(Session s, long idAmbitoTarifarioTarifa)
       throws RuntimeException {
-    TbAmbitoTarifarioTarifa tbAmbitoTarifarioTarifa = null;
 
-    String hql =
-        """
-            	from TbAmbitoTarifarioTarifa tbAmbitoTarifarioTarifa
-            	inner join fetch tbAmbitoTarifarioTarifa.tbAmbitoTarifarioCategoria tbAmbitoTarifarioCategoria
-            	where tbAmbitoTarifarioTarifa.idCorrAmbitoTarifarioTarifa = :idCorrAmbitoTarifarioTarifa
-            	and tbAmbitoTarifarioTarifa.tbAmbitoTarifarioCategoria.habilitado = true
-            	Order by tbAmbitoTarifarioTarifa.idCorrAmbitoTarifarioTarifa ASC
-            """;
+    String hql = """
+  	from TbAmbitoTarifarioTarifa tbAmbitoTarifarioTarifa
+  	inner join fetch tbAmbitoTarifarioTarifa.tbAmbitoTarifarioCategoria tbAmbitoTarifarioCategoria
+  	where tbAmbitoTarifarioTarifa.idCorrAmbitoTarifarioTarifa = :idCorrAmbitoTarifarioTarifa
+  	and tbAmbitoTarifarioTarifa.tbAmbitoTarifarioCategoria.habilitado = true
+  	Order by tbAmbitoTarifarioTarifa.idCorrAmbitoTarifarioTarifa ASC""";
 
-    tbAmbitoTarifarioTarifa =
-        (TbAmbitoTarifarioTarifa) s.createQuery(hql, TbAmbitoTarifarioTarifa.class)
-            .setParameter("idCorrAmbitoTarifarioTarifa", idAmbitoTarifarioTarifa).uniqueResult();
-
-    return tbAmbitoTarifarioTarifa;
+    return s.createQuery(hql, TbAmbitoTarifarioTarifa.class)
+    .setParameter("idCorrAmbitoTarifarioTarifa", idAmbitoTarifarioTarifa)
+    .uniqueResult();
   }
 
   @Override
   public List<TbAmbitoTarifarioTarifa> buscarAmbTarifarioTarifPorAmbTarifarioCat(Session s,
       long idAmbitoTarifarioCat) throws Exception {
-    List<TbAmbitoTarifarioTarifa> listTbAmbitoTarifarioTarifa = null;
 
-    String hql =
-        """
-                 	from TbAmbitoTarifarioTarifa tbAmbitoTarifarioTarifa
-            inner join fetch tbAmbitoTarifarioTarifa.tbAmbitoTarifarioCategoria tbAmbitoTarifarioCategoria
-            where tbAmbitoTarifarioTarifa.tbAmbitoTarifarioCategoria.ambitoTarifarioCategoria = :tbAmbitoTarifarioCategoria.ambitoTarifarioCategoria
-            and tbAmbitoTarifarioTarifa.tbAmbitoTarifarioCategoria.habilitado = true
-            and tbAmbitoTarifarioTarifa.habilitado = true
-            order by tbAmbitoTarifarioTarifa.idCorrAmbitoTarifarioTarifa ASC
-            """;
+    String hql = """
+      from TbAmbitoTarifarioTarifa tbAmbitoTarifarioTarifa
+      inner join fetch tbAmbitoTarifarioTarifa.tbAmbitoTarifarioCategoria tbAmbitoTarifarioCategoria
+      where tbAmbitoTarifarioTarifa.tbAmbitoTarifarioCategoria.ambitoTarifarioCategoria = :ambitoTarifarioCategoria
+      and tbAmbitoTarifarioTarifa.tbAmbitoTarifarioCategoria.habilitado = true
+      and tbAmbitoTarifarioTarifa.habilitado = true
+      order by tbAmbitoTarifarioTarifa.idCorrAmbitoTarifarioTarifa ASC""";
 
-    listTbAmbitoTarifarioTarifa = s.createQuery(hql, TbAmbitoTarifarioTarifa.class)
-        .setParameter("tbAmbitoTarifarioCategoria.ambitoTarifarioCategoria", idAmbitoTarifarioCat)
+    return s.createQuery(hql, TbAmbitoTarifarioTarifa.class)
+        .setParameter("ambitoTarifarioCategoria", idAmbitoTarifarioCat)
         .list();
-
-    return listTbAmbitoTarifarioTarifa;
   }
 
   @Override
@@ -417,6 +392,7 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
       s.merge(tbAmbitoTarifarioCategoria);
       TbAmbitoTarifarioCategoriaVolumenMinimo tbAmbitoTarifarioCategoriaVolumenMinimo =
           tbAmbitoTarifarioCategoria.getTbAmbitoTarifarioCategoriaVolumenMinimo();
+      
       if (tbAmbitoTarifarioCategoriaVolumenMinimo == null) {
         tbAmbitoTarifarioCategoriaVolumenMinimo = new TbAmbitoTarifarioCategoriaVolumenMinimo();
         tbAmbitoTarifarioCategoriaVolumenMinimo
@@ -1085,15 +1061,16 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
   public List<TbAsientosInterface> buscarConceptosAsientos(Session s, long idConcepto)
       throws Exception {
     List<TbAsientosInterface> listaTbAsientosInterface = null;
+    
     try {
 
       String hql = """
         from TbAsientosInterface tbAsientosInterface
-        where tbAsientosInterface.tbAsientosInterfacePK.idConcepto = :tbAsientosInterfacePK.idConcepto
+        where tbAsientosInterface.tbAsientosInterfacePK.idConcepto = :idConcepto
         order by tbAsientosInterface.tbAsientosInterfacePK.idMomento ASC""";
 
       listaTbAsientosInterface = s.createQuery(hql, TbAsientosInterface.class)
-          .setParameter("tbAsientosInterfacePK.idConcepto", idConcepto).list();
+          .setParameter("idConcepto", idConcepto).list();
     } catch (Exception ex) {
       throw ex;
     }
@@ -1148,8 +1125,9 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
     TbCargosSuministro tbCargo = null;
     try {
       tbCargo =
-          (TbCargosSuministro) s.createNamedQuery("TbCargosSuministro.findByIdCorrCargosSuministro")
-              .setParameter("idCorrCargosSuministro", idCargo).uniqueResult();
+          s.createNamedQuery("TbCargosSuministro.findByIdCorrCargosSuministro", TbCargosSuministro.class)
+          .setParameter("idCorrCargosSuministro", idCargo)
+          .uniqueResult();
     } catch (Exception e) {
       verlog.warn("Error en ADMINISTRARTABLASDAO buscarTbCargo" + e.getMessage(), e);
     }
@@ -1160,13 +1138,14 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
   public void eliminarCargo(Session s, Long idCargo, String observacion) throws Exception {
     TbCargosSuministro tbCargoSuministro;
     try {
-      tbCargoSuministro =
-          (TbCargosSuministro) s.createNamedQuery("TbCargosSuministro.findByIdCorrCargosSuministro")
-              .setParameter("idCorrCargosSuministro", idCargo).uniqueResult();
+      tbCargoSuministro = s.createNamedQuery("TbCargosSuministro.findByIdCorrCargosSuministro", TbCargosSuministro.class)
+        .setParameter("idCorrCargosSuministro", idCargo)
+        .uniqueResult();
 
       if (tbCargoSuministro == null) {
         throw new ExceptionComercial("CARGO DE SUMINISTRO NO ENCONTRADO");
       }
+      
       TbCargosSuministroAnulados tbCargosSuministroAnulados = new TbCargosSuministroAnulados();
       tbCargosSuministroAnulados
           .setIdCorrCargosSuministroAnulados(tbCargoSuministro.getIdCorrCargosSuministro());
@@ -1280,22 +1259,19 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
 
   @Override
   public TbPeriodo obtenerPeriodo(Session s, int anio, int mes) throws Exception {
-    TbPeriodo tbPeriodo = null;
-    tbPeriodo = (TbPeriodo) s.createNamedQuery("TbPeriodo.findByIdPeriodoAnioMes")
-        .setParameter("idPeriodoAnio", anio).setParameter("idPeriodoMes", mes).uniqueResult();
-    return tbPeriodo;
+    return s.createNamedQuery("TbPeriodo.findByIdPeriodoAnioMes", TbPeriodo.class)
+        .setParameter("idPeriodoAnio", anio)
+        .setParameter("idPeriodoMes", mes)
+        .uniqueResult();
   }
 
   @Override
   public List<TbBancoEmpresaCuentaCorriente> buscarTodosTbBancoEmpresaCuentaCorriente(Session s) {
-    List<TbBancoEmpresaCuentaCorriente> lista = null;
-
     String hql = """
          		from TbBancoEmpresaCuentaCorriente tbBancoEmpresaCuentaCorriente
         order by tbBancoEmpresaCuentaCorriente.idCorrBancoEmpresaCuentaCorriente ASC""";
 
-    lista = s.createQuery(hql, TbBancoEmpresaCuentaCorriente.class).list();
-    return lista;
+    return s.createQuery(hql, TbBancoEmpresaCuentaCorriente.class).list();
   }
 
   @Override
@@ -1694,10 +1670,13 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
       throws Exception {
     if (s != null) {
       TbCodigoQrVisanet tbCodigoQrVisanet = s.createNamedQuery("TbCodigoQrVisanet.findByIdCorrCodigoQr", TbCodigoQrVisanet.class)
-              .setParameter("idCorrCodigoQr", idCorrCodigoQr).uniqueResult();
+        .setParameter("idCorrCodigoQr", idCorrCodigoQr)
+        .uniqueResult();
+      
       if (tbCodigoQrVisanet == null) {
         throw new ExceptionComercial("");
       }
+      
       tbCodigoQrVisanet.setIdEstadoImagenCodigoQrT(idEstadoImagenQr);
       s.merge(tbCodigoQrVisanet);
       s.flush();

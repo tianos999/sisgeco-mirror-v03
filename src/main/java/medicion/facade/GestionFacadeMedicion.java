@@ -367,8 +367,7 @@ public class GestionFacadeMedicion implements GestionFacadeMedicionRemote {
   @Override
   public Map<Integer, String> cerrarCiclosMedicion(int idProvincia, int idDistrito,
       ArrayList<Integer> ciclos, TbPeriodoPK tbPeriodoPK) throws ExceptionComercial, Exception {
-    return administrarLecturasBusinessLocal.cerrarCiclosMedicion(idProvincia, idDistrito, ciclos,
-        tbPeriodoPK);
+    return administrarLecturasBusinessLocal.cerrarCiclosMedicion(idProvincia, idDistrito, ciclos, tbPeriodoPK);
   }
 
   @Override

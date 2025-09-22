@@ -35,6 +35,7 @@ import facturacion.delegate.DelegateFacturacion;
 import helper.Fecha;
 import helper.Funciones;
 import helper.JSON_Util;
+import helper.Ses;
 import helper.Util_Request;
 import helper.Utiles_Convert_Entidad_TO;
 import helper.Utiles_Varios;
@@ -635,7 +636,7 @@ public class ControladorMedicion {
           TbCicloMedicion tbCicloMedicion =
               delegateMedicion.buscarTbCicloMedicion(anio, mes, idProvincia, idDistrito, idCiclo);
           if (tbCicloMedicion != null) {
-            if (tbCicloMedicion.getFlagCierre()) {
+            if (isFlagCierre(tbCicloMedicion)) {
               rpta.setId(TO_Respuesta.FRACASO);
               rpta.setMensaje("CICLO DE MEDICI&Oacute;N CERRADO ");
             } else {
@@ -656,6 +657,7 @@ public class ControladorMedicion {
                 obj.put("porc_S", cicloMedicion.getPorcCritSocial());
                 obj.put("data", JSONSerializer.toJSON(lista).toString());
                 obj.put("flag_ciclo_cerrado", cicloMedicion.getFlagCierre());
+                
                 if (cicloMedicion.getPorcCritDomestica() == null
                     || cicloMedicion.getPorcCritComercial() == null
                     || cicloMedicion.getPorcCritDomestica2() == null
@@ -1417,7 +1419,7 @@ public class ControladorMedicion {
               tbSuministro.getIdProvincia(), tbSuministro.getIdDistrito(),
               tbSuministro.getTbCiclo().getTbCicloPK().getIdCiclo());
           if (tbCicloMedicion != null) {
-            if (!tbCicloMedicion.getFlagCierre()) {
+            if (!isFlagCierre(tbCicloMedicion)) {
               Fecha ahora = new Fecha();
               int diaInicioTomaLecturas =
                   new Fecha(cronogramaFacturacion.getFechaInicioTomaLecturas()).getAnio() * 365
@@ -1584,11 +1586,10 @@ public class ControladorMedicion {
       int id_distrito = Util_Request.getInt(request, "id_distrito");
       int id_ciclo = Util_Request.getInt(request, "id_ciclo");
       int anio = Util_Request.getInt(request, "anio");
-      int mes = Util_Request.getInt(request, "mes");
+      int mes = Util_Request.getInt(request, "mes"); 
+      String usuario_responsable = Ses.getAuthUsername();
       
-      String username = Ses.getAuthUsername();
-      
-      boolean exito = procesosComerciales.tarea_generarConsumos(anio, mes, id_provincia, id_distrito, id_ciclo, username);
+      boolean exito = procesosComerciales.tarea_generarConsumos(anio, mes, id_provincia, id_distrito, id_ciclo, usuario_responsable);
       
       if (exito) {
         rpta.setId(TO_Respuesta.EXITO);
@@ -1623,7 +1624,7 @@ public class ControladorMedicion {
       TbCicloMedicion cicloMedicion = delegateCatastro.buscarTbCicloMedicion(pk);
       
       if (cicloMedicion != null) {
-        if (!cicloMedicion.getFlagCierre()) {
+        if (!isFlagCierre(cicloMedicion)) {
           rpta.setId(TO_Respuesta.FRACASO);
           rpta.setMensaje("AUN NO SE HA CERRADO EL CICLO DE MEDICI&Oacute;N");
         } else if (cicloMedicion.getFlagConsumosGenerados()) {
@@ -1633,7 +1634,7 @@ public class ControladorMedicion {
           Boolean hayCriticasSinLevantar = delegateMedicion.verificarHayCriticasSinLevantar(anio, mes, id_provincia, id_distrito, id_ciclo);
           
           if (hayCriticasSinLevantar) {
-            throw new ExceptionComercial("HAY CRÍTICAS SIN LEVANTAR!!!!. VERIFIQUE Y COMUNÍQUESE CON INFORMÁTICA....");
+            throw new ExceptionComercial("HAY CRÍTICAS SIN LEVANTAR!. VERIFIQUE Y COMUNÍQUESE CON INFORMÁTICA....");
           }
           
           TbPeriodoEstadoDistrito estadoDistrito = delegateFacturacion.buscarPeriodoEstado(id_provincia, id_distrito, id_ciclo, anio, mes);
@@ -1641,29 +1642,22 @@ public class ControladorMedicion {
           if (estadoDistrito != null) {
             if (delegateMedicion.verificarAmbitoDistrito(id_provincia, id_distrito)) {
               JSONObject o = new JSONObject();
-              if (estadoDistrito
-                  .getIdEstadoConsumos() == Parametro.idEstadoConsumos_SIN_GENERAR_CONSUMOS
-                      .getInt()) { // 1) {
+              
+              if (estadoDistrito.getIdEstadoConsumos() == Parametro.idEstadoConsumos_SIN_GENERAR_CONSUMOS.getInt()) { // 1
                 rpta.setId(TO_Respuesta.EXITO);
                 o.put("id_estado", estadoDistrito.getIdEstadoConsumos());
                 rpta.setData(JSONSerializer.toJSON(o.toString()).toString());
               }
-              if (estadoDistrito
-                  .getIdEstadoConsumos() == Parametro.idEstadoConsumos_GENERANDO_CONSUMOS
-                      .getInt()) { // 2) {
+              if (estadoDistrito.getIdEstadoConsumos() == Parametro.idEstadoConsumos_GENERANDO_CONSUMOS.getInt()) { // 2
                 rpta.setId(TO_Respuesta.EXITO);
-                rpta.setMensaje(
-                    "SE ESTA GENERANDO LOS CONSUMOS PARA ESTE CICLO.ESPERE POR FAVOR...");
+                rpta.setMensaje("SE ESTA GENERANDO LOS CONSUMOS PARA ESTE CICLO.ESPERE POR FAVOR...");
                 o.put("id_estado", estadoDistrito.getIdEstadoConsumos());
                 o.put("porc_avance", estadoDistrito.getPorcentajeAvanceProceso());
                 rpta.setData(JSONSerializer.toJSON(o.toString()).toString());
               }
-              if (estadoDistrito
-                  .getIdEstadoConsumos() == Parametro.idEstadoConsumos_CONSUMOS_GENERADOS
-                      .getInt()) { // 3) {
+              if (estadoDistrito.getIdEstadoConsumos() == Parametro.idEstadoConsumos_CONSUMOS_GENERADOS.getInt()) { // 3
                 rpta.setId(TO_Respuesta.FRACASO);
-                rpta.setMensaje("YA SE HA GENERADO LOS CONSUMOS A ESTE CICLO EN EL PERIODO " + mes
-                    + "-" + anio);
+                rpta.setMensaje("YA SE HA GENERADO LOS CONSUMOS A ESTE CICLO EN EL PERIODO " + mes + "-" + anio);
               }
             }
           } else {
@@ -2175,6 +2169,7 @@ public class ControladorMedicion {
       if (id_sector > -1) {
         if (numRuta > 0) {
           fileName = directorioTmp + "padronlecturas_" + id_provincia + "_" + id_distrito + "_" + id_sector + "_" + numRuta + "_" + sdf.format(miDate) + "_.xls";
+          
           lista = delegateMedicion.emitirPadronLecturas(id_provincia, id_distrito, anio, mes, id_sector, numRuta, id_ciclo);
           
           if (lista != null && lista.size() > 0) {
@@ -2203,6 +2198,7 @@ public class ControladorMedicion {
           }
           
           String comando = "tar -C " + directorioTmp + " -czvf " + miDir.getAbsolutePath() + ".tar.gz " + miDir.getName();
+          comando = "tar -C /c/eclipse -czvf /c/eclipse/padron.lecturas.2025.09.12.11.37.19.tar.gz padron.lecturas.2025.09.12.11.37.19";
           Process process = Runtime.getRuntime().exec(comando);
           process.waitFor();
           archivoComprimidoDirectorioPadronLecturas(request, res, miDir.getAbsolutePath() + ".tar.gz");
@@ -3366,6 +3362,7 @@ public class ControladorMedicion {
   public @ResponseBody String cerrarCiclosMedicion(ModelMap modelo, HttpServletRequest request) {
     TO_Respuesta rpta = new TO_Respuesta();
     int contNoCerradas = 0;
+    
     try {
       String[] listaCiclosSelecc = request.getParameterValues("ciclosSelecc[]");
       int idProvincia = Util_Request.getInt(request, "idProvincia");
@@ -3378,19 +3375,17 @@ public class ControladorMedicion {
         ciclos.add(Integer.parseInt(string));
       }
 
-      Map<Integer, String> ciclosMap =
-          delegateMedicion.cerrarCiclosMedicion(idProvincia, idDistrito, ciclos, tbPeriodoPK);
+      Map<Integer, String> ciclosMap = delegateMedicion.cerrarCiclosMedicion(idProvincia, idDistrito, ciclos, tbPeriodoPK);
       contNoCerradas = ciclosMap.size();
+      
       if (contNoCerradas == 0) {
         rpta.setId(TO_Respuesta.EXITO);
         rpta.setData(JSONSerializer.toJSON(ciclosMap.entrySet()).toString());
-        rpta.setMensaje("SE CERRO: " + (ciclos.size() - contNoCerradas)
-            + " CICLO(S) DE MEDICI&Oacute;N CON &Eacute;XITO");
+        rpta.setMensaje("SE CERRO: " + (ciclos.size() - contNoCerradas) + " CICLO(S) DE MEDICI&Oacute;N CON &Eacute;XITO");
       } else {
         rpta.setId(TO_Respuesta.FRACASO);
         rpta.setData(JSONSerializer.toJSON(ciclosMap.entrySet()).toString());
-        rpta.setMensaje("NO SE CERRO: " + contNoCerradas
-            + " CICLO(S) DE MEDICI&Oacute;N, VERIFIQUE QUE TODAS LAS RUTAS DEL CICLO ESTEN CERRADAS");
+        rpta.setMensaje("NO SE CERRO: " + contNoCerradas + " CICLO(S) DE MEDICI&Oacute;N, VERIFIQUE QUE TODAS LAS RUTAS DEL CICLO ESTEN CERRADAS");
       }
     } catch (Exception e) {
       verlog.warn(e.toString(), e);
@@ -3534,7 +3529,7 @@ public class ControladorMedicion {
           TbCicloMedicion tbCicloMedicion = delegateMedicion.buscarTbCicloMedicion(anio, mes, id_provincia, id_distrito, id_ciclo);
           
           if (tbCicloMedicion != null) {
-            if (tbCicloMedicion.getFlagCierre()) {
+            if (isFlagCierre(tbCicloMedicion)) {
               rpta.setId(TO_Respuesta.FRACASO);
               rpta.setMensaje("CICLO DE MEDICI&Oacute;N CERRADO ");
             } else {
@@ -3753,7 +3748,8 @@ public class ControladorMedicion {
         obj.put("estatal", cicloMedicion.getPorcCritEstatal());
         obj.put("is_cerrado", cicloMedicion.getFlagCierre());
         rpta.setData(JSONSerializer.toJSON(obj).toString());
-        if (cicloMedicion.getFlagCierre()) {
+        
+        if (isFlagCierre(cicloMedicion)) {
           rpta.setMensaje("EL CICLO YA HA SIDO CERRADO, NO SE PUEDEN MODIFICAR LOS PORCENTAJES");
           rpta.setId(TO_Respuesta.FRACASO);
         } else {
@@ -3797,7 +3793,7 @@ public class ControladorMedicion {
         throw new ExceptionComercial(
             "EL CICLO DE MEDICI&Oacute;N(" + cicloMedicionPK + ") NO EXISTE");
       }
-      if (cicloMedicion.getFlagCierre()) {
+      if (isFlagCierre(cicloMedicion)) {
         throw new ExceptionComercial(
             "EL CICLO YA HA SIDO CERRADO, NO SE PUEDEN MODIFICAR LOS PORCENTAJES");
       }
@@ -4617,8 +4613,8 @@ public class ControladorMedicion {
       int id_ciclo = Util_Request.getInt(request, "id_ciclo");
       int anio = Util_Request.getInt(request, "anio");
       int mes = Util_Request.getInt(request, "mes");
-      String username = Ses.getAuthUsername();
-      boolean exito = procesosComerciales.tarea_generarPreConsumosUsuariosConMedicion(anio, mes, id_provincia, id_distrito, id_ciclo, username);
+      String usuario_responsable = ((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal()).getUsername();
+      boolean exito = procesosComerciales.tarea_generarPreConsumosUsuariosConMedicion(anio, mes, id_provincia, id_distrito, id_ciclo, usuario_responsable);
       
       if (exito) {
         rpta.setId(TO_Respuesta.EXITO);
@@ -4947,7 +4943,7 @@ public class ControladorMedicion {
           TbCicloMedicion tbCicloMedicion =
               delegateMedicion.buscarTbCicloMedicion(anio, mes, idProvincia, idDistrito, idCiclo);
           if (tbCicloMedicion != null) {
-            if (tbCicloMedicion.getFlagCierre()) {
+            if (isFlagCierre(tbCicloMedicion)) {
               rpta.setId(TO_Respuesta.FRACASO);
               rpta.setMensaje("CICLO DE MEDICI&Oacute;N CERRADO ");
             } else {
@@ -5062,7 +5058,7 @@ public class ControladorMedicion {
           TbCicloMedicion tbCicloMedicion = delegateMedicion.buscarTbCicloMedicion(anio, mes,
               id_provincia, id_distrito, id_ciclo);
           if (tbCicloMedicion != null) {
-            if (tbCicloMedicion.getFlagCierre()) {
+            if (isFlagCierre(tbCicloMedicion)) {
               rpta.setId(TO_Respuesta.FRACASO);
               rpta.setMensaje("CICLO DE MEDICI&Oacute;N CERRADO ");
             } else {
@@ -5290,7 +5286,7 @@ public class ControladorMedicion {
           TbCicloMedicion tbCicloMedicion = delegateMedicion.buscarTbCicloMedicion(anio, mes, idProvincia, idDistrito, idCiclo);
           
           if (tbCicloMedicion != null) {
-            if (tbCicloMedicion.getFlagCierre()) {
+            if (isFlagCierre(tbCicloMedicion)) {
               rpta.setId(TO_Respuesta.FRACASO);
               rpta.setMensaje("CICLO DE MEDICI&Oacute;N CERRADO ");
               rpta.setData("");
@@ -5732,7 +5728,7 @@ public class ControladorMedicion {
           TbCicloMedicion tbCicloMedicion = delegateMedicion.buscarTbCicloMedicion(anio, mes,
               id_provincia, id_distrito, id_ciclo);
           if (tbCicloMedicion != null) {
-            if (tbCicloMedicion.getFlagCierre()) {
+            if (isFlagCierre(tbCicloMedicion)) {
               rpta.setId(TO_Respuesta.FRACASO);
               rpta.setMensaje("CICLO DE MEDICIÓN CERRADO ");
             } else {
@@ -5812,7 +5808,7 @@ public class ControladorMedicion {
                 tbSuministro.getIdProvincia(), tbSuministro.getIdDistrito(),
                 tbSuministro.getTbCiclo().getTbCicloPK().getIdCiclo());
             if (tbCicloMedicion != null) {
-              if (tbCicloMedicion.getFlagCierre()) {
+              if (isFlagCierre(tbCicloMedicion)) {
                 rpta.setId(TO_Respuesta.FRACASO);
                 rpta.setMensaje("CICLO DE MEDICIÓN CERRADO");
               } else {
