@@ -2527,15 +2527,14 @@ public class ControladorMedicion {
       
       if (lista.size() > 0) {
         for (TbCicloMedicion cicloMedicion : lista) {
-          if (!cicloMedicion.getFlagCierre()) {
+          if (!isFlagCierre(cicloMedicion)) {
             JSONObject obj = new JSONObject();
             obj.put("numCritiLeva", cicloMedicion.getNroCritLevantadas());
             obj.put("numAtipLeva", cicloMedicion.getNroAtipLevantadas());
             obj.put("numCriti", cicloMedicion.getNroCriticas());
             obj.put("numAtip", cicloMedicion.getNroAtipicas());
             obj.put("idCiclo", cicloMedicion.getTbCiclo().getTbCicloPK().getIdCiclo());
-            obj.put("distrito",
-                cicloMedicion.getTbCiclo().getTbDistrito().getDescripcionDistrito());
+            obj.put("distrito", cicloMedicion.getTbCiclo().getTbDistrito().getDescripcionDistrito());
             obj.put("isCerrada", cicloMedicion.getFlagCierre());
             data.add(obj);
           }
@@ -2545,8 +2544,7 @@ public class ControladorMedicion {
         
         if (numCiclos > 0) {
           rpta.setId(TO_Respuesta.EXITO);
-          rpta.setMensaje(
-              "SE ENCONTR&Oacute;: " + numCiclos + " CICLO(S) DE MEDICI&Oacute;N SIN CERRAR");
+          rpta.setMensaje("SE ENCONTR&Oacute;: " + numCiclos + " CICLO(S) DE MEDICI&Oacute;N SIN CERRAR");
           rpta.setData(data.toString());
         } else {
           rpta.setId(TO_Respuesta.FRACASO);
@@ -2558,11 +2556,20 @@ public class ControladorMedicion {
       }
     } catch (Exception e) {
       verlog.warn("EXCEPTION", e);
-
       rpta.setId(TO_Respuesta.ERROR_EXCEPCION);
       rpta.setMensaje("EXCEPTION:" + e.toString());
     }
     return JSONSerializer.toJSON(rpta).toString();
+  }
+  
+  private Boolean isFlagCierre(TbCicloMedicion cicloMedicion) {
+    Boolean flagCierre = cicloMedicion.getFlagCierre();
+    
+    if (flagCierre == null) {
+      return Boolean.FALSE;
+    }
+    
+    return flagCierre;
   }
 
   private void archivoExcelPadronLecturas(List<me_TableBeanBinding_EmitirPadronLecturas> lista,
@@ -2577,6 +2584,7 @@ public class ControladorMedicion {
       int anio = Util_Request.getInt(req, "anio");
       int fuente01 = 13, fuente02 = 12;
       File miFile = new File(fileName);
+      
       WritableWorkbook workbook = Workbook.createWorkbook(miFile);
       WritableSheet sheet = workbook.createSheet("padronlecturas", 0);
       sheet.setPageSetup(PageOrientation.LANDSCAPE);
