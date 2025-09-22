@@ -671,33 +671,36 @@ public class AdministrarProgramaCortesBusiness implements AdministrarProgramaCor
       String motivo) throws ExceptionUsuario, ExceptionAdministrarSuministro, Exception {
     boolean activarDesactivarTomaLectura = false;
     Session s = null;
+    Transaction tx = null;
     
     try {
       s = Sesion.getSesionComercial();
-      TbSuministro tbSuministro = this.administrarSuministroDAOLocal.buscarSuministro_L(s,
-          numInscripcion);
+      tx = Ses.beginTransaction(s);
+      TbSuministro tbSuministro = this.administrarSuministroDAOLocal.buscarSuministro_L(s, numInscripcion);
       verificarSuministro(tbSuministro);
       if (tbSuministro.getIdTipoSuministroT()
           .compareTo(Parametro.IdTipoSuministroT_MULTIFAMILIAR_PRINCIPAL.getVal()) == 0) {
         List<ca_TableBeanBinding_Suministros_Hijos> buscarSuministrosHijos = this.administrarSuministroDAOLocal.buscarSuministrosHijos(
             s, numInscripcion);
         for (ca_TableBeanBinding_Suministros_Hijos suministroHijo : buscarSuministrosHijos) {
-          TbSuministro tbSuministroHijo = this.administrarSuministroDAOLocal.buscarSuministro_L(s,
-              suministroHijo.getNum_inscrip());
+          TbSuministro tbSuministroHijo = this.administrarSuministroDAOLocal.buscarSuministro_L(s, suministroHijo.getNum_inscrip());
           tbSuministroHijo.setFlagImpedimentoTomaLecturas(flagTomaLectura);
           verificarSuministro(tbSuministroHijo);
           this.administrarSuministroDAOLocal.actualizaSuministro(s, tbSuministroHijo);
-          registrarComportamientoComercialActivarCortarTomaLectura(s, tbSuministroHijo,
-              flagTomaLectura, motivo);
+          registrarComportamientoComercialActivarCortarTomaLectura(s, tbSuministroHijo, flagTomaLectura, motivo);
         }
       }
       tbSuministro.setFlagImpedimentoTomaLecturas(flagTomaLectura);
-      activarDesactivarTomaLectura = this.administrarSuministroDAOLocal.actualizaSuministro(s,
-          tbSuministro);
-      registrarComportamientoComercialActivarCortarTomaLectura(s, tbSuministro, flagTomaLectura,
-          motivo);
+      activarDesactivarTomaLectura = this.administrarSuministroDAOLocal.actualizaSuministro(s, tbSuministro);
+      registrarComportamientoComercialActivarCortarTomaLectura(s, tbSuministro, flagTomaLectura, motivo);
+      tx.commit();
+    } catch (Exception re) {
+        if (tx != null) {
+            tx.rollback();
+        }
+        throw re;
     } finally {
-      Sesion.cerrarSession(s);
+        Sesion.cerrarSession(s);
     }
     return activarDesactivarTomaLectura;
   }

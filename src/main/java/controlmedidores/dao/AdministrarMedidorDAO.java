@@ -647,7 +647,7 @@ public class AdministrarMedidorDAO implements AdministrarMedidorDAOLocal {
     Object objectMedidorAsignado = null;
     String numMedidorAsignado = null;
     objectMedidorAsignado = s
-        .createNamedQuery(
+        .createNativeQuery(
             "select * from sp_cmed_buscarmedidorasignado_num_inscripcion(:numInscripcion)")
         .setParameter("numInscripcion", numInscripcion).uniqueResult();
 
@@ -859,8 +859,7 @@ public class AdministrarMedidorDAO implements AdministrarMedidorDAOLocal {
         	WHERE idMedidor = :idMedidor
         """;
 
-    TbVerificacionInicial tbVerificacionMedidor =
-        (TbVerificacionInicial) session.createNamedQuery(hql, TbVerificacionInicial.class)
+    TbVerificacionInicial tbVerificacionMedidor = session.createQuery(hql, TbVerificacionInicial.class)
             .setParameter("idMedidor", idMedidor).uniqueResult();
 
     if (tbVerificacionMedidor != null) {

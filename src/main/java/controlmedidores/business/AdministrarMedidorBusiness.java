@@ -1405,10 +1405,12 @@ public class AdministrarMedidorBusiness implements AdministrarMedidorBusinessLoc
     public TbMedidorEnvioLaboratorio enviarMedidorToLaboratorio(DatosEnvioMedidorLaboratorio datosEnvioMedidorLaboratorio) throws Exception {
         TbMedidorEnvioLaboratorio tbMedidorEnvioLaboratorio = null;
         Session session = null;
+        Transaction tx = null;
         Date now = Calendar.getInstance().getTime();
         try{
             if(datosEnvioMedidorLaboratorio != null){
                 session = Sesion.getSesionComercial();
+                tx = Ses.beginTransaction(session);
                 TbMedidor tbMedidor = (TbMedidor)session.createNamedQuery("TbMedidor.findByIdMedidor")
             		.setParameter("idMedidor", datosEnvioMedidorLaboratorio.getIdMedidor())
             		.uniqueResult();
@@ -1430,14 +1432,19 @@ public class AdministrarMedidorBusiness implements AdministrarMedidorBusinessLoc
                 tbMedidorEnvioLaboratorio.setLectura(datosEnvioMedidorLaboratorio.getLectura());
                 session.save(tbMedidorEnvioLaboratorio);
                 session.flush();
+                tx.commit();
             }else{
                 throw new ExceptionComercial("DATOS VACÍOS");
             }
-        }finally {
+        } catch (Exception re) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            throw re;
+        } finally {
             Sesion.cerrarSession(session);
         }
-        
-        return tbMedidorEnvioLaboratorio;
+            return tbMedidorEnvioLaboratorio;
     }
     
     @Override

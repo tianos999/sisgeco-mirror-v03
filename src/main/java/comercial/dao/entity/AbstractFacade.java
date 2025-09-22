@@ -33,18 +33,28 @@ public abstract class AbstractFacade<T> {
     }
   }
 
-  public void edit(Session session, T entity) throws HibernateException {
-    Transaction tx = null;
-    try {
-      tx = session.beginTransaction();
-      session.merge(entity);
-      tx.commit();
-    } catch (HibernateException he) {
-      verlog.warn("AbstractFacade.edit --> {}", he.getMessage());
-      if (tx != null) tx.rollback();
-      throw he;
+    public void edit(Session session, T entity) throws HibernateException {
+        Transaction tx = null;
+        boolean nuevaTransaccion = false;
+        try {
+            if (session.getTransaction() == null || !session.getTransaction().isActive()) {
+                tx = session.beginTransaction();
+                nuevaTransaccion = true;
+            } else {
+                tx = session.getTransaction();
+            }
+            session.merge(entity);
+            if (nuevaTransaccion) {
+                tx.commit();
+            }
+        } catch (HibernateException he) {
+            verlog.warn("AbstractFacade.edit --> {}", he.getMessage());
+            if (tx != null && nuevaTransaccion) {
+                tx.rollback(); // solo si tú la iniciaste
+            }
+            throw he;
+        }
     }
-  }
 
   public void remove(Session session, T entity) throws HibernateException {
     Transaction tx = null;
