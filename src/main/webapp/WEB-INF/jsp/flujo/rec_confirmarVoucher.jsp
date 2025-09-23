@@ -151,12 +151,14 @@
 <div id="dialog-ConfirmaGuardarNuevoVoucher${sufijo}" ></div> 
 <script type="text/javascript">
 
+    var flagConfirmarCVDD = {};
+
     <c:choose>
     <c:when test="${empty confirmar}">
-    var flagConfirmarCVDD = {};
+     flagConfirmarCVDD = {};
     </c:when>
     <c:otherwise>
-    var flagConfirmarCVDD = ${confirmar};
+     flagConfirmarCVDD = ${confirmar};
     </c:otherwise>
     </c:choose>
 
