@@ -14,37 +14,26 @@ import pojo.PadronCortesDTO;
 public class DelegateHistoricoCortes {
 	
 	public List<PadronCortesDTO> obtenerPadronCortesHistoricoPorPeriodoYGrupo(Integer anio, Integer mes,
-			Integer provincia, Integer distrito, Integer ciclo, Integer tipoCliente) throws Exception {
-			
-		Session s = null;
-		List<PadronCortesDTO> lst = null;
-
-		try {
-			s = Sesion.getSesionComercial();
-
-			String hql = """
-				SELECT * 
-				FROM f_obtener_historico_cortes(
-				:anio, :mes, :provincia, :distrito, :ciclo)""";
-				//, :tipoCliente
-			lst = s.createNativeQuery(hql, PadronCortesDTO.class)
-				.setParameter("anio", anio, Integer.class)
-				.setParameter("mes", mes, Integer.class)
-				.setParameter("provincia", provincia, Integer.class)
-				.setParameter("distrito", distrito, Integer.class)
-				.setParameter("ciclo", ciclo, Integer.class)
-				.setParameter("tipoCliente", tipoCliente, Integer.class)
-				.list();
-		} catch (Exception e) {
-			throw e;
-		} finally {
-			Sesion.cerrarSession(s);
+		       Integer provincia, Integer distrito, Integer ciclo, Integer tipoCliente) throws Exception {
+		    Session s = null;
+		    List<PadronCortesDTO> lst = null;
+		    try {
+		       s = Sesion.getSesionComercial();
+		           String sql = "SELECT * FROM f_obtener_historico_cortes(:anio, :mes, :tipoCliente)";
+		           List<Object[]> rows = s.createNativeQuery(sql)
+		                   .setParameter("anio", anio)
+		                   .setParameter("mes", mes)
+		                   .setParameter("tipoCliente", tipoCliente)
+		                   .list();
+		           lst = rows.stream().map(PadronCortesDTO::fromRow).toList();
+		    } catch (Exception e) {
+		       throw e;
+		    } finally {
+		       Sesion.cerrarSession(s);
+		    }
+		    return lst;
 		}
-
-		return lst;
-	}
-	
-	
+		 	
 	
 	
 	public int registrarCortes(Long id, Date fechaejecucion, Integer tipoobservacion, Integer observacion, Integer usuario) throws Exception {

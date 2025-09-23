@@ -23,9 +23,11 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.bind.annotation.RestController;
 
 
-@Controller
+@RestController
 @RequestMapping("/api/historico-rehabilitaciones")
 public class ControladorHistoricoRehabilitaciones {
 
@@ -35,6 +37,7 @@ private static Logger verlog = LoggerFactory.getLogger(ControladorHistoricoRehab
 	private HistoricoRehabilitacionesService historicoRehabilitacionesService;
 	
 	@GetMapping("/obtener-padron-rehabilitaciones.htm")
+	@ResponseBody
 	public ResponseEntity<ApiResponse<?>> obtenerPadron(
 		@RequestParam @NotNull(message = "Ingrese un anio valido") Integer anio,
 		@RequestParam @NotNull(message = "Ingrese un mes valido") @Min(1) @Max(12) Integer mes,
@@ -46,7 +49,7 @@ private static Logger verlog = LoggerFactory.getLogger(ControladorHistoricoRehab
 			ApiResponse.success(
 				historicoRehabilitacionesService.obtenerPadronDeRehabilitacionesPorPeriodoYGrupo(anio, mes, provincia, distrito, ciclo, tipoCliente),
 				HttpStatus.OK.value(), 
-				"Cortes obtenidas correctamente"
+				"Rehabilitaciones obtenidas correctamente"
 				//, tipoCliente
 			)
 		);
@@ -61,7 +64,7 @@ private static Logger verlog = LoggerFactory.getLogger(ControladorHistoricoRehab
 			ApiResponse.success(
 					historicoRehabilitacionesService.registrarRehabilitacionesBatch(registroRehabilitacionesDTO), 
 				HttpStatus.OK.value(), 
-				"Cortes enviadas correctamente"
+				"Rehabilitaciones enviadas correctamente"
 			)
 		);
 	}

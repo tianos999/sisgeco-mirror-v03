@@ -1,4 +1,4 @@
-package controladorrepartorecibos;
+package controlador.repartorecibos;
 
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Max;
@@ -22,19 +22,21 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.bind.annotation.RestController;
 
 
-@Controller
+@RestController
 @RequestMapping("/api/historico-repartorecibos")
 public class ControladorHistoricoRepartoRecibos {	
 	
 	private static Logger verlog = LoggerFactory.getLogger(ControladorHistoricoRepartoRecibos.class);
 	
 	@Autowired
-	private HistoricoRepartoRecibosService historicoRepartoRecibosService;
-	
+	private HistoricoRepartoRecibosService historicoRepartoRecibosService;	
 	
 	@GetMapping("/obtener-padron-repartorecibos.htm")
+	@ResponseBody
 	public ResponseEntity<ApiResponse<?>> obtenerPadron(
 		@RequestParam @NotNull(message = "Ingrese un anio valido") Integer anio,
 		@RequestParam @NotNull(message = "Ingrese un mes valido") @Min(1) @Max(12) Integer mes,
@@ -44,7 +46,7 @@ public class ControladorHistoricoRepartoRecibos {
 		@RequestParam @NotNull(message = "Ingrese 1 o 2") Integer tipoCliente) {
 		return ResponseEntity.ok(
 			ApiResponse.success(
-				historicoRepartoRecibosService.obtenerPadronDeRepartoRecibossPorPeriodoYGrupo(anio, mes, provincia, distrito, ciclo, tipoCliente),
+				historicoRepartoRecibosService.obtenerPadronDeRepartoRecibosPorPeriodoYGrupo(anio, mes, provincia, distrito, ciclo, tipoCliente),
 				HttpStatus.OK.value(), 
 				"RepartoRecibos obtenidas correctamente"				
 			)

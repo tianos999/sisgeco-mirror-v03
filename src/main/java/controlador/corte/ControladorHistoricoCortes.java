@@ -23,9 +23,11 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.bind.annotation.RestController;
 
 
-@Controller
+@RestController
 @RequestMapping("/api/historico-cortes")
 public class ControladorHistoricoCortes {
 		
@@ -35,6 +37,7 @@ public class ControladorHistoricoCortes {
 	private HistoricoCortesService historicoCortesService;
 	
 	@GetMapping("/obtener-padron-cortes.htm")
+	@ResponseBody
 	public ResponseEntity<ApiResponse<?>> obtenerPadron(
 		@RequestParam @NotNull(message = "Ingrese un anio valido") Integer anio,
 		@RequestParam @NotNull(message = "Ingrese un mes valido") @Min(1) @Max(12) Integer mes,
@@ -54,6 +57,7 @@ public class ControladorHistoricoCortes {
 	
 	
 	@PostMapping("/registrar-cortes.htm")
+	@ResponseBody
 	public ResponseEntity<ApiResponse<?>> registrarCortes(
 		@RequestBody @NotEmpty(message = "No se puede enviar una lista vacia") 
 		List<@Valid RegistroCortesDTO> registroCortesDTO) {

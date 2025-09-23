@@ -1,5 +1,6 @@
 package repartorecibos.delegate;
 
+import java.sql.Date;
 import java.util.List;
 
 import org.hibernate.Session;
@@ -14,27 +15,18 @@ public class DelegateHistoricoRepartoRecibos {
 	
 	
 	public List<PadronRepartoRecibosDTO> obtenerPadronRepartoRecibosHistoricoPorPeriodoYGrupo(Integer anio, Integer mes,
-			Integer provincia, Integer distrito, Integer ciclo, Integer tipoCliente) throws Exception {
-			
-		Session s = null;
-		List<PadronRepartoRecibosDTO> lst = null;
-
-		try {
-			s = Sesion.getSesionComercial();
-
-			String hql = """
-				SELECT * 
-				FROM f_obtener_historico_repartorecibos(
-				:anio, :mes, :provincia, :distrito, :ciclo)""";
-				//, :tipoCliente
-			lst = s.createNativeQuery(hql, PadronRepartoRecibosDTO.class)
-				.setParameter("anio", anio, Integer.class)
-				.setParameter("mes", mes, Integer.class)
-				.setParameter("provincia", provincia, Integer.class)
-				.setParameter("distrito", distrito, Integer.class)
-				.setParameter("ciclo", ciclo, Integer.class)
-				.setParameter("tipoCliente", tipoCliente, Integer.class)
-				.list();
+		       Integer provincia, Integer distrito, Integer ciclo, Integer tipoCliente) throws Exception {
+		    Session s = null;
+		    List<PadronRepartoRecibosDTO> lst = null;
+		    try {
+		       s = Sesion.getSesionComercial();
+		           String sql = "SELECT * FROM f_obtener_historico_repartorecibos(:anio, :mes, :tipoCliente)";
+		           List<Object[]> rows = s.createNativeQuery(sql)
+		                   .setParameter("anio", anio)
+		                   .setParameter("mes", mes)
+		                   .setParameter("tipoCliente", tipoCliente)
+		                   .list();
+		           lst = rows.stream().map(PadronRepartoRecibosDTO::fromRow).toList();
 		} catch (Exception e) {
 			throw e;
 		} finally {

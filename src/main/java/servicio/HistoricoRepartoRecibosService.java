@@ -12,12 +12,12 @@ import java.util.List;
 
 @Service
 public class HistoricoRepartoRecibosService {
-	
+
 	
 	@Autowired
 	private DelegateHistoricoRepartoRecibos delegateHistoricoRepartoRecibos;
 	
-	public List<PadronRepartoRecibosDTO> obtenerPadronDeRepartoRecibossPorPeriodoYGrupo(
+	public List<PadronRepartoRecibosDTO> obtenerPadronDeRepartoRecibosPorPeriodoYGrupo(
 			Integer anio, Integer mes, Integer provincia,
 			Integer distrito, Integer ciclo, Integer tipoCliente) {			
 			List<PadronRepartoRecibosDTO> lst = null;
