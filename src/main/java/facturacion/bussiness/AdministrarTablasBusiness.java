@@ -556,8 +556,7 @@ public class AdministrarTablasBusiness implements AdministrarTablasBusinessLocal
     TbAmbitoTarifario ambitoTarifario = null;
     try {
       s = Sesion.getSesionComercial();
-      ambitoTarifario = administrarTablasDAOLocal.buscaDistritoAmbitoTarifario(s, idProvincia,
-          idDistrito);
+      ambitoTarifario = administrarTablasDAOLocal.buscaDistritoAmbitoTarifario(s, idProvincia, idDistrito);
     } finally {
       Sesion.cerrarSession(s);
     }

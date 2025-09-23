@@ -193,8 +193,8 @@ public class RegistrarAccionesDAO implements RegistrarAccionesDAOLocal {
   public TbObjetoTipo getObjetoTipo(Session s, String idTabla, String idObjeto) {
     TbObjetoTipo tbObjetoTipo = null;
     try {
-      tbObjetoTipo = (TbObjetoTipo) s.createQuery(
-			  "from TbObjetoTipo where tbObjetoTipoPK.idTablaTipo = :idTabla and tbObjetoTipoPK.idObjetoTipo = :idObjeto")
+      tbObjetoTipo = s.createQuery(
+			  "from TbObjetoTipo where tbObjetoTipoPK.idTablaTipo = :idTabla and tbObjetoTipoPK.idObjetoTipo = :idObjeto", TbObjetoTipo.class)
 			  .setParameter("idTabla", idTabla)
 			  .setParameter("idObjeto", idObjeto)
 			  .uniqueResult();

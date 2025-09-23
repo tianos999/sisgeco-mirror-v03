@@ -808,15 +808,14 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
         WHERE t.tbDistritoAmbitoTarifarioPK.idProvincia = :idProvincia 
         AND t.tbDistritoAmbitoTarifarioPK.idDistrito = :idDistrito""";
       
-      Query query = s.createQuery(sql, TbAmbitoTarifario.class)
+      TbDistritoAmbitoTarifario distritoAmbitoTarifario = s.createQuery(sql, TbDistritoAmbitoTarifario.class)
           .setParameter("idProvincia", idProvincia)
-          .setParameter("idDistrito", idDistrito);
+          .setParameter("idDistrito", idDistrito)
+          .uniqueResult();
 
-      if (query.uniqueResult() != null) {
-        TbDistritoAmbitoTarifario tbDistritoAmbitoTarifario =
-            (TbDistritoAmbitoTarifario) query.uniqueResult();
-        tbAmbitoTarifario = (TbAmbitoTarifario) s.get(TbAmbitoTarifario.class,
-            (Serializable) tbDistritoAmbitoTarifario.getIdAmbitoTarifario().getIdAmbitoTarifario());
+      if (distritoAmbitoTarifario != null) {
+        tbAmbitoTarifario = (TbAmbitoTarifario) s.get(TbAmbitoTarifario.class, (Serializable) distritoAmbitoTarifario.getIdAmbitoTarifario().getIdAmbitoTarifario());
+        
         if (tbAmbitoTarifario == null) {
           throw new ExceptionAdministrarTablas("&Aacute;MBITO TARIFARIO NO ENCONTRADO");
         }
@@ -839,22 +838,22 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
       String hql = """
         from TbDistritoAmbitoTarifario tbDistritoAmbitoTarifario
         inner join fetch tbDistritoAmbitoTarifario.idAmbitoTarifario
-        where tbDistritoAmbitoTarifario.tbDistritoAmbitoTarifarioPK.idProvincia = :tbDistritoAmbitoTarifarioPK.idProvincia
-        and tbDistritoAmbitoTarifario.tbDistritoAmbitoTarifarioPK.idDistrito = :tbDistritoAmbitoTarifarioPK.idDistrito""";
+        where tbDistritoAmbitoTarifario.tbDistritoAmbitoTarifarioPK.idProvincia = :idProvincia
+        and tbDistritoAmbitoTarifario.tbDistritoAmbitoTarifarioPK.idDistrito = :idDistrito""";
 
       TbDistritoAmbitoTarifario tbDistritoAmbitoTarifario =
           (TbDistritoAmbitoTarifario) s.createQuery(hql, TbDistritoAmbitoTarifario.class)
-              .setParameter("tbDistritoAmbitoTarifarioPK.idProvincia", idProvincia)
-              .setParameter("tbDistritoAmbitoTarifarioPK.idDistrito", idDistrito).uniqueResult();
+              .setParameter("idProvincia", idProvincia)
+              .setParameter("idDistrito", idDistrito).uniqueResult();
 
       if (tbDistritoAmbitoTarifario != null) {
-        TbAmbitoTarifario tbAmbitoBuscado = (TbAmbitoTarifario) s.get(TbAmbitoTarifario.class,
-            (Serializable) nuevoidAmbitoTarifario);
+        TbAmbitoTarifario tbAmbitoBuscado = (TbAmbitoTarifario) s.get(TbAmbitoTarifario.class, (Serializable) nuevoidAmbitoTarifario);
         tbDistritoAmbitoTarifario.setIdAmbitoTarifario(tbAmbitoBuscado);
         tbDistritoAmbitoTarifario.setFechaAsociacion(new Fecha().getDate());
         s.merge(tbDistritoAmbitoTarifario);
-        TbAmbitoTarifario tbAmbitoTarifario =
-            (TbAmbitoTarifario) s.get(TbAmbitoTarifario.class, (Serializable) idAmbitoTarifario);
+        
+        TbAmbitoTarifario tbAmbitoTarifario = (TbAmbitoTarifario) s.get(TbAmbitoTarifario.class, (Serializable) idAmbitoTarifario);
+        
         if (tbAmbitoTarifario == null) {
           throw new ExceptionAdministrarTablas("&Aacute;MBITO TARIFARIO NO ENCONTRADO");
         }
@@ -869,15 +868,18 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
         }
         s.merge(tbAmbitoTarifario);
         TbAmbitoTarifario tbAmbitoTarifario2 = tbAmbitoBuscado;
+        
         if (tbAmbitoTarifario2 == null) {
           throw new ExceptionAdministrarTablas("&Aacute;MBITO TARIFARIO NO ENCONTRADO");
         }
+        
         if (tbAmbitoTarifario2.getDescripcion().equalsIgnoreCase("SIN ASIGNAR")) {
           tbAmbitoTarifario2.setDescripcion(descripcion);
         } else {
           tbAmbitoTarifario2
               .setDescripcion(tbAmbitoTarifario2.getDescripcion().concat("," + descripcion));
         }
+        
         s.merge(tbAmbitoTarifario2);
         ban = true;
         transaccion.commit();

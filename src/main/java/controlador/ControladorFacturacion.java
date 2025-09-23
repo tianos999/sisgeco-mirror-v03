@@ -1156,10 +1156,8 @@ public class ControladorFacturacion {
     String descDistrito = ((Util_Request.getString(request, "descDistrito").isEmpty()) ? ""
         : Util_Request.getString(request, "descDistrito"));
     try {
-      if (delegateFacturacion.modificaDistritoAmbitoTarifario(idProvincia, idDistrito,
-          idNuevoAmbitoTarifario, idAmbitoTarifario, descDistrito)) {
-        respuesta
-            .setMensaje("EL DISTRITO Y &Aacute;MBITO TARIFARIO SE MODIFICO SATISFACTORIAMENTE");
+      if (delegateFacturacion.modificaDistritoAmbitoTarifario(idProvincia, idDistrito, idNuevoAmbitoTarifario, idAmbitoTarifario, descDistrito)) {
+        respuesta.setMensaje("EL DISTRITO Y &Aacute;MBITO TARIFARIO SE MODIFICO SATISFACTORIAMENTE");
         respuesta.setId(TO_Respuesta.EXITO);
       } else {
         respuesta.setMensaje("EL DISTRITO Y &Aacute;MBITO TARIFARIO NO SE PUDO MODIFICAR");
@@ -1186,9 +1184,9 @@ public class ControladorFacturacion {
         : Util_Request.getInt(request, "idDistrito"));
 
     try {
-      TbAmbitoTarifario tbAmbitoTarifario =
-          delegateFacturacion.buscaDistritoAmbitoTarifario(idProvincia, idDistrito);
+      TbAmbitoTarifario tbAmbitoTarifario = delegateFacturacion.buscaDistritoAmbitoTarifario(idProvincia, idDistrito);
       JSONObject objRespuesta = new JSONObject();
+      
       if (tbAmbitoTarifario != null) {
         objRespuesta.put("idAmbitoTarifario", tbAmbitoTarifario.getIdAmbitoTarifario());
         objRespuesta.put("descripcion", tbAmbitoTarifario.getDescripcion());
