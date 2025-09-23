@@ -4,6 +4,7 @@ import java.math.BigDecimal;
 import java.sql.Time;
 import java.text.ParseException;
 import java.util.Date;
+import java.util.Optional;
 
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
@@ -199,4 +200,16 @@ public class Util_Request {
 		return stringParameter == null || stringParameter.trim().isEmpty()
 				|| stringParameter.trim().equalsIgnoreCase("null") ? null : stringParameter.trim();
 	}
+
+    public static Long getLongCleanHyphenatedCode(HttpServletRequest request, String name) {
+        return Optional.ofNullable(request.getParameter(name))
+                .map(String::trim)
+                .filter(p -> !p.isEmpty() && !p.equalsIgnoreCase("null"))
+                .map(p -> p.replaceAll("-", ""))
+                .filter(p -> p.matches("\\d+"))
+                .map(Long::parseLong)
+                .orElseThrow(() -> new IllegalArgumentException(
+                        "ERROR: El parámetro '" + name + "' contiene caracteres no numéricos o es nulo"));
+    }
+
 }

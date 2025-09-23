@@ -105,12 +105,8 @@ import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.sql.SQLException;
 import java.text.SimpleDateFormat;
-import java.util.ArrayList;
-import java.util.Calendar;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
+
 import mac.delegate.DelegateMAC;
 import medicion.delegate.DelegateMedicion;
 import net.sf.jasperreports.engine.JRExporter;
@@ -223,7 +219,6 @@ import java.io.InputStream;
 
 import catastro.excel.SectorAguaMapper;
 import catastro.excel.ZonaMapper;
-import java.util.LinkedList;
 
 /**
  *
@@ -4483,45 +4478,56 @@ public class ControladorCatastro {
 		}
 	}
 
-	@RequestMapping(value = "buscarClientePK.htm")
-	public @ResponseBody String buscarClientePK(HttpServletRequest request) throws Exception {
-		TO_Respuesta tO_Respuesta = new TO_Respuesta();
-		String idCliente = request.getParameter("idCliente").trim();
-		String idTipoDocumentoT = request.getParameter("tipoDocumento").trim();
-		Boolean informadoInfocorp = false;
-		
-		try {
-			TbClientePK tbClientePK = new TbClientePK(idTipoDocumentoT, idCliente);
-			informadoInfocorp = delegateMAC.buscarClienteReportadoInfocorp(idTipoDocumentoT, idCliente);
-			TableBeanBinding_Cliente tbbCliente = delegateCatastro.getTableBeanBinding_Cliente(tbClientePK);
-			
-			if (tbbCliente != null) {
-				TableBeanBinding_ClienteDireccion tbbcd = delegateCatastro
-						.getTableBeanBinding_ClienteDireccion(tbbCliente.getIdDireccionCliente());
-				TO_Cliente tO_Cliente = new TO_Cliente(tbbCliente);
-				tO_Cliente.setInformadoInfocorp(informadoInfocorp);
-				TO_Direccion to_ClienteDireccion = new TO_Direccion(tbbcd);
-				tO_Cliente.setTo_ClienteDireccion(to_ClienteDireccion);
-				tO_Respuesta.setId(TO_Respuesta.EXITO);
-				JsonConfig x = new JsonConfig();
-				JSON_Util.registrarValorPorDefecto(x, Integer.class, "");
+    @RequestMapping(value = "buscarClientePK.htm")
+    public @ResponseBody String buscarClientePK(HttpServletRequest request) throws Exception {
+        TO_Respuesta tO_Respuesta = new TO_Respuesta();
 
-				tO_Respuesta.setData(JSONSerializer.toJSON(tO_Cliente, x).toString());
-				tO_Respuesta.setMensaje("CLIENTE ENCONTRADO");
-			} else {
-				tO_Respuesta.setId(TO_Respuesta.FRACASO);
-				tO_Respuesta.setMensaje("CLIENTE NO ENCONTRADO"
-						+ ((informadoInfocorp == true) ? ", PERO HA SIDO REPORTADO A INFOCORP" : ""));
-			}
-		} catch (Exception e) {
-			tO_Respuesta.setId(TO_Respuesta.ERROR_EXCEPCION);
-			tO_Respuesta.setMensaje(
-					e.toString() + ((informadoInfocorp == true) ? ", PERO HA SIDO REPORTADO A INFOCORP" : ""));
-		} finally {
-			return JSONSerializer.toJSON(tO_Respuesta).toString();
-		}
-	}
-	// Para cabeceras de busquedas.
+        String idCliente = request.getParameter("idCliente");
+        String idTipoDocumentoT = request.getParameter("tipoDocumento");
+
+        boolean informadoInfocorp = false;
+
+        try {
+            TbClientePK tbClientePK = new TbClientePK(idTipoDocumentoT, idCliente);
+            informadoInfocorp = delegateMAC.buscarClienteReportadoInfocorp(idTipoDocumentoT, idCliente);
+            TableBeanBinding_Cliente tbbCliente = delegateCatastro.getTableBeanBinding_Cliente(tbClientePK);
+
+            if (tbbCliente != null) {
+                TO_Cliente tO_Cliente = new TO_Cliente(tbbCliente);
+                tO_Cliente.setInformadoInfocorp(informadoInfocorp);
+
+                TableBeanBinding_ClienteDireccion tbbcd = delegateCatastro
+                        .getTableBeanBinding_ClienteDireccion(tbbCliente.getIdDireccionCliente());
+
+                Optional.ofNullable(tbbcd)
+                        .map(TO_Direccion::new)
+                        .ifPresent(tO_Cliente::setTo_ClienteDireccion);
+
+                tO_Respuesta.setId(TO_Respuesta.EXITO);
+                tO_Respuesta.setMensaje("CLIENTE ENCONTRADO" +
+                        (tO_Cliente.getTo_ClienteDireccion() == null ? ", SIN DIRECCIÓN REGISTRADA" : ""));
+
+                JsonConfig config = new JsonConfig();
+                JSON_Util.registrarValorPorDefecto(config, Integer.class, "");
+                tO_Respuesta.setData(JSONSerializer.toJSON(tO_Cliente, config).toString());
+
+            } else {
+                tO_Respuesta.setId(TO_Respuesta.FRACASO);
+                tO_Respuesta.setMensaje("CLIENTE NO ENCONTRADO" +
+                        (informadoInfocorp ? ", PERO HA SIDO REPORTADO A INFOCORP" : ""));
+            }
+
+        } catch (Exception e) {
+            tO_Respuesta.setId(TO_Respuesta.ERROR_EXCEPCION);
+            tO_Respuesta.setMensaje(e.toString() +
+                    (informadoInfocorp ? ", PERO HA SIDO REPORTADO A INFOCORP" : ""));
+        }
+
+        return JSONSerializer.toJSON(tO_Respuesta).toString();
+    }
+
+
+    // Para cabeceras de busquedas.
 
 	@RequestMapping(value = "buscarSuministroCabecera.htm")
 	public @ResponseBody String buscarSuministroCabecera(ModelMap modelo, HttpServletRequest request) throws Exception {

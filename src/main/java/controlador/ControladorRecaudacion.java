@@ -4700,7 +4700,7 @@ public class ControladorRecaudacion {
         DatosTicketPago ticket;
         try {
             Integer idTipoBusqueda = Util_Request.getInt(reques, "idTipoBusqueda");
-            Long idCorrTicket = Util_Request.getLong(reques, "idCorrTicket");
+            Long idCorrTicket = Util_Request.getLongCleanHyphenatedCode(reques, "idCorrTicket");
             String numDocumento = Util_Request.getString(reques, "numDocumento");
             ticket = delegateRecaudacion.buscarTicketPago(idTipoBusqueda, idCorrTicket, numDocumento);
 

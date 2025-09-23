@@ -69,7 +69,7 @@ import seguridad.servicios.MyAuthenticationSuccessHandler;
 })
 @Configuration
 @EnableWebSecurity
-@EnableMethodSecurity(securedEnabled = true)
+@EnableMethodSecurity(prePostEnabled = true, securedEnabled = true)
 public class SecurityConfig {
 	
 	@Bean

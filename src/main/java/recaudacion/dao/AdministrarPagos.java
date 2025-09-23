@@ -930,7 +930,7 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 	public List<rec_TableBeanBinding_DetalleLiquidacion> buscarConceptos_LiquidacionDiaria(Session s, String fecha,
 			int id_provincia, int id_distrito) throws Exception {
 		return s.createNamedQuery("rec_TableBeanBinding_DetalleLiquidacion.getdetalleReciboColat", rec_TableBeanBinding_DetalleLiquidacion.class)
-				.setParameter("fecha", fecha)
+				.setParameter("fecha", new Fecha(fecha).getDate())
 				.setParameter("id_provincia", id_provincia)
 				.setParameter("id_distrito", id_distrito)
 				.getResultList();

@@ -5555,8 +5555,8 @@ public class ControladorFacturacion {
         respuesta.setId(TO_Respuesta.FRACASO);
         respuesta.setMensaje("NO SE ENCONTRÓ SOLICITUD Nro " + numSolicitud);
         respuesta.setData("");
-      } else if (lista == null) {
-        respuesta.setId(TO_Respuesta.FRACASO);// aqui
+      } else if (lista == null || lista.isEmpty()) {
+        respuesta.setId(TO_Respuesta.FRACASO);
         respuesta.setMensaje("NO CUENTA CON SERVICIOS SOLICITADOS");
         respuesta.setData("");
       } else if (lista.get(0).getTbServicio()
