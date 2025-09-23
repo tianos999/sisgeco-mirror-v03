@@ -2,6 +2,7 @@ package helper;
 
 import java.io.Serializable;
 import org.apache.commons.fileupload.FileItem;
+import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 import to.TO_ResultadoArchivoCobradoEntidadFinanciera;
 
@@ -9,6 +10,8 @@ import to.TO_ResultadoArchivoCobradoEntidadFinanciera;
  *
  * @author Administrador
  */
+
+@Service("subirFicheroRecibosFacturacionCanceladosEnEntidadesFinancieras")
 public class SubirFicheroRecibosFacturacionCanceladosEnEntidadesFinancieras implements Serializable {
 	
     private MultipartFile archivoSubirFicheroRecibosFacturacionCanceladosEnEntidadesFinancieras;

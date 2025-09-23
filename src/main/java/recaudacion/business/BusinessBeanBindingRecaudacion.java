@@ -1,25 +1,15 @@
 package recaudacion.business;
 
-import java.io.BufferedWriter;
-import java.io.File;
-import java.io.FileWriter;
-import java.io.IOException;
+import java.io.*;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.math.RoundingMode;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.sql.SQLException;
 import java.text.ParseException;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Calendar;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.Comparator;
-import java.util.Date;
-import java.util.GregorianCalendar;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 import org.hibernate.Session;
 import org.hibernate.Transaction;
@@ -28,6 +18,8 @@ import org.hibernate.type.StandardBasicTypes;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import alertas.dao.AdministrarAlertasDAO;
@@ -161,8 +153,11 @@ import to.TO_Voucher;
 public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaudacionLocal {
 
 	private static Logger verlog = LoggerFactory.getLogger(BusinessBeanBindingRecaudacion.class);
-	
-	private ExportadorBancos exportarBcp;
+
+    @Autowired
+    @Qualifier("exportarBcp")
+    private ExportadorBancos exportarBcp;
+
 	private ExportadorBancos exportarCajaPiura;
 	private ExportadorBancos exportarCajaSullana;
 	private ExportadorBancos exportarContinental;
@@ -170,7 +165,10 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 	private ExportadorBancos exportarTelefonica;
 	private ExportadorBancos exportarCajaPaita;
 	private ExportadorBancos exportarBanBif;
-	private String directorio_tmp;
+
+
+    @Value("${carpeta_tmp}")
+    private String directorio_tmp;
 	
 	@Autowired
 	private TbReaperturaCajeroAutorizadoFacadeLocal tbReaperturaCajeroAutorizadoFacadeLocal;
@@ -3842,9 +3840,11 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 		int anio, mes;
 		CabeceraArchivoBanco cabecera;
 		String archivoComprimido = "";
-		
+        Transaction tx = null;
+
 		try {
-			s = Sesion.getSesionComercial();
+            s = Sesion.getSesionComercial();
+            tx = Ses.beginTransaction(s);
 			now = new Fecha();
 			anio = now.getAnio();
 			mes = now.getMes() + 1;
@@ -3853,8 +3853,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 			verlog.info("PASO I: CREAR TABLA PARA LLENAR ARCHIVO");
 			administrarPagosLocal.crearTablaArchivoBanco(s, ParametrosBanco.NombreTablaArchivoBanco.getId(), anio, mes);
 			verlog.info("PASO II: OBTENER DATOS DE CABECERA PARA ARCHIVO");
-			cabecera = administrarPagosLocal.getDatosCabeceraArchivoBanco(s,
-					ParametrosBanco.NombreTablaArchivoBanco.getId());
+			cabecera = administrarPagosLocal.getDatosCabeceraArchivoBanco(s, ParametrosBanco.NombreTablaArchivoBanco.getId());
 			verificarCabeceraArchivoBanco(cabecera);
 			verlog.info("PASO III: INICIO DE GENERACIÓN DE ARCHIVOS POR BANCO.");
 			archivoComprimido = directorio_tmp + "archivos_cobranza_banco_" + anio + "_" + mes;
@@ -3863,11 +3862,13 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 			administrarPagosLocal.eliminarTablaArchivoBanco(s, ParametrosBanco.NombreTablaArchivoBanco.getId());
 		} catch (ExceptionComercial e) {
 			verlog.warn(e.getMessage());
+            if (tx != null) {
+                tx.rollback();
+            }
 			throw e;
 		} finally {
 			Sesion.cerrarSession(s);
 		}
-		
 		return archivoComprimido;
 	}
 
@@ -3967,10 +3968,18 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 					break;
 				}
 				/* CREANDO RUTA PARA EL ARCHIVO DEL BANCO */
-				ruta = directorio_tmp + "ARCHIVO_BANCOS_" + anio + "_" + mes + "/" + banco.getAbreviatura() + "/";
-				verlog.info("directorio " + ruta);
-				dirBco = new File(ruta);
-				dirBco.mkdirs();
+                Path rutaPrincipal = Paths.get(directorio_tmp).normalize();
+
+                dirBco = Optional.of(rutaPrincipal)
+                        .filter(Files::exists)
+                        .filter(Files::isWritable)
+                        .map(p -> p.resolve("ARCHIVO_BANCOS_" + anio + "_" + mes).resolve(banco.getAbreviatura()))
+                        .orElseGet(() -> Path.of(System.getProperty("java.io.tmpdir"), "ARCHIVO_BANCOS_" + anio + "_" + mes, banco.getAbreviatura()))
+                        .toFile();
+
+                verlog.info("📁 DIRECTORIO DE SALIDA: " + dirBco.getAbsolutePath());
+                dirBco.mkdirs();
+
 				try {
 					if (exportador != null) {
 						fileBco = crearArchivoBanco(banco.getAbreviatura(), nameFileBco, anio, mes);

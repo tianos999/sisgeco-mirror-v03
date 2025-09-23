@@ -297,14 +297,14 @@
 		<transition on="accionReaperturaCajaRecaudadorAutorizado" to="reaperturaCajaRecaudadorAutorizado" />
 		<transition on="accionReaperturaCajaDeCajero" to="reaperturaCajaDeCajero" />
 		<transition on="accionCorregirVoucherDeposito" to="confirmarVoucherDeposito">
-		<set name="requestScope.title" value="'CORREGIR VOUCHER DE DEPOSITO'" ></set>
-		<set name="requestScope.sufijo" value="'CRVD_Rec'" ></set>
-		<set name="requestScope.confirmar" value="false"/>
+		<set name="flowScope.title" value="'CORREGIR VOUCHER DE DEPOSITO'" ></set>
+		<set name="flowScope.sufijo" value="'CRVD_Rec'" ></set>
+		<set name="flowScope.confirmar" value="false"/>
 		</transition>
 		<transition on="accionConfirmarVoucherDeposito" to="confirmarVoucherDeposito">
-		<set name="requestScope.title" value="'CONFIRMAR VOUCHER DE DEPOSITO'" ></set>
-		<set name="requestScope.sufijo" value="'CVVD_Rec'" ></set>
-		<set name="requestScope.confirmar" value="true"/>
+		<set name="flowScope.title" value="'CONFIRMAR VOUCHER DE DEPOSITO'" ></set>
+		<set name="flowScope.sufijo" value="'CVVD_Rec'" ></set>
+		<set name="flowScope.confirmar" value="true"/>
 		</transition>
 		<transition on="accionConsultarTicketDepositoRecaudador" to="consultarTicketDepositoRecaudador" />
 		<transition on="accionCorregirTipoPago" to="corregirTipoPago" />
@@ -5922,6 +5922,7 @@
 	
 	<view-state id="confirmarVoucherDeposito" view="rec_confirmarVoucher.jsp">
 		<on-entry>
+            <set name="viewScope.idCorrTicket" value="requestParameters.idCorrTicket"/>
 			<evaluate expression="sesCommonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteBancoEmpresaATO(administrarTablasBusinessFacturacion.buscarTodosTbBancoEmpresa()))" result="viewScope.listaBancos"/>
 			<evaluate expression="sesCommonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteBancoEmpresaCtaCteATO(administrarTablasBusinessFacturacion.buscarTodosTbBancoEmpresaCuentaCorriente()))" result="viewScope.listaBancosCtaCte"/>
 			<evaluate expression="myDelegateRecaudacion.isUsuarioEsSupervisor(flowScope.usuarioLogueadoDNI)" result="viewScope.isUsuarioEsSupervisor" />

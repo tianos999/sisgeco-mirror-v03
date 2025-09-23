@@ -150,11 +150,21 @@
 <div id="dialog-ConfirmaVoucher${sufijo}" ></div> 
 <div id="dialog-ConfirmaGuardarNuevoVoucher${sufijo}" ></div> 
 <script type="text/javascript">
+
+    <c:choose>
+    <c:when test="${empty confirmar}">
+    var flagConfirmarCVDD = {};
+    </c:when>
+    <c:otherwise>
+    var flagConfirmarCVDD = ${confirmar};
+    </c:otherwise>
+    </c:choose>
+
     var listaVouchersCVDD = null;
     var listaBcosCtaCteCVDD = ${listaBancosCtaCte};
     var listaBancosCVDD = ${listaBancos};
     var accionCVDD = '${accion}';
-    var flagConfirmarCVDD = ${confirmar};
+
     var fechaActual = '${fechaActual.getFecha()}';
     $(document).ready(function () {
         inicializar_rec_confirmarVoucher('${sufijo}', ${listaBancos}, ${listaBancosCtaCte}, '${isUsuarioEsSupervisor}');
