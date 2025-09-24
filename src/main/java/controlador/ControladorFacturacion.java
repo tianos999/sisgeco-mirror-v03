@@ -4062,6 +4062,9 @@ public class ControladorFacturacion {
     try {
       TbSuministro tbSuministro =
           delegateCatastro.buscarSuministro(numSuministro, permitirAnulados);
+      if (tbSuministro == null) {
+    	  throw new ExceptionComercial("El suministro con número " + numSuministro + " no existe.");
+      }
       servicioUsuario.verificarUsuarioProvDist(tbSuministro.getIdProvincia(),
           tbSuministro.getIdDistrito());
       TbReciboFacturacion tbReciboFacturacion =
