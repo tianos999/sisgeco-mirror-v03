@@ -349,58 +349,61 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
     TbPeriodoEstadoDistrito estadoDistrito = null;
     TbHistoricoFacturacionTemporales facturacionTemporales = null;
     Date fechaGeneracionPrefacturacion = null;
+    Transaction tx = null;
+    
     try {
       s = Sesion.getSesionComercial();
       
-      estadoDistrito = (TbPeriodoEstadoDistrito) s.get(TbPeriodoEstadoDistrito.class,
-          new TbPeriodoEstadoDistritoPK(anio, mes, id_provincia, id_distrito, id_ciclo));
-      estadoDistrito.setIdEstadoPrefacturacion(
-          Parametro.IdEstadoPreFacturacionPeriodoDistrito_PREFACTURACION_EN_PROCESO.getInt());
+      estadoDistrito = (TbPeriodoEstadoDistrito) s.get(TbPeriodoEstadoDistrito.class, new TbPeriodoEstadoDistritoPK(anio, mes, id_provincia, id_distrito, id_ciclo));
+      estadoDistrito.setIdEstadoPrefacturacion(Parametro.IdEstadoPreFacturacionPeriodoDistrito_PREFACTURACION_EN_PROCESO.getInt());
       estadoDistrito.setPorcentajeAvanceProceso(Parametro.PorcentajeAvanceProceso_INICIAL.getInt());
+      
       administrarReciboDAOLocal.actualizarPeriodoEstadoDistrito(s, estadoDistrito);
-      facturacionTemporales =
-          new TbHistoricoFacturacionTemporales(anio, mes, id_provincia, id_distrito, id_ciclo);
-      facturacionTemporales.setNombreTabla("tb_historico_facturacion_" + id_provincia + "_"
-          + id_distrito + "_" + id_ciclo + "_" + anio + "_" + mes + "");
+      facturacionTemporales = new TbHistoricoFacturacionTemporales(anio, mes, id_provincia, id_distrito, id_ciclo);
+      facturacionTemporales.setNombreTabla("tb_historico_facturacion_" + id_provincia + "_" + id_distrito + "_" + id_ciclo + "_" + anio + "_" + mes + "");
+      
+      tx = Ses.beginTransaction(s);
       s.persist(facturacionTemporales);
       s.flush();
-      s.close();
+      tx.commit();
+      s.close();;
       
-      cad = administrarReciboDAOLocal.generarPreFacturacion(dataSourceProceso, anio, mes,
-          id_provincia, id_distrito, id_ciclo);
-      s = Sesion.getSesionComercial();
+      cad = administrarReciboDAOLocal.generarPreFacturacion(dataSourceProceso, anio, mes, id_provincia, id_distrito, id_ciclo);
       
-      estadoDistrito = (TbPeriodoEstadoDistrito) s.get(TbPeriodoEstadoDistrito.class,
-          new TbPeriodoEstadoDistritoPK(anio, mes, id_provincia, id_distrito, id_ciclo));
-      estadoDistrito.setIdEstadoPrefacturacion(
-          Parametro.IdEstadoPreFacturacionPeriodoDistrito_PREFACTURACION_TERMINADA.getInt());
+      estadoDistrito = (TbPeriodoEstadoDistrito) s.get(TbPeriodoEstadoDistrito.class, new TbPeriodoEstadoDistritoPK(anio, mes, id_provincia, id_distrito, id_ciclo));
+      estadoDistrito.setIdEstadoPrefacturacion(Parametro.IdEstadoPreFacturacionPeriodoDistrito_PREFACTURACION_TERMINADA.getInt());
       estadoDistrito.setPorcentajeAvanceProceso(Parametro.PorcentajeAvanceProceso_FINAL.getInt());
+      
       if (estadoDistrito.getFechaGeneracionPrefacturacion() == null) {
         fechaGeneracionPrefacturacion = Calendar.getInstance().getTime();
         estadoDistrito.setFechaGeneracionPrefacturacion(fechaGeneracionPrefacturacion);
       }
+      
       administrarReciboDAOLocal.actualizarPeriodoEstadoDistrito(s, estadoDistrito);
       s.close();
-      notificarUsuariosSistema(id_provincia, id_distrito, Parametro.IdArea_FACTURACION.getInt(),
-          usuario_responsable, "<strong>" + cad + "</strong>");
-
+      notificarUsuariosSistema(id_provincia, id_distrito, Parametro.IdArea_FACTURACION.getInt(), usuario_responsable, "<strong>" + cad + "</strong>");
     } catch (Exception e) {
       verlog.warn(e.toString(), e);
+      
       if (!s.isOpen()) {
         s = Sesion.getSesionComercial();
       }
-      estadoDistrito.setIdEstadoPrefacturacion(
-          Parametro.IdEstadoPreFacturacionPeriodoDistrito_PREFACTURACION_SIN_GENERAR.getInt());
+      
+      estadoDistrito.setIdEstadoPrefacturacion(Parametro.IdEstadoPreFacturacionPeriodoDistrito_PREFACTURACION_SIN_GENERAR.getInt());
       estadoDistrito.setPorcentajeAvanceProceso(Parametro.PorcentajeAvanceProceso_ERROR.getInt());
       administrarReciboDAOLocal.actualizarPeriodoEstadoDistrito(s, estadoDistrito);
+      
+      tx = Ses.beginTransaction(s);
       s.remove(facturacionTemporales);
       s.flush();
-      notificarUsuariosSistema(id_provincia, id_distrito, Parametro.IdArea_FACTURACION.getInt(),
-          usuario_responsable, "<span class='lbFracaso'>" + e.getMessage() + "</span>");
+      tx.commit();
+      
+      notificarUsuariosSistema(id_provincia, id_distrito, Parametro.IdArea_FACTURACION.getInt(), usuario_responsable, "<span class='lbFracaso'>" + e.getMessage() + "</span>");
       throw e;
     } finally {
       Sesion.cerrarSession(s);
     }
+    
     return cad;
   }
 

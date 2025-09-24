@@ -933,7 +933,7 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     try {
       
       String sql = """
-        { call sp_fa_generar_temporal_importes_a_facturar(?, ?, ?, ?, ?, ?, ?, ?) }""";
+        { call sp_fa_generar_temporal_importes_a_facturar(?,?,?,?,?,?,?,?) }""";
       
       cn = ds.getConnection();
       cs = cn.prepareCall(sql);
@@ -1204,6 +1204,7 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     if (query.list() != null) {
       torsafs = query.list();
     }
+    
     return torsafs;
   }
 
@@ -1224,22 +1225,22 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
       and s.id_ciclo = :id_ciclo 
       group by s.num_inscripcion ) as t""";
     
-    int cantidad = s.createNativeQuery(sql, Integer.class)
+    return s.createNativeQuery(sql, Integer.class)
         .setParameter("anio", anio, Integer.class)
         .setParameter("mes", mes, Integer.class)
         .setParameter("id_provincia", id_provincia, Integer.class)
         .setParameter("id_distrito", id_distrito, Integer.class)
         .setParameter("id_ciclo", id_ciclo, Integer.class)
         .uniqueResult();
-        
-    return cantidad;
   }
 
   @Override
   public void actualizarPeriodoEstadoDistrito(Session s, TbPeriodoEstadoDistrito estadoDistrito) {
+    Transaction tx = Ses.beginTransaction(s);
     s.merge(estadoDistrito);
     s.flush();
     s.clear();
+    tx.commit();
   }
 
   @Override
