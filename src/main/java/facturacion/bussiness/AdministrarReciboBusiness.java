@@ -188,9 +188,11 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
   private DataSource dataSource;
   private DataSourceTransactionManager traComercialProceso;
   private DataSource dataSourceProceso;
+  
+  private String dir_recibo;
+  
+  @Autowired
   private AdministrarAlertasDAO administrarAlertasDAO;
-  private String dir_recibo = "C:/xsd/";
-
   @Autowired
   private AdministrarReciboDAOLocal administrarReciboDAOLocal;
   @Autowired
@@ -366,7 +368,6 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
       s.persist(facturacionTemporales);
       s.flush();
       tx.commit();
-      s.close();;
       
       cad = administrarReciboDAOLocal.generarPreFacturacion(dataSourceProceso, anio, mes, id_provincia, id_distrito, id_ciclo);
       
@@ -537,17 +538,14 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
     return cad;
   }
 
-  private void notificarUsuariosSistema(int id_provincia, int id_distrito, int area,
-      String usuario_responsable, String mensaje) throws Exception {
-    List<se_TableBeanBinding_UsuariosPorSistema> listaUsu =
-        seguridadDelegate.listaUsuariosPorSistema(area);
+  private void notificarUsuariosSistema(int id_provincia, int id_distrito, int area, String usuario_responsable, String mensaje) throws Exception {
+    List<se_TableBeanBinding_UsuariosPorSistema> listaUsu = seguridadDelegate.listaUsuariosPorSistema(area);
+    
     for (se_TableBeanBinding_UsuariosPorSistema usuarioMed : listaUsu) {
       int idProvinciaUsuario = usuarioMed.getProvincia();
       int idDistritoUsuario = usuarioMed.getDistrito();
-      if (idProvinciaUsuario == 0 || (idProvinciaUsuario == id_provincia
-          && (idDistritoUsuario == 0 || idDistritoUsuario == id_distrito))) {
-        administrarAlertasDAO.guardarNotificacion(usuario_responsable, usuarioMed.getId_usuario(),
-            mensaje);
+      if (idProvinciaUsuario == 0 || (idProvinciaUsuario == id_provincia && (idDistritoUsuario == 0 || idDistritoUsuario == id_distrito))) {
+        administrarAlertasDAO.guardarNotificacion(usuario_responsable, usuarioMed.getId_usuario(), mensaje);
       }
     }
   }
@@ -3795,7 +3793,6 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
       int totalRecibos = 0, limit = 10000;
       long offset = 0;
       String suministrosParaImpresion = String.valueOf(suministro);
-      verlog.debug("********************suministroParaImpresion: " + suministro);
       verlog.debug("inicio en " + Calendar.getInstance().getTimeInMillis());
 
       if (sqlr.preparar(archivo.toString())) {

@@ -1875,47 +1875,37 @@ public class ControladorFacturacion {
   @RequestMapping(value = "verificarPreFacturacion.htm")
   public @ResponseBody String verificarPreFacturacion(HttpServletRequest request) {
     TO_Respuesta rpta = new TO_Respuesta();
+    
     try {
       int id_provincia = Util_Request.getInt(request, "id_provincia");
       int id_distrito = Util_Request.getInt(request, "id_distrito");
       int id_ciclo = Util_Request.getInt(request, "id_ciclo");
       int anio = Util_Request.getInt(request, "anio");
       int mes = Util_Request.getInt(request, "mes");
-      TbPeriodoEstadoDistrito estadoDistrito =
-          delegateFacturacion.buscarPeriodoEstado(id_provincia, id_distrito, id_ciclo, anio, mes);
+      TbPeriodoEstadoDistrito estadoDistrito = delegateFacturacion.buscarPeriodoEstado(id_provincia, id_distrito, id_ciclo, anio, mes);
       TbPeriodo tbPeriodo = null;
       BigDecimal bigDecimalZero = BigDecimal.ZERO;
+      
       if (estadoDistrito.getFlagIniciado()) {
-        if (estadoDistrito.getIdEstadoConsumos() == Parametro.idEstadoConsumos_CONSUMOS_GENERADOS
-            .getInt()) { // 3) {
-          if (estadoDistrito
-              .getIdEstadoFacturacion() == Parametro.idEstadoFacturacion_FACTURACION_GENERADA
-                  .getInt()) { // 3) {
+        if (estadoDistrito.getIdEstadoConsumos() == Parametro.idEstadoConsumos_CONSUMOS_GENERADOS.getInt()) { // 3
+          if (estadoDistrito.getIdEstadoFacturacion() == Parametro.idEstadoFacturacion_FACTURACION_GENERADA.getInt()) { // 3
             rpta.setId(TO_Respuesta.FRACASO);
-            rpta.setMensaje(
-                "FACTURACI&Oacute;N YA A SIDO GENERADA PARA ESTE DISTRITO EN ESTE PERIODO");
-          } else if (estadoDistrito
-              .getIdEstadoPrefacturacion() == Parametro.idEstadoPrefacturacion_PREFACTURACION_GENERADA
-                  .getInt()) { // 3) {
+            rpta.setMensaje("FACTURACI&Oacute;N YA A SIDO GENERADA PARA ESTE DISTRITO EN ESTE PERIODO");
+          } else if (estadoDistrito.getIdEstadoPrefacturacion() == Parametro.idEstadoPrefacturacion_PREFACTURACION_GENERADA.getInt()) { // 3
             rpta.setId(TO_Respuesta.FRACASO);
-            rpta.setMensaje(
-                "PRE-FACTURACI&Oacute;N YA A SIDO GENERADA PARA ESTE DISTRITO EN ESTE PERIODO");
+            rpta.setMensaje("PRE-FACTURACI&Oacute;N YA A SIDO GENERADA PARA ESTE DISTRITO EN ESTE PERIODO");
           } else {
-            TbCronogramaFacturacion cronogramaFacturacion = delegateFacturacion.obtenerCronograma(
-                new TbCronogramaFacturacionPK(anio, mes, id_provincia, id_distrito, id_ciclo));
+            TbCronogramaFacturacion cronogramaFacturacion = delegateFacturacion.obtenerCronograma(new TbCronogramaFacturacionPK(anio, mes, id_provincia, id_distrito, id_ciclo));
+            
             if (cronogramaFacturacion != null) {
               tbPeriodo = delegateFacturacion.obtenerPeriodo(anio, mes);
               if (tbPeriodo.getTasaInteres().compareTo(bigDecimalZero) <= 0) {
                 rpta.setId(TO_Respuesta.FRACASO);
-                rpta.setMensaje(
-                    "NO PUEDE GENERAR LA PRE-FACTURACI&Oacute;N. LA TASA DE INTERÉS DEL PERIODO DEBE SER MAYOR A "
-                        + tbPeriodo.getTasaInteres());
+                rpta.setMensaje("NO PUEDE GENERAR LA PRE-FACTURACI&Oacute;N. LA TASA DE INTERÉS DEL PERIODO DEBE SER MAYOR A " + tbPeriodo.getTasaInteres());
               } else {
-                int cantidad = delegateFacturacion.buscarCantidadSuministros_a_Facturar(anio, mes,
-                    id_provincia, id_distrito, id_ciclo);
+                int cantidad = delegateFacturacion.buscarCantidadSuministros_a_Facturar(anio, mes, id_provincia, id_distrito, id_ciclo);
                 rpta.setId(TO_Respuesta.EXITO);
-                rpta.setMensaje("GENERANDO IMPORTES PARA CERCA DE " + cantidad
-                    + " SUMINISTROS ,<br/>ESTE PROCESO TOMARA ALGUNOS MINUTOS, ESPERE POR FAVOR...");
+                rpta.setMensaje("GENERANDO IMPORTES PARA CERCA DE " + cantidad + " SUMINISTROS ,<br/>ESTE PROCESO TOMARA ALGUNOS MINUTOS, ESPERE POR FAVOR...");
               }
             } else {
               rpta.setId(TO_Respuesta.FRACASO);
@@ -1926,7 +1916,6 @@ public class ControladorFacturacion {
           rpta.setId(TO_Respuesta.FRACASO);
           rpta.setMensaje("LOS CONSUMOS PARA ESTE PERIODO NO HAN SIDO GENERADOS");
         }
-
       } else {
         rpta.setId(TO_Respuesta.FRACASO);
         rpta.setMensaje("El PERIODO NO HA SIDO INICIADO");
