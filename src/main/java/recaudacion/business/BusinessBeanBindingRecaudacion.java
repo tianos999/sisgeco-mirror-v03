@@ -158,97 +158,105 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
     @Qualifier("exportarBcp")
     private ExportadorBancos exportarBcp;
 
+    @Autowired
+    @Qualifier("exportarCajaPiura")
 	private ExportadorBancos exportarCajaPiura;
-	private ExportadorBancos exportarCajaSullana;
-	private ExportadorBancos exportarContinental;
-	private ExportadorBancos exportarFalabella;
-	private ExportadorBancos exportarTelefonica;
-	private ExportadorBancos exportarCajaPaita;
-	private ExportadorBancos exportarBanBif;
 
+    @Autowired
+    @Qualifier("exportarCajaSullana")
+	private ExportadorBancos exportarCajaSullana;
+
+    @Autowired
+    @Qualifier("exportarContinental")
+	private ExportadorBancos exportarContinental;
+
+    @Autowired
+    @Qualifier("exportarSagaFalabella")
+	private ExportadorBancos exportarFalabella;
+
+    @Autowired
+    @Qualifier("exportarTelefonica")
+	private ExportadorBancos exportarTelefonica;
+
+    @Autowired
+    @Qualifier("exportarCajaPaita")
+	private ExportadorBancos exportarCajaPaita;
+
+    @Autowired
+    @Qualifier("exportarBanBif")
+	private ExportadorBancos exportarBanBif;
 
     @Value("${carpeta_tmp}")
     private String directorio_tmp;
 	
 	@Autowired
 	private TbReaperturaCajeroAutorizadoFacadeLocal tbReaperturaCajeroAutorizadoFacadeLocal;
+
 	@Autowired
 	private TbSupervisorFacadeLocal tbSupervisorFacadeLocal;
+
 	@Autowired
 	private TbCierreDiarioOficinaRecaudacionFacadeLocal tbCierreDiarioOficinaRecaudacionFacadeLocal;
+
 	@Autowired
 	private TbRecaudadorFacadeLocal tbRecaudadorFacadeLocal;
+
 	@Autowired
 	private TbRecaudacionDiariaFacadeLocal tbRecaudacionDiariaFacadeLocal;
+
 	@Autowired
 	private TbCierreCajeroFacadeLocal tbCierreCajeroFacadeLocal;
+
 	@Autowired
 	private ServicioUsuario servicioUsuario;
+
 	@Autowired
 	private TbCierreCajeroAutorizadoFacadeLocal tbCierreCajeroAutorizadoFacadeLocal;
+
 	@Autowired
 	private TbOficinaRecaudacionFacadeLocal tbOficinaRecaudacionFacadeLocal;
+
 	@Autowired
 	private TbCierreOficinaAutorizadoFacadeLocal tbCierreOficinaAutorizadoFacadeLocal;
+
 	@Autowired
 	private AdministrarAlertasDAO administrarAlertasDAO;
+
 	@Autowired
 	private BussinessSolicitudesLocal bussinessSolicitudesLocal;
+
 	@Autowired
 	private SeguridadDelegate seguridadDelegate;
+
 	@Autowired
 	private ConvenioBusiness bussinessConvenio;
+
 	@Autowired
 	private AdministrarPagosLocal administrarPagosLocal;
+
 	@Autowired
 	private TbProgramaCorteDetalleFacadeLocal tbProgramaCorteDetalleFacadeLocal;
+
 	@Autowired
 	private TbDepositosComercialesFacadeLocal tbDepositosComercialesFacadeLocal;
+
 	@Autowired
 	private TbChequeFacadeLocal tbChequeFacadeLocal;
+
 	@Autowired
 	private TbBancoEmpresaFacadeLocal tbBancoEmpresaFacadeLocal;
+
 	@Autowired
 	private TbDistritoFacadeLocal tbDistritoFacadeLocal;
+
 	@Autowired
 	private TbNotaFacadeLocal tbNotaFacadeLocal;
+
 	@Autowired
 	private TbCarsFacadeLocal tbCarsFacadeLocal;
 
 	public void setDirectorio_tmp(String directorio_tmp) {
 		this.directorio_tmp = directorio_tmp;
-	}
-
-	public void setExportarBcp(ExportadorBancos exportarBcp) {
-		this.exportarBcp = exportarBcp;
-	}
-
-	public void setExportarCajaPiura(ExportadorBancos exportarCajaPiura) {
-		this.exportarCajaPiura = exportarCajaPiura;
-	}
-
-	public void setExportarCajaSullana(ExportadorBancos exportarCajaSullana) {
-		this.exportarCajaSullana = exportarCajaSullana;
-	}
-
-	public void setExportarContinental(ExportadorBancos exportarContinental) {
-		this.exportarContinental = exportarContinental;
-	}
-
-	public void setExportarFalabella(ExportadorBancos exportarFalabella) {
-		this.exportarFalabella = exportarFalabella;
-	}
-
-	public void setExportarTelefonica(ExportadorBancos exportarTelefonica) {
-		this.exportarTelefonica = exportarTelefonica;
-	}
-
-	public void setExportarCajaPaita(ExportadorBancos exportarCajaPaita) {
-		this.exportarCajaPaita = exportarCajaPaita;
-	}
-
-	public void setExportarBanBif(ExportadorBancos exportarBanBif) {
-		this.exportarBanBif = exportarBanBif;
 	}
 
 	public TbReaperturaCajeroAutorizadoFacadeLocal getTbReaperturaCajeroAutorizadoFacadeLocal() {
@@ -3856,7 +3864,8 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 			cabecera = administrarPagosLocal.getDatosCabeceraArchivoBanco(s, ParametrosBanco.NombreTablaArchivoBanco.getId());
 			verificarCabeceraArchivoBanco(cabecera);
 			verlog.info("PASO III: INICIO DE GENERACIÓN DE ARCHIVOS POR BANCO.");
-			archivoComprimido = directorio_tmp + "archivos_cobranza_banco_" + anio + "_" + mes;
+            Path path = Paths.get(rutaBaseSegura(directorio_tmp)).resolve("archivos_cobranza_banco_" + anio + "_" + mes);
+            archivoComprimido = path.toString();
 			iniciarGeneracionArchivoBancos(s, archivoComprimido, listaBancos, cabecera, anio, mes);
 			verlog.info("PASO IX: ELIMINACIÓN DE TABLA");
 			administrarPagosLocal.eliminarTablaArchivoBanco(s, ParametrosBanco.NombreTablaArchivoBanco.getId());
@@ -3968,14 +3977,13 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 					break;
 				}
 				/* CREANDO RUTA PARA EL ARCHIVO DEL BANCO */
-                Path rutaPrincipal = Paths.get(directorio_tmp).normalize();
+                Path rutaPrincipal = Paths.get(rutaBaseSegura(directorio_tmp)).normalize();
 
-                dirBco = Optional.of(rutaPrincipal)
-                        .filter(Files::exists)
-                        .filter(Files::isWritable)
-                        .map(p -> p.resolve("ARCHIVO_BANCOS_" + anio + "_" + mes).resolve(banco.getAbreviatura()))
-                        .orElseGet(() -> Path.of(System.getProperty("java.io.tmpdir"), "ARCHIVO_BANCOS_" + anio + "_" + mes, banco.getAbreviatura()))
-                        .toFile();
+                Path rutaFinal = rutaPrincipal
+                        .resolve("ARCHIVO_BANCOS_" + anio + "_" + mes)
+                        .resolve(banco.getAbreviatura());
+
+                dirBco = rutaFinal.toFile();
 
                 verlog.info("📁 DIRECTORIO DE SALIDA: " + dirBco.getAbsolutePath());
                 dirBco.mkdirs();
@@ -4045,7 +4053,10 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 
 	private File crearArchivoBanco(String abrevBanco, String nombreArchivo, int anio, int mes) {
 		File fileBco;
-		String ruta = directorio_tmp + "ARCHIVO_BANCOS_" + anio + "_" + mes + "/" + abrevBanco + "/" + nombreArchivo;
+		String ruta = Paths.get(rutaBaseSegura(directorio_tmp))
+                .resolve("ARCHIVO_BANCOS_" + anio + "_" + mes)
+                .resolve(abrevBanco)
+                .resolve(nombreArchivo).toString();
 		verlog.info("ruta " + ruta);
 		fileBco = new File(ruta);
 		return fileBco;
@@ -4064,11 +4075,12 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 
 	private void comprimirArchivoBanco(File archComprimido, int anio, int mes) throws Exception {
 		verlog.info("Archivo contenedor de comprimidos " + archComprimido);
-		String ruta = directorio_tmp + "ARCHIVO_BANCOS_" + anio + "_" + mes + "/";
+        String ruta = Paths.get(rutaBaseSegura(directorio_tmp)).resolve("ARCHIVO_BANCOS_" + anio + "_" + mes + "/").toString();
+
 		File dirBcos = new File(ruta);
 		try {
 			if (dirBcos.exists()) {
-				String comando = "tar -C " + directorio_tmp + " -czvf " + archComprimido.getAbsolutePath() + ".tar.gz "
+				String comando = "tar -C " + rutaBaseSegura(directorio_tmp) + " -czvf " + archComprimido.getAbsolutePath() + ".tar.gz "
 						+ dirBcos.getName();
 				Process process = Runtime.getRuntime().exec(comando);
 				process.waitFor();
@@ -4659,7 +4671,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
               AND r.flagSaneado = :flagSaneado 
               AND r.flagCanceladoAnticipo = :flagCanceladoAnticipo 
               AND r.flagResponsabilidadPago = :flagResponsabilidadPago 
-              ORDER BY r.idCorrRecfac ASC;""";
+              ORDER BY r.idCorrRecfac ASC""";
 	        
 	        TbReciboFacturacion tbReciboFacturacion = s.createQuery(hql, TbReciboFacturacion.class)
 	            .setParameter("numInscripcion", numSuministro)
@@ -5054,7 +5066,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
               JOIN FETCH r.tbSolicitudServicio 
               WHERE r.reccolSerie = :serieRecibo 
               AND r.reccolCodigo = :codigoRecibo 
-              AND r.reccolVerificacion = :verificacionRecibo;""";
+              AND r.reccolVerificacion = :verificacionRecibo""";
 	
 			TbReciboColateral tbReciboColateral = s.createQuery(hql, TbReciboColateral.class)
 			    .setParameter("serieRecibo", serieRecibo)
@@ -5728,4 +5740,14 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 		
 		return mensaje;
 	}
+
+    public String rutaBaseSegura(String rutaConfigurada) {
+        java.util.function.Predicate<Path> esValida = p -> Files.exists(p) && Files.isDirectory(p) && Files.isWritable(p);
+        return Optional.ofNullable(rutaConfigurada)
+                .map(Paths::get)
+                .filter(esValida)
+                .map(Path::toString)
+                .orElseGet(() -> System.getProperty("java.io.tmpdir"));
+    }
+
 }
