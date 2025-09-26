@@ -24,13 +24,7 @@ public class RegistroCortesDTO {
 	private Integer observacion;
 	 
 	@NotNull(message = "Ingresa el usuario valida")
-	private Integer usuario;	 
-	
-	/*
-	 //@NotNull(message = "Ingrese una fecha valida")
-	 private LocalDate fechaejecucion;	
-	*/
-	
+	private Integer usuario;	
 	
 	 public Long getAccion() {
 			return accion;
@@ -59,13 +53,5 @@ public class RegistroCortesDTO {
 			this.usuario = usuario;
 		}
 	 
-	 /*
-	 public LocalDate getFechaejecucion() {
-			return fechaejecucion;
-		}
-	 public void setFechaejecucion(LocalDate fechaejecucion) {
-			this.fechaejecucion = fechaejecucion;
-		}
-	*/
-	 
+		 
 }

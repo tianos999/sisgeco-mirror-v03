@@ -37,14 +37,13 @@ public class DelegateHistoricoCortes {
 	
 	
 	public int registrarCortes(Long id, Integer tipoobservacion, Integer observacion, Integer usuario) throws Exception {
-		//Date fechaejecucion,
+		
 		Session s = null;
 		int updatedCount = 0;
 
 		try {
 			s = Sesion.getSesionComercial();
-				//hr.fechaejecucion = :fechaejecucion,
-				
+			
 			String sql = """
 				UPDATE HistoricoResultados hr
 				SET hr.codtipoObservacion = :tipoobservacion,
@@ -53,8 +52,7 @@ public class DelegateHistoricoCortes {
 				WHERE hr.accion = :id""";
 
 			MutationQuery mutationQuery = s.createMutationQuery(sql)
-				.setParameter("id", id, Long.class)				
-				//.setParameter("fechaejecucion", fechaejecucion, Date.class)
+				.setParameter("id", id, Long.class)					
 				.setParameter("tipoobservacion", tipoobservacion, Integer.class)
 				.setParameter("observacion", observacion, Integer.class)
 				.setParameter("usuario", usuario, Integer.class);

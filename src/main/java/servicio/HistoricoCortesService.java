@@ -47,8 +47,7 @@ public int registrarCortes(List<RegistroCortesDTO> cortes) {
 		try {
 			for (RegistroCortesDTO corte : cortes) {
 				contador += delegateHistoricoCortes.registrarCortes(
-					corte.getAccion(),
-					//Date.valueOf(corte.getFechaejecucion()),
+					corte.getAccion(),					
 					corte.getTipoobservacion(),
 					corte.getObservacion(),
 					corte.getUsuario()

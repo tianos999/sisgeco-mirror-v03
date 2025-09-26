@@ -46,8 +46,7 @@ public int registrarRehabilitaciones(List<RegistroRehabilitacionesDTO> rehabilit
 		try {
 			for (RegistroRehabilitacionesDTO rehabilitacione : rehabilitaciones) {
 				contador += delegateHistoricoRehabilitaciones.registrarRehabilitaciones(										
-							rehabilitacione.getAccion(),
-							//Date.valueOf(rehabilitacione.getFecha_ejecucion()),
+							rehabilitacione.getAccion(),							
 							rehabilitacione.getTipoobservacion(),
 							rehabilitacione.getObservacion(),
 							rehabilitacione.getUsuario()
