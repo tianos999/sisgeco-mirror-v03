@@ -133,13 +133,12 @@ public class BusinessActualizarSecuencias implements BusinessActualizarSecuencia
         if(resultadoNumMaxIdCorrAsiento != null){
             numMaxIdCorrAsiento = Long.parseLong(resultadoNumMaxIdCorrAsiento.toString());
             numMaxIdCorrAsiento++;
-            s.createNamedQuery("select setval('contabilidad.tb_asientos_contables_id_corr_asientos_seq',"+numMaxIdCorrAsiento+",false)",  Object.class).uniqueResult();
-            
+            s.createNativeQuery("select setval('contabilidad.tb_asientos_contables_id_corr_asientos_seq',"+numMaxIdCorrAsiento+",false)",  Object.class).uniqueResult();
         }
         if(resultadoNumMaxIdCorrAsientoContableRv != null){
             numMaxIdCorrAsientoContableRv = Long.parseLong(resultadoNumMaxIdCorrAsientoContableRv.toString());
             numMaxIdCorrAsientoContableRv++;
-            s.createNamedQuery("select setval('contabilidad.tb_asientos_contables_rv_id_corr_tb_asientos_contables_rv_seq',"+numMaxIdCorrAsientoContableRv+",false)",  Object.class).uniqueResult();
+            s.createNativeQuery("select setval('contabilidad.tb_asientos_contables_rv_id_corr_tb_asientos_contables_rv_seq',"+numMaxIdCorrAsientoContableRv+",false)",  Object.class).uniqueResult();
         }
     }
 }

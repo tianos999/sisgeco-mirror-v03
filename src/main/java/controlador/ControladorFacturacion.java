@@ -1707,16 +1707,18 @@ public class ControladorFacturacion {
       String usuario_responsable = this.servicioUsuario.getDniUsuario();
       
       TbPeriodoEstadoDistrito estadoDistrito = delegateFacturacion.buscarPeriodoEstado(id_provincia, id_distrito, id_ciclo, anio, mes);
+      Integer idEstadoFacturacion = getIdEstadoFacturacion(estadoDistrito);
+      Integer idEstadoPrefacturacion = getIdEstadoPrefacturacion(estadoDistrito);
       
       if (estadoDistrito.getFlagIniciado()) {
         if (estadoDistrito.getIdEstadoConsumos() == Parametro.idEstadoConsumos_CONSUMOS_GENERADOS.getInt()) { // 3
-          if (estadoDistrito.getIdEstadoFacturacion() == Parametro.idEstadoFacturacion_FACTURACION_GENERADA.getInt()) { // 3
+          if (idEstadoFacturacion == Parametro.idEstadoFacturacion_FACTURACION_GENERADA.getInt()) { // 3
             rpta.setId(TO_Respuesta.FRACASO);
             rpta.setMensaje("FACTURACI&Oacute;N YA SIDO GENERADA PARA ESTE DISTRITO EN ESTE PERIODO");
-          } else if (estadoDistrito.getIdEstadoPrefacturacion() == Parametro.idEstadoPrefacturacion_PREFACTURACION_GENERADA.getInt()) { // 3
+          } else if (idEstadoPrefacturacion == Parametro.idEstadoPrefacturacion_PREFACTURACION_GENERADA.getInt()) { // 3
             rpta.setId(TO_Respuesta.FRACASO);
             rpta.setMensaje("LA PRE-FACTURACI&Oacute;N YA SIDO GENERADA PARA ESTE DISTRITO EN ESTE PERIODO");
-          } else if (estadoDistrito.getIdEstadoPrefacturacion() == Parametro.idEstadoPrefacturacion_GENERANDO_PREFACTURACION.getInt()) { // 2
+          } else if (idEstadoPrefacturacion == Parametro.idEstadoPrefacturacion_GENERANDO_PREFACTURACION.getInt()) { // 2
             rpta.setId(TO_Respuesta.FRACASO);
             rpta.setMensaje("LA PRE-FACTURACI&Oacute;N ESTA SIENDO PROCESADA PARA ESTE DISTRITO EN ESTE PERIODO");
           } else {
@@ -1765,17 +1767,21 @@ public class ControladorFacturacion {
       String usuario_responsable = this.servicioUsuario.getDniUsuario();
       TbPeriodoEstadoDistrito estadoDistrito = delegateFacturacion.buscarPeriodoEstado(id_provincia, id_distrito, id_ciclo, anio, mes);
       
+      Integer idEstadoFacturacion = getIdEstadoFacturacion(estadoDistrito);
+      Integer idEstadoPrefacturacion = getIdEstadoPrefacturacion(estadoDistrito);
+      
       if (estadoDistrito.getFlagIniciado()) {
         if (estadoDistrito.getIdEstadoConsumos() == Parametro.idEstadoConsumos_CONSUMOS_GENERADOS.getInt()) { // 3
-          if (estadoDistrito.getIdEstadoFacturacion() == Parametro.idEstadoFacturacion_FACTURACION_GENERADA.getInt()) { // 3
+          if (idEstadoFacturacion == Parametro.idEstadoFacturacion_FACTURACION_GENERADA.getInt()) { // 3
             rpta.setId(TO_Respuesta.FRACASO);
             rpta.setMensaje("LA FACTURACI&Oacute;N YA SIDO GENERADA PARA ESTE DISTRITO EN ESTE PERIODO");
-          } else if (estadoDistrito.getIdEstadoFacturacion() == Parametro.idEstadoFacturacion_GENERANDO_FACTURACION.getInt()) { // 2
+          } else if (idEstadoFacturacion == Parametro.idEstadoFacturacion_GENERANDO_FACTURACION.getInt()) { // 2
             rpta.setId(TO_Respuesta.FRACASO);
             rpta.setMensaje("LA FACTURACI&Oacute;N ESTA SIENDO PROCESADA PARA ESTE DISTRITO EN ESTE PERIODO");
-          } else if (estadoDistrito.getIdEstadoPrefacturacion() == Parametro.idEstadoPrefacturacion_PREFACTURACION_GENERADA.getInt()
-              && estadoDistrito.getIdEstadoFacturacion() == Parametro.idEstadoFacturacion_SIN_GENERAR_FACTURACION.getInt()) { // 1
+          } else if (idEstadoPrefacturacion == Parametro.idEstadoPrefacturacion_PREFACTURACION_GENERADA.getInt()
+              && idEstadoFacturacion == Parametro.idEstadoFacturacion_SIN_GENERAR_FACTURACION.getInt()) { // 1
             tbPeriodo = delegateFacturacion.obtenerPeriodo(anio, mes);
+            
             if (tbPeriodo.getTasaInteres().compareTo(bigDecimalZero) <= 0) {
               rpta.setId(TO_Respuesta.FRACASO);
               rpta.setMensaje("NO PUEDE GENERAR LA FACTURACI&Oacute;N. LA TASA DE INTERÉS DEL PERIODO DEBE SER MAYOR A " + tbPeriodo.getTasaInteres());
@@ -1788,10 +1794,10 @@ public class ControladorFacturacion {
               rpta.setId(TO_Respuesta.EXITO);
               rpta.setMensaje(cad);
             }
-          } else if (estadoDistrito.getIdEstadoPrefacturacion() == Parametro.idEstadoPrefacturacion_GENERANDO_PREFACTURACION.getInt()) { // 2
+          } else if (idEstadoPrefacturacion == Parametro.idEstadoPrefacturacion_GENERANDO_PREFACTURACION.getInt()) { // 2
             rpta.setId(TO_Respuesta.FRACASO);
             rpta.setMensaje("LA PRE-FACTURACI&Oacute;N ESTA SIENDO PROCESADA PARA ESTE DISTRITO EN ESTE PERIODO");
-          } else if (estadoDistrito.getIdEstadoPrefacturacion() == Parametro.idEstadoPrefacturacion_SIN_GENERAR_PREFACTURACION.getInt()) { // 1
+          } else if (idEstadoPrefacturacion == Parametro.idEstadoPrefacturacion_SIN_GENERAR_PREFACTURACION.getInt()) { // 1
             TbCronogramaFacturacion cronogramaFacturacion = delegateFacturacion.obtenerCronograma(
               new TbCronogramaFacturacionPK(anio, mes, id_provincia, id_distrito, id_ciclo)
             );
@@ -1886,12 +1892,15 @@ public class ControladorFacturacion {
       TbPeriodo tbPeriodo = null;
       BigDecimal bigDecimalZero = BigDecimal.ZERO;
       
+      Integer idEstadoFacturacion = getIdEstadoFacturacion(estadoDistrito);
+      Integer idEstadoPrefacturacion = getIdEstadoPrefacturacion(estadoDistrito);
+      
       if (estadoDistrito.getFlagIniciado()) {
         if (estadoDistrito.getIdEstadoConsumos() == Parametro.idEstadoConsumos_CONSUMOS_GENERADOS.getInt()) { // 3
-          if (estadoDistrito.getIdEstadoFacturacion() == Parametro.idEstadoFacturacion_FACTURACION_GENERADA.getInt()) { // 3
+          if (idEstadoFacturacion == Parametro.idEstadoFacturacion_FACTURACION_GENERADA.getInt()) { // 3
             rpta.setId(TO_Respuesta.FRACASO);
             rpta.setMensaje("FACTURACI&Oacute;N YA A SIDO GENERADA PARA ESTE DISTRITO EN ESTE PERIODO");
-          } else if (estadoDistrito.getIdEstadoPrefacturacion() == Parametro.idEstadoPrefacturacion_PREFACTURACION_GENERADA.getInt()) { // 3
+          } else if (idEstadoPrefacturacion == Parametro.idEstadoPrefacturacion_PREFACTURACION_GENERADA.getInt()) { // 3
             rpta.setId(TO_Respuesta.FRACASO);
             rpta.setMensaje("PRE-FACTURACI&Oacute;N YA A SIDO GENERADA PARA ESTE DISTRITO EN ESTE PERIODO");
           } else {
@@ -1944,23 +1953,19 @@ public class ControladorFacturacion {
       TbPeriodo tbPeriodo = null;
       BigDecimal bigDecimalZero = BigDecimal.ZERO;
       
+      Integer idEstadoFacturacion = getIdEstadoFacturacion(estadoDistrito);
+      Integer idEstadoPrefacturacion = getIdEstadoPrefacturacion(estadoDistrito);
+      boolean condition01 = idEstadoPrefacturacion == Parametro.idEstadoPrefacturacion_PREFACTURACION_GENERADA.getInt();
+      boolean condition02 = idEstadoPrefacturacion == Parametro.idEstadoPrefacturacion_SIN_GENERAR_PREFACTURACION.getInt();
+      boolean condition03 = idEstadoFacturacion == Parametro.idEstadoFacturacion_SIN_GENERAR_FACTURACION.getInt();
+      
       if (estadoDistrito.getFlagIniciado()) {
-        if (estadoDistrito.getIdEstadoConsumos() == Parametro.idEstadoConsumos_CONSUMOS_GENERADOS
-            .getInt()) { // 3
-          if (estadoDistrito
-              .getIdEstadoFacturacion() == Parametro.idEstadoFacturacion_FACTURACION_GENERADA
-                  .getInt()) { // 3
+        if (estadoDistrito.getIdEstadoConsumos() == Parametro.idEstadoConsumos_CONSUMOS_GENERADOS.getInt()) { // 3
+          if (idEstadoFacturacion == Parametro.idEstadoFacturacion_FACTURACION_GENERADA.getInt()) { // 3 JAFETH
             rpta.setId(TO_Respuesta.FRACASO);
-            rpta.setMensaje(
-                "FACTURACI&Oacute;N YA A SIDO GENERADA PARA ESTE DISTRITO EN ESTE PERIODO");
-          } else if ((estadoDistrito
-              .getIdEstadoPrefacturacion() == Parametro.idEstadoPrefacturacion_PREFACTURACION_GENERADA
-                  .getInt()
-              || estadoDistrito
-                  .getIdEstadoPrefacturacion() == Parametro.idEstadoPrefacturacion_SIN_GENERAR_PREFACTURACION.getInt())
-              && estadoDistrito.getIdEstadoFacturacion() == Parametro.idEstadoFacturacion_SIN_GENERAR_FACTURACION.getInt()) { // 1
-            TbCronogramaFacturacion cronogramaFacturacion = delegateFacturacion.obtenerCronograma(
-                new TbCronogramaFacturacionPK(anio, mes, id_provincia, id_distrito, id_ciclo));
+            rpta.setMensaje("FACTURACI&Oacute;N YA A SIDO GENERADA PARA ESTE DISTRITO EN ESTE PERIODO");
+          } else if ((condition01 || condition02) && condition03) { // 1
+            TbCronogramaFacturacion cronogramaFacturacion = delegateFacturacion.obtenerCronograma(new TbCronogramaFacturacionPK(anio, mes, id_provincia, id_distrito, id_ciclo));
 
             if (cronogramaFacturacion != null) {
               if (cronogramaFacturacion.getFechaVencimientoRecibos() != null) {
@@ -1998,7 +2003,7 @@ public class ControladorFacturacion {
               rpta.setId(TO_Respuesta.FRACASO);
               rpta.setMensaje("EL CRONOGRAMA PARA ESTE CICLO NO HA SIDO ESTABLECIDO ");
             }
-          } else if (estadoDistrito.getIdEstadoPrefacturacion() == Parametro.idEstadoPrefacturacion_GENERANDO_PREFACTURACION.getInt()) { // 2
+          } else if (idEstadoPrefacturacion == Parametro.idEstadoPrefacturacion_GENERANDO_PREFACTURACION.getInt()) { // 2
             rpta.setId(TO_Respuesta.FRACASO);
             rpta.setMensaje("SE ESTA GENERANDO LA PRE-FACTURACI&Oacute;N PARA ESTE DISTRITO EN ESTE PERIODO");
           }
@@ -2174,38 +2179,26 @@ public class ControladorFacturacion {
     int id_ciclo = Util_Request.getInt(request, "id_ciclo");
     int anio = Util_Request.getInt(request, "anio");
     int mes = Util_Request.getInt(request, "mes");
+    
     try {
-      TbPeriodoEstadoDistrito estadoDistrito =
-          delegateFacturacion.buscarPeriodoEstado(id_provincia, id_distrito, id_ciclo, anio, mes);
+      TbPeriodoEstadoDistrito estadoDistrito = delegateFacturacion.buscarPeriodoEstado(id_provincia, id_distrito, id_ciclo, anio, mes);
+      Integer idEstadoFacturacion = getIdEstadoFacturacion(estadoDistrito);
+      Integer idEstadoPrefacturacion = getIdEstadoPrefacturacion(estadoDistrito);
       
       if (estadoDistrito != null) {
-        if (estadoDistrito
-            .getIdEstadoFacturacion() == Parametro.idEstadoFacturacion_GENERANDO_FACTURACION
-                .getInt()
-            || estadoDistrito
-                .getIdEstadoFacturacion() == Parametro.idEstadoFacturacion_FACTURACION_GENERADA
-                    .getInt()) { // 3) {
+        if (idEstadoFacturacion == Parametro.idEstadoFacturacion_GENERANDO_FACTURACION.getInt() || idEstadoFacturacion == Parametro.idEstadoFacturacion_FACTURACION_GENERADA.getInt()) { // 3
           rpta.setId(TO_Respuesta.FRACASO);
-          if (estadoDistrito
-              .getIdEstadoFacturacion() == Parametro.idEstadoFacturacion_GENERANDO_FACTURACION
-                  .getInt()) { // 2) {
-            rpta.setMensaje(
-                "IMPOSIBLE ELIMINAR LA PREFACTURACI&Oacute;N, POR QUE SE ESTA LLEVANDO ACABO EL PROCESO DE FACTURACI&Oacute;N(GENERACION DE RECIBOS) ");
+          if (idEstadoFacturacion == Parametro.idEstadoFacturacion_GENERANDO_FACTURACION.getInt()) { // 2
+            rpta.setMensaje("IMPOSIBLE ELIMINAR LA PREFACTURACI&Oacute;N, POR QUE SE ESTA LLEVANDO ACABO EL PROCESO DE FACTURACI&Oacute;N(GENERACION DE RECIBOS) ");
           }
-          if (estadoDistrito
-              .getIdEstadoFacturacion() == Parametro.idEstadoFacturacion_FACTURACION_GENERADA
-                  .getInt()) { // 3) {
-            rpta.setMensaje(
-                "IMPOSIBLE ELIMINAR LA PREFACTURACI&Oacute;N, POR QUE YA SE GENER&Oacute; EL PROCESO DE FACTURACI&Oacute;N(GENERARCI&Oacute;N DE RECIBOS) ");
+          if (idEstadoFacturacion == Parametro.idEstadoFacturacion_FACTURACION_GENERADA.getInt()) { // 3
+            rpta.setMensaje("IMPOSIBLE ELIMINAR LA PREFACTURACI&Oacute;N, POR QUE YA SE GENER&Oacute; EL PROCESO DE FACTURACI&Oacute;N(GENERARCI&Oacute;N DE RECIBOS) ");
           }
-        } else if (estadoDistrito
-            .getIdEstadoPrefacturacion() != Parametro.idEstadoPrefacturacion_PREFACTURACION_GENERADA
-                .getInt()) { // 3) {
+        } else if (idEstadoPrefacturacion != Parametro.idEstadoPrefacturacion_PREFACTURACION_GENERADA.getInt()) { // 3
           rpta.setId(TO_Respuesta.FRACASO);
           rpta.setMensaje("A&UacuteN NO SE HA GENERADO LA PREFACTURACI&Oacute;N");
         } else {
-          String salida = delegateFacturacion.eliminarPreFacturacion(anio, mes, id_provincia,
-              id_distrito, id_ciclo);
+          String salida = delegateFacturacion.eliminarPreFacturacion(anio, mes, id_provincia, id_distrito, id_ciclo);
           rpta.setId(TO_Respuesta.EXITO);
           rpta.setMensaje(salida);
         }
@@ -2257,6 +2250,7 @@ public class ControladorFacturacion {
   @RequestMapping(value = "buscarImportesPreFacturados.htm")
   public @ResponseBody String buscarImportesPreFacturados(HttpServletRequest request) {
     TO_Respuesta rpta = new TO_Respuesta();
+    
     try {
       Long num_inscripcion = Util_Request.getLong(request, "num_inscripcion");
       int anio = Util_Request.getInt(request, "anio");
@@ -2264,35 +2258,32 @@ public class ControladorFacturacion {
       boolean permitirAnulados = false;
       TbSuministro suministro = delegateCatastro.buscarSuministro(num_inscripcion, false);
       boolean requiereNota = false;
+      
       if (suministro != null) {
         TbPeriodoEstadoDistrito estadoDistrito = delegateFacturacion.buscarPeriodoEstado(
-            suministro.getIdProvincia(), suministro.getIdDistrito(),
-            suministro.getTbCiclo().getTbCicloPK().getIdCiclo(), anio, mes);
-        TbReciboFacturacion tbReciboFacturacion = delegateFacturacion
-            .obtenerReciboFacturacionByNumInscripcionPeriodo(num_inscripcion, anio, mes);
+          suministro.getIdProvincia(), suministro.getIdDistrito(),
+          suministro.getTbCiclo().getTbCicloPK().getIdCiclo(), anio, mes
+        );
+        TbReciboFacturacion tbReciboFacturacion = delegateFacturacion.obtenerReciboFacturacionByNumInscripcionPeriodo(num_inscripcion, anio, mes);
+        Integer idEstadoPrefacturacion = getIdEstadoPrefacturacion(estadoDistrito);
+        
         if (tbReciboFacturacion != null) {
-          if (tbReciboFacturacion.getIdEstadoReciboT() != Parametro.IdEstadoPagoRF_PENDIENTE
-              .getInt()) {
+          if (tbReciboFacturacion.getIdEstadoReciboT() != Parametro.IdEstadoPagoRF_PENDIENTE.getInt()) {
             Parametro param = Parametro.getEstadoPagoRF(tbReciboFacturacion.getIdEstadoReciboT());
-            throw new ExceptionComercial(
-                "NO PUEDE REFACTURAR. RECIBO EN ESTADO: " + param.getDescripcion());
+            throw new ExceptionComercial("NO PUEDE REFACTURAR. RECIBO EN ESTADO: " + param.getDescripcion());
           } else {
             requiereNota = true;
           }
         }
-        List<fa_TableBeanBinding_Importes_PreFacturacion> lista =
-            delegateFacturacion.buscarImportesPreFacturacion(anio, mes, num_inscripcion);
+        
+        List<fa_TableBeanBinding_Importes_PreFacturacion> lista = delegateFacturacion.buscarImportesPreFacturacion(anio, mes, num_inscripcion);
         JSONArray array = new JSONArray();
         JSONObject ob = new JSONObject();
         TbPeriodo periodo = delegateMedicion.buscarPeriodo(new TbPeriodoPK(anio, mes));// obtenerPeriodoActual();
 
-        if (estadoDistrito != null && estadoDistrito
-            .getIdEstadoPrefacturacion() == Parametro.idEstadoPrefacturacion_PREFACTURACION_GENERADA
-                .getInt()) { // 3) {
-
+        if (estadoDistrito != null && idEstadoPrefacturacion == Parametro.idEstadoPrefacturacion_PREFACTURACION_GENERADA.getInt()) { // 3
           if (lista.size() > 0) {
             fa_TableBeanBinding_Importes_PreFacturacion obj1 = lista.get(0);
-
             ob.put("cant_unidad_uso", obj1.getCant_unidad_uso());
             ob.put("consumo", obj1.getConsumo());
             ob.put("consumo_area", obj1.getConsumo_area());
@@ -2359,15 +2350,11 @@ public class ControladorFacturacion {
             rpta.setId(TO_Respuesta.FRACASO);
           }
         } else if (estadoDistrito != null) {
-          if (estadoDistrito
-              .getIdEstadoPrefacturacion() == Parametro.idEstadoPrefacturacion_SIN_GENERAR_PREFACTURACION
-                  .getInt()) { // 1) {
+          if (idEstadoPrefacturacion == Parametro.idEstadoPrefacturacion_SIN_GENERAR_PREFACTURACION.getInt()) { // 1
             rpta.setMensaje("IMPORTES AUN NO GENERADOS EN ESTE PERIODO");
             rpta.setId(TO_Respuesta.FRACASO);
           }
-          if (estadoDistrito
-              .getIdEstadoPrefacturacion() == Parametro.idEstadoPrefacturacion_GENERANDO_PREFACTURACION
-                  .getInt()) { // 2) {
+          if (idEstadoPrefacturacion == Parametro.idEstadoPrefacturacion_GENERANDO_PREFACTURACION.getInt()) { // 2
             rpta.setMensaje("IMPORTES SE ENCUENTRAN GENERANDO EN ESTE MOMENTO");
             rpta.setId(TO_Respuesta.FRACASO);
           }
@@ -2379,7 +2366,6 @@ public class ControladorFacturacion {
         rpta.setMensaje("SUMINISTRO NO ENCONTRADO");
         rpta.setId(TO_Respuesta.FRACASO);
       }
-
     } catch (ExceptionComercial ec) {
       rpta.setId(TO_Respuesta.FRACASO);
       rpta.setMensaje(ec.toString());
@@ -2395,6 +2381,7 @@ public class ControladorFacturacion {
   @RequestMapping(value = "consultarImportesFacturados.htm")
   public @ResponseBody String consultarImportesFacturados(HttpServletRequest request) {
     TO_Respuesta rpta = new TO_Respuesta();
+    
     try {
       Long num_inscripcion = Util_Request.getLong(request, "num_inscripcion");
       int anio = Util_Request.getInt(request, "anio");
@@ -2402,22 +2389,17 @@ public class ControladorFacturacion {
       TbSuministro suministro = delegateCatastro.consultarSuministro(num_inscripcion);
 
       TbPeriodoEstadoDistrito estadoDistrito = delegateFacturacion.buscarPeriodoEstado(
-          suministro.getIdProvincia(), suministro.getIdDistrito(),
-          suministro.getTbCiclo().getTbCicloPK().getIdCiclo(), anio, mes);
-      // TbReciboFacturacion tbReciboFacturacion =
-      // delegateFacturacion.obtenerReciboFacturacionByNumInscripcionPeriodo(num_inscripcion, anio,
-      // mes);
+        suministro.getIdProvincia(), suministro.getIdDistrito(),
+        suministro.getTbCiclo().getTbCicloPK().getIdCiclo(), anio, mes
+      );
+      Integer idEstadoPrefacturacion = getIdEstadoPrefacturacion(estadoDistrito);
 
-      List<fa_TableBeanBinding_Importes_PreFacturacion> lista =
-          delegateFacturacion.buscarImportesPreFacturacion(anio, mes, num_inscripcion);
+      List<fa_TableBeanBinding_Importes_PreFacturacion> lista = delegateFacturacion.buscarImportesPreFacturacion(anio, mes, num_inscripcion);
       JSONArray array = new JSONArray();
       JSONObject ob = new JSONObject();
       TbPeriodo periodo = delegateMedicion.buscarPeriodo(new TbPeriodoPK(anio, mes));// obtenerPeriodoActual();
 
-      if (estadoDistrito != null && estadoDistrito
-          .getIdEstadoPrefacturacion() == Parametro.idEstadoPrefacturacion_PREFACTURACION_GENERADA
-              .getInt()) { // 3) {
-
+      if (estadoDistrito != null && idEstadoPrefacturacion == Parametro.idEstadoPrefacturacion_PREFACTURACION_GENERADA.getInt()) { // 3
         if (lista.size() > 0) {
           fa_TableBeanBinding_Importes_PreFacturacion obj1 = lista.get(0);
           ob.put("habilitado", suministro.getHabilitado());
@@ -2428,8 +2410,7 @@ public class ControladorFacturacion {
           ob.put("nombre_titular", obj1.getNombre_titular());
           ob.put("origen_consumo", obj1.getOrigen_consumo());
           ob.put("id_servicio", obj1.getId_servicio_consumo_generado());
-          ob.put("is_actual", periodo.getTbPeriodoPK().getIdPeriodoAnio() == anio
-              && periodo.getTbPeriodoPK().getIdPeriodoMes() == mes);
+          ob.put("is_actual", periodo.getTbPeriodoPK().getIdPeriodoAnio() == anio && periodo.getTbPeriodoPK().getIdPeriodoMes() == mes);
 
           // obtener categorias del suministro
           List<TbCategoria> listaCategorias =
@@ -2492,15 +2473,11 @@ public class ControladorFacturacion {
           rpta.setId(TO_Respuesta.FRACASO);
         }
       } else if (estadoDistrito != null) {
-        if (estadoDistrito
-            .getIdEstadoPrefacturacion() == Parametro.idEstadoPrefacturacion_SIN_GENERAR_PREFACTURACION
-                .getInt()) { // 1) {
+        if (idEstadoPrefacturacion == Parametro.idEstadoPrefacturacion_SIN_GENERAR_PREFACTURACION.getInt()) { // 1
           rpta.setMensaje("IMPORTES AUN NO GENERADOS EN ESTE PERIODO");
           rpta.setId(TO_Respuesta.FRACASO);
         }
-        if (estadoDistrito
-            .getIdEstadoPrefacturacion() == Parametro.idEstadoPrefacturacion_GENERANDO_PREFACTURACION
-                .getInt()) { // 2) {
+        if (idEstadoPrefacturacion == Parametro.idEstadoPrefacturacion_GENERANDO_PREFACTURACION.getInt()) { // 2
           rpta.setMensaje("IMPORTES SE ENCUENTRAN GENERANDO EN ESTE MOMENTO");
           rpta.setId(TO_Respuesta.FRACASO);
         }
@@ -4091,6 +4068,7 @@ public class ControladorFacturacion {
   @RequestMapping(value = "buscarImportesFacturadosParaEmitirNota.htm")
   public @ResponseBody String buscarImportesFacturadosParaEmitirNota(HttpServletRequest request) {
     TO_Respuesta rpta = new TO_Respuesta();
+    
     try {
       Long num_inscripcion = Util_Request.getLong(request, "num_inscripcion");
       int anio = Util_Request.getInt(request, "anio");
@@ -4098,12 +4076,15 @@ public class ControladorFacturacion {
       Long numSolicitud = Util_Request.getLong(request, "numSolicitud");
       TbSuministro suministro = delegateCatastro.buscarSuministro(num_inscripcion, false);
       boolean requiereNota = false;
+      
       if (suministro != null) {
         TbPeriodoEstadoDistrito estadoDistrito = delegateFacturacion.buscarPeriodoEstado(
-            suministro.getIdProvincia(), suministro.getIdDistrito(),
-            suministro.getTbCiclo().getTbCicloPK().getIdCiclo(), anio, mes);
-        TbReciboFacturacion tbReciboFacturacion = delegateFacturacion
-            .obtenerReciboFacturacionByNumInscripcionPeriodo(num_inscripcion, anio, mes);
+          suministro.getIdProvincia(), suministro.getIdDistrito(),
+          suministro.getTbCiclo().getTbCicloPK().getIdCiclo(), anio, mes
+        );
+        TbReciboFacturacion tbReciboFacturacion = delegateFacturacion.obtenerReciboFacturacionByNumInscripcionPeriodo(num_inscripcion, anio, mes);
+        Integer idEstadoPrefacturacion = getIdEstadoPrefacturacion(estadoDistrito);
+        
         if (tbReciboFacturacion != null) {
           TbNota tbNota = tbReciboFacturacion.getTbNota();
           if (tbReciboFacturacion.getIdEstadoReciboT() != Parametro.IdEstadoPagoRF_PENDIENTE
@@ -4122,19 +4103,14 @@ public class ControladorFacturacion {
               requiereNota = true;
           }
         }
-        List<fa_TableBeanBinding_Importes_PreFacturacion> lista =
-            delegateFacturacion.buscarImportesPreFacturacion(anio, mes, num_inscripcion);
+        List<fa_TableBeanBinding_Importes_PreFacturacion> lista = delegateFacturacion.buscarImportesPreFacturacion(anio, mes, num_inscripcion);
         JSONArray array = new JSONArray();
         JSONObject ob = new JSONObject();
         TbPeriodo periodo = delegateMedicion.buscarPeriodo(new TbPeriodoPK(anio, mes));// obtenerPeriodoActual();
 
-        if (estadoDistrito != null && estadoDistrito
-            .getIdEstadoPrefacturacion() == Parametro.idEstadoPrefacturacion_PREFACTURACION_GENERADA
-                .getInt()) { // 3) {
-
+        if (estadoDistrito != null && idEstadoPrefacturacion == Parametro.idEstadoPrefacturacion_PREFACTURACION_GENERADA.getInt()) { // 3
           if (lista.size() > 0) {
             fa_TableBeanBinding_Importes_PreFacturacion obj1 = lista.get(0);
-
             ob.put("cant_unidad_uso", obj1.getCant_unidad_uso());
             ob.put("consumo", obj1.getConsumo());
             ob.put("consumo_area", obj1.getConsumo_area());
@@ -4205,15 +4181,11 @@ public class ControladorFacturacion {
             rpta.setId(TO_Respuesta.FRACASO);
           }
         } else if (estadoDistrito != null) {
-          if (estadoDistrito
-              .getIdEstadoPrefacturacion() == Parametro.idEstadoPrefacturacion_SIN_GENERAR_PREFACTURACION
-                  .getInt()) { // 1) {
+          if (idEstadoPrefacturacion == Parametro.idEstadoPrefacturacion_SIN_GENERAR_PREFACTURACION.getInt()) { // 1
             rpta.setMensaje("IMPORTES AUN NO GENERADOS EN ESTE PERIODO");
             rpta.setId(TO_Respuesta.FRACASO);
           }
-          if (estadoDistrito
-              .getIdEstadoPrefacturacion() == Parametro.idEstadoPrefacturacion_GENERANDO_PREFACTURACION
-                  .getInt()) { // 2) {
+          if (idEstadoPrefacturacion == Parametro.idEstadoPrefacturacion_GENERANDO_PREFACTURACION.getInt()) { // 2
             rpta.setMensaje("IMPORTES SE ENCUENTRAN GENERANDO EN ESTE MOMENTO");
             rpta.setId(TO_Respuesta.FRACASO);
           }
@@ -5263,6 +5235,7 @@ public class ControladorFacturacion {
   public @ResponseBody String buscarReciboParaEmitirNotaPorNotaDebitoProrrateo(
       HttpServletRequest request) {
     TO_Respuesta rpta = new TO_Respuesta();
+    
     try {
       Long num_inscripcion = Util_Request.getLong(request, "num_inscripcion");
       int anio = Util_Request.getInt(request, "anio");
@@ -5270,24 +5243,24 @@ public class ControladorFacturacion {
       TbSuministro suministro = delegateCatastro.buscarSuministro(num_inscripcion, false);
       boolean requiereNota = false;
       int volumenFacturadoNota;
+      
       if (suministro != null) {
         TbPeriodoEstadoDistrito estadoDistrito = delegateFacturacion.buscarPeriodoEstado(
-            suministro.getIdProvincia(), suministro.getIdDistrito(),
-            suministro.getTbCiclo().getTbCicloPK().getIdCiclo(), anio, mes);
-        TbReciboFacturacion tbReciboFacturacion = delegateFacturacion
-            .obtenerReciboFacturacionByNumInscripcionPeriodo(num_inscripcion, anio, mes);
+          suministro.getIdProvincia(), suministro.getIdDistrito(),
+          suministro.getTbCiclo().getTbCicloPK().getIdCiclo(), anio, mes
+        );
+        TbReciboFacturacion tbReciboFacturacion = delegateFacturacion.obtenerReciboFacturacionByNumInscripcionPeriodo(num_inscripcion, anio, mes);
+        Integer idEstadoPrefacturacion = getIdEstadoPrefacturacion(estadoDistrito);
+        
         if (tbReciboFacturacion != null) {
           int volumenAguaRecibo = tbReciboFacturacion.getVolumenAgua();
           int volumenDesagueRecibo = tbReciboFacturacion.getVolumenDesague();
-          int volumenFacturadoRecibo =
-              ((volumenAguaRecibo > 0) ? volumenAguaRecibo : volumenDesagueRecibo);
-          if (tbReciboFacturacion.getIdEstadoReciboT() != Parametro.IdEstadoPagoRF_EN_NOTA_DEBITO
-              .getInt()
-              && tbReciboFacturacion.getIdEstadoReciboT() != Parametro.IdEstadoPagoRF_CANCELADO
-                  .getInt()) {
+          int volumenFacturadoRecibo = ((volumenAguaRecibo > 0) ? volumenAguaRecibo : volumenDesagueRecibo);
+          
+          if (tbReciboFacturacion.getIdEstadoReciboT() != Parametro.IdEstadoPagoRF_EN_NOTA_DEBITO.getInt()
+              && tbReciboFacturacion.getIdEstadoReciboT() != Parametro.IdEstadoPagoRF_CANCELADO.getInt()) {
             Parametro param = Parametro.getEstadoPagoRF(tbReciboFacturacion.getIdEstadoReciboT());
-            throw new ExceptionComercial(
-                "NO PUEDE REFACTURAR. RECIBO EN ESTADO: " + param.getDescripcion());
+            throw new ExceptionComercial("NO PUEDE REFACTURAR. RECIBO EN ESTADO: " + param.getDescripcion());
           } else {
             Boolean reciboEnQueja = tbReciboFacturacion.getFlagEnQueja();
             if (reciboEnQueja != null && reciboEnQueja) {
@@ -5327,12 +5300,9 @@ public class ControladorFacturacion {
           JSONObject ob = new JSONObject();
           TbPeriodo periodo = delegateMedicion.buscarPeriodo(new TbPeriodoPK(anio, mes));
 
-          if (estadoDistrito != null && estadoDistrito
-              .getIdEstadoPrefacturacion() == Parametro.idEstadoPrefacturacion_PREFACTURACION_GENERADA
-                  .getInt()) {
+          if (estadoDistrito != null && idEstadoPrefacturacion == Parametro.idEstadoPrefacturacion_PREFACTURACION_GENERADA.getInt()) {
             if (lista.size() > 0) {
               fa_TableBeanBinding_Importes_PreFacturacion obj1 = lista.get(0);
-
               ob.put("cant_unidad_uso", obj1.getCant_unidad_uso());
               ob.put("consumo", obj1.getConsumo());
               ob.put("consumo_area", obj1.getConsumo_area());
@@ -5403,15 +5373,11 @@ public class ControladorFacturacion {
               rpta.setId(TO_Respuesta.FRACASO);
             }
           } else if (estadoDistrito != null) {
-            if (estadoDistrito
-                .getIdEstadoPrefacturacion() == Parametro.idEstadoPrefacturacion_SIN_GENERAR_PREFACTURACION
-                    .getInt()) { // 1) {
+            if (idEstadoPrefacturacion == Parametro.idEstadoPrefacturacion_SIN_GENERAR_PREFACTURACION.getInt()) { // 1
               rpta.setMensaje("IMPORTES AUN NO GENERADOS EN ESTE PERIODO");
               rpta.setId(TO_Respuesta.FRACASO);
             }
-            if (estadoDistrito
-                .getIdEstadoPrefacturacion() == Parametro.idEstadoPrefacturacion_GENERANDO_PREFACTURACION
-                    .getInt()) { // 2) {
+            if (idEstadoPrefacturacion == Parametro.idEstadoPrefacturacion_GENERANDO_PREFACTURACION.getInt()) { // 2
               rpta.setMensaje("IMPORTES SE ENCUENTRAN GENERANDO EN ESTE MOMENTO");
               rpta.setId(TO_Respuesta.FRACASO);
             }
@@ -5423,7 +5389,6 @@ public class ControladorFacturacion {
           rpta.setMensaje("RECIBO DE FACTURACIÓN NO ENCONTRADO");
           rpta.setId(TO_Respuesta.FRACASO);
         }
-
       } else {
         rpta.setMensaje("SUMINISTRO NO ENCONTRADO");
         rpta.setId(TO_Respuesta.FRACASO);
@@ -5570,7 +5535,6 @@ public class ControladorFacturacion {
       verlog.warn(ex.toString(), ex);
     }
     return JSONSerializer.toJSON(respuesta).toString();
-
   }
 
   @RequestMapping(value = "generarDevolucionNotaCobranza.htm")
@@ -5701,17 +5665,16 @@ public class ControladorFacturacion {
   }
 
   // BASADO EN duplicadoReciboFacturacionByIdCorrRecfacEnReclamo.htm
-
   @RequestMapping(value = "informeFaturacionByIdCorrRecfacEnReclamo.htm")
   public @ResponseBody String informeFaturacionByIdCorrRecfacEnReclamo(ModelMap modelo,
       HttpServletRequest req, HttpServletResponse res) {
+    
     try {
       Long idCorrReclamo = Util_Request.getLong(req, "idCorrReclamo");
       TableBeanBinding_Reclamo tableBeanBinding_Reclamo = delegateReclamos.buscarReclamo(idCorrReclamo);
-      List<TO_ReciboFacturacion> listaReciboFacturacion =
-          delegateReclamos.buscarRecibosFacturacionPorReclamo(idCorrReclamo,
-              Parametro.idTipoSession_SESION_CONSULTAS_COMERCIAL.getVal());
+      List<TO_ReciboFacturacion> listaReciboFacturacion = delegateReclamos.buscarRecibosFacturacionPorReclamo(idCorrReclamo, Parametro.idTipoSession_SESION_CONSULTAS_COMERCIAL.getVal());
       List<JasperPrint> listaJasper = new ArrayList<JasperPrint>();
+      
       for (TO_ReciboFacturacion tO_ReciboFacturacion : listaReciboFacturacion) {
         Map parametrosJasper = new HashMap();
         parametrosJasper.put("SUBREPORT_DIR", helper.Utiles_Recursos.getSUBREPORT_DIR());
@@ -5747,8 +5710,7 @@ public class ControladorFacturacion {
     } catch (ExceptionComercial ec) {
       respuesta.setId(TO_Respuesta.FRACASO);
       respuesta.setMensaje(ec.toString());
-      verlog.warn("buscarTbSuministroParaDesafiliarReciboDigital.htm --------- " + ec.getMessage(),
-          ec);
+      verlog.warn("buscarTbSuministroParaDesafiliarReciboDigital.htm --------- " + ec.getMessage(), ec);
     } catch (Exception ex) {
       respuesta.setId(TO_Respuesta.ERROR_EXCEPCION);
       respuesta.setMensaje(ex.toString());
@@ -5786,16 +5748,14 @@ public class ControladorFacturacion {
     TO_Respuesta respuesta = new TO_Respuesta();
     try {
       Long numInscripcion = Util_Request.getLong(request, "numInscripcion");
-      TO_SuministroHeader to_SuministroHeader =
-          delegateFacturacion.buscarTbSuministroParaAfiliarReciboDigital(numInscripcion);
+      TO_SuministroHeader to_SuministroHeader = delegateFacturacion.buscarTbSuministroParaAfiliarReciboDigital(numInscripcion);
       respuesta.setId(TO_Respuesta.EXITO);
       respuesta.setMensaje("SUMINISTRO ENCONTRADO");
       respuesta.setData(JSONSerializer.toJSON(to_SuministroHeader).toString());
     } catch (ExceptionComercial ec) {
       respuesta.setId(TO_Respuesta.FRACASO);
       respuesta.setMensaje(ec.toString());
-      verlog.warn("buscarTbSuministroParaAfiliarReciboDigital.htm --------- " + ec.getMessage(),
-          ec);
+      verlog.warn("buscarTbSuministroParaAfiliarReciboDigital.htm --------- " + ec.getMessage(), ec);
     } catch (Exception ex) {
       respuesta.setId(TO_Respuesta.ERROR_EXCEPCION);
       respuesta.setMensaje(ex.toString());
@@ -5807,6 +5767,7 @@ public class ControladorFacturacion {
   @RequestMapping(value = "afiliarSuministroAlReciboDigital.htm")
   public @ResponseBody String afiliarSuministroReciboDigital(HttpServletRequest request) {
     TO_Respuesta respuesta = new TO_Respuesta();
+    
     try {
       Long numSuministro = Util_Request.getLong(request, "numSuministro");
       String idTipoSolicitante = Util_Request.getString(request, "idTipoSolicitante");
@@ -5820,8 +5781,7 @@ public class ControladorFacturacion {
       String telefonoCelular = Util_Request.getString(request, "telefonoCelular");
       String correoElectronico = Util_Request.getString(request, "correoElectronico");
       boolean esPersonaJuridica = Boolean.FALSE;
-      DatosSuministroReciboDigital datosSuministroReciboDigital =
-          new DatosSuministroReciboDigital();
+      DatosSuministroReciboDigital datosSuministroReciboDigital = new DatosSuministroReciboDigital();
       datosSuministroReciboDigital.setNumInscripcion(numSuministro);
       datosSuministroReciboDigital.setIdTipoSolicitante(idTipoSolicitante);
       datosSuministroReciboDigital.setDescripcionOtroTipoSolicitante(parentescoConElTitular);
@@ -5834,6 +5794,7 @@ public class ControladorFacturacion {
       datosSuministroReciboDigital.setTelefonoCelular(telefonoCelular);
       datosSuministroReciboDigital.setCorreoElectronico(correoElectronico);
       Parametro param = Parametro.getTipoSolicitanteReciboDigital(idTipoSolicitante);
+      
       if (param == null) {
         throw new ExceptionComercial("TIPO DE SOLICITANTE NO ENCONTRADO");
       }
@@ -5842,9 +5803,9 @@ public class ControladorFacturacion {
           esPersonaJuridica = Boolean.TRUE;
           break;
       }
+      
       datosSuministroReciboDigital.setEsPersonaJuridica(esPersonaJuridica);
-      this.delegateFacturacion
-          .registrarAfiliacionSuministroReciboDigital(datosSuministroReciboDigital);
+      this.delegateFacturacion.registrarAfiliacionSuministroReciboDigital(datosSuministroReciboDigital);
       respuesta.setId(TO_Respuesta.EXITO);
       respuesta.setMensaje("SE AFILIÓ SUMINISTRO AL RECIBO DIGITAL SATISFACTORIAMENTE");
     } catch (ExceptionComercial ec) {
@@ -5856,6 +5817,38 @@ public class ControladorFacturacion {
       respuesta.setMensaje(ex.toString());
       verlog.warn(ex.toString(), ex);
     }
+    
     return JSONSerializer.toJSON(respuesta).toString();
   }
+  
+  private Integer getIdEstadoFacturacion(TbPeriodoEstadoDistrito o) {
+    
+    if (o == null) {
+      return Integer.MIN_VALUE;
+    }
+    
+    Integer id = o.getIdEstadoFacturacion();
+    
+    if (id != null) {
+      return id;
+    }
+    
+    return Integer.MIN_VALUE;
+  }
+  
+  private Integer getIdEstadoPrefacturacion(TbPeriodoEstadoDistrito o) {
+    
+    if (o == null) {
+      return Integer.MIN_VALUE;
+    }
+    
+    Integer id = o.getIdEstadoPrefacturacion();
+    
+    if (id != null) {
+      return id;
+    }
+    
+    return Integer.MIN_VALUE;
+  }
+  
 }
