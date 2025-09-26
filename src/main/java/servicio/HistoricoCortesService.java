@@ -50,7 +50,7 @@ public int registrarCortes(List<RegistroCortesDTO> cortes) {
 					corte.getAccion(),					
 					corte.getTipoobservacion(),
 					corte.getObservacion(),
-					corte.getUsuario()
+					corte.getUsuario()					
 				);
 			}
 		} catch (Exception e) {

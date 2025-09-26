@@ -20,7 +20,7 @@ public class RegistroRehabilitacionesDTO {
 	  private Integer tipoobservacion;
 	 
 	 @NotNull(message = "Ingresa una observacion valida")
-	  private Integer observacion;
+	  private String observacion;
 	 
 	 @NotNull(message = "Ingresa el usuario valida")
 	  private Integer usuario;	 
@@ -41,10 +41,10 @@ public class RegistroRehabilitacionesDTO {
 			this.tipoobservacion = tipoobservacion;
 		}
 	
-	 public Integer getObservacion() {
+	 public String getObservacion() {
 			return observacion;
 		}
-	 public void setObservacion(Integer observacion) {
+	 public void setObservacion(String observacion) {
 			this.observacion = observacion;
 		}
 	 

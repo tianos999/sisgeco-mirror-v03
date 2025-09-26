@@ -6,8 +6,9 @@ import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
 import lombok.Setter;
 
-//import java.time.LocalDate;
+import java.time.LocalDate;
 import java.sql.Date;
+import java.time.LocalDate;
 
 @Getter
 @Setter
@@ -21,10 +22,11 @@ public class RegistroCortesDTO {
 	private Integer tipoobservacion;
 	 
 	@NotNull(message = "Ingresa una observacion valida")
-	private Integer observacion;
+	private String observacion;
 	 
 	@NotNull(message = "Ingresa el usuario valida")
 	private Integer usuario;	
+		
 	
 	 public Long getAccion() {
 			return accion;
@@ -39,10 +41,10 @@ public class RegistroCortesDTO {
 	 public void setTipoobservacion(Integer tipoobservacion) {
 			this.tipoobservacion = tipoobservacion;
 		}
-	 public Integer getObservacion() {
+	 public String getObservacion() {
 			return observacion;
 		}
-	 public void setObservacion(Integer observacion) {
+	 public void setObservacion(String observacion) {
 			this.observacion = observacion;
 		}
 	 
@@ -52,6 +54,7 @@ public class RegistroCortesDTO {
 	 public void setUsuario(Integer usuario) {
 			this.usuario = usuario;
 		}
+	
 	 
 		 
 }

@@ -36,7 +36,7 @@ public class DelegateHistoricoCortes {
 		 	
 	
 	
-	public int registrarCortes(Long id, Integer tipoobservacion, Integer observacion, Integer usuario) throws Exception {
+	public int registrarCortes(Long id, Integer tipoobservacion, String observacion, Integer usuario) throws Exception {
 		
 		Session s = null;
 		int updatedCount = 0;
@@ -48,14 +48,14 @@ public class DelegateHistoricoCortes {
 				UPDATE HistoricoResultados hr
 				SET hr.codtipoObservacion = :tipoobservacion,
 				hr.observacion =:observacion,
-				hr.idusuario =:usuario				
+				hr.idusuario =:usuario							
 				WHERE hr.accion = :id""";
 
 			MutationQuery mutationQuery = s.createMutationQuery(sql)
 				.setParameter("id", id, Long.class)					
 				.setParameter("tipoobservacion", tipoobservacion, Integer.class)
-				.setParameter("observacion", observacion, Integer.class)
-				.setParameter("usuario", usuario, Integer.class);
+				.setParameter("observacion", observacion, String.class)
+				.setParameter("usuario", usuario, Integer.class);			
 			
 			updatedCount = mutationQuery.executeUpdate();
 		} catch (Exception e) {

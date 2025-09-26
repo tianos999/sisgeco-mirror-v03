@@ -23,7 +23,7 @@ public class DelegateHistoricoCortesBatch {
 				UPDATE tb_resultados 
 				SET cod_tipo_Observacion = ?,
 				observacion=?,
-				id_usuario=?						
+				id_usuario=?									
 				WHERE id_accion = ?""";
 
 			for (int i = 0; i < cortes.size(); i += batchSize) {
@@ -33,9 +33,10 @@ public class DelegateHistoricoCortesBatch {
 				int[][] actualizados = jdbcTemplate.batchUpdate(sql, batch, batch.size(), (ps, corte) -> {
 										
 					ps.setInt(1, corte.getTipoobservacion());					
-					ps.setInt(2, corte.getObservacion());
+					ps.setString(2, corte.getObservacion());
 					ps.setInt(3, corte.getUsuario());
-					ps.setLong(4, corte.getAccion());				
+					ps.setLong(4, corte.getAccion());
+					
 					
 				});
 
@@ -46,7 +47,7 @@ public class DelegateHistoricoCortesBatch {
 				}
 			}
 		} catch (Exception e) {
-			throw new RuntimeException(e);
+ 			throw new RuntimeException(e);
 		}
 
 		return totalActualizados;
