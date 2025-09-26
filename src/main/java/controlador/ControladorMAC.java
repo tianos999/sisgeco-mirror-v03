@@ -2,103 +2,7 @@ package controlador;
 
 import catastro.delegate.DelegateCatastro;
 import comercial.dao.entity.TbConvenioRecibosCargosFacadeLocal;
-import comercial.entity.TbBasesEnVenta;
-import comercial.entity.TbCartera;
-import comercial.entity.TbCarteraDetalle;
-import comercial.entity.TbCategoria;
-import comercial.entity.TbCisternaPlacas;
-import comercial.entity.TbCliente;
-import comercial.entity.TbClienteOficinaVirtual;
-import comercial.entity.TbClientePK;
-import comercial.entity.TbCompraVales;
-import comercial.entity.TbContratoSuministro;
-import comercial.entity.TbContratoSuministroPendiente;
-import comercial.entity.TbConvenio;
-import comercial.entity.TbConvenioSuspendido;
-import comercial.entity.TbConvenioEncargatura;
-import comercial.entity.TbConvenioRecibosCargos;
-import comercial.entity.TbConveniosSuministro;
-import comercial.entity.TbDatosUsuarioWeb;
-import comercial.entity.TbDiasNegociacion;
-import comercial.entity.TbDistrito;
-import comercial.entity.TbEncuestador;
-import comercial.entity.TbFactibilidad;
-import comercial.entity.TbFactibilidadAnulacionAutorizada;
-import comercial.entity.TbIncidencia;
-import comercial.entity.TbInformeTecnicoOperacional;
-import comercial.entity.TbInformeTecnicoOperacionalEdicionAutorizada;
-import comercial.entity.TbLocalidad;
-import comercial.entity.TbLocalidadParametros;
-import comercial.entity.TbMedidor;
-import comercial.entity.TbMedidoresRobados;
-import comercial.entity.TbNegociacion;
-import comercial.entity.TbNegociacionEdicionAutorizada;
-import comercial.entity.TbNegociador;
-import comercial.entity.TbNota;
-import comercial.entity.TbNotaCobranza;
-import comercial.entity.TbNotificacion;
-import comercial.entity.TbNotificador;
-import comercial.entity.TbNotificadorPK;
-import comercial.entity.TbOficioRemisionExpedienteASunass;
-import comercial.entity.TbOficioRpta;
-import comercial.entity.TbOficioRptaAnulacionAutorizada;
-import comercial.entity.TbOficioRptaDetalleServicios;
-import comercial.entity.TbOficioRptaPK;
-import comercial.entity.TbPeriodo;
-import comercial.entity.TbPozo;
-import comercial.entity.TbPredio;
-import comercial.entity.TbPredioDireccion;
-import comercial.entity.TbProblema;
-import comercial.entity.TbProblemaSolicitante;
-import comercial.entity.TbProblemaDocumentosAdjuntos;
-import comercial.entity.TbProblemaResponsable;
-import comercial.entity.TbProgramaMantenimientoObras;
-import comercial.entity.TbProgramaMantenimientoObrasActividades;
-import comercial.entity.TbProvincia;
-import comercial.entity.TbQueja;
-import comercial.entity.TbReciboColateral;
-import comercial.entity.TbReciboFacturacion;
-import comercial.entity.TbReclamo;
-import comercial.entity.TbReclamoActaExtrajudicial;
-import comercial.entity.TbReclamoEliminacionAutorizada;
-import comercial.entity.TbReclamoEliminado;
-import comercial.entity.TbReclamoInspeccionExterna;
-import comercial.entity.TbReclamoInspeccionInterna;
-import comercial.entity.TbReclamoInspeccionPersona;
-import comercial.entity.TbReclamoMedioProbatorio;
-import comercial.entity.TbReclamosResoluciones;
-import comercial.entity.TbReclamosResolucionesExtemporaneas;
-import comercial.entity.TbReclamosResolucionesNotificacion;
-import comercial.entity.TbRecursoApelacion;
-import comercial.entity.TbRecursoApelacionPruebas;
-import comercial.entity.TbRecursoApelacionResolucionSunass;
-import comercial.entity.TbRecursoApelacionSolicitante;
-import comercial.entity.TbRecursoReconsideracion;
-import comercial.entity.TbRecursoReconsideracionPruebas;
-import comercial.entity.TbRecursoReconsideracionSolicitante;
-import comercial.entity.TbSeguimientoIncidencia;
-import comercial.entity.TbSeguimientoProblema;
-import comercial.entity.TbSeguimientoQuejas;
-import comercial.entity.TbSeguimientoReclamos;
-import comercial.entity.TbSeguimientoRecursoApelacion;
-import comercial.entity.TbSeguimientoRecursoReconsideracion;
-import comercial.entity.TbSeguimientoSolicitudServicio;
-import comercial.entity.TbServicio;
-import comercial.entity.TbSolicitudDatosComplementarios;
-import comercial.entity.TbSolicitudDatosComplementariosPK;
-import comercial.entity.TbSolicitudServicio;
-import comercial.entity.TbSolicitudServicioFactibilidad;
-import comercial.entity.TbSolicitudServicioReclamo;
-import comercial.entity.TbSolicitudServicioReclamoDocumentosAdjuntos;
-import comercial.entity.TbSolicitudServicioReclamoRecibos;
-import comercial.entity.TbSolicitudServiciosSolicitados;
-import comercial.entity.TbSolicitudServiciosSolicitadosPK;
-import comercial.entity.TbSuministro;
-import comercial.entity.TbSuministroTitular;
-import comercial.entity.TbSupervisorEncuesta;
-import comercial.entity.TbTipoIncidencia;
-import comercial.entity.TbTipoReclamoProblema;
-import comercial.entity.TbZonalCartas;
+import comercial.entity.*;
 import comercial.helper.Constantes;
 import comercial.helper.Parametro;
 import comercial.helper.ParametroErrores;
@@ -128,10 +32,13 @@ import java.lang.reflect.InvocationTargetException;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.math.RoundingMode;
+import java.net.InetAddress;
+import java.net.NetworkInterface;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.net.URL;
 import java.sql.SQLException;
+import java.sql.Timestamp;
 import java.text.ParseException;
 import java.util.*;
 
@@ -172,6 +79,8 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Lazy;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.ModelMap;
 import org.springframework.web.bind.ServletRequestBindingException;
@@ -302,21 +211,14 @@ import pojo.SolicitudServicioDocumentosAdjuntos;
 import to.TO_RecorridoSolicitud;
 import pojo.DataSuministroFactibilidad;
 import to.TO_TbSeguimientoSolicitud;
-import comercial.entity.TbSolicitudServicioFactibilidadDocumentosAdjuntos;
-import comercial.entity.TbSolicitudServicioImpugnacion;
-import comercial.entity.TbSolicitudServicioImpugnacionDocumentosAdjuntos;
-import comercial.entity.TbSolicitudServicioImpugnacionRecibos;
-import comercial.entity.TbSolicitudServicioWeb;
-import comercial.entity.TbSolicitudServicioWebDocumentosAdjuntos;
-import comercial.entity.TbTasaMunicipal;
-import comercial.entity.TbTasaMunicipalHistorico;
-import comercial.entity.TbVia;
-import comercial.entity.TbZona;
 import controlador.remoting.HttpServletRequestSisgecoRemoto;
 import facturacionelectronica.business.FacturacionElectronicaBusiness;
 import helperWeb.HelperCadenas;
 import helperWeb.Utiles_Reporte;
 import java.text.SimpleDateFormat;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
+
 import pojo.DataReclamoEmailConfirmacion;
 import pojo.DatosQuejaSolicitante;
 import pojo.ObjetoRegistrarQueja;
@@ -4911,6 +4813,40 @@ public class ControladorMAC {
 				respuesta.setId(TO_Respuesta.EXITO);
 				respuesta.setMensaje("CUENTA CORRIENTE ENCONTRADO");
 
+				
+				Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+		        String username = authentication.getName(); 
+
+		        Timestamp timestamp = new Timestamp(System.currentTimeMillis());
+		        LocalTime hora = timestamp.toLocalDateTime().toLocalTime();
+		        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("HH:mm");
+		        String horaFormateada = hora.format(formatter);
+		        
+		        TbAuditoriaOperacion tbAuditoriaOperacion = new TbAuditoriaOperacion();
+		        tbAuditoriaOperacion.setIdRegistro(datos.getNro_cliente());        
+		        tbAuditoriaOperacion.setIdUsuario(username);
+		        tbAuditoriaOperacion.setCuentaCorriente(datos.getContrato().toString());
+		        tbAuditoriaOperacion.setOperacion("LECTURA");
+		        tbAuditoriaOperacion.setFechaIngreso(timestamp);
+		        tbAuditoriaOperacion.setHoraIngreso(horaFormateada);
+		        tbAuditoriaOperacion.setFechaSalida(timestamp);
+		        tbAuditoriaOperacion.setHoraSalida(horaFormateada);
+		        tbAuditoriaOperacion.setFechaRegistro(timestamp);
+		        
+		        String ipCliente = request.getHeader("X-Forwarded-For");
+		        if (ipCliente == null || ipCliente.isEmpty()) {
+		            ipCliente = request.getRemoteAddr();
+		        }
+		        tbAuditoriaOperacion.setIdEquipo(ipCliente);
+		        tbAuditoriaOperacion.setMacDispositivo(getMacAddress());		        
+		        tbAuditoriaOperacion.setDetalle("");
+		        tbAuditoriaOperacion.setUsuarioRegistro(username);
+		        tbAuditoriaOperacion.setFechaRegistro(timestamp);
+		        tbAuditoriaOperacion.setUsuarioActualizacion(username);
+		        tbAuditoriaOperacion.setFechaActualizacion(timestamp);
+		        tbAuditoriaOperacion = delegateMAC.registrarAuditoria(tbAuditoriaOperacion);
+		        obj.put("tbAuditoriaOperacion", tbAuditoriaOperacion);
+				
 			} else {
 				respuesta.setId(TO_Respuesta.FRACASO);
 				respuesta.setMensaje("EL SUMINISTRO NO EXISTE");
@@ -4927,6 +4863,25 @@ public class ControladorMAC {
 		return JSONSerializer.toJSON(respuesta).toString();
 	}
 
+	public String getMacAddress() {
+	    try {
+	        InetAddress localHost = InetAddress.getLocalHost();
+	        NetworkInterface ni = NetworkInterface.getByInetAddress(localHost);
+	        byte[] mac = ni.getHardwareAddress();
+
+	        if (mac == null) return null;
+
+	        StringBuilder sb = new StringBuilder();
+	        for (int i = 0; i < mac.length; i++) {
+	            sb.append(String.format("%02X%s", mac[i], (i < mac.length - 1) ? "-" : ""));
+	        }
+	        return sb.toString();
+	    } catch (Exception e) {
+	        e.printStackTrace();
+	        return null;
+	    }
+	}
+	
 	private long[] getCargosDesdeCliente(String cadenaCargos) {
 		long[] cargos = null;
 		JSONArray jarray = JSONArray.fromObject(cadenaCargos);
@@ -4953,6 +4908,45 @@ public class ControladorMAC {
 			respuesta.setData(JSONSerializer.toJSON(obj.toString()).toString());
 			respuesta.setId(TO_Respuesta.EXITO);
 			respuesta.setMensaje("SE HAN FACTURADO LOS CARGOS EXITOSAMENTE");
+			
+			
+			List<mac_TableBeanBinding_Consulta_Cuenta_Corriente_Cabecera> lista1 = delegateMAC
+					.buscarConsultaCuentaCorrienteDatos(numInscripcion);
+			if (lista1.size() > 0) {
+				mac_TableBeanBinding_Consulta_Cuenta_Corriente_Cabecera datos = lista1.get(0);
+				Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+		        String username = authentication.getName(); 
+
+		        Timestamp timestamp = new Timestamp(System.currentTimeMillis());
+		        LocalTime hora = timestamp.toLocalDateTime().toLocalTime();
+		        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("HH:mm");
+		        String horaFormateada = hora.format(formatter);
+		        
+		        TbAuditoriaOperacion tbAuditoriaOperacion = new TbAuditoriaOperacion();
+		        tbAuditoriaOperacion.setIdRegistro(datos.getNro_cliente());        
+		        tbAuditoriaOperacion.setIdUsuario(username);
+		        tbAuditoriaOperacion.setCuentaCorriente(datos.getContrato().toString());
+		        tbAuditoriaOperacion.setOperacion("FAC CARGOS");
+		        tbAuditoriaOperacion.setFechaIngreso(timestamp);
+		        tbAuditoriaOperacion.setHoraIngreso(horaFormateada);
+		        tbAuditoriaOperacion.setFechaSalida(timestamp);
+		        tbAuditoriaOperacion.setHoraSalida(horaFormateada);
+		        tbAuditoriaOperacion.setFechaRegistro(timestamp);
+		        
+		        String ipCliente = request.getHeader("X-Forwarded-For");
+		        if (ipCliente == null || ipCliente.isEmpty()) {
+		            ipCliente = request.getRemoteAddr();
+		        }
+		        tbAuditoriaOperacion.setIdEquipo(ipCliente);
+		        tbAuditoriaOperacion.setMacDispositivo(getMacAddress());		        
+		        tbAuditoriaOperacion.setDetalle("");
+		        tbAuditoriaOperacion.setUsuarioRegistro(username);
+		        tbAuditoriaOperacion.setFechaRegistro(timestamp);
+		        tbAuditoriaOperacion.setUsuarioActualizacion(username);
+		        tbAuditoriaOperacion.setFechaActualizacion(timestamp);
+		        tbAuditoriaOperacion = delegateMAC.registrarAuditoria(tbAuditoriaOperacion);
+		        obj.put("tbAuditoriaOperacion", tbAuditoriaOperacion);	
+			}
 		} catch (ExceptionComercial ec) {
 			respuesta.setId(TO_Respuesta.FRACASO);
 			respuesta.setMensaje(ec.toString());

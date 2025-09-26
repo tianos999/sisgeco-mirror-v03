@@ -29,6 +29,7 @@ import jakarta.xml.bind.annotation.XmlRootElement;
 @Table(name = "tb_cargos_suministro")
 @XmlRootElement
 @NamedQueries({
+	@NamedQuery(name = "TbCargosSuministro.findIdEstadoCargoTNumInscripcion", query = "from TbCargosSuministro t1 where t1.idEstadoCargoT = :idEstadoCargoT and t1.tbSuministro.numInscripcion = :numInscripcion and t1.tbHistoricoFacturacion.idCorrHistoricoFacturacion IS NULL order by t1.idCorrCargosSuministro ASC"),
     @NamedQuery(name = "TbCargosSuministro.findAll", query = "SELECT t FROM TbCargosSuministro t"),
     @NamedQuery(name = "TbCargosSuministro.findByIdCorrCargosSuministro",
         query = "SELECT t FROM TbCargosSuministro t WHERE t.idCorrCargosSuministro = :idCorrCargosSuministro"),

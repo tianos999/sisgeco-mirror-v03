@@ -9,6 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
+import comercial.entity.TbAuditoriaOperacion;
 import comercial.entity.TbCartera;
 import comercial.entity.TbCarteraDetalle;
 import comercial.entity.TbContratoSuministro;
@@ -36,6 +37,7 @@ import comercial.entity.TbSolicitudServicio;
 import exceptions.ExceptionAdministrarSolicitudes;
 import exceptions.ExceptionComercial;
 import exceptions.ExceptionConvenio;
+import mac.business.BusinessTbAuditoriaOperacionLocal;
 import mac.business.BussinessSolicitudesLocal;
 import mac.business.ConsultaMACBusinessLocal;
 import mac.business.ContratoBusinessLocal;
@@ -113,7 +115,15 @@ public class GestionFacadeMAC implements GestionFacadeMACRemote {
   private ConvenioBusinessLocal convenioBusinessLocal;
   @Autowired
   private RegistroSolicitudesLocal registroSolicitudesLocal;
+  
+  @Autowired
+  private BusinessTbAuditoriaOperacionLocal businessTbAuditoriaOperacion;
 
+  @Override
+  public TbAuditoriaOperacion registrarAuditoria(TbAuditoriaOperacion tbAuditoriaOperacion) {
+	  return this.businessTbAuditoriaOperacion.registrarAuditoria(tbAuditoriaOperacion);
+  }
+  
   @Override
   public void registrarSolicitudServicioFact(
       ObjetoRegistrarSolicitudServicio objetoRegistrarSolicitudServicio)

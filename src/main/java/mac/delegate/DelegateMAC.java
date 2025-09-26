@@ -9,6 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
+import comercial.entity.TbAuditoriaOperacion;
 import comercial.entity.TbCartera;
 import comercial.entity.TbCarteraDetalle;
 import comercial.entity.TbCisternaPlacas;
@@ -169,6 +170,12 @@ public class DelegateMAC {
   @Autowired
   private NotificacionesSunassFacadeLocal notificacionesSunassFacadeLocal;
 
+  
+  public TbAuditoriaOperacion registrarAuditoria(TbAuditoriaOperacion tbAuditoriaOperacion) {
+	    return gestionFacadeMACRemote.registrarAuditoria(tbAuditoriaOperacion);
+ }
+
+  
   public List<TbCuentaCorrienteDetalleAvanzado> buscarDetalleCuentaCorriente(Long correlativo) {
     return gestionFacadeMACRemote.buscarDetalleCuentaCorriente(correlativo);
   }

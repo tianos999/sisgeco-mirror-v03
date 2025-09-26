@@ -2614,22 +2614,29 @@ public class BussinessSolicitudes implements BussinessSolicitudesLocal {
   }
 
   private void actualizarCargosFacturados(long[] cargos, ObjetoRegistrarSolicitudServicio orss) {
-    Session s = null;
-    try {
-      s = Sesion.getSesionComercial();
-      List<TbCargosSuministro> listaCargos = getListCargosParaFacturar(s, cargos);
-      for (TbCargosSuministro tbCargosSuministro : listaCargos) {
-        tbCargosSuministro
-            .setIdEstadoCargoT(Parametro.IdEstadoCargoSuministro_EMITIDO_REC.getVal());
-        tbCargosSuministro.setTbReciboColateral(orss.getTbReciboColateralGenerado());
-        verlog.debug("ACTUALIZANDO *******" + tbCargosSuministro.toString());
-        s.merge(tbCargosSuministro);
-      }
-      s.flush();
-    } finally {
-      Sesion.cerrarSession(s);
-    }
-  }
+	    Session s = null;
+	    Transaction tx = null;
+	    try {
+	        s = Sesion.getSesionComercial();
+	        tx = s.beginTransaction(); 
+
+	        List<TbCargosSuministro> listaCargos = getListCargosParaFacturar(s, cargos);
+	        for (TbCargosSuministro tbCargosSuministro : listaCargos) {
+	            tbCargosSuministro.setIdEstadoCargoT(Parametro.IdEstadoCargoSuministro_EMITIDO_REC.getVal());
+	            tbCargosSuministro.setTbReciboColateral(orss.getTbReciboColateralGenerado());
+	            verlog.debug("ACTUALIZANDO *******" + tbCargosSuministro.toString());
+	            s.merge(tbCargosSuministro);
+	        }
+	        s.flush();
+	        tx.commit();
+	    } catch (Exception e) {
+	        if (tx != null) tx.rollback();
+	        throw e;
+	    } finally {
+	        Sesion.cerrarSession(s); 
+	    }
+	}
+
 
   private ObjetoRegistrarSolicitudServicio getObjetoRegistrarSolicitudServicioParaFacturarCargos(
       Session s, TbSuministro tbSuministro, List<TbCargosSuministro> listaCargos) {
@@ -2846,6 +2853,7 @@ public class BussinessSolicitudes implements BussinessSolicitudesLocal {
     tbSolicitudServicio.setIdAreaSiguienteT(Parametro.IdArea_COBRANZA.getVal());
     tbSolicitudServicio.setIdUsuario(servicioUsuario.getDniUsuario());
     tbSolicitudServicio.setTbSuministro(tbSuministro);
+    tbSolicitudServicio.setFlagGeneroFacturaElectronica(false);
     return tbSolicitudServicio;
   }
 

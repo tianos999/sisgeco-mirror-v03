@@ -36,6 +36,8 @@ import jakarta.xml.bind.annotation.XmlTransient;
 @NamedQueries({
     @NamedQuery(name = "TbSolicitudServicio.findAll",
         query = "SELECT t FROM TbSolicitudServicio t"),
+    @NamedQuery(name = "TbSolicitudServicio.findByNumInscripcion",
+    query = "SELECT t FROM TbSolicitudServicio t WHERE t.tbSuministro.numInscripcion = :numInscripcion"),
     @NamedQuery(name = "TbSolicitudServicio.findByNumSolicitud",
         query = "SELECT t FROM TbSolicitudServicio t WHERE t.numSolicitud = :numSolicitud"),
     @NamedQuery(name = "TbSolicitudServicio.findByIdProvincia",

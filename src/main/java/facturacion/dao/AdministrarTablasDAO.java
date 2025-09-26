@@ -1103,17 +1103,10 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
     List<TbCargosSuministro> listaCargosSuministro = null;
     try {
 
-      String hql = """
-        from TbCargosSuministro t1
-        where t1.idEstadoCargoT = :idEstadoCargoT
-        and t1.tbSuministro.numInscripcion = :numInscripcion
-        and t1.tbHistoricoFacturacion.idCorrHistoricoFacturacion = :idCorrHistoricoFacturacion
-        order by t1.idCorrCargosSuministro ASC""";
-
-      listaCargosSuministro = s.createQuery(hql, TbCargosSuministro.class)
-          .setParameter("idEstadoCargoT", Parametro.IdEstadoCargoSuministro_POR_FACTURAR.getVal())
-          .setParameter("numInscripcion", numInscripcion)
-          .setParameter("idCorrHistoricoFacturacion", null)
+    	String val = Parametro.IdEstadoCargoSuministro_POR_FACTURAR.getVal();
+        listaCargosSuministro = s.createNamedQuery("TbCargosSuministro.findIdEstadoCargoTNumInscripcion", TbCargosSuministro.class)
+            .setParameter("idEstadoCargoT", val)
+            .setParameter("numInscripcion", numInscripcion)
           .list();
     } catch (Exception ex) {
       throw ex;

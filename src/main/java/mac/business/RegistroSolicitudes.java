@@ -948,6 +948,7 @@ public class RegistroSolicitudes implements RegistroSolicitudesLocal {
 	private boolean registrarSolicitudServiciosInicial(Session s, ObjetoRegistrarSolicitudServicio orss)
 			throws Exception {
 		TbSolicitudServicio tbSolicitudServicio = orss.getTbSolicitudServicio();
+		
 		TbReciboColateral tbReciboColateral = null;
 		tbSolicitudServicio.setIdAreaInicialT(Parametro.IdArea_COMERCIALIZACION.getVal());
 		evaluarSolicitud(s, orss);

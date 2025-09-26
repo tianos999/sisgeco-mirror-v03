@@ -7,6 +7,7 @@ import java.util.List;
 
 import org.springframework.web.multipart.MultipartFile;
 
+import comercial.entity.TbAuditoriaOperacion;
 import comercial.entity.TbCartera;
 import comercial.entity.TbCarteraDetalle;
 import comercial.entity.TbContratoSuministro;
@@ -94,6 +95,8 @@ import to.TbCuentaCorrienteDetalleAvanzado;
  * @author pablojesus
  */
 public interface GestionFacadeMACRemote {
+	
+	TbAuditoriaOperacion registrarAuditoria(TbAuditoriaOperacion tbAuditoriaOperacion);
 
 	public void registrarSolicitudServicioFact(ObjetoRegistrarSolicitudServicio orss)
 			throws NullPointerException, IllegalArgumentException, Exception;
