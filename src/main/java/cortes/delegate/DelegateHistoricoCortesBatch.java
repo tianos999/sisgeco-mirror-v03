@@ -18,13 +18,15 @@ public class DelegateHistoricoCortesBatch {
 		
 		int totalActualizados = 0;
 		
+		//fecha_ejecucion = ?,
+			
+		
 		try {
 			String sql = """
 				UPDATE tb_resultados 
-				SET fecha_ejecucion = ?, 
-				cod_tipo_Observacion = ?,
+				SET cod_tipo_Observacion = ?,
 				observacion=?,
-				id_usuario=?			
+				id_usuario=?						
 				WHERE id_accion = ?""";
 
 			for (int i = 0; i < cortes.size(); i += batchSize) {
@@ -32,10 +34,11 @@ public class DelegateHistoricoCortesBatch {
 				List<RegistroCortesDTO> batch = cortes.subList(i, end);
 
 				int[][] actualizados = jdbcTemplate.batchUpdate(sql, batch, batch.size(), (ps, corte) -> {
-					ps.setInt(1, corte.getCod_tipo_Observacion());
-					ps.setDate(2, Date.valueOf(corte.getFecha_ejecucion()));
-					ps.setLong(3, corte.getObservacion());
-					ps.setLong(4, corte.getId_usuario());
+					//ps.setDate(1, Date.valueOf(corte.getFechaejecucion()));					
+					ps.setInt(1, corte.getTipoobservacion());					
+					ps.setInt(2, corte.getObservacion());
+					ps.setInt(3, corte.getUsuario());
+					ps.setLong(4, corte.getAccion());				
 					
 				});
 

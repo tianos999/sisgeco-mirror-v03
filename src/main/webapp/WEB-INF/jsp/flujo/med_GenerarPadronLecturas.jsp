@@ -9,9 +9,11 @@
 				<table class="tdCent" width="98%">
 					<tr>
 						<th class="tdCent">(*)PERIODO :</th>
+						
+						<th class="tdCent">(*)CICLO :</th>
 						<th class="tdCent">(*)PROVINCIA :</th>
 						<th class="tdCent">(*)DISTRITO :</th>
-						<th class="tdCent">(*)CICLO :</th>
+						
 						<th class="tdCent"></th>
 					</tr>
 					<tr>
@@ -20,6 +22,12 @@
 							type="text" id="txtAnioGPL_Med" name="txtAnioGPL_Med"
 							maxlength="4" size="4" />
 						</td>
+						
+						<td width="130" align="center"><input type="text"
+							id="txtIdCicloGPL_Med" name="txtIdCicloGPL_Med" size="2"
+							class="tdCent" value="" tabindex="3" /> <input type="text"
+							id="txtDescCicloGPL_Med" name="txtDescCicloGPL_Med" value=""
+							size="12" readonly /></td>
 						<td width="120"><input type="text" id="txtIdProvinciaGPL_Med"
 							name="txtIdProvinciaGPL_Med" size="2" maxlength="1"
 							class="textUpper tdCent" tabindex="1" /> <input type="text"
@@ -30,11 +38,7 @@
 							class="textUpper tdCent" tabindex="2" /> <input type="text"
 							id="txtDescDistritoGPL_Med" name="txtDescDistritoGPL_Med"
 							size="12" readonly class="textUpper" /></td>
-						<td width="130" align="center"><input type="text"
-							id="txtIdCicloGPL_Med" name="txtIdCicloGPL_Med" size="2"
-							class="tdCent" value="" tabindex="3" /> <input type="text"
-							id="txtDescCicloGPL_Med" name="txtDescCicloGPL_Med" value=""
-							size="12" readonly /></td>
+						
 						<td>
 							<button type="button" id="btnGenerarPrevioGPL_Med"
 								name="btnGenerarPrevioGPL_Med" value="Previo">Previo</button>

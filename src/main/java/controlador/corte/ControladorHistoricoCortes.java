@@ -56,10 +56,9 @@ public class ControladorHistoricoCortes {
 	}
 	
 	
-	@PostMapping("/registrar-cortes.htm")
-	@ResponseBody
+	@PostMapping("/registrar-cortes.htm")		
 	public ResponseEntity<ApiResponse<?>> registrarCortes(
-		@RequestBody @NotEmpty(message = "No se puede enviar una lista vacia") 
+			@RequestBody @NotEmpty(message = "No se puede enviar una lista vacia") 
 		List<@Valid RegistroCortesDTO> registroCortesDTO) {
 		return ResponseEntity.ok(
 			ApiResponse.success(

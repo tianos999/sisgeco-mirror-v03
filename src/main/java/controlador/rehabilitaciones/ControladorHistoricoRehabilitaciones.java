@@ -56,7 +56,7 @@ private static Logger verlog = LoggerFactory.getLogger(ControladorHistoricoRehab
 	}
 	
 	
-	@PostMapping("/registrar-cortes.htm")
+	@PostMapping("/registrar-rehabilitaciones.htm")
 	public ResponseEntity<ApiResponse<?>> registrarRehabilitaciones(
 		@RequestBody @NotEmpty(message = "No se puede enviar una lista vacia") 
 		List<@Valid RegistroRehabilitacionesDTO> registroRehabilitacionesDTO) {

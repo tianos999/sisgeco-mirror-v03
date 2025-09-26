@@ -40,25 +40,24 @@ public class DelegateHistoricoRehabilitaciones {
 	
 	
 	
-	public int registrarRehabilitaciones(Long id, Date fechaejecucion, Integer tipoobservacion, Integer observacion, Integer usuario) throws Exception {
-
+	public int registrarRehabilitaciones(Long id, Integer tipoobservacion, Integer observacion, Integer usuario) throws Exception {
+		//Date fechaejecucion, 
 		Session s = null;
 		int updatedCount = 0;
 
 		try {
 			s = Sesion.getSesionComercial();
-
+				//fecha_ejecucion = :fechaejecucion,
 			String sql = """
 				UPDATE tb_resultados
-				SET fecha_ejecucion = :fechaejecucion,
-				cod_tipo_Observacion = :tipoobservacion,
+				SET cod_tipo_Observacion = :tipoobservacion,
 				observacion =:observacion,
 				id_usuario =:usuario
 				WHERE id_accion = :id""";
 
 			MutationQuery mutationQuery = s.createMutationQuery(sql)
 					.setParameter("id", id, Long.class)				
-					.setParameter("fechejecucion", fechaejecucion, Date.class)
+					//.setParameter("fechejecucion", fechaejecucion, Date.class)
 					.setParameter("tipobservacion", tipoobservacion, Integer.class)
 					.setParameter("observacion", observacion, Integer.class)
 					.setParameter("usuario", usuario, Integer.class);

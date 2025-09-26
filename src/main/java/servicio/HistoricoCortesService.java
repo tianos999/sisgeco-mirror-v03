@@ -47,11 +47,11 @@ public int registrarCortes(List<RegistroCortesDTO> cortes) {
 		try {
 			for (RegistroCortesDTO corte : cortes) {
 				contador += delegateHistoricoCortes.registrarCortes(
-					corte.getId_accion(),
-					Date.valueOf(corte.getFecha_ejecucion()),
-					corte.getCod_tipo_Observacion(),
+					corte.getAccion(),
+					//Date.valueOf(corte.getFechaejecucion()),
+					corte.getTipoobservacion(),
 					corte.getObservacion(),
-					corte.getId_usuario()
+					corte.getUsuario()
 				);
 			}
 		} catch (Exception e) {

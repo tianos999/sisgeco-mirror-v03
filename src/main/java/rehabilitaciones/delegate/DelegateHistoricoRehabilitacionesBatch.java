@@ -18,12 +18,11 @@ public class DelegateHistoricoRehabilitacionesBatch {
 	public int registrarRehabilitacionesBatch(List<RegistroRehabilitacionesDTO> rehabilitaciones, int batchSize) {
 		
 		int totalActualizados = 0;
-		
+		//fecha_ejecucion = ?,
 		try {
 			String sql = """
 				UPDATE tb_resultados 
-				SET fecha_ejecucion = ?, 
-				cod_tipo_Observacion = ?,
+				SET  cod_tipo_Observacion = ?,
 				observacion=?,
 				id_usuario=?			
 				WHERE id_accion = ?""";
@@ -33,10 +32,10 @@ public class DelegateHistoricoRehabilitacionesBatch {
 				List<RegistroRehabilitacionesDTO> batch = rehabilitaciones.subList(i, end);
 
 				int[][] actualizados = jdbcTemplate.batchUpdate(sql, batch, batch.size(), (ps, rehabilitacione) -> {
-					ps.setInt(1, rehabilitacione.getCod_tipo_Observacion());
-					ps.setDate(2, Date.valueOf(rehabilitacione.getFecha_ejecucion()));
-					ps.setLong(3, rehabilitacione.getObservacion());
-					ps.setLong(4, rehabilitacione.getId_usuario());
+					ps.setInt(1, rehabilitacione.getTipoobservacion());
+					//ps.setDate(2, Date.valueOf(rehabilitacione.getFecha_ejecucion()));
+					ps.setLong(2, rehabilitacione.getObservacion());
+					ps.setLong(3, rehabilitacione.getUsuario());
 				});
 
 				for (int[] subBatch : actualizados) {

@@ -46,11 +46,11 @@ public int registrarRehabilitaciones(List<RegistroRehabilitacionesDTO> rehabilit
 		try {
 			for (RegistroRehabilitacionesDTO rehabilitacione : rehabilitaciones) {
 				contador += delegateHistoricoRehabilitaciones.registrarRehabilitaciones(										
-							rehabilitacione.getId_accion(),
-							Date.valueOf(rehabilitacione.getFecha_ejecucion()),
-							rehabilitacione.getCod_tipo_Observacion(),
+							rehabilitacione.getAccion(),
+							//Date.valueOf(rehabilitacione.getFecha_ejecucion()),
+							rehabilitacione.getTipoobservacion(),
 							rehabilitacione.getObservacion(),
-							rehabilitacione.getId_usuario()
+							rehabilitacione.getUsuario()
 				);
 			}
 		} catch (Exception e) {
