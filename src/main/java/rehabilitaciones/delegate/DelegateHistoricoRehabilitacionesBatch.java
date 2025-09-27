@@ -1,8 +1,6 @@
 package rehabilitaciones.delegate;
 
-import java.sql.Date;
 import java.util.List;
-
 import org.springframework.stereotype.Repository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -11,19 +9,18 @@ import pojo.RegistroRehabilitacionesDTO;
 @Repository
 public class DelegateHistoricoRehabilitacionesBatch {
 	
-	
 	@Autowired
 	private JdbcTemplate jdbcTemplate;	
 	
 	public int registrarRehabilitacionesBatch(List<RegistroRehabilitacionesDTO> rehabilitaciones, int batchSize) {
 		
-		int totalActualizados = 0;		
-		try 
+		int totalActualizados = 0;
+		try {
 			String sql = """
 				UPDATE tb_resultados 
 				SET  cod_tipo_Observacion = ?,
-				observacion=?,
-				id_usuario=?			
+				observacion = ?,
+				id_usuario = ? 
 				WHERE id_accion = ?""";
 
 			for (int i = 0; i < rehabilitaciones.size(); i += batchSize) {
@@ -48,7 +45,6 @@ public class DelegateHistoricoRehabilitacionesBatch {
 		}
 
 		return totalActualizados;
-	
 	}
 
 }

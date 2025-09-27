@@ -5,12 +5,9 @@ import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
 import lombok.Setter;
 
-import java.time.LocalDate;
-
 @Getter
 @Setter
 public class RegistroRehabilitacionesDTO {
-	
 	
 	@NotNull(message = "El numero de lectura no puede ser nulo")
     @Min(value = 1, message = "El número de histórico de rehabilitacione debe ser mayor a 0")
