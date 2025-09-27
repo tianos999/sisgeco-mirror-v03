@@ -287,7 +287,7 @@ function guardarSolicitudAplicacionSA_Mac(){
     var varPeriodosFacturacion =  $.trim($("#txtPeridosFactuacionSA_MAc").val()).length != 0 ? $("#txtPeridosFactuacionSA_MAc").val():0;
     var recibosSelecc = [];    
     var listaRecibosFactu = $("#listReFacSa_Mac").getGridParam('data');
-    for(var i in listaRecibosFactu)console.log(listaRecibosFactu[i]);
+	
     for(var i in listaRecibosFactu){
         if(listaRecibosFactu[i].sel == "SI"){
             var miObjetoRecibo = {};
@@ -725,7 +725,6 @@ function actualizarMontosSA_Mac(totalesIguales) {
     totalOrg = totalFullOrg - Math.abs(redondeoOrg);//redondeaMonto(totalFullOrg);    
     redondeoOrg = Number(redondeoOrg).toFixed(2);
     totalOrg = Number(totalOrg).toFixed(2);
-    console.log("totalOrg: " + totalOrg);
     var montoTotalFueRedondeadoConCircularAnterior = esMontoTotalConRedondeoAnterior(totalOrg);
     totalFull = parseFloat(montoNoImponible.valueOf()) + parseFloat(montoImponible.valueOf()) + parseFloat(montoIGV.valueOf());
     if (montoTotalFueRedondeadoConCircularAnterior) {

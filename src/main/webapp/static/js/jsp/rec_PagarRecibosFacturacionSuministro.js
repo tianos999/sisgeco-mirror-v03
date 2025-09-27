@@ -784,7 +784,6 @@ function actualizarImporteTotalPagar_PRFS() {
 
     for (var i in listaRecibos) {
         if (listaRecibos[i].chk_recibo == "SI") {
-            //console.log(" Number(montoTotal) + Number(listaRecibos[i].montoTotal):" + Number(montoTotal) + " / " + Number(listaRecibos[i].montoTotal));
             montoTotal = Number((Number(montoTotal) + Number(listaRecibos[i].montoTotal)).toFixed(2));            
             cantSel++;
         }
@@ -795,7 +794,6 @@ function actualizarImporteTotalPagar_PRFS() {
             cantSel++;
         }
     }    
-//    console.log("tipo_pago: " + $("#txtIdTipoPago_PRFS").val());
     if($("#txtIdTipoPago_PRFS").val() === TIPO_PAGO_RECIBO.DINERO_EN_EFECTIVO || $("#txtIdTipoPago_PRFS").val()===TIPO_PAGO_RECIBO.PAGO_MIXTO){
         $("#txtTotalPagar_PRFS").val(redondeaMonto(montoTotal));
         $("#lblMontoRedondeo_PRFS").html("(" + obtenerRedondeo(montoTotal) + ")");
@@ -812,27 +810,7 @@ function actualizarImporteTotalPagar_PRFS() {
 function imprimirTicket_PRFS(idCorrTicket, duplicado) {
     imprimirTicket(idCorrTicket, duplicado);
 }
-/*  METODO REEMPLAZADO POR marcarTodosRecibos2_PRFS
-function marcarTodosRecibos_PRFS(flag) {
-    var montoTotal = 0.00;
-    var montoAplicar = getMontoTotalAplicar_PRFS();
-    var lista = $("#tbDetalle_PRFS").getGridParam('data');
-    if (flag) {
-        for (var i in lista) {
-            lista[i].chk_recibo = 'SI';
-            montoTotal = parseFloat(montoTotal) + parseFloat(lista[i].montoTotal);
-        }
-        $("#ptbDetalle_PRFS #last").click();
-    } else {
-        for (var j in lista) {
-            lista[j].chk_recibo = 'NO';
-        }
-        $("#ptbDetalle_PRFS #first").click();
-    }
-    $("#tbDetalle_PRFS").trigger('reloadGrid');    
-    $("#txtTotalPagar_PRFS").val(Number(montoTotal - montoAplicar).toFixed(2));
-    calcularVuelto_PRFS();
-}*/
+
 function marcarTodosRecibos2_PRFS(flag){  //Mejora de funcion marcarTodosRecibos_PRFS, se usa actualizarImporteTotalPagar_PRFS como unica funcion de calculo de montos
     var lista = $("#tbDetalle_PRFS").getGridParam('data');
     if (flag) {
@@ -845,25 +823,7 @@ function marcarTodosRecibos2_PRFS(flag){  //Mejora de funcion marcarTodosRecibos
     $("#tbDetalle_PRFS").trigger('reloadGrid');
     actualizarImporteTotalPagar_PRFS();
 }
-/* METODO REEMPLAZADO POR marcarTodosDocumentosAplicar2_PRFS
-function marcarTodosDocumentosAplicar_PRFS(flag) {
-    var montoTotal = 0.00;
-    var montoRecibos = getMontoTotalRecibos_PRFS();
-    var lista = $("#tbDetalleAplicar_PRFS").getGridParam('data');
-    if (flag) {
-        for (var i in lista) {
-            lista[i].chk_recibo = 'SI';
-            montoTotal = parseFloat(montoTotal) + parseFloat(lista[i].montoTotal);
-        }
-    } else {
-        for (var j in lista) {
-            lista[j].chk_recibo = 'NO';
-        }
-    }
-    $("#tbDetalleAplicar_PRFS").trigger('reloadGrid');    
-    $("#txtTotalPagar_PRFS").val(Number(montoRecibos + montoTotal).toFixed(2));
-    calcularVuelto_PRFS();
-}*/
+
 function marcarTodosDocumentosAplicar2_PRFS(flag) {  //Mejora de funcion marcarTodosDocumentosAplicar_PRFS, se usa actualizarImporteTotalPagar_PRFS como unica funcion de calculo de montos  
     var lista = $("#tbDetalleAplicar_PRFS").getGridParam('data');
     if (flag) {

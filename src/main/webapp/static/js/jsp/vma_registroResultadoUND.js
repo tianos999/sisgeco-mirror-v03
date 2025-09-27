@@ -218,7 +218,6 @@ function crearTablaAnexo2() {
                 jQuery(tablaAnexo2).jqGrid('setCell', rowid, 'estado', "POR EVALUAR", {
                     color: 'black', weightfont: 'bold', background: 'white'});
             } else if (rowid == PARAMETROS_UND_GENERAL.ANEXO2_POTENCIAL_DE_HIDROGENO && !(isNaN(resultado))) { //caso unico para Potencial de Hidrogeno (pH) 9 mg/L
-                console.log(rangoIndividual + "---" + resultado);
                 if (resultado >= 6 && resultado <= 9) {
                     jQuery(tablaAnexo2).jqGrid('setCell', rowid, 'estado', "NO SUPERA", {
                         color: 'white', weightfont: 'bold', background: 'green'});
@@ -430,7 +429,6 @@ function obtenerDataAnexoParaRegistro(anexo) {
 }
 
 function marcarCheckFacturacionRR() {
-    console.log('entro');
     $("#camposFacturar").show();
     var anexo1 = jQuery(tablaAnexo1).getRowData();
     for (var i in anexo1) {

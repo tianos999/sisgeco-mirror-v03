@@ -546,11 +546,9 @@ function generarGMCRRD(fecha, tipo_generado, array_suministros) {
 		      return response.json();
 		    })
 		    .then(data => {
-		      console.log('Resultado:', data);
 			  generarMuestraAleatoriaCloroResidualRedesDeDistribucion(data);
 		    })
 		    .catch(error => {
-		      console.error('Error al hacer fetch:', error);
 		    });
 
 		  
@@ -637,7 +635,7 @@ function generarTodosGMCRRD() { //aqui se debe crear array y ejecutar ajaxpool
     $("#mensajeGMCRRD").html("<span class='lbinfo2'>GENERANDO PROGRAMA DE INSPECCI&Oacute;N, ESPERE POR FAVOR...</span>");
     bloqueaContenedorProgressBar("#divGMCRRD", "#divProgressBarGMCRRD");
     gotoHead();
-    console.log("se generaran " + cantidad_por_generar_guardar_GMCRRD);
+	
     for (var i in dataGrid) {
         if (dataGrid[i].estado == "POR GENERAR") {
             var datos = new Object();
@@ -648,8 +646,6 @@ function generarTodosGMCRRD() { //aqui se debe crear array y ejecutar ajaxpool
             datos.tipo_generado = 1;///porque es solo generado
             datos.array_suministros = '';
             datos.usuario_registro = $("#Dni_Usuario").val();
-            //find e elctura de datos
-            //generarGMCRRD(dataGrid[i].id, 1, ''); //aqui agregamos opciones a arrayPush
             agregarOpciones_GMCRRD(datos.idProvincia, datos.idDistrito, datos.inicio, datos.cantidad, datos.tipo_generado, datos.array_suministros, datos.usuario_registro);
         } else {
             cantidad_generado_guardado_GMCRRD++;

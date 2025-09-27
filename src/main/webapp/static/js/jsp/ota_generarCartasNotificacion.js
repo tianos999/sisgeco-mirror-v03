@@ -66,7 +66,6 @@ function verificarCamposGenerarCartasNotificacionGCN_OTA() {
     else generarCartaNotificacionGCN_OTA();    
 }
 function generarCartaNotificacionGCN_OTA(){
-    console.log("generarCartaNotificacionGCN_OTA");
     var dataReport = {
         filename: "reporte",
         format: 'pdf',        
@@ -77,14 +76,7 @@ function generarCartaNotificacionGCN_OTA(){
         desActividad: $("#txtDesActividadOtassGCN_OTA").val(),        
         parametros: JSON.stringify($("#tbSuministrosGCN_OTA").getGridParam('data'))
     };
-    console.log("dataReport: " + dataReport.parametros);
-//    console.log("dataReport: " + dataReport.cuerpoCarta);
     $.download('generarReporteCartasNotificacion.htm',$.param(dataReport),'btnImprimirCartaGCN_OTA',"mensajeTabSumGCN_OTA","GENERANDO CARTAS...(ESPERE POR FAVOR)","CARTA GENERADA CORRECTAMENTE","ERROR AL GENERAR CARTA");
-    
-//    var numInscripcion = $("#txtSuministrosGCN_OTA").val();
-//    var cuerpoCarta = $("#divCuerpoCartaGCN_OTA").html();    
-//    $.download('generarReporteCartasNotificacionTest.htm','filename=reporte&format=pdf&numInscripcion='+numInscripcion+'&cuerpoCarta='+cuerpoCarta,'btnImprimirCartaGCN_OTA',"mensajeTabSumGCN_OTA","GENERANDO CARTA...(ESPERE POR FAVOR)","CARTA GENERADA CORRECTAMENTE","ERROR AL GENERAR CARTA");
-
 }
 function crearTablaSuministrosGCN_OTA() {
     $("#tbSuministrosGCN_OTA").jqGrid({

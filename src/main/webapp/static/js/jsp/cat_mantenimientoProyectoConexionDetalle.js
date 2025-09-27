@@ -80,7 +80,6 @@ function asignarEventosMPCD_Cat(){
         evaluarComponentesMCPD_Cat();
     });
     $("#btnDarBajaMPCD_Cat").click(function(){
-        console.log("EN CONSTRUCCION...");
     });
     
     saltoSiguiente("#txtNombreProyectoConexionMPCD_Cat","#txtIdProvinciaMPCD_Cat");

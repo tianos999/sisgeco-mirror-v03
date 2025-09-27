@@ -249,7 +249,6 @@ function buscarDatosQuejaResolucion(tipo, valor) {
             exito = true;
             setMensaje("#mensajeRQRS_Mac", mensaje, 2);
             var dat = JSON.parse(data);
-            console.log(dat);
             $("#hidNumQuejaRQRS_Mac").val(dat.idCorrQueja);
             $("#lblNumQuejaRQRS_Mac").text(dat.idCorrQueja);
             $("#lblFechaQuejaRQRS_Mac").text(dat.fechaQueja);
@@ -332,12 +331,10 @@ function entrarTxtNVRQ_Mac(idCorrRecFac){
 
 function salirTxtNVRQ_Mac(idCorrRecFac){
     var nueVol = $.trim($("#txtNVRQ_Mac"+idCorrRecFac).val());
-    console.log("nueVol==>"+nueVol);
     if(nueVol%1 != 0 ){
         setMensaje("#msjRQ_Mac", "VOLUMEN NUEVO NO PUEDE SER DECIMAL",3);
         $("#txtNVRQ_Mac"+idCorrRecFac).focus();
-    }else
-    {
+    }else{
     var volumenFacturado = $(tablaReFacRRQ_Mac).getCell(idCorrRecFac, 'volumenFacturado');   
         if(Number(nueVol) >= Number(volumenFacturado)){    
             setMensaje("#msjRQ_Mac", "VOLUMEN NUEVO "+ nueVol +" DEBE SER MENOR AL VOLUMEN FACTURADO "+volumenFacturado,3);
@@ -584,7 +581,6 @@ function addVIRQ_Mac(idCorrRecFac, valComb) {
         adco("#txtNVRQ_Mac" + idCorrRecFac, false);
         adco("#btnImportesRQ_Mac" + idCorrRecFac, false);
     }
-    console.log('idCorrRecFac==>'+idCorrRecFac);
     $(tablaReFacRRQ_Mac).setCell(idCorrRecFac, 'importes', $("#btnImportesRQ_Mac" + idCorrRecFac).prop("outerHTML"));
     $(tablaReFacRRQ_Mac).setCell(idCorrRecFac, 'nuevoVolumen', $("#txtNVRQ_Mac" + idCorrRecFac).prop("outerHTML"));
 }
@@ -679,7 +675,6 @@ function llenarTablaConceptosQRS_Mac(dataConceptos, totEq) {
 }
 
 function ordenarDataQRS_Mac() {
-    console.log('ordenarDataQRS_Mac');
     var tabla = "#listNotasRRQ_Mac";
     var conceptos = $(tabla).getGridParam("data");
     conceptos.sort(compareDetalleRecibo_Fac);
@@ -692,7 +687,6 @@ function ordenarDataQRS_Mac() {
 function actualizarMontosQRS_Mac(totalesIguales) {
     var tabla = "#listNotasRRQ_Mac";
     var servicios = $(tabla).getGridParam("data");
-
     var montoImponibleOrg = Number(0);
     var montoNoImponibleOrg = Number(0);
     var montoIGVOrg = Number(0);
@@ -748,7 +742,6 @@ function actualizarMontosQRS_Mac(totalesIguales) {
     totalOrg = totalFullOrg - Math.abs(redondeoOrg);//redondeaMonto(totalFullOrg);    
     redondeoOrg = Number(redondeoOrg).toFixed(2);
     totalOrg = Number(totalOrg).toFixed(2);
-    console.log("totalOrg: " + totalOrg+"     total: "+total);
     var montoTotalFueRedondeadoConCircularAnterior = esMontoTotalConRedondeoAnterior(totalOrg);
     totalFull = parseFloat(montoNoImponible.valueOf()) + parseFloat(montoImponible.valueOf()) + parseFloat(montoIGV.valueOf());
     if (montoTotalFueRedondeadoConCircularAnterior) {
@@ -770,7 +763,6 @@ function actualizarMontosQRS_Mac(totalesIguales) {
     }
     var totalOriginal = $(tabla).getCell(P_TOT, 'monto');
     var dif = Number(total - totalOriginal).toFixed(2);
-    console.log('dif==>'+dif);
     $("#lblResultadoRQ_Mac").html("SE GENERAR&Aacute; UNA ");
     if (dif > 0) {
         $("#lblResultadoRQ_Mac").show();

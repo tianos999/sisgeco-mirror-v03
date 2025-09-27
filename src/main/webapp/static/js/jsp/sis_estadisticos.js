@@ -528,7 +528,6 @@ function descargarEstadisticos() {
         nro_rep: numero_reporte,
         parametros: serializeParametrosRequest(unirCamposEst(arrParamEstadist, $("#txtTipoBusquedaEst").val()))
     };
-    console.log(dataReport);
     $.download('generarEstadisticos.htm', $.param(dataReport), "btnGenerarEstadisticos", "msjEstadisticos", "GENERANDO ESTADISTICO",
             "REPORTE GENERADO CORRECTAMENTE", "OCURRI&Oacute; UN ERROR AL GENERAR REPORTE");
 }

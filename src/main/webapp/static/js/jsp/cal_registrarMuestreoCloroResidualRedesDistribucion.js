@@ -178,7 +178,6 @@ function crearComponentesRegistrarMCRRD() {
                             type: 'blur',
                             fn: function (e) {
                                 $("#tbDepPenRegistrarMCRRD").saveRow(lastSel, false, 'clientArray');
-                                console.log("blur:::" + lastSel);
                             }
                         }
                     ]
@@ -229,12 +228,9 @@ function asignarEventosRegistrarMCRRD() {
         $("#btnRegistrarMCRRD").focus();
         setTimeout(function () {
             if (!hayDatosVaciosTablaPtosFijosRegistrarMCRRD()) {
-                console.log("listo para grabar");
                 $("#mensajeRegistrarMCRRD").html("");
                 $("#dialog-ConfirmaGenerarRegistrarMCRRD").dialog("open");
             } else {
-                console.log("Problemas!");
-                //$("#mensajeRegistrarIPF").html("<span class='lbFracaso'>ERROR : DEBE COMPLETAR TODOS LOS DATOS</span>");
                 gotoHead();
             }
         }, T_SMALL);

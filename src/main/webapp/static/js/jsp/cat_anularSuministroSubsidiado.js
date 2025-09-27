@@ -73,7 +73,6 @@ function buscarSuministroSubsidiadoAnularSS_Cat() {
         ejecutarSuccessDefault(datar, function (mensaje, datare) {
             $("#mensajeAnularSS_Cat").html(mensaje);
             var objetoSuministroSubsidiado = JSON.parse(datare);
-            console.log(objetoSuministroSubsidiado);
             if (objetoSuministroSubsidiado.subsidioVigente) {
                 llenarDatosSubsidio(objetoSuministroSubsidiado);
                 exito = true;
@@ -107,7 +106,6 @@ function llenarDatosSubsidio(datos) {
     $("#lblTitularAnularSS_Cat").html(datos.titular);
     $("#lblDireccionPredioAnularSS_Cat").html(datos.direccionPredio);
     $("#txtHFechaRegistroAnularSS_Cat").html(datos.fechaRegistro);
-    console.log(datos.fechaRegistro);
 }
 
 function limpiarDatosAnularSS_Cat() {
@@ -162,7 +160,6 @@ function confirmarParametrosAnularSS_Cat() {
     }, function (jqXHR, textStatus, mensaje) {
         $("#mensajeAnularSS_Cat").html(mensaje);
     }, function () {
-        console.log("error");
         $("#txtNumInscripcionAnularSS_Cat").focus();
         adcoui("#btnBuscarAnularSS_Cat", true);
         adcoui("#btnAnularAnularSS_Cat", !exito);

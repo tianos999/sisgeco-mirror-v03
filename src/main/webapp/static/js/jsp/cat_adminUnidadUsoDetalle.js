@@ -100,13 +100,10 @@ function verificarProrrateoAUUD_Cat(tabla) {
             if (Number(data[i].prorrateo) === 0)
                 return 3;
             suma += Number(data[i].prorrateo);
-            //console.log("data"+ i + ": "+ data[i].prorrateo);
         }
         suma = suma.toFixed(0);
-        console.log("suma fixed 0: " + suma);
         return (suma === "100") ? 1 : 2;
     } catch (e) {
-        console.log("error verificarProrrateoAUUD_Cat: " + e.toString());
         return 2;
     }
 }
@@ -362,7 +359,6 @@ function asignarProrrateosIgualesAUUD_Cat() {
     var prorrateo = Number(100 / cantProrrateos);
     listaViejaAUUD_Cat = clonarObjeto(dataUU);
     prorrateo = prorrateo.toFixed(6);
-    console.log("prorrateo: " + prorrateo);
     var i = 0;
     for (i in dataUU) {
         dataUU[i].prorrateo = prorrateo.valueOf();
@@ -371,7 +367,6 @@ function asignarProrrateosIgualesAUUD_Cat() {
     }
     dataUU[i].prorrateo = Number((100 - prorrateo * (cantProrrateos - 1)));
     dataUU[i].prorrateo = dataUU[i].prorrateo.toFixed(6).valueOf();
-    //console.log(dataUU.toSource());
     $(tbProAUUD_Cat).clearGridData();
     $(tbProAUUD_Cat).jqGrid('setGridParam', {
         data: dataUU

@@ -306,7 +306,6 @@ function mostrarDetalleZonaSeleccionada(numZonaAux){
     data.horasAbastecimiento = sumiDepe.horasAbastecimiento;
     data.diasAbastecimiento = sumiDepe.diasAbastecimiento;
     data.presionPromedioMca = sumiDepe.presionPromedioMca;
-    console.log("sumiDepe.presionPromedioMca = " + sumiDepe.presionPromedioMca);
     cargaDinamicoComercial($("#id_flujo_AdminZonasCatastro").val(),"accionAdministrarZonasCatastroDetalle","#adminZonasCatastro",data);
 }
 function cargarDistritoForZonasCatastro(){

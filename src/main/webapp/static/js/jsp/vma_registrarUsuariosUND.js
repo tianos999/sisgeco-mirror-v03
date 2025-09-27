@@ -102,7 +102,6 @@ function crearTablaUsuariosRU_VMA() {
                         'fechaInspeccion': '',
                         'sel': ''
                     }), function () {
-                        console.log('...');
                     }
                 ]
             }
@@ -286,7 +285,6 @@ function busquedaGeneralRU_VMA() {
         ejecutarSuccessDefault(datar, function (msg, data) {
             exito = true;
             cargarDataGridRU_VMA(JSON.parse(data));
-            console.log(JSON.parse(data));
             $("#mensajeRU_VMA").html(msg);
         }, function (msg, data) {
             $("#mensajeRU_VMA").html(msg);

@@ -11,7 +11,6 @@ function crearComponentesCTP_Rec(){
     estilizaBoton("#btnCorregirCTP_Rec", BTN.ACEPTAR);
     cargaDataAutoComp(listasTO.tipoPagoRecibo, "#txtIdTipoPagoCTP_Rec", "#txtDescTipoPagoCTP_Rec", "#btnCorregirCTP_Rec", function(idTipoPago){
         if ($("#hddIdTipoPagoCTP_Rec").val() == idTipoPago && idTipoPago == TIPO_PAGO_RECIBO.DINERO_EN_EFECTIVO) {
-            console.log("NO SE PERMITE CAMBIO");
             adcoui("#btnCorregirCTP_Rec", false);
         } else {
             adcoui("#btnCorregirCTP_Rec", true);

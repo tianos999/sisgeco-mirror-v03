@@ -150,10 +150,6 @@ function ponerValorPorcentaje() {
                 numActivasTalara = numActivasTalara + Number(lista[i].activas);
                 numInactivasTalara = numInactivasTalara + Number(lista[i].inactivas);
                 break;
-            default :
-                console.log("lista[" + i + "].idProvincia = " + lista[i].idProvincia);
-                console.log("Provincia Desconocida");
-                break;
         }
     }
     numActivasEmpresa = numActivasPiura + numActivasMorropon + numActivasPaita + numActivasSullana + numActivasTalara;

@@ -147,11 +147,15 @@ public class SQLiteRecibosParaBancos {
 
   public boolean desconectar() {
     try {
-      conexionBD.close();
+      if (conexionBD != null) {
+        conexionBD.close();
+      }
       return true;
     } catch (SQLException ex) {
       try {
-        conexionBD.close();
+        if (conexionBD != null) {
+          conexionBD.close();
+        }
         return true;
       } catch (SQLException ex1) {
         return false;

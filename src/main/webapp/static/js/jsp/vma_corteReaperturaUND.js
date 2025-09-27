@@ -20,7 +20,6 @@ function inicializarComponentesCorteReaperturaUND(tipoAccion) {
             adco("#rdCorteSimpleCR_VMA", true);
             adco("#rdCorteDrasticoCR_VMA", true);
         }
-        console.log("entro===>" + id);
     }, 1, "9133");
     $("#btnBuscarCR_VMA").click(function () {
         buscarUsuarioPotencialCR_VMA();
@@ -84,7 +83,6 @@ function buscarUsuarioPotencialCR_VMA() {
                 }, function (mensaje) {
             $("#mensajeCR_VMA").html(mensaje);
         }, function (mensaje) {
-            console.log('-----------1');
             limpiarCamposCRVMA(false);
             $("#mensajeCR_VMA").html(mensaje);
             $("#btnRegistrarCR_VMA").button("option", "disabled", true);
@@ -92,7 +90,6 @@ function buscarUsuarioPotencialCR_VMA() {
         });
     },
             function (jqXHR, textStatus, mensaje) {
-                console.log('-----------3');
                 limpiarCamposCRVMA(false);
                 $("#mensajeCR_VMA").html(mensaje);
                 $("#btnRegistrarCR_VMA").button("option", "disabled", true);
@@ -104,7 +101,6 @@ function buscarUsuarioPotencialCR_VMA() {
 }
 
 function llenarDatosUsuarioUndCR(data) {
-    console.log(data);
     $("#lblSuministroCR_VMA").val(data.numInscripcion);
     $("#lblCategoriaCR_VMA").val(data.descCategoria);
     $("#lblTitularCR_VMA").val(data.titularSuministro);
@@ -118,7 +114,6 @@ function llenarDatosUsuarioUndCR(data) {
 }
 
 function registrarCorteReaperturaUnd() {
-    console.log('pepe');
     var data = {
         idTipoControlVMA: ($("#rdControlDocumentacionCR_VMA").is(":checked")) ? 1 : ($("#rdAdecuacionCR_VMA").is(":checked") ? 2 : 3),
         idCorrUsuarioPotencialUnd: $("#txtHidCorrCorteReaperturaCR_VMA").val(),

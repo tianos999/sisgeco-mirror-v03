@@ -569,7 +569,6 @@ public class ResultadoAccionesBusiness implements ResultadoAccionesBusinessLocal
               ExceptionAdministrarResultadoAcciones.ErrorResultadoAcciones.TODAS_ACCIONES_ARCHIVO_NO_TIENEN_RESULTADO);
         }
       }
-
     } catch (Exception e) {
       if (tx != null) {
         tx.rollback();

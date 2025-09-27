@@ -510,7 +510,6 @@ function verificarActividadISSC_Sis(sufijo, numServicio) {
         };
         verificarAsientoActividadISSC_Sis(o);
     } catch (e) {
-        console.log(e);
     }
 }
 

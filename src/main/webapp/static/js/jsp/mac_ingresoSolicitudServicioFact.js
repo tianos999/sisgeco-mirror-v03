@@ -213,11 +213,7 @@ function after_ready_mac_ingresSoliciudServicioFact(fecha, listaDocAdj) {
         adco("#txtmesesPredISSF_Mac",true);
     });
     $("#btnDocAdjISSF_Mac").click(function() {
-        console.log("btnDocAdjISSF_Mac.click");
         var docadj = getDocAdjObligatoriosFactISSF_Mac();
-        for (var i in docadj) {
-            console.log("docadj: " + docadj[i]);
-        }
         setObligatoriosDA_Mac_Solicitud_Factibilidad(tablaDA_ISSF_Mac, false, null);
         setObligatoriosDA_Mac_Solicitud_Factibilidad(tablaDA_ISSF_Mac, true, docadj);
     });
@@ -796,7 +792,6 @@ function agregarDocumentosPorTipoConexionLista(tipoConexion){
         }
 }
 function agregarDocumentosPorPorTipoDocumentoSolicitante(tipoDocSol){
-        console.log("TIPO_SOL: " + tipoDocSol);
          switch (tipoDocSol) {
             case TIPO_DOCUMENTO.CARNET_EXTRANJERIA:
             case TIPO_DOCUMENTO.DNI:
@@ -1487,11 +1482,9 @@ function evaluarFormParaRegistrarISSF_Mac() {
     var personaJuridica = "EL SOLICITANTE ES PERSONA JUR\u00CDDICA, </BR></BR>";
     var preguntarFactura = "\u00BFQU\u00C9 DOCUMENTO DESEA EMITIR: RECIBO COLATERAL O SOLICITAR FACTURA ELECTR&Oacute;NICA?";
     var msj = "<p></p><p align='center'><strong><span class='textUpper' style='font-size:9px'>" + (flagPersonaJuridica ? personaJuridica : "") + ok + " " + (flagPersonaJuridica ? preguntarFactura : "") + "</span></strong></p>";
-    if(esOficioISSF_Mac /*|| esSuministroISSF_Mac*/){
-        console.log("Es Oficio");
+    if(esOficioISSF_Mac){
         verificarFacturaISSF(msj);
     }
-    //else if (verificarDocumento50() == false && esOficioISSF_Mac == false && esSuministroISSF_Mac==false) {
     else if ((verificarDocumento50() == false && esOficioISSF_Mac == false && esSuministroISSF_Mac==false) || (verificarDocumento50() == false && esSuministroISSF_Mac)) {        
         if (getSolFactISSF_Mac() === true ) {
             var docsObligatorios = getDocAdjObligatoriosFactISSF_Mac();
@@ -2535,7 +2528,6 @@ function guardarSolicitudServicioFactISSF_Mac(formFactura, flagFactura) {
 
 function guardarSolicitudServicioISSF_Mac(formFactura, flagFactura) {
     guardarSolicitudServicioFactISSF_Mac(formFactura, flagFactura);
-    console.log("flagFactura" + flagFactura);
 }
 
 function crearTablaISSF_Mac() {

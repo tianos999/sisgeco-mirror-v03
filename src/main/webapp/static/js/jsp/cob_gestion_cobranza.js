@@ -275,9 +275,7 @@ function crearTablaTotalGC_Cob(){
             {name: 'totalD', index: 'totalD', width: 2, align: 'right', sorttype: 'numeric'} //20         
         ],
         onCellSelect: function (rowid, iCol, cellcontent, e) {
-            console.log("rowid: " + rowid); console.log("iCol: " + iCol); console.log("cellContent: " + cellcontent);            
             cargarDetalleGC_Cob(rowid, iCol, cellcontent);
-                
         },
         pager: "#pTablaTotalGC_Cob",
         viewrecords: true,
@@ -399,23 +397,18 @@ function creaTablaDetalleGC_Cob() {
         multiselect: true,
         pager: $("#pTablaDetalleGC_Cob"),      
         loadComplete: function(){         
-            //console.log("loadComplete");
-            //if($("#hddSelectionAllGC_Cob").val() === "true") {
-                //console.log("#hddSelectionAllGC_Cob.val(): " + $("#hddSelectionAllGC_Cob").val());                
-                $("#cb_"+($("#tablaDetalleGC_Cob")[0].id)).attr('checked', $("#hddSelectionAllGC_Cob").val() === "true");
-                var ids = $("#tablaDetalleGC_Cob").jqGrid('getDataIDs'); // IDS DE LAS FILAS QUE SE VEN EN LA PAGINA                
-                var numeroPaginas = $("#tablaDetalleGC_Cob").getGridParam('lastpage');
-                var numeroPaginaActual = $("#tablaDetalleGC_Cob").getGridParam('page');
-                var numeroFilasPorPagina= $("#tablaDetalleGC_Cob").getGridParam('rowNum');
-                
-                for (var i=0; i < ids.length; i++) {                    
-                    var indiceCalculado = Number(i+1) + Number(numeroFilasPorPagina*(numeroPaginaActual-1)) - 1;
-                    if(listaDetalle[indiceCalculado].flagSeleccionado) $("#tablaDetalleGC_Cob").jqGrid('setSelection',ids[i], true);                    
-                }
-            //}            
+            $("#cb_"+($("#tablaDetalleGC_Cob")[0].id)).attr('checked', $("#hddSelectionAllGC_Cob").val() === "true");
+            var ids = $("#tablaDetalleGC_Cob").jqGrid('getDataIDs'); // IDS DE LAS FILAS QUE SE VEN EN LA PAGINA                
+            var numeroPaginas = $("#tablaDetalleGC_Cob").getGridParam('lastpage');
+            var numeroPaginaActual = $("#tablaDetalleGC_Cob").getGridParam('page');
+            var numeroFilasPorPagina= $("#tablaDetalleGC_Cob").getGridParam('rowNum');
+            
+            for (var i=0; i < ids.length; i++) {                    
+                var indiceCalculado = Number(i+1) + Number(numeroFilasPorPagina*(numeroPaginaActual-1)) - 1;
+                if(listaDetalle[indiceCalculado].flagSeleccionado) $("#tablaDetalleGC_Cob").jqGrid('setSelection',ids[i], true);                    
+            }
         },
         onSelectRow: function (id, status) {
-//            console.log("onSelectRow" + " - " + id + " - " + status);
             if (id && id !== lastSel) {
                 jQuery("#tablaDetalleGC_Cob").saveRow(lastSel, true, 'clientArray');
                 jQuery("#tablaDetalleGC_Cob").editRow(id, true);
@@ -424,12 +417,11 @@ function creaTablaDetalleGC_Cob() {
             seleccionaDeseleccionaFilaTablaDetalleGC_Cob(id, status);
         },
         onSelectAll: function(rowid, status){
-//            console.log("onSelectAll" + " - " + rowid + " - " + status);
             $("#hddSelectionAllGC_Cob").val(status);
             seleccionaDeseleccionaTodoTablaDetalleGC_Cob(status);
         },
         ondblClickRow:function(rowid, iRow, iCol, e){
-            console.log("rowid: " + rowid); console.log("iRow: " + iRow); console.log("iCol: " + iCol);
+
         } 
     });  
     $.addBtnImprimir("#tablaDetalleGC_Cob");
@@ -480,7 +472,7 @@ function creaTablaSeguimientoGC_Cob() {
             lastSel = id;
         },
         ondblClickRow:function(rowid, iRow, iCol, e){
-            console.log("rowid: " + rowid); console.log("iRow: " + iRow); console.log("iCol: " + iCol);
+            
         } 
     });
     
@@ -910,45 +902,16 @@ function obtenerSuministrosTablaArchivoGC_Cob(){
 }
 
 function seleccionaDeseleccionaTodoTablaDetalleGC_Cob(check){
-    
     for(var i in listaDetalle) listaDetalle[i].flagSeleccionado = check;  
-    //console.log("listaDetalle: " + listaDetalle.toSource());
-    
-//    var c = 0;
-//    for(var i in listaDetalle){
-//        if(listaDetalle[i].flagSeleccionado) c++;
-//    }    
-//    console.log("cantidadSeleccionados1: " + c);
-    
 }
 
 function seleccionaDeseleccionaFilaTablaDetalleGC_Cob(numeroFila, check){
-        
-    /* primera version */
-    /*
-    var fila = $("#tablaDetalleGC_Cob").getRowData(numeroFila);
-    var numInscripcion = fila.numInscripcion;
-    for(var i in listaDetalle)
-        if(listaDetalle[i].numInscripcion.toString() === numInscripcion) listaDetalle[i].flagSeleccionado = check;           
-    //console.log("listaDetalle: " + listaDetalle.toSource());
-    */
-    
     var numeroPaginas = $("#tablaDetalleGC_Cob").getGridParam('lastpage');
     var numeroPaginaActual = $("#tablaDetalleGC_Cob").getGridParam('page');
     var numeroFilasPorPagina= $("#tablaDetalleGC_Cob").getGridParam('rowNum');
     var indiceCalculado = Number(numeroFila) + Number(numeroFilasPorPagina*(numeroPaginaActual-1)) - 1;
-    //console.log("numeroPaginas: " + numeroPaginas + " - numeroPaginaActual:" + numeroPaginaActual + " - numeroFilasPorPagina: " + numeroFilasPorPagina + " - indiceCalculado: "+ indiceCalculado);
-    listaDetalle[indiceCalculado].flagSeleccionado = check;
     
-//    console.log("Seleccionados: ");
-//    var c = 0;
-//    for(var i in listaDetalle) {
-//        if(listaDetalle[i].flagSeleccionado) {
-//            console.log("i: " + i + " - "+ listaDetalle[i].toSource());
-//            c++;
-//        }        
-//    }
-//    console.log("cantidadSeleccionados2: " + c);    
+    listaDetalle[indiceCalculado].flagSeleccionado = check;
 }
 
 

@@ -427,8 +427,6 @@ function obtenerConexionAgua(dataConexion,listaSector, prov, dist){
     $("#txtdistanciaCajaDentroFueraAAAD_Cat").val(dataConexion.distanciaCajaDentroFuera);
     $("#txtdistanciaCajaAlPredioAAAD_Cat").val(dataConexion.distanciaCajaAguaAlPredio);
     $("#txtNumPapeletaInscripcionAAAD_Cat").val(dataConexion.numPapeletaInscripcion);
-    console.log(dataConexion.numPapeletaInscripcion);
-//datar.idMaterialMarcoTapaT
 }
     
 function obtenerConexionDesague(dataConexion, listaSector, prov, dist){

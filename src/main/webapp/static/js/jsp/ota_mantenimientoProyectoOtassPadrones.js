@@ -1,7 +1,7 @@
 function subirArchivoMPOPa_OTA(){
     cargarArchivoConBase64('archivoMPOPa_OTA', 'mensajeMPOPa_OTA', 'subirArchivo.htm', 
-        function(data, mensaje){ console.log("mensaje: " + mensaje); },
-        function(error){ console.log("error: " + error); }); 
+        function(data, mensaje){  },
+        function(error){ }); 
 }
 function subirArchivoPadronesMPOPa_OTA(){
     var archivos = document.getElementById('archivoMPOPa_OTA').files;
@@ -19,8 +19,6 @@ function ready_ota_mantenimientoProyectoOtassPadrones() {
     asignarEventosMPOPa_OTA();
 }
 function crearComponentesMPOPa_OTA() {
-//    $("#btnSubirArchivoMPOPa_OTA").button();
-//    estilizaBoton("#btnSubirArchivoMPOPa_OTA", BTN.BUSCAR);
     $("#btnNuevoMPOPa_OTA").button();
     $("#btnRegistrarMPOPa_OTA").button();
     $("#btnEliminarMPOPa_OTA").button();
@@ -266,7 +264,6 @@ function verificarDatosMPOPa_OTA(){
     $("#dialog-registrarMPOPa_OTA").dialog("open");
 }
 function registrarMPOPa_OTA(){
-    console.log("registrarMPOPa_OTA");
     var suministros = obtenerSuministosParaPadronMPOPa_OTA("#tbSuministrosMPOPa_OTA");
     var data = {        
         registrarActualizar: ($("#btnRegistrarMPOPa_OTA").attr("value") == "REGISTRAR")? 1 : 2, //1: REGISTRAR : ACTUALIZAR        
@@ -292,8 +289,8 @@ function obtenerSuministosParaPadronMPOPa_OTA(tabla){
         numMesesDeuda : listaSuministros[i].numMesesDeuda,
         montoMesesDeuda : listaSuministros[i].montoMesesDeuda,
         saldoCtaCte : listaSuministros[i].saldoCtaCte
-    });        
-    console.log(suministros);
+    });
+	
     return suministros;  
 }
 function verificarCamposBuscarMPOPa_OTA() {
@@ -308,7 +305,6 @@ function verificarCamposBuscarMPOPa_OTA() {
         var idProvincia = $("#txtIdProvinciaMPOPa_OTA").val();
         var idDistrito = $("#txtIdDistritoMPOPa_OTA").val();        
         var idProyectoOtass = $("#txtIdProyectoOtassMPOPa_OTA").val();        
-        //buscarPadronesBaseMPOPa_OTA(idProvincia, idDistrito, idProyectoOtass);
         buscarPadronesMPOPa_OTA(idProvincia, idDistrito, idProyectoOtass);
     }
 }
@@ -335,7 +331,6 @@ function buscarPadronesMPOPa_OTA(idProvincia, idDistrito, idProyectoOtass){
         function(datar, lblMje){ ejecutarSuccessDefaultMejorado(lblMje, datar, function(mensaje, data){});});        
 }
 function buscarPadronDetallesMPOPa_OTA(idPadron){
-    console.log("idPadron: " + idPadron);
     ajaxGeneralMejorado(["mensajeMPOPa_OTA", "BUSCANDO DETALLE DE PADR\xD3N..."], ".clsBtnMPOPa_OTA", ["tbPadronDetalleMPOPa_OTA", 0], "buscarPadronDetalles.htm", {idPadron: idPadron}, function(){ $("#btnCerrarMPOPa_OTA").click(); }, 
         function(datar, lblMje){ ejecutarSuccessDefaultMejorado(lblMje, datar, function(mensaje, data){});});        
 }
@@ -345,11 +340,6 @@ function cargaDetalleMPOPa_OTA(idProyectoOtass){
         function(){ mostrarFormularioDetalleMPOPa_OTA(["btnRegistrarMPOPa_OTA","ACTUALIZAR"]);}, 
         function(datar, lblMje){ejecutarSuccessDefaultMejorado(lblMje, datar, function(mensaje, data){
                 dataJson = JSON.parse(data);                 
-//                $("#txtIdProOtaMPOPa_OTA").html(dataJson.idProyectoOtass);
-//                $("#txtNomProOtaMPOPa_OTA").val(dataJson.nombreProyectoOtass);
-//                $("#txtAbrMPOPa_OTA").val(dataJson.abreviatura);
-//                $("#txtDesMPOPa_OTA").val(dataJson.descripcion);
-//                $("#txtDesCorMPOPa_OTA").val(dataJson.descripcionCorta);
                 ponerTextBoton("btnRegistrarMPOPa_OTA", "ACTUALIZAR");
                 cerrarDetalleMPOPa_OTA();
         });});

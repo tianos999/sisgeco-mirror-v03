@@ -223,17 +223,12 @@ function crearTablaEN_Fac() {
         onSelectRow: function (id) {
             var idConceptoSeleccionado = jQuery('#listDetalleEN_Fac').getCell(id, "idConcepto");
             idConceptoSeleccionado = idConceptoSeleccionado>0 ? idConceptoSeleccionado : id;
-            //console.log("onSelectRow ==> id: " +id+ ", editarTablaEN_Fac: " + editarTablaEN_Fac +", idConceptoSeleccionado: " +idConceptoSeleccionado);            
             if (!editarTablaEN_Fac) {
                 return;
             }
-//            var servicios = $(tabla).getGridParam("data");            
-//            for(var i in servicios){                                  
-//                if(id==servicios[i].numServicio && !esConceptoParaRefacturar(servicios[i].numServicio)){            
             if (!esConceptoParaRefacturar(idConceptoSeleccionado) && (tipoReciboEN_Fac === "FACTURACION" || (tipoReciboEN_Fac === "COLATERAL" && idConceptoSeleccionado !== 3))) {
                 return;
             }            
-            //console.log("id: " + id + ". "+ " rowdata: " + rowdata.idConcepto);
             if ((id && id !== lastSel) || !boo) {
                 jQuery(tabla).saveRow(lastSel, true, 'clientArray');
                 jQuery(tabla).editRow(id, true);
@@ -242,10 +237,8 @@ function crearTablaEN_Fac() {
             lastSel = id;
         },
         afterInsertRow: function (rowid, rowdata, rowelem) {
-            //console.log("afterInsertRow ==> " + "rowid: " + rowid + " rowdata: " + rowdata.idConcepto);
             var idConceptoInsert = rowdata.idConcepto>0 ? rowdata.idConcepto : rowid;
             if (!esConceptoParaRefacturar(idConceptoInsert)) {
-                //console.log("!esConceptoParaRefacturar");
                 var color = 'rgb(255,255,120)';
                 if (rowid === P_DIF) {
                     color = 'rgb(119,187,255)';
@@ -453,8 +446,6 @@ function llenarDatosReciboEN_Fac(dataRecibo) {
 }
 
 function llenarTablaConceptosEN_Fac(dataConceptos) {
-    //jQuery.each(dataConceptos, function (){console.log(this);});
-    
     if (dataConceptos.length !== 0) {
         jQuery.each(dataConceptos, function () {
             var total = this.monto;

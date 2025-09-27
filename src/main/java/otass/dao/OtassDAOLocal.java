@@ -153,7 +153,7 @@ public interface OtassDAOLocal {
 
 	public void eliminarProyectoOtass(Session s, Long idProyectoOtass) throws Exception;
 
-	//// ======= PROYECTO OTASS ZONAL =========
+	// ======= PROYECTO OTASS ZONAL =========
 	public Ota_TableBeanBinding_Proyecto_Otass_Zonal registrarActualizarProyectoOtassZonal(Session s,
 			String registrarActualizar, Long idProyectoOtassZonal, Long idProyectoOtass, Integer idProvincia,
 			Integer idDistrito) throws Exception;
@@ -167,7 +167,6 @@ public interface OtassDAOLocal {
 	public List<TO_ObjetoTipo> buscarActividadesOtassParaAutoCom(Session s, Long idProyectoOtass) throws Exception;
 
 	// =============== PADEON BASE ===============
-
 	public Ota_TableBeanBinding_Padron registrarActualizarPadron(Session s, String registrarActualizar, Long idPadron,
 			Long idProyectoOtassZonal, String idPersonaAsignada, String nombrePadron, JSONArray jsonArraySuministros)
 			throws Exception;

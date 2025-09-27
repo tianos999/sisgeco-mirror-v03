@@ -660,7 +660,6 @@ function seleccionarReporteREP_Cat(sel) {
             completaValores_Cat([49]);
             arrayParameters_cat = arrayComponentes_cat;
             agregaComponentesNoObligatoriosCat([28]);
-            console.log(arrayParameters_cat);
             break;
 
     }
@@ -1515,7 +1514,6 @@ function cambiarEtiquetaSolicitudCatRep(valor) {
 
 function generarReporteCatastro() {
     $("#msjReporteCAT").text("");
-    console.log(arrayComponentes_cat);
     var mensaje = evaluarCamposVacios(arrayComponentes_cat, null, false);
     mensaje += evaluarChecksMarcados(arrayChecks_cat, mensaje, msjarrayChecks_cat);
 

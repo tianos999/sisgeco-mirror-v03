@@ -1580,10 +1580,7 @@ function llenarListaActividadesISSC_Mac(data) {
             txtPost = txtCantActISSC_Mac + data[ii + 1].id;
         }
 
-//        saltoSiguiente("#" + txtAct, "#" + txtPost, 'num', 0, null, false, true);
-
         $("#" + txtAct).bind('input change click', function(e) {
-            console.log(e);
             if (!$(this).data("previousValue") || $(this).data("previousValue") !== $(this).val()) {
                 verificaCantidadISSC_Mac(e);
                 $(this).data("previousValue", $(this).val());

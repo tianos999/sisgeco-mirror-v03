@@ -128,7 +128,6 @@ public class ActualizarDatosCatastralesDAO implements ActualizarDatosCatastrales
 
     } catch (Exception e) {
       msg = "ERROR:No fue Encontrado el Suministro" + e.getMessage();
-      // verlog.warn("ActualizarDatosCatastrales-------->" + e.getMessage());
       throw e;
     }
     

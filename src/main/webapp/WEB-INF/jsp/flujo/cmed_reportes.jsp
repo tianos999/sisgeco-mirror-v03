@@ -615,8 +615,6 @@
                 nro_rep: $('input[name=bREP]:checked').attr('value'),
                 parametros: serializeParametrosRequest(arrayParameters_Med)
             };
-            console.log("dataReport: " + dataReport.parametros);
-            //                            $.download('GenerarReporte.htm','filename=reporte&format=pdf&' + enio,"btnGenerarREP","msjReporte", "Generando reporte", "Reporte generado");
             $.download('generarReporteMedidores.htm', $.param(dataReport), "btnGenerarREP", "msjReporte", "Generando reporte", "Reporte generado");
         }
     }

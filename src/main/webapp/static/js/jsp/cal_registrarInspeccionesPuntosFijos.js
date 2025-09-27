@@ -156,7 +156,6 @@ function crearComponentesRegistrarIPF() {
                             type: 'blur',
                             fn: function (e) {
                                 $("#tbDepPenRegistrarIPFC").saveRow(lastSel, false, 'clientArray');
-                                console.log("blur:::" + lastSel);
                             }
                         }
                     ]
@@ -207,12 +206,9 @@ function asignarEventosRegistrarIPF(listaPuntosCC) {
         $("#btnRegistrarIPF").focus();
         setTimeout(function () {
             if (!hayDatosVaciosTablaPtosFijosRegistrarIPFC()) {
-                console.log("listo para grabar");
                 $("#mensajeRegistrarIPF").html("");
                 $("#dialog-ConfirmaGenerarRegistrarIPFC").dialog("open");
             } else {
-                console.log("Problemas!");
-                //$("#mensajeRegistrarIPF").html("<span class='lbFracaso'>ERROR : DEBE COMPLETAR TODOS LOS DATOS</span>");
                 gotoHead();
             }
         }, T_SMALL);
@@ -268,7 +264,6 @@ function buscarParametrosByFechaPunto() {
                 $("#tbDepPenRegistrarIPFC").clearGridData();
                 $("#tbDepPenRegistrarIPFC").setDataJQrid(datos);
                 $("#tbDepPenRegistrarIPFC").trigger('reloadGrid');
-                console.log("recargo jqgrid");
                 if (datos != "") {
                     $("#btnRegistrarIPF").button("option", "disabled", false);
                     $("#txt_idPuntoRegistrarIPF").focus();

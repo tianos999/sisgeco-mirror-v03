@@ -177,11 +177,10 @@ function cargarInfraestructuras_CALREP(tipoBusqueda, idProvincia, idDistrito, id
 		      return response.json();
 		    })
 		    .then(data => {
-		      console.log('Resultado:', data);
 			  obtenerListadoPuntosPorDistrito(data);
 		    })
 		    .catch(error => {
-		      console.error('Error al hacer fetch:', error);
+				
 		    });
     }
 }

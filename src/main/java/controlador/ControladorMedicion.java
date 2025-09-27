@@ -589,12 +589,11 @@ public class ControladorMedicion {
       int idDistrito = Util_Request.getInt(request, "idDistrito");
       int idCiclo = Util_Request.getInt(request, "idCiclo");
 
-      Integer numSuministros = delegateMedicion
-          .obtenerCantidadSuministros_SinSecuenciaReparto(idProvincia, idDistrito, idCiclo);
+      Integer numSuministros = delegateMedicion.obtenerCantidadSuministros_SinSecuenciaReparto(idProvincia, idDistrito, idCiclo);
+      
       if (numSuministros != null && numSuministros > 0) {
         respuesta.setId(TO_Respuesta.FRACASO);
-        respuesta.setMensaje(
-            "SE ENCONTR&Oacute;:  " + numSuministros + " SUMINISTRO(S) SIN SECUENCIA DE REPARTO");
+        respuesta.setMensaje("SE ENCONTR&Oacute;:  " + numSuministros + " SUMINISTRO(S) SIN SECUENCIA DE REPARTO");
       } else {
         respuesta.setId(TO_Respuesta.EXITO);
         respuesta.setMensaje("");
@@ -788,21 +787,18 @@ public class ControladorMedicion {
       for (int i = 0; i < arrayObservaciones.size(); i++) {
         JSONObject obj_observ = arrayObservaciones.getJSONObject(i);
         lista_observaciones.add(obj_observ.getString("num_observ").trim());
-
       }
 
-      List<TableBeanBinding_SuministroNoHanSubidoLectura> listaSuministroNoHanSubidoLectura =
-          delegateMedicion.obtenerSuministroQueNoHanSubidoLecturaBySector(anio, mes, idProvincia,
-              idDistrito, idCiclo, idSector);
-      if (listaSuministroNoHanSubidoLectura != null
-          && !listaSuministroNoHanSubidoLectura.isEmpty()) {
-        throw new ExceptionComercial("SE ENCONTRÓ " + listaSuministroNoHanSubidoLectura.size()
-            + " SUMINISTRO(S) QUE NO LE HAN SUBIDO LA(S) LECTURA(S)");
+      List<TableBeanBinding_SuministroNoHanSubidoLectura> listaSuministroNoHanSubidoLectura = delegateMedicion.obtenerSuministroQueNoHanSubidoLecturaBySector(anio, mes, idProvincia, idDistrito, idCiclo, idSector);
+      
+      if (listaSuministroNoHanSubidoLectura != null && !listaSuministroNoHanSubidoLectura.isEmpty()) {
+        throw new ExceptionComercial("SE ENCONTRÓ " + listaSuministroNoHanSubidoLectura.size() + " SUMINISTRO(S) QUE NO LE HAN SUBIDO LA(S) LECTURA(S) - A001");
       }
-      List<TbHistoricoLecturas> lista_Criticas =
-          delegateMedicion.generarCritica_Ruta(anio, mes, idProvincia, idDistrito, idSector,
-              idCiclo, lista_rutas, lista_Catgoria_criticar, lista_observaciones, consumo_cero,
-              consumo_negativo, considerarLecturasConImpedimento, diferenciaConsumo);
+      
+      List<TbHistoricoLecturas> lista_Criticas = delegateMedicion.generarCritica_Ruta(anio, mes, idProvincia, idDistrito, idSector,
+        idCiclo, lista_rutas, lista_Catgoria_criticar, lista_observaciones, consumo_cero,
+        consumo_negativo, considerarLecturasConImpedimento, diferenciaConsumo);
+      
       int cont_atipicas = 0;
       int cont_mayor_menor = 0;
       int cont_observacion = 0;
@@ -845,8 +841,8 @@ public class ControladorMedicion {
             .equals(Parametro.IdTipoLecturaCriticaT_NOTIFICACION.getVal())) {
           cont_notificaciones++;
         }
-
       }
+      
       if (lista_Criticas.size() > 0) {
         rpta.setId(TO_Respuesta.FRACASO);
         String cad = "SE ENCONTRARON  :  ";
@@ -1662,7 +1658,7 @@ public class ControladorMedicion {
             }
           } else {
             rpta.setId(TO_Respuesta.FRACASO);
-            rpta.setMensaje("NO EXISTE PROGRAMACION DE CRONOGRAMA PARA ESTE CICLO");
+            rpta.setMensaje("NO EXISTE PROGRAMACION DE CRONOGRAMA PARA ESTE CICLO (A001)");
           }
         }
       } else {
@@ -4576,7 +4572,7 @@ public class ControladorMedicion {
             }
           } else {
             rpta.setId(TO_Respuesta.FRACASO);
-            rpta.setMensaje("NO EXISTE PROGRAMACION DE CRONOGRAMA PARA ESTE CICLO");
+            rpta.setMensaje("NO EXISTE PROGRAMACION DE CRONOGRAMA PARA ESTE CICLO (A002)");
           }
         }
       } else {
@@ -4586,11 +4582,11 @@ public class ControladorMedicion {
     } catch (ExceptionComercial ec) {
       rpta.setId(TO_Respuesta.FRACASO);
       rpta.setMensaje(ec.getMessage());
-      verlog.warn("verificarPreconsumosGenerados.htm --------- " + ec.getMessage(), ec);
+      verlog.warn("[EXCEPTION_COMERCIAL] verificarPreconsumosGenerados.htm --------- " + ec.getMessage(), ec.getMessage());
     } catch (Exception e) {
-      verlog.warn("EXCEPCTION", e);
       rpta.setId(TO_Respuesta.ERROR_EXCEPCION);
       rpta.setMensaje("EXCEPTION:NO EXISTE CICLO EN ESTE DISTRITO " + e.toString());
+      verlog.warn("[EXCEPTION] verificarPreconsumosGenerados.htm: " + e.getMessage(), e.getMessage());
     }
     
     return JSONSerializer.toJSON(rpta).toString();

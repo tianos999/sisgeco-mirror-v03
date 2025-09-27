@@ -161,8 +161,6 @@ function transformFileToBase64Ecoeficiencia(valor) {
         mdch(flagModificoArchivo, true);
     };
     reader.readAsDataURL(archivo);
-    console.log('fuera de reader');
-    // objectFileBase64Ecoeficiencia(valor, 'mensajeRRUND_ECO', "nombreArchivoInspeccion1_ECO");
 }
 
 function objectFileBase64Ecoeficiencia(idFile, lblMsj, cajaTextoBase64) {
@@ -301,7 +299,6 @@ function obtenerFormatoFicha() {
                 miObjetoFicha.archivo = objectFileBase64Ecoeficiencia(archivoInspeccion, 'mensajeRFE_ECO', nombreArchivoInspeccion);
             } 
             if($(cumplimiento).val() == 'false' || !valch(flagModificoArchivo)){
-                console.log('en if');
                 miObjetoFicha.archivo = "";
             }
 
@@ -347,8 +344,6 @@ function verificarEdicionFichaEcoeficiencia() {
             var datos = JSON.parse(data);
             if (data == "false") {                //verificando que la edicion no haya sido usada   
                 buscarFichaEcoeficienciaParaRegistroOEdicion();
-            } else {
-                console.log('ya fue usada');
             }
             gotoHead();
         }, function (msg) {
@@ -403,7 +398,6 @@ function buscarFichaEcoeficienciaParaRegistroOEdicion() {
 }
 
 function llenarDatosFichaActualizar(datos) {
-    console.log(datos);
     $("#btnBuscarRFE_ECO").button("option", "disabled", false);
     var detalle = datos.listaFichaEcoeficienciaDetalle;
     for (var i in detalle) {

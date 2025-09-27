@@ -129,7 +129,6 @@ function cargarDatosPrograma_MPMYOD_MAC(idCorrPrograma) {
         }, function (datar) {
             ejecutarSuccessDefault(datar, function (msg, data) {
                 var datos = JSON.parse(data);
-                console.log("datos = " + datos[0].id_provincia);
                 $("#txtIdPrograma_MPMYOD_MAC").val(idCorrPrograma);
                 $("#txtIdProvincia_MPMYOD_MAC").val($.trim(datos[0].id_provincia));
                 $("#txtDescProvincia_MPMYOD_MAC").val($.trim(datos[0].desc_provincia));
@@ -203,7 +202,6 @@ function editarActividad_MPMYOD_MAC(indice) {
 function llenarTablaActividades_MPMYO_MAC(data) {
     $("#tablaActividadesMPMYOPD_MAC").clearGridData();
     for (var i in data) {
-        //console.log(data[i].fecha_fin);
         if (data[i].fecha_fin == undefined) {
             data[i].fecha_fin = "";
         }

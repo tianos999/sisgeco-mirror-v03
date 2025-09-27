@@ -64,8 +64,6 @@ function inicializar_mac_mantenimientoTasasMunicipales(listaProvinciasForZonas, 
 
 function after_ready_cat_mantenimientoTasasMunicipales(idPreProvincia, descPreProvincia, idPreDistrito, descPreDistrito) {
     $("#btnNuevoAdminTasMun_Mac").hide();
-    console.log("idPreProvincia = " + idPreProvincia);
-    console.log("idPreDistrito = " + idPreDistrito);
     if (idPreProvincia != "" && idPreDistrito != "") {
         $("#txtIdProvinciaAdminTasMun_Mac").val(idPreProvincia);
         $("#txtIdDistritoAdminTasMun_Mac").val(idPreDistrito);
@@ -73,7 +71,6 @@ function after_ready_cat_mantenimientoTasasMunicipales(idPreProvincia, descPrePr
         $("#txtDescDistritoAdminTasMun_Mac").val(descPreDistrito);
         obtenerTasasMunicipalesByProviDistri_Mac($("#txtIdProvinciaAdminTasMun_Mac").val(), $("#txtIdDistritoAdminTasMun_Mac").val());
         cargarDistritoForTasasMunicipalesMac();//para que cargar todos los distritos
-//        $("#txtIdDistritoAdminTasMun_Mac").focus();
     }
 }
 function nuevaTasaByProvinciaDistritoMac() {

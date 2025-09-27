@@ -36,7 +36,6 @@ function obtenerSuministroUsuariosASU_Cat(numInscripcion){
         function(){
             $("#btnBuscarSuminASU_Cat").blur();
             setMensaje("#mensaSumiUsuario","BUSCANDO...",1);
-            //$("#tabla_SumiUsuarioASU_Cat").html(ajaxloadingTabla);
             $("#btnBuscarSuminASU_Cat").button("option","disabled",true);
             $("#btnNuevoSumiUsuario").button("option","disabled",true);
             limpiarASU_Cat();
@@ -85,10 +84,10 @@ function obtenerSuministroUsuariosASU_Cat(numInscripcion){
             $("#btnBuscarSuminASU_Cat").button("option","disabled",false);
         });
 }
+
 function cargarTablaSuministroTitular(otherTabla,numInscri,habilitado){
     if(otherTabla!=null){
         $("#txtCantidadSumiUsuario").val(otherTabla.length);
-        //////////NUEVO
         $("#btnNuevoSumiUsuario").unbind();
         $("#btnNuevoSumiUsuario").click(function(){
             nuevoSuministroUsuarioASU_Cat(numInscri);
@@ -107,6 +106,7 @@ function cargarTablaSuministroTitular(otherTabla,numInscri,habilitado){
         $("#listSumiUsuarios").trigger('reloadGrid');
     }
 }
+
 function crearTablaASU_Cat(){
     $("#tabla_SumiUsuarioASU_Cat").html("<table id='listSumiUsuarios'></table><div id='plistSumiUsuarios'></div>");
     jQuery("#listSumiUsuarios").jqGrid({

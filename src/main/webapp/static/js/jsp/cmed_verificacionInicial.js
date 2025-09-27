@@ -411,7 +411,6 @@ function buscarMedidorCVI_CM(medidorBuscado, contenedor) {
             function (datar) {
                 ejecutarSuccessDefault(datar, function (mensaje, datare) {
                     var datar = JSON.parse(datare);
-                    console.log(datar);
                     $("#id_msg_CVI_CM").html(mensaje);
                     $("#lblIdMedidorCVI_CM").val(datar.idMedidor);
                     $("#txtNumeroSerieCVI_CM").val(datar.idMedidor);

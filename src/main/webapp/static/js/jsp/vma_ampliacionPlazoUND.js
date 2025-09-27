@@ -94,21 +94,17 @@ function buscarAmpliacionPlazoAMP_VMA() {
             adcoui("#btnAutorizarAMP_VMA", true);
             adco("#txtNumAsignacionAMP_VMA", false);
             $("#txtFechaAmpliacionAMP_VMA").focus();
-            console.log('a');
         }, function (mensaje) {
             $("#mensajeAMP_VMA").html(mensaje);
             $("#btnAutorizarAMP_VMA").button("option", "disabled", true);
             adcoui("#btnBuscarAMP_VMA", true);
-            console.log('b');
         }, function (mensaje) {
             $("#mensajeAMP_VMA").html(mensaje);
             $("#btnAutorizarAMP_VMA").button("option", "disabled", true);
-            console.log('c');
         })
     }, function (jqXHR, textStatus, mensaje) {
         $("#mensajeAMP_VMA").html(mensaje);
         $("#btnAutorizarAMP_VMA").button("option", "disabled", true);
-        console.log('1');
     }, function () {
         //adcoui("#btnBuscarAMP_VMA", false);
     });

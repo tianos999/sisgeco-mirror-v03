@@ -2507,13 +2507,6 @@ var PDFView = {
             var info = data.info, metadata = data.metadata;
             self.documentInfo = info;
             self.metadata = metadata;
-
-            // Provides some basic debug information
-            console.log('PDF ' + pdfDocument.fingerprint + ' [' +
-                    info.PDFFormatVersion + ' ' + (info.Producer || '-') +
-                    ' / ' + (info.Creator || '-') + ']' +
-                    (PDFJS.version ? ' (PDF.js: ' + PDFJS.version + ')' : ''));
-
             var pdfTitle;
             if (metadata) {
                 if (metadata.has('dc:title'))

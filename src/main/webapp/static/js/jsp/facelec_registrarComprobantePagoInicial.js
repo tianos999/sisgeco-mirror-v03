@@ -46,7 +46,6 @@ function inicializar_facelec_registrarComprobantePagoInicial(listaProvinciasGenC
                         ejecutarSuccessDefault(datar,
                                 function (mensaje, datare) {
                                     var data = JSON.parse(datare);
-                                    console.log(data);
                                     if (data !== null) {
                                         exito = true;
                                         $("#msjErrorRCPE_FACELEC").html(mensaje + "<span class='lbinfo2'>, UD. SERA REDIRIGIDO PARA REGISTRAR EL COMPROBANTE ELECTRONICO </span>");

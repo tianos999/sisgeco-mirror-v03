@@ -147,6 +147,5 @@
         </div>
     </div>
     <script type="text/javascript">
-        console.log(${listaTipoTomaMuestra});
         inicializarComponentesRegistroResultadoUND(${listaTipoTomaMuestra});
     </script>

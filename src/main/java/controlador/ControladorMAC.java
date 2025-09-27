@@ -34,6 +34,7 @@ import java.math.BigInteger;
 import java.math.RoundingMode;
 import java.net.InetAddress;
 import java.net.NetworkInterface;
+import java.net.SocketTimeoutException;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.net.URL;
@@ -269,17 +270,11 @@ public class ControladorMAC {
 	private static Logger verlog = LoggerFactory.getLogger(ControladorMAC.class);
 
 	private DelegateRecaudacion delegateRecaudacion;
-
 	private DelegateMAC delegateMAC;
-
 	private GestionDelegate delegateCM;
-
 	private ServicioListas servicioListas;
-
 	private ServicioParametros servicioParametros;
-
 	private DelegateCatastro delegateCatastro;
-
 	private DelegateMedicion delegateMedicion;
 
 	@Autowired
@@ -2789,11 +2784,12 @@ public class ControladorMAC {
 
 		long idCorrVale = Long.valueOf(idCorrValesSeparadosComa.split(",")[0]);
 		TbCompraVales tbCompraVales = delegateMAC.buscarTbCompraValesPorVale(idCorrVale);
+		
 		if (tbCompraVales == null) {
 			throw new ExceptionComercial("COMPRA VALE NO EXISTE");
 		}
+		
 		try {
-
 			Map parametros = new HashMap();
 			parametros.put("id_tipo_pago_t", tbCompraVales.getIdTipoPagoT());
 			parametros.put("vales_separados_comas", idCorrValesSeparadosComa);
@@ -2805,10 +2801,7 @@ public class ControladorMAC {
 
 			parametros.put("Rep_Mac_ListaGuiaRemision.jasper", par2);
 
-			// verlog.debug(parametros.toString());
-			visualizarReporteWeb("pdf", parametros, "Rep_Mac_ListaValeAgua", req, res,
-					"VALES DE AGUA" + idCorrValesSeparadosComa);
-
+			visualizarReporteWeb("pdf", parametros, "Rep_Mac_ListaValeAgua", req, res, "VALES DE AGUA" + idCorrValesSeparadosComa);
 		} catch (Exception ex) {
 			verlog.warn(ex.toString(), ex);
 		}
@@ -2827,6 +2820,7 @@ public class ControladorMAC {
 
 	public void generarReporteWeb(String tipo, Map<String, String> params, String reporte, HttpServletRequest req,
 			HttpServletResponse res, String fileName) throws ClassNotFoundException {
+	  
 		if (tipo.trim().equalsIgnoreCase("pdf")) {
 			tipo = "application/pdf";
 		} else if (tipo.trim().equalsIgnoreCase("xls")) {
@@ -2834,10 +2828,12 @@ public class ControladorMAC {
 		} else {
 			tipo = "text/html";
 		}
+		
 		try {
 			JRExporter exporter = null;
 			Iterator it = params.entrySet().iterator();
 			List jasperPrintList = new ArrayList<JasperPrint>();
+			
 			while (it.hasNext()) {
 				Map.Entry e = (Map.Entry) it.next();
 				if (e.getValue() instanceof HashMap) {
@@ -2850,8 +2846,7 @@ public class ControladorMAC {
 			JasperPrint jasperPrint = delegateCM.generarReporte(reporte, params);
 
 			boolean mayorAcero = jasperPrintList.size() > 0;
-			JRExporterParameter exporterParameter = (mayorAcero) ? JRExporterParameter.JASPER_PRINT_LIST
-					: JRExporterParameter.JASPER_PRINT;
+			JRExporterParameter exporterParameter = (mayorAcero) ? JRExporterParameter.JASPER_PRINT_LIST : JRExporterParameter.JASPER_PRINT;
 			Object obj = (mayorAcero) ? jasperPrintList : jasperPrint;
 			if (mayorAcero) {
 				jasperPrintList.add(0, jasperPrint);
@@ -2869,7 +2864,6 @@ public class ControladorMAC {
 				exporter = new JRPdfExporter();
 				exporter.setParameter(exporterParameter, obj);
 				exporter.setParameter(JRExporterParameter.OUTPUT_STREAM, response.getOutputStream());
-
 			} else if ("text/html".equals(tipo)) {
 				exporter = new JRHtmlExporter();
 				exporter.setParameter(exporterParameter, obj);
@@ -2888,9 +2882,10 @@ public class ControladorMAC {
 			if (exporter != null) {
 				exporter.exportReport();
 			}
-
+        } catch (SocketTimeoutException ex) {
+          verlog.warn("[SOCKET_TIMEOUT_EXCEPTION] generarReporteWeb:  " + ex.getMessage(), ex.getMessage());
 		} catch (Exception ex) {
-			verlog.warn(ex.toString(), ex);
+		  verlog.warn("[EXCEPTION] generarReporteWeb:  " + ex.getMessage(), ex.getMessage());
 		}
 	}
 
@@ -2959,7 +2954,6 @@ public class ControladorMAC {
 			respuesta.setMensaje(ec.toString());
 			verlog.warn("buscarSolicitudContrato.htm --------- " + ec.getMessage(), ec);
 		} catch (Exception ex) {
-			// verlog.warn("Excepcion ", ex);
 			respuesta.setMensaje("EXCEPCI&Oacute;N: " + ex.toString());
 			respuesta.setId(TO_Respuesta.ERROR_EXCEPCION);
 		}
@@ -10694,26 +10688,12 @@ public class ControladorMAC {
 			int idTipoConvenio = Parametro.IdTipoConvenio_POR_DEUDA.getInt();
 			RespuestaData rptaConvenioSuministro = delegateMAC
 					.verificarDisponibilidadRefinanciamientoConvenio(numInscripcion, idTipoConvenio);
-			//// verlog.info("pk_verificarDisponibilidadRefinanciamientoConvenio_pk");
-			// verlog.info("categoria: " +
-			//// rptaConvenioSuministro.getSuministroHeader().getIdCorrCategoria() + " /
-			//// cantidad: " +
-			//// (rptaConvenioSuministro.getListaReciboFacturacion().size() +
-			//// rptaConvenioSuministro.getListaConveniosActivos().size()) + " /
-			//// permite_un_recibo: " +
-			//// rptaConvenioSuministro.getFlagPermiteUnRecibo());
 			TO_ParametroCarteraDetalle to_ParametroCarteraDetalle = delegateMAC.buscarTO_CarteraDetalle(
 					rptaConvenioSuministro.getSuministroHeader().getIdCorrCategoria(),
 					(rptaConvenioSuministro.getListaReciboFacturacion().size()
 							+ rptaConvenioSuministro.getListaConveniosActivos().size()),
 					rptaConvenioSuministro.getFlagPermiteUnRecibo(), rptaConvenioSuministro.getTotalDeuda());
 			rptaConvenioSuministro.setParametroCarteraDetalle(to_ParametroCarteraDetalle);
-			// verlog.info("getTotalDeuda: " + rptaConvenioSuministro.getTotalDeuda() + " /
-			// getCuotaInicialMinima: " +
-			// to_ParametroCarteraDetalle.getPorcentajeCuotaInicialMinima() + "
-			// / getNumeroCuotasMaximo: " +
-			// to_ParametroCarteraDetalle.getNumeroCuotasMaximo() + " / tam:
-			// " + to_ParametroCarteraDetalle.getTam());
 			respuesta.setData(JSONSerializer.toJSON(rptaConvenioSuministro).toString());
 			respuesta.setId(TO_Respuesta.EXITO);
 			respuesta.setMensaje("VALIDACION CORRECTA");

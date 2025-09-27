@@ -68,16 +68,13 @@ function crearComponentesRRR_Mac(listas) {
     cargaDataAutoComp([listaTipoDoc[0], listaTipoDoc[2]], "#txtIdTipoDocSoliRRR_Mac", "#txtDescTipoDocSoliRRR_Mac", "#btnBuscarClienteSoliRRR_Mac", null, 1, '9071');
 
     $("#btnBuscarClienteSoliRRR_Mac").click(function () {
-        console.log('funcionando');
         var btn = document.getElementById("btnBuscarClienteSoliRRR_Mac").innerText;
         if (btn == "NUEVO") {
-            console.log('entro nuevo');
             $("#txtIdTipoDocSoliRRR_Mac").attr("disabled", false);
             $("#txtDocSoliRRR_Mac").attr("disabled", false);
             $("#btnBuscarClienteSoliRRR_Mac").button({label: "BUSCAR"});
             $(".solicitante").val("");
         } else {
-            console.log('false');
             $("#txtIdTipoDocSoliRRR_Mac").attr("disabled", true);
             $("#txtDocSoliRRR_Mac").attr("disabled", true);
             llamarUsuarioRRR_Mac($("#txtIdTipoDocSoliRRR_Mac").val(), $("#txtDocSoliRRR_Mac").val());
@@ -87,7 +84,6 @@ function crearComponentesRRR_Mac(listas) {
 }
 
 function llamarUsuarioRRR_Mac(tipoDoc, valor) {
-
     var data = new Object();
     data.idCliente = valor;
     data.tipoDocumento = tipoDoc;
@@ -101,9 +97,7 @@ function llamarUsuarioRRR_Mac(tipoDoc, valor) {
             var data = JSON.parse(data);
             $("#btnBuscarClienteSoliRRR_Mac").button({label: "NUEVO"});
             $("#txtDocSoliRRR_Mac").val(data.numDocSolicitante);
-            console.log(data);
             llenarDatosSolicitanteRRR(data);
-            //llenarDatosClienteRRR_Mac(cliente, tipoDoc);
             $("#mensajeRRR_Mac").html("<span class='lbinfo2'>CLIENTE ENCONTRADO</span>");
         }, function (msg) {
             $("#mensajeRRR_Mac").html(msg);

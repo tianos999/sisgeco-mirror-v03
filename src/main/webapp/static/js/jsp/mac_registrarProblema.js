@@ -114,7 +114,6 @@ function after_ready_mac_registrarProblema(listaTipoModalidadProblemaReclamo, li
     };
     autoSeleccionaProvinciaDistrito(dataAutoSeleccionaProvinciaDistrito);
     if($("#txtIdProvincia_SAP").val().length>0 && $("#txtIdDistrito_SAP").val().length>0){
-         console.log('entrando');
          cargaZonasViasISSF_SAP($("#txtIdProvincia_SAP").val(), $("#txtIdDistrito_SAP").val(),obtenerZonasViasISSF_SAP);
     }
         
@@ -129,17 +128,7 @@ function after_ready_mac_registrarProblema(listaTipoModalidadProblemaReclamo, li
 
    cargaDataListAuto(getListaManzanasMunicipalesSAP(),"#datalistManzanasMuniSAP","#txtManzana_SAP","#txtLote_SAP","8054",function(){
          verificarCambiosAC("#txtManzana_SAP", ["#txtDireccionCompleta_SAP"]);
-    }); 
-    /*
-    cargaDataAutoComp(getProvinciasSAP(), "#txtIdProvincia_SAP", "#txtDesProvincia_SAP", "#txtIdDistrito_SAP", 
-        function(idProvincia){
-            console.log('aqui');
-            obtenerDistritos(idProvincia, "0", "#txtIdDistrito_SAP", "#txtDesDistrito_SAP", "#txtNumZona_SAP", 
-                function(idDistrito){
-                    cargaZonasViasISSF_SAP(idProvincia, idDistrito,obtenerZonasViasISSF_SAP);
-                }, null, true);
-        });              
-    */
+    });
     $("#btnVerProManObr_SAP").click(function (){
         verProgramaMantenimientoObras_SAP();
     });

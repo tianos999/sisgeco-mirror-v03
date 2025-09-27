@@ -48,25 +48,9 @@ function crearComponentesRAE_Mac(listaTipoDocSolicitante){
                 $("#txtDocReprRAE_Mac,#txtNombresReprRAE_Mac,#txtApePatReprRAE_Mac,#txtApeMatReprRAE_Mac").unbind("keyup");                
             },
             function(cliente, tipoDoc) { //funcion exito
-                console.log("test2");
                 var dir = cliente.to_ClienteDireccion;
                 $("#txtTelCellReprRAE_Mac").val(cliente.celularCliente);
                 $("#txtTelFijoReprRAE_Mac").val(cliente.telefonoCliente);
-                /*$("#txtIdProvinciaReprRAE_Mac").val(dir.idProvincia);
-                $("#txtDescProvinciaReprRAE_Mac").val(dir.descProvincia);
-                $("#txtIdDistritoReprRAE_Mac").val(dir.idDistrito);
-                $("#txtDescDistritoReprRAE_Mac").val(dir.descDistrito);
-                $("#txtNumZonaReprRAE_Mac").val(dir.numZona);
-                $("#txtTipoZonaReprRAE_Mac").val(dir.tipoZona);
-                $("#txtDescZonaReprRAE_Mac").val(dir.descZona);
-                $("#txtNumViaReprRAE_Mac").val(dir.numVia);
-                $("#txtTipoViaReprRAE_Mac").val(dir.tipoVia);
-                $("#txtDescViaReprRAE_Mac").val(dir.descVia);
-                $("#txtMznReprRAE_Mac").val(dir.manzana);
-                $("#txtLoteReprRAE_Mac").val(dir.lote == "0" ? "" : dir.lote);
-                $("#txtNumeroReprRAE_Mac").val(dir.numero == "0" ? "" : dir.numero);
-                $("#txtRefDirReprRAE_Mac").val(dir.referencia);
-                $("#txtDirReprRAE_Mac").val(dir.direccionCompleta);*/
                 if (tipoDoc == 2) {
                     $("#txtRazSocialReprRAE_Mac").val(cliente.nombreCliente);
                 }
@@ -78,7 +62,6 @@ function crearComponentesRAE_Mac(listaTipoDocSolicitante){
                 }                
             },
             function(tipoDoc) { //funcion fracaso
-                console.log("test3");
                 $("#btnAceptarDirReprRAE_Mac").button("option", "disabled", false);
                 var estado = tipoDoc == 2;
                 $("#txtNombresReprRAE_Mac").attr("disabled", estado);
@@ -208,7 +191,6 @@ function buscarReclamoRAE_Mac(){
     }, function(datar){
         ejecutarSuccessDefault(datar, function(mensaje, data){
             var dataJSON = JSON.parse(data);
-            console.log("dataJSON :"+ dataJSON);
             completaDatosRAE_Mac(dataJSON);
             $("#hddNroReclamoRAE_Mac").val($("#txtNroReclamoRAE_Mac").val());
             $("#btnGuardarRAE_Mac").button("option","disabled",false);
@@ -264,7 +246,6 @@ function guardarActaExtrajudicialRAE_Mac(){
     }, function(datar){
         ejecutarSuccessDefault(datar, function(mensaje, data){
             var dataJSON = JSON.parse(data);
-            console.log(" hddIdCorrActaExtrajudicialRAE_Mac :" + dataJSON);
             $("#hddIdCorrActaExtrajudicialRAE_Mac").val(dataJSON);
             setMensaje("#msjRAE_Mac", mensaje, 2);  
             $("#btnImprimirActaExtrajudicialRAE_Mac").button("option","disabled",false);

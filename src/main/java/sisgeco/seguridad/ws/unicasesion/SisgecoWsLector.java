@@ -190,19 +190,14 @@ public class SisgecoWsLector {
         boolean rpta = false;
         String httpSessionId = websocket.getHttpSessionId();
         HttpSession s = SisgecoWsSpring.getSingleton().buscarSesionWebSocket(httpSessionId);
-        //SesionesWs.getInstance().getSesionesActivas().get(httpSessionId);
+        
         if (s != null) {
-//            long creacionSesion = s.getSesion().getCreationTime();
             long actual = Calendar.getInstance().getTimeInMillis();
             long ultimoAcceso = s.getLastAccessedTime();
             long intervalo = s.getMaxInactiveInterval();
             long calculado = intervalo - ((actual - ultimoAcceso) / 1000);
-//            verlog.debug("actual = " + actual);
-//            verlog.debug("ultimo = " + ultimoAcceso);
-//            verlog.debug("intervalo = " + intervalo);
-//            verlog.debug(websocket.getUsuarioId() + " Tiempo expiracion -> " + calculado + "segundos");
+            
             if (calculado < SisgecoWsLector.TIEMPO_NOTIFICACION_CIERRE_SESSION_MILLIS) {
-                //verlog.debug(websocket.getUsuarioId() + " Tiempo expiracion -> " + calculado + "segundos");
                 rpta = true;
             }
         }

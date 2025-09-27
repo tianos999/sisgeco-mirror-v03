@@ -137,7 +137,6 @@ function obtenerInfraestructurasGis(idProvincia, idDistrito) {
         setMensaje("#mensajeRIO_CAS", "BUSCANDO USUARIOS POTENCIALES UND, ESPERE POR FAVOR...", 1);
     }, function (datar) {
         ejecutarSuccessDefault(datar, function (msg, data) {
-            console.log(datare);
             var datare = JSON.parse(data);
             cargaDataAutoComp(datare, "#txtIdInfraestructuraRIO_CAS", "#txtDescInfraestructuraRIO_CAS", "#txtNumZonaRIO_CAS", null, 1, "");
             $("#mensajeRIO_CAS").html(msg);
@@ -147,7 +146,6 @@ function obtenerInfraestructurasGis(idProvincia, idDistrito) {
             $("#mensajeRIO_CAS").html(msg);
         });
     }, null, function () {
-
     });
 }
 

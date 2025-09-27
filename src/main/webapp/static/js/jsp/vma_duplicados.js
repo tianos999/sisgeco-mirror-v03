@@ -10,8 +10,6 @@ function inicializar_vma_duplicados() {
 
 function after_ready_vma_duplicados(fechaActual) {
     $("#btnImprimirDUP_Vma").click(function () {
-        // imprimirDuplicado_DUP_Vma(1);
-        console.log('en imprimir');
         buscarDuplicados_Vma();
     });
     crearTablaDuplicados_Vma("#listDuplicados_vma");

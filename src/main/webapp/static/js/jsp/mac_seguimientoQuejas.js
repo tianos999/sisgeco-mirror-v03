@@ -47,7 +47,6 @@ function buscarQuejaSQ_Mac(numQueja){
                 $("#txtDireccionClienteSQ_Mac").val(data.direccion);
                 $("#txtNumDiasTrasncSQ_Mac").val(data.numDiasTransc+' D\xcdA(S)');
                 $("#txtEstadoQuejaSQ_Mac").val(data.desEstadoQueja);
-                console.log("data.numInscripcion : " + data.numInscripcion);
                 $("#txtSuministroSQ_Mac").val(data.numInscripcion);
                 $("#mensajeSQ_Mac").html(mensaje);                
                 $("#tabla_rec_queja_Sis").jqGrid('setGridParam',{

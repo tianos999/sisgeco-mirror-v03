@@ -20,13 +20,10 @@ SisgecoWs.connect = (function (host) {
 
     SisgecoWs.socket.onclose = function () {
         fn_alertaProblemaConectividad();
-        //location = "login.htm";
     };
 
     SisgecoWs.socket.onmessage = function (message) {
-        console.log("ws-->recibido->>" + message);
         var datos = JSON.parse(message.data);
-//        console.log(datos.mensaje);
         if (datos.mensaje.indexOf("WEBSOCKET:1000") !== -1) {
             cargarMensajesUsuarioWS(datos);
         } else if (datos.mensaje.indexOf("WEBSOCKET:1100") !== -1) {

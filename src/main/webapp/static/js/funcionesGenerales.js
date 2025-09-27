@@ -994,8 +994,6 @@ function toNum(val, numDecimal) {
 
 //No del lienzo
 function tamVen() {
-	console.log("ancho: " + window.innerWidth);
-	console.log("alto: " + window.innerHeight);
 }
 function convierteCadenaToFecha(string, formato) {
 	var fechaFormateada;
@@ -1080,8 +1078,7 @@ function verificarAccesoUsuarioHost(txt, btn, msj) {
 }
 
 function imprimirConsolaElementosListaTipoOT(lista) {
-	// COMENTADO: esta linea fue comentada, porque no ejecuta ningun proceso
-	//for (var i in lista) console.log(lista[i].id + " - " + lista[i].descripcion);
+
 }
 
 function ponerTextBoton(btn, texto) {
@@ -1143,7 +1140,6 @@ function cargarArchivoConBase64(idFile, lblMsj, url, funcionExito, funcionFracas
 				funcionExito(res.data, res.mensaje);
 			},
 			error: function(error) {
-				console.log("error: " + error);
 				funcionFracaso(error);
 			}
 		});

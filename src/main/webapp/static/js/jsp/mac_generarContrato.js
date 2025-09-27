@@ -355,11 +355,9 @@ function guardarContratoSuministro(){
     var url_var;
     if(eval($("#rdo_nuevo_GC_Cat").is(":checked"))){
         url_var="generarContratoNuevoSuministro.htm";
-        console.log("generarContratoNuevoSuministro.htm");
     }else{
         data.num_contrato=$("#txtNumContratoGC_Mac").val();
         url_var="actualizarContrato_Firmado.htm";
-        console.log("actualizarContrato_Firmado.htm");
     }
     
     ajaxGeneral(url_var, data,function(){

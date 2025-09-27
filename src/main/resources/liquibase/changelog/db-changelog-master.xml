@@ -5,7 +5,7 @@
 	xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
     http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.33.xsd">
 
-	<changeSet id="HM-001-CREATE-TABLE-GATO-09202025-2100-V02" author="jafeth.bendezu@sesitdigital.com">
+	<changeSet id="HM-001-CREATE-TABLE-SCHEDULED-TASKS-09202025-2100-V02" author="jafeth.bendezu@sesitdigital.com">
 		<preConditions onFail="MARK_RAN">
 			<not>
 				<tableExists tableName="tb_scheduled_tasks_v01" />

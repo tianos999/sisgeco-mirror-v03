@@ -1219,7 +1219,6 @@ public class VentaAguaBusiness implements VentaAguaBusinessLocal {
 		} catch (RuntimeException ex) {
 			if (tx != null)
 				tx.rollback();
-			// verlog.warn("despacharValeAgua", ex);
 			throw ex;
 		} finally {
 			Sesion.cerrarSession(s);

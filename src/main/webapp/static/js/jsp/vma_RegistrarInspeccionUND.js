@@ -18,9 +18,7 @@ function inicializar_vma_registrarInspeccionUND(listaCIIU, listaEstadoPuntoMuest
         obtenerCIUU("#txtIdCIIURI_VMA", "#txtDescCIIURI_VMA", "#txtPunto1RI_VMA");
     });
     cargaDataAutoComp(listaEstadoPuntoMuestraVma, "#txtIdPuntoMuestra_VMA", "#txtDescPuntoMuestraRI_VMA", "#txtCbrDescargaRI_VMA", null, null, "9115");
-    //estilizaFileInput($("#actaInspeccionRI_VMA"));
     $("#btnBuscarRI_VMA").click(function () {
-        console.log('en buscar');
         if ($("#txtIdCorrUsuarioPotencialRI_Vma").val() == "" || $("#txtIdCorrUsuarioPotencialRI_Vma").val() == undefined) {
             setMensaje("#mensaRI_VMA", "DEBE INGRESAR N&#176; UND", 3);
             $("#txtIdCorrUsuarioPotencialRI_Vma").focus();

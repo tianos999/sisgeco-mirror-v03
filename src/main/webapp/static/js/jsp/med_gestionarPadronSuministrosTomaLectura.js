@@ -197,7 +197,6 @@ function verificarDatosGPSTL_MED(){
     $("#dialog-registrarGPSTL_MED").dialog("open");
 }
 function registrarGPSTL_MED(){
-    console.log("registrarGPSTL_MED");
     var suministros = obtenerSuministosParaPadronGPSTL_MED("#tbSuministrosGPSTL_MED");
     var data = {        
         registrarActualizar: ($("#btnRegistrarGPSTL_MED").attr("value") == "REGISTRAR")? 1 : 2, //1: REGISTRAR : ACTUALIZAR        
@@ -217,16 +216,9 @@ function obtenerSuministosParaPadronGPSTL_MED(tabla){
     var listaSuministros = $(tabla).jqGrid("getGridParam","data");
     for(var i in listaSuministros) suministros.push({
         numInscripcion : listaSuministros[i].numInscripcion, 
-//        idCorrCategoria : listaSuministros[i].idCorrCategoria, 
-//        descCategoria : listaSuministros[i].descCategoria,
-//        idSituacionConaguaT : listaSuministros[i].idSituacionConaguaT, 
-//        desSituacionConaguaT : listaSuministros[i].desSituacionConaguaT,
-//        numMesesDeuda : listaSuministros[i].numMesesDeuda,
-//        montoMesesDeuda : listaSuministros[i].montoMesesDeuda,
-//        saldoCtaCte : listaSuministros[i].saldoCtaCte,
         idPersonaAsignada : listaSuministros[i].idPersonaAsignada
     });        
-    console.log(suministros);
+	
     return suministros;  
 }
 function verificarCamposBuscarGPSTL_MED() {
@@ -252,7 +244,6 @@ function buscarPadronesGPSTL_MED(idProvincia, idDistrito){
         function(datar, lblMje){ ejecutarSuccessDefaultMejorado(lblMje, datar, function(mensaje, data){});});        
 }
 function buscarPadronDetallesGPSTL_MED(idPadron){
-    console.log("idPadron: " + idPadron);
     ajaxGeneralMejorado(["mensajeGPSTL_MED", "BUSCANDO DETALLE DE PADR\xD3N..."], ".clsBtnGPSTL_MED", ["tbPadronDetalleGPSTL_MED", 0], "buscarPadronDetalleSuministrosTomaLectura.htm", {idPadron: idPadron}, function(){ $("#btnCerrarGPSTL_MED").click(); }, 
         function(datar, lblMje){ ejecutarSuccessDefaultMejorado(lblMje, datar, function(mensaje, data){});});        
 }
@@ -262,11 +253,6 @@ function cargaDetalleGPSTL_MED(idProyectoOtass){
         function(){ mostrarFormularioDetalleGPSTL_MED(["btnRegistrarGPSTL_MED","ACTUALIZAR"]);}, 
         function(datar, lblMje){ejecutarSuccessDefaultMejorado(lblMje, datar, function(mensaje, data){
                 dataJson = JSON.parse(data);                 
-//                $("#txtIdProOtaGPSTL_MED").html(dataJson.idProyectoOtass);
-//                $("#txtNomProOtaGPSTL_MED").val(dataJson.nombreProyectoOtass);
-//                $("#txtAbrGPSTL_MED").val(dataJson.abreviatura);
-//                $("#txtDesGPSTL_MED").val(dataJson.descripcion);
-//                $("#txtDesCorGPSTL_MED").val(dataJson.descripcionCorta);
                 ponerTextBoton("btnRegistrarGPSTL_MED", "ACTUALIZAR");
                 cerrarDetalleGPSTL_MED();
         });});

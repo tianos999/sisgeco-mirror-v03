@@ -156,8 +156,6 @@
             formData.append("otroCaso", otroCaso);
 
             var url = '${pageContext.request.contextPath}/seguridadComercial/uploadAjax.htm';
-            console.log('url');
-            console.log(url);
             $.ajax({
                 url: url,
                 type: 'POST',
@@ -167,7 +165,6 @@
                 success: function (response) {
                     if (response.exito) {
                         $('#mensajeGPCMARCHIVO_Cob').html('<span class="lbinfo">' + response.mensaje + '</span>');
-                        console.log("Datos del archivo:", response.datosExcel);
                         var zonasListadas = response.datosExcel;
                         iniciarEN_Fac(zonasListadas);
                     } else {

@@ -130,14 +130,12 @@ function verificarDesabastecimientosCD_FAC() {
                 function(mensaje, data){ // FRACASO SI HAY DESABASTECIMEITNO PERO SE PUEDE ELIMINAR
                     $("#btnCargarDesabastecimientosCD_FAC").button("option","disabled",true); 
                     $("#btnEliminarDesabastecimientosCD_FAC").button("option","disabled",false);
-                    console.log("data: " + data);
                     if(ESTADO_PADRON_DESABASTECIMIENTOS.CARGADO === data) $("#btnEliminarDesabastecimientosCD_FAC").button("option","disabled",false);            
                     if(ESTADO_PADRON_DESABASTECIMIENTOS.PROCESADO === data) $("#btnEliminarDesabastecimientosCD_FAC").button("option","disabled",true);                
                 }
         );});   
 }
 function cargarDesabastecimientosCD_FAC() {
-//    cargarSoloArchivoConFormData("mensajeCD_FAC", null, null, "cargarDesabastecimientos.htm", "archivoCD_FAC");
     var data = {               
         idPeriodoMes: $("#txtMesCD_FAC").val(),
         idPeriodoAnio: $("#txtAnioCD_FAC").val(),

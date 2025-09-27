@@ -169,13 +169,11 @@ function registrarMPOP_OTA(){
         });});       
 }
 function cargaDetalleMPOP_OTA(idPersona){
-    console.log(idPersona);
     ajaxGeneralMejorado(["mensajeDetalleMPOP_OTA", "CONSULTANDO..."], ".clsBtnMPOP_OTA", null, "buscarPersonaOtass.htm", {dni:idPersona}, 
         function(){ mostrarFormularioDetalleMPOP_OTA(["btnRegistrarMPOP_OTA","ACTUALIZAR"]);}, 
         function(datar, lblMje){ejecutarSuccessDefaultMejorado(lblMje, datar, function(mensaje, data){
                 dataUsuario = JSON.parse(data);
                 $("#txtDniMPOP_OTA").val(dataUsuario.idUsuario);
-//                $("#txtDniMPOP_OTA").attr('readonly', true);
                 $("#txtNombresMPOP_OTA").html(dataUsuario.nombreCompletoUsuario);                
                 asignarValorAC("#txtIdProyectoOtassZonalMPOP_OTA", "#txtDesProyectoOtassZonalMPOP_OTA", dataUsuario.idProyectoOtassZonal);
                 asignarValorAC("#txtIdTipoPersonalTMPOP_OTA", "#txtDesTipoPersonalTMPOP_OTA", dataUsuario.idTipoPersonalT);
@@ -183,7 +181,6 @@ function cargaDetalleMPOP_OTA(idPersona){
                 $("#txtFechaInicioTrabajoMPOP_OTA").val(dataUsuario.fechaInicioTrabajo);
                 $("#txtFechaFinTrabajoMPOP_OTA").val(dataUsuario.fechaFinTrabajo);
                 $("#txtFechaFinTrabajoMPOP_OTA").val(dataUsuario.fechaFinTrabajo);
-                console.log("dataUsuario.flagHabilitado: " + dataUsuario.flagHabilitado);
                 $("#chbFlagHabilitadoMPOP_OTA").attr("checked", dataUsuario.flagHabilitado);
                 $("#divBtnEliminarPersonaMPOP_OTA").show();
                 ponerTextBoton("btnRegistrarMPOP_OTA", "ACTUALIZAR");

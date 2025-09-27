@@ -197,17 +197,17 @@ public class CalidadBusiness {
       tbControlCalidadPrograma.setFechaGeneracion(fecha_actual.getDate());
       tbControlCalidadPrograma.setIdUsuarioRegistro(servicioUsuario.getDniUsuario());
       tbControlCalidadPrograma.setNombreUsuarioRegistro(servicioUsuario.getUsuarioLogueado());
-      tbControlCalidadPrograma.setIdTipoIngresoProgramaT(
-          Parametro.idTipoIngresoPrograma_INGRESO_AUTOMATICO.getVal());
+      tbControlCalidadPrograma.setIdTipoIngresoProgramaT(Parametro.idTipoIngresoPrograma_INGRESO_AUTOMATICO.getVal());
+      
       if (tipo_generado == 2) {
         s.persist(tbControlCalidadPrograma);
         s.flush();
       }
+      
       Long id_generado = tbControlCalidadPrograma.getNumeroPrograma();
       JSONArray listado = new JSONArray();
-      if (id_generado != null
-          || tipo_generado == 1) {//se creo correctamente programa //se inicia generacion
-
+      
+      if (id_generado != null || tipo_generado == 1) {//se creo correctamente programa //se inicia generacion
         Object[] sumis = null;
         if (array_suministros.equals("")) {
           String sql = "SELECT * FROM f_get_suministros_aleatorios_by_provincia_distrito(:cantidad, :provincia, :distrito)";
@@ -224,7 +224,6 @@ public class CalidadBusiness {
           } else {
             suministros.addAll(lista);
           }
-
         } else {
           jsonsuministros = JSONArray.fromObject(array_suministros);
           for (int i = 0; i < jsonsuministros.size(); i++) {

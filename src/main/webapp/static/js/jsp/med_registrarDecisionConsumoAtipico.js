@@ -284,7 +284,7 @@ function guardarDecisionConsumoAtipicoRDCA_Med() {
         flagNotificacionReparacionFugasNoVisibles: valch("#chkNotificacionReparacionFugasNoVisiblesRDCA_Med"),
         flagActaInspeccionFugasNoVisibles: valch("#chkActaInspeccionFugasNoVisiblesRDCA_Med")
     };
-    console.log(dataPost);
+	
     ajaxGeneral("guardarDecisionConsumoAtipico.htm", dataPost,
             function () {
                 setMensaje("#mensajeRDCA_Med", "GUARDANDO DECISI\xD3N DE CONSUMO AT\xCDPICO, ESPERE POR FAVOR...", MSG.INFO);

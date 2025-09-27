@@ -178,10 +178,8 @@ public class ServicioSubirFicheros {
         boolean confirmaaccion = false;
         
         if (subirFichero != null && subirFichero.getNumInscripcionSubirFicheroCastro() != null && subirFichero.getTipoDocSubirFicheroCastro() != null) {
-
             String nombreArchivo = subirFichero.getNombreSubida();
             String nombreArchivoSubida = nombreArchivo.substring(nombreArchivo.indexOf(".") + 1);
-            verlog.debug("nombreArchivoSubida: " + nombreArchivoSubida);
             subirFichero.setNombreSubida(nombreArchivoSubida);
 
             TbDocumentosEscaneados tbDocumentosEscaneados = new TbDocumentosEscaneados();

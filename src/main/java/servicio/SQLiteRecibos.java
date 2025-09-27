@@ -180,14 +180,18 @@ public class SQLiteRecibos {
 
     public boolean desconectar() {
         try {
+          if (conexionBD != null) {
             conexionBD.close();
-            return true;
+          }
+          return true;
         } catch (SQLException ex) {
             try {
+              if (conexionBD != null) {
                 conexionBD.close();
-                return true;
+              }
+              return true;
             } catch (SQLException ex1) {
-                return false;
+              return false;
             }
         }
     }
@@ -306,7 +310,7 @@ public class SQLiteRecibos {
         }
         conexionBD.commit();
         conexionBD.setAutoCommit(true);
-        //verlog.debug("Tarea Bajar Recibos Cargos Completada");
+        
         return true;
     }
 
@@ -335,7 +339,7 @@ public class SQLiteRecibos {
         }
         conexionBD.commit();
         conexionBD.setAutoCommit(true);
-        //verlog.debug("Tarea Bajar Recibos Datos1 Completada");
+
         return true;
     }
 
@@ -360,7 +364,7 @@ public class SQLiteRecibos {
         }
         conexionBD.commit();
         conexionBD.setAutoCommit(true);
-        //verlog.debug("Tarea Bajar Recibos Datos2 Completada");
+        
         return true;
     }
 
@@ -383,7 +387,7 @@ public class SQLiteRecibos {
         }
         conexionBD.commit();
         conexionBD.setAutoCommit(true);
-        //verlog.debug("Tarea Bajar Recibos Datos3 Completada");
+        
         return true;
     }
 
@@ -407,7 +411,7 @@ public class SQLiteRecibos {
         }
         conexionBD.commit();
         conexionBD.setAutoCommit(true);
-        //verlog.debug("Tarea Bajar Recibos Datos2 Completada");
+        
         return true;
     }
 
@@ -430,7 +434,7 @@ public class SQLiteRecibos {
         }
         conexionBD.commit();
         conexionBD.setAutoCommit(true);
-        //verlog.debug("Tarea Bajar Recibos Sectores Comerciales Completada");
+        
         return true;
     }
 
@@ -452,7 +456,6 @@ public class SQLiteRecibos {
         }
         conexionBD.commit();
         conexionBD.setAutoCommit(true);
-        //verlog.debug("Tarea Bajar Recibos Rutas Reparto Completada");
         return true;
     }
 
@@ -473,7 +476,7 @@ public class SQLiteRecibos {
         }
         conexionBD.commit();
         conexionBD.setAutoCommit(true);
-        //verlog.debug("Tarea Bajar Recibos Grupos Completada");
+        
         return true;
     }
 
@@ -526,7 +529,6 @@ public class SQLiteRecibos {
         String cadena01a = "CREATE TABLE tb_ruteador(sector int,sectord text,ruta int,rutad text,secuencia int,num_inscripcion int,flag int);";
         String cadena02 = "select trf.num_inscripcion,d2.rutacon,trf.flag from tb_recibo_facturacion trf inner join datos2 d2 ON trf.num_inscripcion = d2.num_inscripcion;";
         String cadena03 = "select id_sector_comercial,descripcion_sector from tb_sector_comercial";
-        //String cadena04 = "vacuum;";
         conexionBD.setAutoCommit(false);
         PreparedStatement ps1 = conexionBD.prepareStatement(cadena01);
         ps1.execute();
@@ -534,9 +536,6 @@ public class SQLiteRecibos {
         ps1 = conexionBD.prepareStatement(cadena01a);
         ps1.execute();
         ps1.close();
-//        ps1 = conexionBD.prepareStatement(cadena04);
-//        ps1.execute();
-//        ps1.close();
         /*Colocar sectores comerciales en memoria*/
         Map<Integer, String> sectores = new HashMap<Integer, String>();
         PreparedStatement ps3 = conexionBD.prepareStatement(cadena03);

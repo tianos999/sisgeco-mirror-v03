@@ -1,5 +1,5 @@
 function inicializar_sis_busquedaSeleccionComprobantePago() {
-    console.log("INICIANDO BUSCADOR");   
+ 
 }
 
 function after_ready_sis_busquedaSeleccionComprobantePago() {

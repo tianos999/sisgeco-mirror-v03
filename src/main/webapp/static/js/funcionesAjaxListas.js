@@ -284,7 +284,6 @@ function obtenerManzanas(idProvincia, idDistrito, idSector, txtIdManzana, txtDes
 
 function obtenerZonas(idProvincia, idDistrito, txtNumZona, txtTipoZona, txtDescZona, txtIdSiguiente, booTodos, funcionExe, txtIdTipoZona) {
     if (idProvincia == null || $.trim(idProvincia).length === 0 || idDistrito == null || $.trim(idDistrito).length === 0) {
-        console.log("Provincia y Distrito deben seleccionarse para cargar las zonas");
         return;
     }
     ajaxGeneral("obtenerZonasPorProvinciaDistrito.htm", {
@@ -315,7 +314,6 @@ function obtenerZonas(idProvincia, idDistrito, txtNumZona, txtTipoZona, txtDescZ
 
 function obtenerZonasPorProvinciaDistritoSector(idProvincia, idDistrito, idSector, txtNumZona, txtTipoZona, txtDescZona, txtIdSiguiente, booTodos, funcionExe) {
     if (idProvincia == null || $.trim(idProvincia).length === 0 || idDistrito == null || $.trim(idDistrito).length === 0) {
-        console.log("Provincia y Distrito deben seleccionarse para cargar las zonas");
         return;
     }
     ajaxGeneral("obtenerZonasPorProvinciaDistritoSector.htm", {
@@ -411,7 +409,6 @@ function getListaRecaudadoresPorSupervisor(idTxt, descTxt, nextTxt, dniSuperviso
 
 function obtenerVias(idProvincia, idDistrito, txtNumVia, txtTipoVia, txtDescVia, txtIdSiguiente, booTodos) {
     if (idProvincia == null || $.trim(idProvincia).length === 0 || idDistrito == null || $.trim(idDistrito).length === 0) {
-        console.log("Provincia y Distrito deben seleccionarse para cargar las vias");
         return;
     }
     ajaxGeneral("obtenerViasPorProvinciaDistrito.htm", {
@@ -751,7 +748,7 @@ function obtenerUsuariosSistemaByProvinciaDistrito(txtIdUsuario, txtDescUsuario,
                     } else {
                         lista = JSON.parse(data1.data);
                     }
-                    console.log(lista);
+					
                     cargaDataAutoComp(lista, txtIdUsuario, txtDescUsuario, txtIdSiguiente, null, null, null, function () {
                         obtenerUsuariosSistemaByProvinciaDistrito(txtIdUsuario, txtDescUsuario, txtIdSiguiente, idProvincia, idDistrito);
                     });

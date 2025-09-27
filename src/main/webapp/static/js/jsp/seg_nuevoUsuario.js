@@ -77,7 +77,6 @@ function after_ready_adm_administrarUsuarios(usuario, esNuevo, listaUsuarios, li
         $("#txtTelCel_IUS").val(usuarioM.teleCelular);
         $("#txtTelFijo_IUS").val(usuarioM.teleFijo);
         $("#txtFecCrea_IUS").val(usuarioM.fechaCreacion);
-        console.log("txtIdTipUsu_IUS: " + $("#txtIdTipUsu_IUS").val())
         if($("#txtIdTipUsu_IUS").val() == '2') {
             asignarValorAC("#txtIdTipoService_IUS","#txtDescTipoService_IUS",usuarioM.idTipoService);
         }
@@ -88,7 +87,6 @@ function after_ready_adm_administrarUsuarios(usuario, esNuevo, listaUsuarios, li
         $("#lblchkChangue").show();
         adco("#txtPassw_IUS");
         adco("#txtPassw1_IUS");
-        //adco("#txtIdTipUsu_IUS",false);
         adco("#txtIdUsuario_IUS",false);
         if (usuarioM.habilitado==true){
             mdch("#chkHabilitado_IUS", true);

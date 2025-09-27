@@ -25,12 +25,10 @@ public class CopiaArchivosBean implements CopiaArchivosLocal {
 				// Eliminar el archivo en el destino
 				if (destino.exists()) {
 					if (destino.delete()) {
-						////
 					}
 				}
 				if (destino_copia.exists()) {
 					if (destino_copia.delete()) {
-						////
 					}
 				}
 				// Copiar

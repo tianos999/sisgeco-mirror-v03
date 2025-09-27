@@ -911,22 +911,13 @@ function evaluarGuardarVA_Mac() {
         return;
     }
     
-    if(hayDatosDestinoAguaVaciosVA_Mac(idConceptoVenta))return;
-
-    //    var chkPot = valch("#rdoTipoAguaPotVA_Mac");
-    ////    var chkDec = valch("#rdoTipoAguaDecVA_Mac");
-    //    if(chkPot == false && chkDec == false){
-    //        $("#tabsVA_Mac").tabs("option", "selected",1 );
-    //        setMensaje("#mensajeVA_Mac","DEBE SELECCIONAR UN TIPO DE AGUA: POTABLE O DECANTADA ", 3);
-    //        return;
-    //    }        
+    if(hayDatosDestinoAguaVaciosVA_Mac(idConceptoVenta))return;  
     
     /*EVALUAR COMPLEMENTARIOS*/
     if ($("#rdoClienteNoVA_Mac").is(":checked")) { 
         if(hayDatosVaciosCisternaVA_Mac())return;
         if(hayDatosVaciosChoferVA_Mac())return;
     }
-    //calcularYAsignarTotalVA_Mac();
 
     $("#dialog-realizaVentaAgua").dialog("open");
 }

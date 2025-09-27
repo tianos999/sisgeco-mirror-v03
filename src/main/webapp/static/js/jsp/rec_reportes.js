@@ -111,7 +111,6 @@ function after_ready_rec_reportes(fechaActual, mydataReportesRecaudacion) {
 }
 
 function autoSeleccionaProvinciaDistrito_RecReportes(listaProvincias, usuarioProvincia, usuarioDistrito, idCompSiguiente, componentes) {
-    console.log(listaProvincias);
     var dataAutoSeleccionaProvinciaDistrito = {
         listaProvincias: listaProvincias,
         usuarioProvincia: usuarioProvincia,

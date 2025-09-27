@@ -376,7 +376,6 @@ function busquedaProblemaReclamo(tipoPR, idCorrPR) {
         ejecutarSuccessDefault(datar, function (mensaje, data) {
             var dat = JSON.parse(data);
             setMensaje("#mensajeRQ_Mac", mensaje, 2);
-            console.log(dat);
             llenarDatosProblemaReclamo(dat);
             adcoui("#btnRegistrarRQ_Mac", true);
         }, function (mensaje) {

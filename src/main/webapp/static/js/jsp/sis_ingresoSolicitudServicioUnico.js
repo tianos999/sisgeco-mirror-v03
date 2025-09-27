@@ -139,7 +139,6 @@ function reiniciarFormISSU_Sis(sufijo) {
     $("#mensaje" + sufijo).html("");
     iniciarISSU_Sis(sufijo);
     gotoHead();
-    console.log("inicio");
     $("#txtLugarSol" + sufijo).html("SOLICITUD SE REGISTRAR&Aacute; EN " + $("#txtHDescProvinciaSolicitud" + sufijo).val() + " - " + $("#txtHDescDistritoSolicitud" + sufijo).val());
     $("#txtUsarProvDistrSuministro" + sufijo).val("false");
 }
@@ -285,7 +284,6 @@ function guardarSolicitudServicioISSU_Sis(sufijo) {
     var url = "registrarSolicitudServicioConCosto.htm";
     if (eval($("#txtHIsSinCosto" + sufijo).val()) === true) {
         url = "registrarSolicitudServicioSinCosto.htm";
-        console.log("REGISTRANDO SOLICTUD SIN COSTO");
     }
     ajaxGeneral(url, {
         datos: JSON.stringify(data)

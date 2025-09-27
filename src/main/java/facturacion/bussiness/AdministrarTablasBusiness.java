@@ -952,10 +952,6 @@ public class AdministrarTablasBusiness implements AdministrarTablasBusinessLocal
     try {
       s = Sesion.getSesionComercial();
       lista = administrarTablasDAOLocal.buscarTodosTbBanco(s);
-//            if(lista!= null){
-//                OrdenaListas.ordenarTbConceptos(lista, true);
-//            }
-      //verlog.debug("===============buscarTodosTbBanco===>"+lista.toString());
     } catch (RuntimeException r) {
       verlog.warn(r.getMessage(), r);
     } finally {
@@ -971,7 +967,6 @@ public class AdministrarTablasBusiness implements AdministrarTablasBusinessLocal
     try {
       s = Sesion.getSesionComercial();
       lista = administrarTablasDAOLocal.buscarTodosTbBancoEmpresa(s);
-      //verlog.debug("===============buscarTodosTbBanco===>"+lista.toString());
     } catch (RuntimeException r) {
       verlog.warn(r.getMessage(), r);
     } finally {

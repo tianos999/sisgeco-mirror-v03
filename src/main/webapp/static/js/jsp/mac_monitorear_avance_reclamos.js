@@ -34,13 +34,14 @@ function inicializar_mac_monitorear_avance_reclamos(idArea) {
             descripcion: "CON CONFORMIDAD"
         }];
     saltoSiguiente("#txtFechaFinal_MAR_Mac", "#txtIdEstadoAtencionProb_Mar_Mac");
-    //cargaDataAutoComp(estadoProblema, "#txtIdEstadoAtencionProb_Mar_Mac", "#txtDescEstadoAtencionProb_Mar_Mac", "#btnBuscarTodosMAR_Mac", null, 1);
     cargaDataAutoComp(listaEstadoProblema, "#txtIdEstadoAtencionProb_Mar_Mac", "#txtDescEstadoAtencionProb_Mar_Mac", "#btnBuscarTodosMAR_Mac", null, 1);
+	
     if (checkboxMarcadoTodasAreas_MAR_Mac) {
         mdch("#chkBuscarTodasAreasMAR_MAc", true);
     } else {
         mdch("#chkBuscarTodasAreasMAR_MAc", false);
     }
+	
     if ($("#txtHIdProvinciaMAR_Mac").val() != "" && $("#txtHIdDistritoMAR_Mac").val() != "") {
         var tipoDoc = getTipoDocMAR_Mac();
         var idArea = getIdAreaMAR_Mac();
@@ -138,7 +139,6 @@ function asignarEventosMAR_Mac() {
         var fechaFinal = $("#txtFechaFinal_MAR_Mac").val();
         var estadoProblema = $("#txtIdEstadoAtencionProb_Mar_Mac").val();
         tipoBusqueda_MAR_Mac = 2;
-        ///
         var campos = [
             {
                 id: "#txtIdProvincia_MAR_Mac",
@@ -171,15 +171,12 @@ function asignarEventosMAR_Mac() {
             mensaje = evaluarCamposVacios(campos);
         }
         
-        
         if ($.trim(mensaje).length != 0) {
             $("#mensajeMAR_Mac").html("<span class='lbFracaso'> CAMPOS FALTANTES: " + mensaje + "</span>");
             //$("#txtDesc_mantCCPD_Cal").focus();
         } else {
             buscarDocPen_Mac(-1, tipoDoc, idArea, idProvincia, idDistrito, fechaInicial, fechaFinal, estadoProblema, valch("#chkBuscarTodasAreasMAR_MAc"));
         }
-        ///
-
     });
     $("#rdoReclamoMAR_Mac").click(function () {
         $("#listDocsPen_Mac").jqGrid('setCaption', 'Reclamos Pendientes');

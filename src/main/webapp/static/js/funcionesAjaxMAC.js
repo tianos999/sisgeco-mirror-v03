@@ -30,8 +30,7 @@ function setObligatorioDA_Mac(tablaDA, obligatorio, ids) {
     }
 }
 
-function setObligatoriosDA_Mac_Solicitud_Factibilidad(tablaDA, obligatorio, ids) {   //by papu    
-    console.log("setObligatoriosDA => Obligatorio: " + obligatorio + " / ids: " + (ids !=null ? ids.toString() : "nulo"));
+function setObligatoriosDA_Mac_Solicitud_Factibilidad(tablaDA, obligatorio, ids) {
     var lblDocObligatorios = "<strong>DOCUMENTOS OBLIGATORIOS PRINCIPALES</strong>";
     var lblDocObligatoriosSec = "<strong>DOCUMENTOS OBLIGATORIOS SECUNDARIOS</strong>";
     var lblDocOpcionales = "<strong>DOCUMENTOS OPCIONALES</strong>";
@@ -48,14 +47,12 @@ function setObligatoriosDA_Mac_Solicitud_Factibilidad(tablaDA, obligatorio, ids)
          for (var i in docAdjuntos) {
              for (var j in ids) {
                  if(ids[j]==docAdjuntos[i].idDato && docAdjuntos[i].idDato != 5){
-                    console.log("aa");
                     var data = docAdjuntos[i];
                     data.obligatorio = (obligatorio === true) ? 0 : 1;
                     data.dobligatorio = (obligatorio === true) ? lblDocObligatoriosSec : lblDocOpcionales;
                     $(tablaDA).setRowData(data.idDato, data);
                     break;
                  }if(ids[j] == docAdjuntos[i].idDato && docAdjuntos[i].idDato == 5){
-                     console.log("bb");
                      docAdjuntos[i].obligatorio = (obligatorio === true) ? 0 : 1;
                      docAdjuntos[i].dobligatorio = (obligatorio === true) ? lblDocObligatorios : lblDocObligatorios;
                  }
@@ -102,7 +99,6 @@ function verificarAsientoActividad_Mac(options) {
 }
 
 function reiniciarTablaDA_Mac(tablaDA) {
-    console.log("reiniciarTablaDA_Mac");
     setObligatoriosDA_Mac_Solicitud_Factibilidad(tablaDA, false, null);
     var docAdjuntos = eval($(tablaDA).getGridParam('data'));
     for (var i in docAdjuntos) {

@@ -122,7 +122,6 @@ function inicializar_cat_derivarSolicitudes(listaTipoAreaSolicitud, fechaActual)
 }
 
 function funcion_ajax_carga_datos_solicitud(numSolicitud, idArea){
-    console.log("11");
     if ($.trim(numSolicitud).length < 1) return;    
     ajaxGeneral("cargarDatosSolicitudParaDerivar.htm", {
         numSolicitud: numSolicitud,

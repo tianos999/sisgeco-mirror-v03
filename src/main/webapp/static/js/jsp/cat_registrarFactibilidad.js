@@ -82,12 +82,6 @@ function inicializar_cat_registrarFactibilidad(){
         btn:"#btnBuscarRF_Cat",
         tipo:TIPO_DOC_BED.SOLICITUD
     });
-    //habilitar desabilitar componentes
-    /*
-    $(".amplitud_RF").hide(); 
-    adco(".amplitud_RF",false);
-    adco("#chkAmpliacionInfraestructura_RF_Cat",false);*/
-    //
     ejecutarAccionChangeComponente("#chkResFactibilidadAgua", function(){
         if( $("#chkResFactibilidadAgua").is(':checked')){
             $(".txtDatosTecnicosAguaRF_Cat").show();
@@ -97,12 +91,6 @@ function inicializar_cat_registrarFactibilidad(){
             $("#mensajeConfirmacionRF_Cat").html("<span class='textUpper tdCent'><b>&iquest;Est&aacute; seguro de establecer Factibilidad Negativa al Agua?</b></span>");
             $("#dialog-ConfirmaEliminarMaterialRF_Cat" ).dialog( "option", "buttons", {
                 Aceptar: function() {
-                    //                    limpiarComponentesFactAguaRF_Cat(true);
-                    //                    limpiarComponentesAgua_RF_Cat(true);
-                    //   mdch("#chkAmplitudAgua_RF_Cat",false);
-                    //   $("#txtMetrosTendidoTuberiaAgua").val("");
-                    //   adco(".amplitud_agua_RF",false);
-//                    iniciarComponentesParaAmplitudRed();
                     ejecutarCheckFactRF_Cat(false, null);
                     $(this).dialog("close");
                 },
@@ -118,18 +106,12 @@ function inicializar_cat_registrarFactibilidad(){
     ejecutarAccionChangeComponente("#chkResFactibilidadDesague", function(){
         if( $("#chkResFactibilidadDesague").is(':checked')) {
             $(".txtDatosTecnicosDesagueRF_Cat").show();
-//            iniciarComponentesParaAmplitudRed();
             ejecutarCheckFactRF_Cat(null, true);
         }
         else {
             $("#mensajeConfirmacionRF_Cat").html("<span class='textUpper tdCent'><b>&iquest;Est&aacute; seguro de establecer factibilidad Negativa al desag&uuml;e?</b></span>");
             $("#dialog-ConfirmaEliminarMaterialRF_Cat" ).dialog( "option", "buttons", {
                 Aceptar: function() {
-                    //                    limpiarComponentesFactDesagueRF_Cat(true);
-                    //                    limpiarComponentesDesague_RF_Cat(true);
-//                    mdch("#chkAmplitudDesague_RF_Cat",false);
-//                    $("#txtMetrosTendidoTuberiaDesague").val("");
-//                    adco(".amplitud_desague_RF",false);
                     ejecutarCheckFactRF_Cat(null,false);
                     $(this).dialog("close");
                 },
@@ -175,93 +157,21 @@ function inicializar_cat_registrarFactibilidad(){
         agregarUnidUsoRF_Cat();
     });
     $("#chkResFactibilidadAgua").change(function(){
-        // iniciarComponentesParaAmplitudRed();
-//        if(($("#chkResFactibilidadAgua").is(":checked"))==false && ($("#chkResFactibilidadDesague").is(":checked"))==false){
-//            iniciarComponentesParaAmplitudRed();
-//        } 
-
         if($("#chkResFactibilidadAgua").is(":checked") || $("#chkResFactibilidadDesague").is(":checked"))adco("#chkAmpliacionInfraestructura_RF_Cat",true);
-       // else adco("#chkAmpliacionInfraestructura_RF_Cat",false);
     });
     
     $("#chkResFactibilidadDesague").change(function(){
-        // iniciarComponentesParaAmplitudRed();
          if($("#chkResFactibilidadAgua").is(":checked") || $("#chkResFactibilidadDesague").is(":checked"))adco("#chkAmpliacionInfraestructura_RF_Cat",true);
-      //   else adco("#chkAmpliacionInfraestructura_RF_Cat",false);
-    });/*
-    $("#chkAmplitudAgua_RF_Cat").change(function(){
-        //bloquear materiales si esta habilitado agua y desague
-//        if(($("#chkAmplitudAgua_RF_Cat").is(":checked")) && ($("#chkAmplitudDesague_RF_Cat").is(":checked"))){
-//               $("#tabs_Reg_Fact_Cat").tabs({
-//                            disabled:[1,4]  
-//               });
-//        }  
-//        
-//        $("#txtMetrosTendidoTuberiaAgua").val("");
-//        ($("#chkAmplitudAgua_RF_Cat").is(":checked"))?adco("#txtMetrosTendidoTuberiaAgua",true):adco("#txtMetrosTendidoTuberiaAgua",false);
-//        
-//        if($("#chkAmplitudAgua_RF_Cat").is(":checked")){
-//                    if(($("#chkResFactibilidadDesague").is(":checked"))==false){
-//                        $("#tabs_Reg_Fact_Cat").tabs({
-//                            disabled:[1,4]  
-//    });
-//                       // $("#tabs_Materiales_Cat").tabs('select');
-//                         $("#tabs_Materiales_Cat").tabs({
-//                            disabled: [0]
-//                      });
-//                      console.log('en fi');
-//                    }
-//                    adco(".txtDatosTecnicosAguaRF_Cat",false);
-//        }else{
-//            $("#tabs_Reg_Fact_Cat").tabs({
-//                            disabled:[]  
-//                    });
-//                       // $("#tabs_Materiales_Cat").tabs('select');
-//            $("#tabs_Materiales_Cat").tabs({
-//                            disabled: [0]
-//             });
-//        } 
-    
-    });*/
-    /*
-    $("#chkAmplitudDesague_RF_Cat").change(function(){
-         $("#txtMetrosTendidoTuberiaDesague").val("");
-        ($("#chkAmplitudDesague_RF_Cat").is(":checked"))?adco("#txtMetrosTendidoTuberiaDesague",true):adco("#txtMetrosTendidoTuberiaDesague",false);
-        //bloquear campo desague    
-    });*/
-    /*
-    $("#chkAmpliacionInfraestructura_RF_Cat").change(function(){
-        $("#txtMetrosTendidoTuberiaDesague").val("");
-        $("#txtMetrosTendidoTuberiaAgua").val("");
-        ($("#chkAmpliacionInfraestructura_RF_Cat").is(":checked"))?$(".amplitud_RF").show():$(".amplitud_RF").hide();
-        if($("#chkAmpliacionInfraestructura_RF_Cat").is(":checked")){
-             if( $("#chkResFactibilidadAgua").is(":checked")){
-            adco("#chkAmplitudAgua_RF_Cat",true);
-            }else if( ($("#chkResFactibilidadAgua").is(":checked"))==false){
-                 adco("#chkAmplitudAgua_RF_Cat",false);
-            }
-            if($("#chkResFactibilidadDesague").is(":checked")){
-                adco("#chkAmplitudDesague_RF_Cat",true);
-            }else if(($("#chkResFactibilidadDesague").is(":checked"))==false){
-                 adco("#chkAmplitudDesague_RF_Cat",false);
-            }
-        }else{
-            mdch("#chkAmplitudAgua_RF_Cat",false);
-            mdch("#chkAmplitudDesague_RF_Cat",false);
-        }
-    });*/
-    
+    });
     $("#btnGuardarFactibilidadRF_Cat").click(function(){
         verificarDatosFactibilidadRF_Cat();
     });
     $("#btnNuevaFactibilidadRF_Cat").click(function(){
         $("#dialog-ConfirmaNuevaFactibilidadRF_Cat").dialog("open");
     });
-
     $("#chkUnidUsoTemRF_Cat").change(function(){
         activaUnidadUsoTemporalRF();
     });
-    
     $("#chkServTemp_RF_Cat").change(function(){
         if($("#chkServTemp_RF_Cat").is(":checked")){
             $("#txtServTempDesc_RF_Cat").attr("disabled",false);
@@ -269,26 +179,7 @@ function inicializar_cat_registrarFactibilidad(){
             $("#txtServTempDesc_RF_Cat").attr("disabled",true);
         }
     });
-    /*
-    $("#chkSupervisionObras_RF_Cat").change(function(){
-        if(valch("#chkSupervisionObras_RF_Cat")){
-             adco("#txtNumHorasSupervisionObrasRF_Cat",true);
-        }else{
-             adco("#txtNumHorasSupervisionObrasRF_Cat",false);
-             $("#txtNumHorasSupervisionObrasRF_Cat").val("");
-        }
-    });*/
-    /*
-    $("#chkRevisionProyecto_RF_Cat").change(function(){
-        if(valch("#chkRevisionProyecto_RF_Cat")){
-             adco("#txtNumHorasRevisionProyectoRF_Cat",true);
-        }else{
-             adco("#txtNumHorasRevisionProyectoRF_Cat",false);
-             $("#txtNumHorasRevisionProyectoRF_Cat").val("");
-        }
-    });
-    */
-    
+	
     saltoSiguiente("#chkUnidUsoTemRF_Cat","#txtdescUsoRF_Cat");
     checkChangeAutoExcluyentes("#chkHabitado_RF_Cat","#chkDeshabitado_RF_Cat");
     checkChangeAutoExcluyentes("#chkDomestico_RF_Cat","#chkNoDomestico_RF_Cat");
@@ -299,7 +190,6 @@ function inicializar_cat_registrarFactibilidad(){
         if($("#rbtSiTraPunMuestreoRF_Cat").is(":checked")){
             $("#div_tienePtoMuestreo").show();
         }
-        
     });
     
     $("#rbtNoTraPunMuestreoRF_Cat").click(function(){

@@ -116,7 +116,6 @@ function calcularTotalesInstalacionesRICAI_Med() {
             var valorNumerico = !isNaN(valorEvaluado) ? valorEvaluado : 0;
             sumaCol += valorNumerico;
             if (i === 2) {//contamos los que tienen fugas
-                console.log("valorEvaluado: "+valorEvaluado);
                 if(nombreCajaTexto === nombreCajaFugaCisterna || nombreCajaTexto === nombreCajaFugaTanque){
                     cantidadFugasNoVisibles  = cantidadFugasNoVisibles + valorNumerico;
                 } else {

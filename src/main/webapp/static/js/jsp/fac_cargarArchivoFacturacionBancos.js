@@ -891,7 +891,6 @@ function imprimirPlanillaCAFB_Fac() {
                 {key:"fecha_planilla", value: fechaPlanilla, tipoDato: TIPO_DATO.DATE}
             ])
         };
-        console.log(dataReport);
         $.download('GenerarReporteRecaudacion.htm', $.param(dataReport), "btnImprimirPlanillaCAFB_Fac", "mensajeInfoCAFB_Fac", "GENERANDO PLANILLA", "PLANILLA GENERADA CORRECTAMENTE", "OCURRIO UN ERROR AL GENERAR PLANILLA");
     }else{
         setMensaje("#mensajeInfoCAFB_Fac", "PLANILLA DE BANCO NO HA SIDO CARGADA, REVISE POR FAVOR.", MSG.FRACASO);

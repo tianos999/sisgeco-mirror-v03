@@ -16,7 +16,6 @@ function inicializar_anular_fraccionamiento() {
         $("#dialog-AnularFraccionamiento").dialog("open");
     });
     $("#buscar_AFMac").click(function () {
-        console.log('prueba');
         buscarConvenioPorFraccionamiento();
     });
 }

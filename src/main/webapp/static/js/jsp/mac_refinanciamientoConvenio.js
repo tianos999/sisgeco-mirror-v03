@@ -664,22 +664,6 @@ function evaluarConvenioRCS_Mac(numInscripcion, idTipoConvenio, idTipoSolicitant
             establecerDivTitularRCS_Mac(idTipoSolicitanteConvenio, cliente);
             actualizarMontoRCS_Mac();
             actualizarParametrosConvenioPorDeudaRCS_Mac(dat.flagAutorizaCuotaInicial, dat.flagAutorizaNumeroCuotas, dat.flagPermiteUnRecibo);
-            //LAS VERIFICACIONES DE ABAJO SE HARAN EN JAVA verificarDisponibilidadRefinanciamientoConvenio_POR_DEUDA
-            /*
-            if (listaReciboFacturacion.length === 0 && listaConveniosActivos.length === 0) {
-                console.log("NO PRESENTA RECIBOS PENDIENTES O CONVENIOS ACTIVOS");
-                setMensaje("#mensajeRCS_Mac", "SUMINISTRO NO PRESENTA RECIBOS PENDIENTES O CONVENIOS ACTIVOS", MSG.FRACASO);
-            } else if (dat.totalDeuda <= 0){
-                console.log("PARA REFINANCIAR UN CONVENIO EL TOTAL DE LA DEUDA DEBE SER MAYOR A CERO. SUMINISTRO TIENE SALDO");
-                setMensaje("#mensajeRCS_Mac", "PARA REFINANCIAR UN CONVENIO EL TOTAL DE LA DEUDA DEBE SER MAYOR A CERO. SUMINISTRO TIENE SALDO "+dat.totalDeuda.toFixed(2), MSG.FRACASO);
-            } else {
-                llenarParametrosConvenioRCS_Mac(dat, idTipoConvenio, idTipoSolicitanteConvenio);
-                adcoui("#btnObtenerImportesRCS_Mac", true);
-            }
-            if (existeDifenciaRefinanciarConvenioRCS_Mac(dat.diferenciaSaldoDeuda)){
-                mostrarDialogDiferenciaConvenioRCS_Mac(dat.diferenciaSaldoDeuda, dat.totalDeuda, dat.saldoSuministro);
-            }
-            */
             var parametroCarteraDetalle = dat.parametroCarteraDetalle;
             llenarParametrosConvenioRCS_Mac(dat, idTipoConvenio, idTipoSolicitanteConvenio, parametroCarteraDetalle);
             adcoui("#btnObtenerImportesRCS_Mac", true);
@@ -710,7 +694,6 @@ function evaluarConvenioRCS_Mac(numInscripcion, idTipoConvenio, idTipoSolicitant
 
 function llenarParametrosConvenioRCS_Mac(data, idTipoConvenio, idTipoSolicitanteConvenio, parametroCarteraDetalle) {
     cargaDataAutoComp(data.listCategorias, "#txtIdCategoriaRCS_Mac", "#txtDescCategoriaRCS_Mac", "#btnObtenerImportesRCS_Mac");
-    console.log("V_TAM_CONV_BD_RCS_Mac: " + V_TAM_CONV_BD_RCS_Mac);
     if(!data.flagEsInstitucionEducativa) {
         V_TAM_CONV_CONSIDERAR_RCS_Mac = V_TAM_CONV_BD_RCS_Mac;//asignarTAM_SegunCategoria(data.listCategorias, V_TAM_CONV_BD_RCS_Mac);//V_TAM_CONV_BD_RCS_Mac;
     } else {
@@ -721,14 +704,12 @@ function llenarParametrosConvenioRCS_Mac(data, idTipoConvenio, idTipoSolicitante
         asignarValorAC("#txtIdCategoriaRCS_Mac", "#txtDescCategoriaRCS_Mac", data.listCategorias[0].id, function (c) {
             adcoui("#btnObtenerImportesRCS_Mac", true);
             $("#btnObtenerImportesRCS_Mac").focus();            
-            //$("#btnObtenerImportesRCS_Mac").click(); //Cuando se consulte el suministro para convenio ya no se llama al metodo de cargar cartera sino que se traen los datos de una vez
             asignarParametrosRCS_Mac(parametroCarteraDetalle);              
         });
     } else {
         habilitarParametrosRCS_Mac(true);
         $("#txtIdCategoriaRCS_Mac").focus();
     }
-//    checkCategoriasSuministroRCS_Mac(data.listCategorias);
     $("#txtHIdTipoConvenioRCS_Mac").val(idTipoConvenio);
     $("#txtHIdTipoSolicitanteRCS_Mac").val(idTipoSolicitanteConvenio);
 }
@@ -1261,8 +1242,6 @@ function refrescarRCS_Mac(numInscripcion, tipoSolicitante){
             selected: 1
         });
         $("#btnConsultarRCS_Mac").focus();
-    }else{
-        console.log("numInscripcion y/o tipoSolicitante vacios");
     }
 }
 

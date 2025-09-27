@@ -7,20 +7,6 @@ function recargarRegistrarChequeTransferenciaRCHTR_Cob() {
     cargaDinamicoComercial($("#idFlujoRCHTR_Cob").val(), "recargar", "#divPadreRCHTR_Cob",{
         idTipoChtT: $("#txtHIdTipoChequeRCHTR_Cob").val()
     });
-    /*
-    recargarRCHTR_Cob = true;
-    limpiarCompBusqRCHTR_Cob();
-    limpiarComponentesRCHTR_Cob();
-    console.log("tipoRegimen: "+$("#hddTipoRegimenRCHTR_Cob").val());
-    console.log("chkEsJudicialRCHTR_Cob: "+valch("#chkEsJudicialRCHTR_Cob"));
-    habilitarCompBusqRCHTR_Cob(true);
-    habilitarCompRCHTR_Cob(false);
-    habilitarBotonesRCHTR_Cob(true);
-    setMensaje("#mensajeRCHTR_Cob", "SELECCIONE LOS PAR\xC1METROS PARA REGISTRAR EL TIPO DE PAGO", MSG.INFO);
-    inputFocusBusqRCHTR_Cob($("#txtHIdTipoChequeRCHTR_Cob").val());
-    adco(".rbtLblTipoRegimenRCHTR_Cob", true);
-    habilitarTipoRegimenRCHTR_Cob(false);
-    */
 }
 
 function buscarChequeTransferenciaRCHTR_Cob() {
@@ -432,9 +418,6 @@ function habilitarTipoRegimenRCHTR_Cob(modo) {
                 $("#txtIdBancoEmpresaCtaCteRCHTR_Cob").hide();
                 $("#txtIdBancoEmpresaCtaCteRCHTR_Cob").val("10");
                 $("#txtDescBancoEmpresaCtaCteRCHTR_Cob").val("4011111011");
-                break;
-            default :
-                console.log("No es transferencia");
                 break;
         }
     } else {//No se activa el formulario 2 (Debajo)

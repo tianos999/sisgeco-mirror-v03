@@ -1274,7 +1274,6 @@ function cargarRecibosTarjetaVisanet(indice){
         ejecutarSuccessDefault(datar, function (msg, data) {
             var datajson = JSON.parse(decodificaHtml(datar));
             var datos = JSON.parse(datajson.data);
-            console.log(datos);
             if (datos != "") {
                 cargarRecibosVisanetAMT_Con(datos);
                 $("#mensajeRegistrarAMT_Con").html("<span class='lbinfo2'>SE CARGARON RECIBOS CORRECTAMENTE</span>");

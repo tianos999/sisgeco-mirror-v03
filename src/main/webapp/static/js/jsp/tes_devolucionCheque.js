@@ -58,11 +58,9 @@ function iniciarChDev_Tes() {
 
 function asignarEventosChDev_Tes(){
     $("input[name=radOpcBusquedaChDev_Tes]").click(function(){
-        console.log("readio button" + this);
         mostrarCompBusqChDev_Tes($(this).val());
     });
     $("#btnNuevoChDev_Tes").click(function(){
-//        $("#dialogNuevoChDev_Tes").dialog("open");
     });
     $("#btnBuscarChequeChDev_Tes").click(function(){
         if(!hayCompBusqVaciosChDev_Tes()) buscarChequesTransferenciasChDev_Tes();        
@@ -179,15 +177,12 @@ function buscarSolicitudDevolucionChequeChDev_Tes(){
     }, function(datar) {
         ejecutarSuccessDefault(datar,
             function(mensaje, data) {
-                console.log("exito");
                 setMensaje("#mensajeRegChDev_Tes", mensaje, MSG.INFO2);
                 var datos = JSON.parse(data);                    
             }, function(mensaje) {
                 setMensaje("#mensajeRegChDev_Tes", mensaje, MSG.FRACASO);
-                console.log("FRACASO");
             }, function(mensaje) {
                 setMensaje("#mensajeRegChDev_Tes", mensaje, MSG.EXCEPTION);
-                console.log("EXCEPCION");
         });
     }, function() {
     }, function() {

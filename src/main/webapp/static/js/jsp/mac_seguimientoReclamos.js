@@ -47,7 +47,6 @@ function buscarRecSR_Sis(numRec){
                 $("#txtDireccionClienteSR_Sis").val(data.direccion);
                 $("#txtNumDiasTrasncSR_Sis").val(data.numDiasTransc+' D\xcdA(S)');
                 $("#txtEstadoReclamoSR_Sis").val(data.desEstadoReclamo);
-                console.log("data.numInscripcion : " + data.numInscripcion);
                 $("#txtSuministroSR_Sis").val(data.numInscripcion);
                 $("#mensajeSR_Sis").html(mensaje);                
                 $("#tabla_rec_reclamo_Sis").jqGrid('setGridParam',{

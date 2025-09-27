@@ -143,19 +143,15 @@ function crearTablaSolicitudImpugnacionSI_Mac() {
             //MEJORADO: POR ESTE METODO SOLO SE RECORRE LAS FILAS DE LA PAGINA ACTUAL PARA SETEAR SI LA FILA ESTA SELCCIONADA Y HABILITADA (AL USAR BUSCAR POR COLUMNA LAS FILAS DESHABILITADAS NO SE ACTIVAN)
             var ids = $("#tbSolicitudImpugnacionSI_Mac").jqGrid('getDataIDs'); // OBTIENE LOS ID DE LAS FILAS DE LA TABLA (ID ASIGANDO POR JQUER, Y COINCIDE CON EL ID QUE SE ASIGNRO EN data[i].id)                        
             for (var i=0; i < ids.length; i++) {                
-                //console.log("i: " + i + "| ids["+i+"]: " + ids[i] + "| listaDetalle[" + Number(ids[i]-1) + "].flagSeleccionado: " + listaDetalle[ids[i]-1].flagSeleccionado + "| listaDetalle[" + Number(ids[i]-1) + "].flagHabilitado: " + listaDetalle[ids[i]-1].flagHabilitado);                
-                // INDICE EN listaDetalle[] PARA UNA FILA SERA IGUAL AL ID EN ID[] - 1.
                 if(listaDetalle[ids[i]-1].flagSeleccionado) $("#tbSolicitudImpugnacionSI_Mac").jqGrid('setSelection',ids[i], true);
                 if(!listaDetalle[ids[i]-1].flagHabilitado) $("#jqg_tbSolicitudImpugnacionSI_Mac_"+(ids[i])).attr('disabled', true);                
             }
         },
         onSelectRow: function (id, status) {            
-            //console.log("onSelectRow: " + " - id: " + id + " - status: " + status + " - lastSel: " + lastSel);
             jQuery("#tbSolicitudImpugnacionSI_Mac").editRow(id, true);// CADA VEZ QUE SELECCIONEMOS LA FILA SE HARA EDITABLE
             if (id && id !== lastSel) jQuery("#tbSolicitudImpugnacionSI_Mac").saveRow(lastSel, true, 'clientArray');                
             lastSel = id;
             seleccionaDeseleccionaFilaTablaSI_Mac(id, status);
-            //cargarEmailSI_Mac($("#tbSolicitudImpugnacionSI_Mac").getCell(id, 'numSolicitud'), $("#tbSolicitudImpugnacionSI_Mac").getCell(id, 'email')); // SE cargara cuando se seleccione la solicitud
         },
         onSelectAll: function(rowid, status){            
             $("#hddSelectionAllSI_Mac").val(status);
@@ -166,11 +162,9 @@ function crearTablaSolicitudImpugnacionSI_Mac() {
             rowsConChecksInhabilitados.removeClass("ui-state-highlight");
         },
         ondblClickRow:function(id, iRow, iCol, e){
-            //console.log("DOBLECLICL: rowid: " + id + "/ iRow: " + iRow + " / iCol: " + iCol);
-            //cargarEmailSI_Mac($("#tbSolicitudImpugnacionSI_Mac").getCell(id, 'numSolicitud'), $("#tbSolicitudImpugnacionSI_Mac").getCell(id, 'email'));
+            
         },
         beforeSelectRow: function(rowid, e) {
-            //console.log("beforeSelectRow: " + rowid);
             $("#hddIdFilaSeleccionadaSI_Mac").val(rowid);
             return !$("#jqg_tbSolicitudImpugnacionSI_Mac_"+(rowid)).is(':disabled'); //Para no permitir seleccion de los desactivados. Deshabilita el onSelectRow
         }
@@ -333,7 +327,6 @@ function llenarTablaSolicitudImpugnacionSI_Mac(data){
         data[i].fecha = "<a id=\u0027btnVerSolicitudSR"+i+"\u0027 class=\u0027btnTr\u0027 style=\u0027color:blue\u0027 href=\u0027"+urlReporte + data[i].numSolicitud+"\u0027 target=\u0027_blank\u0027 >"+data[i].fecha+"</a>";
         data[i].numInscripcionAux = "<a id=\u0027btnVerSolicitudSR"+i+"\u0027 class=\u0027btnTr\u0027 style=\u0027color:blue\u0027 href=\u0027"+urlCuentaCorriente + data[i].numInscripcion+"\u0027 target=\u0027_blank\u0027 >"+data[i].numInscripcion+"</a>";        
         data[i].requiereInspeccion = requiereInspeccionSI_Mac(data[i].idCorrTipoReclamoProblema.toString());
-        //console.log(data[i].id + " - " + data[i].numSolicitud);
     }
     $("#tbSolicitudImpugnacionSI_Mac").jqGrid('setGridParam', { data: data });
     $("#tbSolicitudImpugnacionSI_Mac").trigger('reloadGrid');

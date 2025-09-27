@@ -3178,9 +3178,7 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
 			String mes = Funciones.lpad(String.valueOf(tbConvenioCuotas.getMes()), '0', 2);
 			cuota.setFechaVencimiento(mes + "/" + tbConvenioCuotas.getAnio());
 			cont++;
-			if (cont == 1) {
-				// verlog.debug("fecha inicial" + mes + "/" + tbConvenioCuotas.getAnio());
-			}
+			
 			listaCuotas.add(cuota);
 			montoSaldoTmp = montoSaldoTmp.subtract(montoCuota);
 			montoAmortizado = montoAmortizado.add(montoCuota);

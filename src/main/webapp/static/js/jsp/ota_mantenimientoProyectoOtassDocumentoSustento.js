@@ -67,7 +67,6 @@ function asignatEventosMPODS_OTA(){
     
     $("#txtCodigoDocumentoSustentoMPODS_OTA").change(
 	function(){
-            console.log("pk");
         }
     );
 }
@@ -142,22 +141,6 @@ function verificarDatosMPODS_OTA(){
 
 //PARA PODER ENVIAR EL BASE64 DE UN ARCHIVO EN UN METODO DE ENVIO  DE DATOS USANDO AJAX, DENTRO DE LA FUNCION ONLOAD SE DEBE LLAMA A LA FUNCION AJAX DONDE SE ENCIARAN LOS DATOS Y DONDE SE PODRA RECIBIR EL ARCHIVOBASE64, 
 //SI SE QUIERE CARGAR EL ARCHIVO Y LUEGO LLAMAR AL AJAX EL VALOR DE archivoBase64 SERA NULO.
-
-/*var archivoBase64;
-function registrarMPODS_OTA_0(){    
-    var archivos = document.getElementById('archivoMPODS_OTA').files;
-    if (!archivos.length) { alert('Seleccione Archivo!'); return; }
-    var archivo = archivos[0];
-    var reader = new FileReader();
-    reader.onload = function(event){
-        archivoBase64 = event.target.result;
-        console.log("archivoBase64_1: " + archivoBase64);        
-        registrarMPODS_OTA();
-    };
-    console.log("archivoBase64_2: " + archivoBase64);   
-    reader.readAsDataURL(archivo);
-    console.log("archivoBase64_3: " + archivoBase64);
-}*/
 function registrarMPODS_OTA(){    
     var data = {
         registrarActualizar: ($("#btnRegistrarMPODS_OTA").attr("value") == "REGISTRAR")? 1 : 2, //1: REGISTRAR : ACTUALIZAR
@@ -235,7 +218,6 @@ function cargarUltimoDocumentoSustentoMPODS_OTA(idMetaDetalle, idBienServicioDet
     ajaxGeneralMejorado(["mensajeDetalleMPODS_OTA", "CONSULTANDO..."], ".clsBtnMPODS_OTA", null, "buscarUltimoDocumentoSustento.htm", {idMetaDetalle:idMetaDetalle, idBienServicioDetalle:idBienServicioDetalle},
         function(){ $("#txtIdMetaDetalleMPODS_OTA").val(idMetaDetalle); $("#txtIdBienServicioDetalleMPODS_OTA").val(idBienServicioDetalle); },
         function(datar, lblMje){ejecutarSuccessDefaultMejorado(lblMje, datar, function(mensaje, data){
-                console.log("======= buscarUltimoDocumentoSustento");
                 dataJson = JSON.parse(data);                 
                 asignarValorAC("#txtIdTipoDocumentoOrigenTMPODS_OTA", "#txtDesTipoDocumentoOrigenTMPODS_OTA", dataJson.idTipoDocumentoOrigenT);
                 $("#txtCodigoDocumentoOrigenMPODS_OTA").val(dataJson.codigoDocumentoOrigen);

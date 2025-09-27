@@ -409,7 +409,6 @@ function solicitarReaperturaProxMes_PRF() {
         },
         URL: "solicitudReaperturaProxMes.htm"
     };
-    console.log("pmes");
     solicitarServicioReapertura_PRF(solicitud);
 }
 
@@ -422,7 +421,6 @@ function solicitarReaperturaPagoHoy_PRF() {
         },
         URL: "solicitudReaperturaSimple.htm"
     };
-    console.log("hoy");
     solicitarServicioReapertura_PRF(solicitud);
 }
 function noSolicitarReapertura_PRF() {

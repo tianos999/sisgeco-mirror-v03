@@ -924,7 +924,6 @@ function cargarRecibosRedDigitalOtraRDRD_Con(indice) {
         ejecutarSuccessDefault(datar, function (msg, data) {
             var datajson = JSON.parse(decodificaHtml(datar));
             var datos = JSON.parse(datajson.data);
-            console.log(datos);
             if (datos != "") {
                 cargarRecibosRedDigitalRDRD_Con(datos);
                 $("#mensajeRegistrarRDRD_Con").html("<span class='lbinfo2'>SE CARGARON RECIBOS CORRECTAMENTE</span>");

@@ -206,8 +206,6 @@ function crearComponentesRFC_Cat() {
                     asignarValorAC("#txtIdTipoObservacionRFCI_Cat", "#txtDescTipoObservacionRFCI_Cat", '');
                 }
                 break;
-            default :
-                console.log("TIPO DE OBSERVACION NO ESPECIFICADO");
         }
     }, null, "9065");
     crearTablaUnidadesUsoRFC_Cat();
@@ -1488,13 +1486,11 @@ function guardarFichaCatastralRFC_Cat() {
         });
     }, function () {
         desbloqueaContenedor($("#divFichaCatastralRFC_Cat"));
-        console.log("Error");
     }, function () {
         adcoui("#btnGuardarRFC_Cat", !exito);
         adcoui("#btnRegresarRFC_Cat", true);
         adcoui("#btnImprimirRFC_Cat", exito);
         desbloqueaContenedor($("#divFichaCatastralRFC_Cat"));
-        console.log("Completado");
     });
 }
 

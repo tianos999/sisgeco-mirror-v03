@@ -120,8 +120,6 @@ function after_ready_mac_simuladorCovenio(listaCategorias, tam, listaTipoConveni
     $("#btnVerificarTipoConvenioSuministro_SC_MAC").button();
 
     saltoSiguiente("#txtSuministro_SCR_Mac", "#txtMonto_SCR_Mac");
-//    saltoSiguiente("#txtIdTipoConvenio_SC_Mac", "#txtMonto_SCR_Mac");
-//    saltoSiguiente("#btnVerificarTipoConvenioSuministro_SC_MAC", "#txtMonto_SCR_Mac");
     saltoSiguiente("#txtMonto_SCR_Mac", "#txtMontoInicialSCR_Mac");
     saltoSiguiente("#txtMontoInicialSCR_Mac", "#txtNumCuotasSCR_Mac");
     saltoSiguiente("#txtNumCuotasSCR_Mac", "#txtCuotaFijaSCR_Mac");
@@ -177,9 +175,7 @@ function after_ready_mac_simuladorCovenio(listaCategorias, tam, listaTipoConveni
         $("#txtSuministro_SCR_Mac").focus();
         adcoui("#btnImprimirSimulacionConvenioSCR_Mac", false);
     });
-//    $("#lblTasaSCR_Mac").html(tam_tasaSCR_Mac);
     $("#txtTasa_SCR_Mac").val(tam_tasaSCR_Mac);
-//    $("#txtTasa_SCR_Mac").val(0.00);
     adcoui("#btnImprimirSimulacionConvenioSCR_Mac", false);
     buscaEscogeSuministro({
         input: '#txtSuministro_SCR_Mac'
@@ -227,7 +223,6 @@ function calcularImportesConvenioSCR_Mac() {
     var existeNumCuota = ($("#txtNumCuotasSCR_Mac").val() != "" ? true : false);
     var existeCuotaFija = ($("#txtCuotaFijaSCR_Mac").val() != "" ? true : false);
     var saldoAFinanciar = Number($("#lblSaldoAFinanciarSCR_Mac").html());
-//    var tasa = Number($("#lblTasaSCR_Mac").html());
     var tasa = Number($("#txtTasa_SCR_Mac").val());
     if (existeNumCuota) {// CALCULA CUOTA FIJA
         var numCuotas = Number($("#txtNumCuotasSCR_Mac").val());
@@ -285,49 +280,6 @@ function generarSimulacionCuotasConvenio(monto, cuotaInicial, saldoFinanciar, nu
     });
 }
 
-//function cargarValoresTablaConvenio(monto, cuotaInicial, saldoFinanciar, numCuotas, cuotaFija, tasa) {
-//    $("#tablaSimulacionConvenio").clearGridData();
-//    var cuotas = [];
-//    var sumaCapital = 0;
-//    if (numCuotas > 0 && cuotaFija > 0) {
-//        var fecha = new Date();
-//        var cuota = new Object();
-//        cuota.id = "000";
-//        cuota.numCuota = "CUOTA INICIAL";
-//        cuota.periodo = ("00" + (fecha.getMonth() + 1)).slice(-2) + "/" + fecha.getFullYear();
-//        cuota.capital = cuotaInicial.toFixed(2);
-//        cuota.intereses = 0;
-//        cuota.totalCuota = cuotaInicial.toFixed(2);
-//        cuotas.push(cuota);
-//        fecha.setMonth(fecha.getMonth() + 1);
-//        var capital = saldoFinanciar;
-//        for (var i = 0; i < numCuotas; i++) {
-//            var cuota = new Object();
-//            cuota.id = ("000" + (i + 1)).slice(-3);
-//            cuota.numCuota = "CUOTA " + (i + 1);
-//            cuota.periodo = ("00" + (fecha.getMonth() + 1)).slice(-2) + "/" + fecha.getFullYear();
-//            if (i == (numCuotas - 1)) { //si es la ultima
-//                cuota.capital = Number(saldoFinanciar - sumaCapital).toFixed(2);
-//                cuota.intereses = Number(capital * tasa).toFixed(2);
-//                cuota.totalCuota = Number(Number(cuota.capital) + Number(cuota.intereses)).toFixed(2);
-//            } else {
-//                cuota.intereses = Number(capital * tasa).toFixed(2);
-//                cuota.totalCuota = Number(cuotaFija).toFixed(2);
-//                cuota.capital = Number(cuota.totalCuota - cuota.intereses).toFixed(2);
-//            }
-//            capital = capital - cuota.capital;
-//            fecha.setMonth(fecha.getMonth() + 1);
-//            cuotas.push(cuota);
-//            sumaCapital += Number(cuota.capital);
-//        }
-//        adcoui("#btnImprimirSimulacionConvenioSCR_Mac", true);
-//    } else {
-//        adcoui("#btnImprimirSimulacionConvenioSCR_Mac", false);
-//    }
-//    $("#tablaSimulacionConvenio").setDataJQrid(cuotas);
-//    $("#tablaSimulacionConvenio").trigger('reloadGrid');
-//}
-
 function imprimirSimulacionCuotasConvenio() {
     var suministro = $("#txtSuministro_SCR_Mac").val();
     var montoTotal = $("#txtMonto_SCR_Mac").val();
@@ -336,41 +288,7 @@ function imprimirSimulacionCuotasConvenio() {
     var numCuotas = $("#lblNumCuotasSCR_Mac").html();
     var cuotaFija = $("#lblMontoCuotaSCR_Mac").html();
     var tasa = Number($("#txtTasa_SCR_Mac").val());
-    //var cuotas = JSON.stringify($("#tablaSimulacionConvenio").getGridParam('data'));
     $.download('imprimirSimulacionConvenio.htm', 'filename=reporte&format=pdf&suministro=' + suministro + '&montoTotal=' + montoTotal + '&cuotaInicial=' + cuotaInicial +
             "&saldoFinanciar=" + saldoFinanciar + "&numCuotas=" + numCuotas + "&cuotaFija=" + cuotaFija + "&tasa=" + tasa, "btnImprimirSimulacionConvenioSCR_Mac", "mensaje_SCR_Mac", "DESCARGANDO REPORTE...",
-            //$.download('imprimirSimulacionConvenio.htm', 'filename=reporte&format=pdf&suministro=' + suministro + '&montoTotal=' + montoTotal + '&cuotas=' + encodeURIComponent(cuotas), "btnImprimirSimulacionConvenioSCR_Mac", "mensaje_SCR_Mac", "DESCARGANDO REPORTE...",
             "REPORTE GENERADO CORRECTAMENTE", "OCURRI&Oacute; UN ERROR AL DESCARGAR REPORTE");
 }
-
-//function evaluarConvenioSC_Mac() {
-//    var dataPost = {
-//        numInscripcion: $("#txtSuministro_SCR_Mac").val(),
-//        idTipoSolicitanteConvenio: 1
-//    };
-//    var exito = false;
-//    var url = "verificarDisponibilidadConvenio.htm";
-//    ajaxGeneral(url, dataPost, function () {
-//        adcoui("#btnVerificarTipoConvenioSuministro_SC_MAC", false);
-//        setMensaje("#mensaje_SCR_Mac", "VERIFICANDO DISPONIBILIDAD...", 1);
-//    }, function (datar) {
-//        ejecutarSuccessDefault(datar, function (mensaje, data) {
-//            exito = true;
-//            var datare = JSON.parse(data);
-//            setMensaje("#mensaje_SCR_Mac", mensaje, 2);
-//            asignarParametrosGCS_Mac(datare);
-//            $("#lblMinInicialSCR_Mac").html(datare.cuotaInicialMinima);
-//            console.log(datare.cuotaInicialMinima);
-//            $("#lblMaxCuotasSCR_Mac").html(datare.numeroCuotasMaximo);
-//            console.log(datare.numeroCuotasMaximo);
-//        }, function (mensaje) {
-//            setMensaje("#mensaje_SCR_Mac", mensaje, 3);
-//        }, function (mensaje) {
-//            setMensaje("#mensaje_SCR_Mac", mensaje, 4);
-//        });
-//    }, function (a, b, errorThrow) {
-//        setMensaje("#mensaje_SCR_Mac", errorThrow, 4);
-//    }, function () {
-//        adcoui("#btnVerificarTipoConvenioSuministro_SC_MAC", true);
-//    });
-//}

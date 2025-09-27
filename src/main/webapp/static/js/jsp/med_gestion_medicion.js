@@ -290,14 +290,11 @@ function crearTablaTotalGM_Med(){
             {name: 'totalSuministro', index: 'totalSuministros', width: 1.7, align: 'right', sorttype: 'numeric'} // 20
         ],
         onCellSelect: function (rowid, iCol, cellcontent, e) {
-            console.log("rowid: " + rowid); console.log("iCol: " + iCol); console.log("cellContent: " + cellcontent);            
             cargarDetalleGM_Med(rowid, iCol, cellcontent);
-                
         },
         pager: "#pTablaTotalGM_Med",
         viewrecords: true,
         hidegrid: false,
-        //sortable: false,
         caption: "GESTION DE MEDICION"
     });
     insertarColumnaGrupoHeader("#tablaTotalesGM_Med",
@@ -407,31 +404,24 @@ function creaTablaDetalleGM_Med() {
         rowNum: 20, 
         rowList: [10,20,30],
         caption: 'Detalle',
-        //sortname: 'codCatastral',
-        //sortorder: 'asc',        
         scrollrows: false,
         viewrecords: true,
         viewGrid: true,
         multiselect: true,
         pager: $("#pTablaDetalleGM_Med"),      
-        loadComplete: function(){         
-            //console.log("loadComplete");
-            //if($("#hddSelectionAllGM_Med").val() === "true") {
-                //console.log("#hddSelectionAllGM_Med.val(): " + $("#hddSelectionAllGM_Med").val());                
-                $("#cb_"+($("#tablaDetalleGM_Med")[0].id)).attr('checked', $("#hddSelectionAllGM_Med").val() === "true");
-                var ids = $("#tablaDetalleGM_Med").jqGrid('getDataIDs');                
-                var numeroPaginas = $("#tablaDetalleGM_Med").getGridParam('lastpage');
-                var numeroPaginaActual = $("#tablaDetalleGM_Med").getGridParam('page');
-                var numeroFilasPorPagina= $("#tablaDetalleGM_Med").getGridParam('rowNum');
-                
-                for (var i=0; i < ids.length; i++) {                    
-                    var indiceCalculado = Number(i+1) + Number(numeroFilasPorPagina*(numeroPaginaActual-1)) - 1;
-                    if(listaDetalle[indiceCalculado].flagSeleccionado) $("#tablaDetalleGM_Med").jqGrid('setSelection',ids[i], true);                    
-                }
-            //}            
+        loadComplete: function(){             
+	        $("#cb_"+($("#tablaDetalleGM_Med")[0].id)).attr('checked', $("#hddSelectionAllGM_Med").val() === "true");
+	        var ids = $("#tablaDetalleGM_Med").jqGrid('getDataIDs');                
+	        var numeroPaginas = $("#tablaDetalleGM_Med").getGridParam('lastpage');
+	        var numeroPaginaActual = $("#tablaDetalleGM_Med").getGridParam('page');
+	        var numeroFilasPorPagina= $("#tablaDetalleGM_Med").getGridParam('rowNum');
+	        
+	        for (var i=0; i < ids.length; i++) {                    
+	            var indiceCalculado = Number(i+1) + Number(numeroFilasPorPagina*(numeroPaginaActual-1)) - 1;
+	            if(listaDetalle[indiceCalculado].flagSeleccionado) $("#tablaDetalleGM_Med").jqGrid('setSelection',ids[i], true);                    
+	        }           
         },
         onSelectRow: function (id, status) {
-//            console.log("onSelectRow" + " - " + id + " - " + status);
             if (id && id !== lastSel) {
                 jQuery("#tablaDetalleGM_Med").saveRow(lastSel, true, 'clientArray');
                 jQuery("#tablaDetalleGM_Med").editRow(id, true);
@@ -440,12 +430,11 @@ function creaTablaDetalleGM_Med() {
             seleccionaDeseleccionaFilaTablaDetalleGM_Med(id, status);
         },
         onSelectAll: function(rowid, status){
-//            console.log("onSelectAll" + " - " + rowid + " - " + status);
             $("#hddSelectionAllGM_Med").val(status);
             seleccionaDeseleccionaTodoTablaDetalleGM_Med(status);
         },
         ondblClickRow:function(rowid, iRow, iCol, e){
-            console.log("rowid: " + rowid); console.log("iRow: " + iRow); console.log("iCol: " + iCol);
+			
         } 
     });  
     $.addBtnImprimir("#tablaDetalleGM_Med");
@@ -496,7 +485,6 @@ function creaTablaSeguimientoGM_Med() {
             lastSel = id;
         },
         ondblClickRow:function(rowid, iRow, iCol, e){
-            console.log("rowid: " + rowid); console.log("iRow: " + iRow); console.log("iCol: " + iCol);
         } 
     });
     
@@ -918,49 +906,18 @@ function obtenerSuministrosTablaArchivoGM_Med(){
 }
 
 function seleccionaDeseleccionaTodoTablaDetalleGM_Med(check){
-    
     for(var i in listaDetalle) listaDetalle[i].flagSeleccionado = check;  
-    //console.log("listaDetalle: " + listaDetalle.toSource());
-    
-//    var c = 0;
-//    for(var i in listaDetalle){
-//        if(listaDetalle[i].flagSeleccionado) c++;
-//    }    
-//    console.log("cantidadSeleccionados1: " + c);
-    
 }
 
 function seleccionaDeseleccionaFilaTablaDetalleGM_Med(numeroFila, check){
-        
-    /* primera version */
-    /*
-    var fila = $("#tablaDetalleGM_Med").getRowData(numeroFila);
-    var numInscripcion = fila.numInscripcion;
-    for(var i in listaDetalle)
-        if(listaDetalle[i].numInscripcion.toString() === numInscripcion) listaDetalle[i].flagSeleccionado = check;           
-    //console.log("listaDetalle: " + listaDetalle.toSource());
-    */
-    
     var numeroPaginas = $("#tablaDetalleGM_Med").getGridParam('lastpage');
     var numeroPaginaActual = $("#tablaDetalleGM_Med").getGridParam('page');
     var numeroFilasPorPagina= $("#tablaDetalleGM_Med").getGridParam('rowNum');
     var indiceCalculado = Number(numeroFila) + Number(numeroFilasPorPagina*(numeroPaginaActual-1)) - 1;
-    //console.log("numeroPaginas: " + numeroPaginas + " - numeroPaginaActual:" + numeroPaginaActual + " - numeroFilasPorPagina: " + numeroFilasPorPagina + " - indiceCalculado: "+ indiceCalculado);
     listaDetalle[indiceCalculado].flagSeleccionado = check;
-    
-//    console.log("Seleccionados: ");
-//    var c = 0;
-//    for(var i in listaDetalle) {
-//        if(listaDetalle[i].flagSeleccionado) {
-//            console.log("i: " + i + " - "+ listaDetalle[i].toSource());
-//            c++;
-//        }        
-//    }
-//    console.log("cantidadSeleccionados2: " + c);    
 }
 
 function seleccionarPeriodosGM_Med(mesActual, anioActual, listaMes, listaAnio){
-    // objPeriodo.listaMes objPeriodo.listaAnio objPeriodo.periodo.anio objPeriodo.periodo.mes
     $(".clPeriodoGM_Med").each(function(){
         
         var flagTxtEsMEs = (this.id.toString()).indexOf("Mes") !== -1;                        
@@ -972,7 +929,6 @@ function seleccionarPeriodosGM_Med(mesActual, anioActual, listaMes, listaAnio){
         if(periodoMesActualTxt <= 0) periodoMesActualTxt = 12 - Math.abs(periodoMesActualTxt);        
         periodoMesActualTxt = periodoMesActualTxt >= 10 ? periodoMesActualTxt : "0" + periodoMesActualTxt;        
         asignarValorAC("#"+this.id, "#txtHPeriodoGM_Med", flagTxtEsMEs ? periodoMesActualTxt: periodoAnioActual);
-        
     });
 }
 

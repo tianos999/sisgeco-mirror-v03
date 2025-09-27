@@ -568,7 +568,6 @@ function asignarDatosRRA_Mac(data) {
         $("#btnResolucionExtemporaneoRRA_Mac").hide();
         $("#btnImprimirFormato9RRA_Mac").show();
     }
-    //console.log("fechaHora "+ data.fechaHoraReclamo);console.log(new Date(data.fechaHoraReclamo.split(" ",1)));console.log(convierteFormatoFecha(new Date(data.fechaHoraReclamo.split(" ",1)),"dd/mm/yyyy"));
     $("#lblFechaReclamoRRA_Mac").html(data.fechaReclamo);
     $("#lblRecReconsideracionRRA_Mac").html(data.numRecursoReconsideracion==0?"NO TIENE":data.numRecursoReconsideracion);
     $("#lblNumNegociacionRRA_Mac").html(data.numNegociacion);

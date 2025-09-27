@@ -143,7 +143,6 @@ function crearTablaUsuariosSeleccionPotencialesSPU_VMA() {
                         'volumenPromedio': '',
                         'sel': ''
                     }), function () {
-                        console.log('...');
                     }
                 ]
             }
@@ -266,7 +265,6 @@ function asignarEventosSPU_VMA() {
 function buscarUsuariosSeleccionadosUND() {
     var lista = $("#tblUsuariosSeleccionPotencialesSPU_VMA").getGridParam('data');
     var dataTmp = [];
-    console.log("INICIO buscarUsuariosSeleccionadosUND()");
     for (var i in lista) {
         if (lista[i].sel == "SI") {
             dataTmp.push(lista[i]);

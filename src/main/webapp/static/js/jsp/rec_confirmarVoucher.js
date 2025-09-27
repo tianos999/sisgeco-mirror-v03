@@ -2,7 +2,6 @@ function inicializar_rec_confirmarVoucher(sufijo, listaBancos, listaBancosCtaCte
     crearComponentesCVDD_Rec(sufijo, listaBancos, listaBancosCtaCte);
     asignarEventosCVDD_Rec(sufijo);
     iniciarCVDD_Rec(sufijo, isUsuarioEsSupervisor);
-    console.log(sufijo);
 }
 
 function crearComponentesCVDD_Rec(sufijo, listaBancos, listaBancosCtaCte) {

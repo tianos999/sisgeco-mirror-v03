@@ -1,18 +1,13 @@
 package pojo;
 
-
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
 import lombok.Setter;
 
-import java.time.LocalDate;
-import java.sql.Date;
-import java.time.LocalDate;
-
 @Getter
 @Setter
-public class RegistroCortesDTO {		
+public class RegistroCortesDTO {
 	
 	@NotNull(message = "El numero de corte no puede ser nulo")
     @Min(value = 1, message = "El número de histórico de cortes debe ser mayor a 0")

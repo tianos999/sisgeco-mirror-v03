@@ -141,10 +141,7 @@ function llenarDatosFPR_Mac(objetoReclamo){
     $("#txtHDiasTranscurridosNotificacionUltimaResolucionFPR_Mac").val(objetoReclamo.dias_transcurridos_notificacion_ultima_resolucion);
     
     //LOGICA FINALIZACION
-    console.log("objetoReclamo.flag_reclamo_finalizado: " +  objetoReclamo.flag_reclamo_finalizado);
-    console.log("objetoReclamo.flag_reclamo_para_finalizar: " + objetoReclamo.flag_reclamo_para_finalizar);
     if(objetoReclamo.flag_reclamo_finalizado === true){
-        console.log("1");
         $("#btnFinalizarFPR_Mac").button("option", "disabled", true);
         setMensaje("#mensajeFPR_Mac", "SE ENCONTR\xd3 RECLAMO " + objetoReclamo.num_reclamo + " PERO SE FINALIZ\xd3 SU PROCESO EL D\xcdA " + objetoReclamo.fecha_reclamo_finalizado, 3);
     }

@@ -21,7 +21,6 @@ function inicializar_vma_registro_resultado() {
             $("#mensajeHRUND_Vma").html("<span class='lbFracaso'>CAMPOS FALTANTES: " + mensaje + "</span>");
         } else {
             buscarUsuarioPotencialHR_VMA(1);
-            console.log('buscar');
         }
     });
     $("#btnNuevoHR_VMA").click(function () {
@@ -174,18 +173,16 @@ function llenarHistoricoUND(historico) {
 }
 
 function imprimirResultadoHRVMA(numIspeccion) {
-    console.log('en imprimir ');
     $.download('imprimirRegistroResultadosTomaMuestraUnd.htm', 'filename=reporte&format=pdf&id_corr_desague_industrial_inspeccion=' + numIspeccion, "", "mensajeHRUND_Vma", "GENERANDO TOMA DE MUESTRA", "TOMA DE MUESTRA GENERADA CORRECTAMENTE", "TOMA DE MUESTRA");
 }
 
 function obtenerDatos(dato) {
-    console.log(dato + "====");
+
 }
 
 function guardarHistorialResultadosUND() {
     var data = new Object();
     data.dataInspecciones = JSON.stringify(obtenerDatosParaGuardar());
-    console.log(data.dataInspecciones);
     ajaxGeneral("actualizarEstadoSubirArchivosInspeccionesDesagueIndustrial.htm", data, function () {
         $("#mensajeHRUND_Vma").html("<span class='lbinfo'>REGISTRANDO ESPERE POR FAVOR...</span>");
         $("#btnRegistrarHistorialUndHR_VMA").button("option", "disabled", true);
@@ -212,8 +209,8 @@ function obtenerDatosParaGuardar() {
     for (var i in datos) {
         var miObjetoInspeccionUnd = {};
         if (datos[i].idEstadoInspeccion != ESTADO_DESAGUE_INDUSTRIAL_VMA.TERMINADO) {
-            console.log(datos[i].idInspeccionIndustrial.value);
             miObjetoInspeccionUnd.idCorrDesagueIndustrialInspeccion = datos[i].numInspeccionIndustrial;
+			
             if ((datos[i].urlArchivo).trim() == "") {
                 var objectArchivoBase64 = objectFileBase64("archivoInspeccion_VMA" + datos[i].idArchivo, 'mensajeHRUND_Vma', "archivoInspeccionTxt_VMA" + datos[i].idArchivo);
                 if (objectArchivoBase64 == undefined || objectArchivoBase64 == null) {
@@ -241,7 +238,6 @@ function transformFileToBase64(fila) {
     var archivo = archivos[0];
     var reader = new FileReader();
     var data = $("#tblHistoricoResultadosHR_VMA").getRowData(fila + 1);
-    console.log("data.idInspeccionIndustrial: " + data.idInspeccionIndustrial);
     reader.onload = function (event) {
         document.getElementById("archivoInspeccionTxt_VMA" + fila).value = reader.result;
     };
@@ -257,7 +253,6 @@ function objectFileBase64(idFile, lblMsj, cajaTextoBase64) {
     var archivo = archivos[0];
     var fileTransformToBase64 = {};
     var valorCajaTexto = document.getElementById(cajaTextoBase64).value;
-    console.log("valorCajaTexto: " + valorCajaTexto);
     fileTransformToBase64.archivoBase64 = valorCajaTexto;
     fileTransformToBase64.nombreArchivo = archivo.name;
     fileTransformToBase64.extension = archivo.name.split('.').pop();

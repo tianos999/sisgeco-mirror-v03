@@ -82,9 +82,6 @@ function autoSeleccionaProvinciaDistrito_GISReportes(listaProvincias, usuarioPro
 function after_ready_gis_reportes(parListaAnio, parListaMes, mydataReportesVMA, fechaActual) {
     listaAnioREP_GIS = parListaAnio;
     listaMesREP_GIS = parListaMes;
-
-    console.log('entro');
-
     saltoSiguiente("#txtIdLoteRep_GIS", "#txtIdSubLoteRep_GIS");
     saltoSiguiente("#chkConexCortada_GIS", "#btnGenerarREP_GIS");
     AsignarEventos_GIS(fechaActual);

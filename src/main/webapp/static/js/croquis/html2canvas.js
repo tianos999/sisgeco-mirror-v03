@@ -2874,20 +2874,6 @@
                     newCanvas.width = bounds.width;
                     newCanvas.height = bounds.height;
                     ctx = newCanvas.getContext("2d");
-                    /*
-                    console.log("canvas.width: "+canvas.width);
-                    console.log("canvas.height: "+canvas.height);
-                    console.log("bounds.left: "+bounds.left);
-                    console.log("bounds.top: "+bounds.top);
-                    console.log("bounds.width: "+bounds.width);
-                    console.log("bounds.height: "+bounds.height);                    
-                    var sourceX=350;//variable
-                    var sourceY=388;//variable
-                    var sourceWidth=652;//ancho siempre fijo
-                    var sourceHeight=458;//alto siempre fijo
-                    */
-                    //ctx.drawImage(imageObject,sourceX,sourceY,sourceWidth,sourceHeight,destX,destY,destWidth,destHeight);
-                    //ctx.drawImage(canvas, sourceX, sourceY, sourceWidth, sourceHeight, 0, 0, sourceWidth, sourceHeight);                    
                     ctx.drawImage(canvas, bounds.left, bounds.top, bounds.width, bounds.height, 0, 0, bounds.width, bounds.height);
                     canvas = null;
                     return newCanvas;

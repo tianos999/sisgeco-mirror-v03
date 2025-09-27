@@ -2409,7 +2409,7 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
     try {
       
       String sql = """
-              select cast(count(*)as int) from sp_fa_suministros_sinSecuencia_reparto(
+              select cast(count(*) as int) from sp_fa_suministros_sinSecuencia_reparto(
               :id_provincia,:id_distrito,:id_ciclo);""";
       
       numSuministrosSinSecuenciaLectura = s

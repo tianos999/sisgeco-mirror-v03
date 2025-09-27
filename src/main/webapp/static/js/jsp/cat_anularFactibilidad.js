@@ -158,7 +158,6 @@ function confirmarParametrosAnularFact_Cat() {
     }, function (jqXHR, textStatus, mensaje) {
         $("#mensajeAnularFact_Cat").html(mensaje);
     }, function () {
-        console.log("error");
         $("#txtNumSolicitudAnularFact_Cat").focus();
         adcoui("#btnBuscarAnularFact_Cat", true);
         adcoui("#btnAnularAnularFact_Cat", !exito);

@@ -320,12 +320,9 @@ function buscarReclamoGeNotaReFacRe_fac() {
             $("#txtHNumReclamo_NotaReFacRe_fac").val(numReclamo_Buscar);
             asignarDatosGeNotaReFacRe_fac(dataJSON);
             var listaReciboFacturacion = dataJSON.listaReciboDeReclamo;
-            console.log("data.idTipoReclamoProblema: " + dataJSON.idTipoReclamoProblema);
             if (dataJSON.idTipoReclamoProblema == "31") {//Para consumo atribuible
-                console.log("Es consumo atribuible");
                 llenarTablaRecibosConsumoAtribuible_GeNotaReFacRe_fac(listaReciboFacturacion);
             } else {
-                console.log("No es consumo atribuible");
                 llenarTablaGeNotaReFacRe_fac(listaReciboFacturacion);
             }
             $("#ejecutarReFacRe_fac").button("option", "disabled", false);
@@ -477,11 +474,9 @@ function verificarTipoReclamo_RFI_Fac(data) {
     $("#txtHTipoReclamoProblemaReFacRe_fac").val(data.idTipoReclamoProblema.toString());
     $("#tabsGeNotaReFacRe_fac").tabs({disabled: []});
     if (data.idTipoReclamoProblema.toString() === ID_TIPO_RECLAMO_PROBLEMA.CONSUMO_ATRIBUIBLE_USUARIO_ANTERIOR) {
-        console.log("ES CA");
         $("#tabsGeNotaReFacRe_fac").tabs("option", "selected", 1);
         $("#tabsGeNotaReFacRe_fac").tabs({disabled: [0]});
     } else {
-        console.log("NO ES CA");
         $("#tabsGeNotaReFacRe_fac").tabs("option", "selected", 0);
         $("#tabsGeNotaReFacRe_fac").tabs({disabled: [1]});
     }

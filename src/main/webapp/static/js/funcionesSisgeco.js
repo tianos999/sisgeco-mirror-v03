@@ -1335,7 +1335,6 @@ function ejecutarSuccessDefaultMejorado(lblMje, datar, funcionExito, funcionFrac
 			mensajeSesionExpirada();
 		}
 	} catch (ex) {
-		console.log("error: " + ex);
 		mensaje = msjErrorJSONData;
 		if (funcionErrorException != null) funcionErrorException(mensaje);
 		setMensaje(lblMje, mensaje, 0);
@@ -1409,11 +1408,9 @@ function peticionAjaxSesionInvalida(datar) {
 }
 
 function adButtonDialog(options) {
-	console.log(options);
 	var buttons = $(options.dialog).dialog("option", "buttons");
 	$.each(buttons, function(buttonIndex, button) {
 		if (button.text === options.buttonText) {
-			console.log(button);
 			button.disabled = !options.habilitado;
 		}
 	});
@@ -1734,7 +1731,6 @@ function cargaDatosCliente(listaTipoDoc, tipoDoc, descTipoDoc, doc, btn, mensaje
 
 		var longitud = $(doc).attr("maxlength");
 		if ($(doc).val().length != longitud) {
-			console.log($(doc).val().length + " - " + longitud);
 			$(mensajeDiv).html("<span class='lbFracaso'>DOCUMENTO INV&Aacute;LIDO, DEBE TENER " + longitud + " N&Uacute;MEROS</span>");
 			$(doc).focus();
 			return;
@@ -3039,7 +3035,6 @@ function crearDiagSelSum(tipoDialogo, comp) {
 				function() {
 				}, function() {
 				}, function() {
-					console.log("cc" + comp.dialogo);
 					var contenido = '';
 					crearDialog({
 						escape: true,
@@ -3193,7 +3188,6 @@ function crearDiagSelSum(tipoDialogo, comp) {
 				function() {
 				}, function() {
 				}, function() {
-					console.log("cc" + comp.dialogo);
 					var contenido = '';
 					crearDialog({
 						escape: true,
@@ -3231,7 +3225,6 @@ function crearDiagSelSum(tipoDialogo, comp) {
 				function() {
 				}, function() {
 				}, function() {
-					console.log("cc" + comp.dialogo);
 					var contenido = '';
 					crearDialog({
 						escape: true,
@@ -3718,9 +3711,7 @@ function buscaEscogeGestionCobranza(comp) {
 	var input = comp.input;
 	$(input).keypress(function(event) {
 		var tecla = event.charCode || event.keyCode;
-		if (tecla == 114) { //f3{
-			console.log("comp.input: " + comp.input);
-			console.log("comp.btn: " + comp.btn);
+		if (tecla == 114) {
 			if ($.trim($("#dialogo-seleccionGestionCobranza").html()) == "") {
 				crearDiagSelSum(TIPO_DIALOGO.DIALOG_GESTION_COBRANZA, comp);
 			} else {
@@ -3846,7 +3837,6 @@ function asignarTAM_SegunCategoria(listCategorias, TAM) {
 }
 
 function fn_alertaSesionTerminar(mensaje) {
-	console.log("fn_alertaSesionTerminar" + mensaje);
 	var divid = "divsesale", divHtml = "<div id=" + divid + "></div>";
 	if ($("#" + divid).length === 0) {
 		var t = 60;
@@ -3874,7 +3864,6 @@ function fn_alertaSesionTerminar(mensaje) {
 				}, 1000);
 			},
 			closeCallback: function() {
-				console.log("Invocada funcion de cierre modal");
 				clearInterval(intervalo);
 				$("#" + divid).remove();
 			},
@@ -3886,7 +3875,6 @@ function fn_alertaSesionTerminar(mensaje) {
 
 function fn_alertaProblemaConectividad(mensaje) {
 	if ($("#div_cierre_sesion").html() != "salir_enlace") {
-		console.log("fn_alertaProblemaConectividad" + mensaje);
 		var divid = "divproblemaconectividad", divHtml = "<div id=" + divid + "></div>";
 		if ($("#" + divid).length === 0) {
 			var t = 60;
@@ -3925,17 +3913,13 @@ function fn_bye() {
 	window.location = 'login.htm';
 }
 function imprimirTicketSegundaVersion(idCorrTicket, duplicado) {
-	console.log("imprimirTicket");
 	ajaxGeneralMejorado(["", ""], null, null, "servicioWeb/imprimirTicket/" + idCorrTicket + ".htm", null, function() { },
 		function(datar, lblMje) {
 			ejecutarSuccessDefaultMejorado(lblMje, datar,
-				function(mensaje, data) { console.log("EXITO: " + mensaje); },
 				function(mensaje, data) {
-					console.log("FRACASO: " + mensaje);
 					imprimirTicketPrimeraVersion(idCorrTicket, duplicado);
 				},
 				function(mensaje) {
-					console.log("EXCEPCION: " + mensaje);
 					imprimirTicketPrimeraVersion(idCorrTicket, duplicado);
 				}
 			);
@@ -3951,9 +3935,7 @@ function imprimirTicket(idCorrTicket, duplicado) {
 			$("#dialog-sisgeco-ticketera-mensaje").text("No se ha podido Imprimir");
 			crearDialogInformacion("#dialog-sisgeco-ticketera", null, 300, 200, "Cerrar", "Sisgeco");
 			$("#dialog-sisgeco-ticketera").dialog("open");
-			//console.log("No se ha podido Imprimir");
 		} else if (rpta == "IMPOK") {
-			console.log("Impresion Satisfactoria");
 		} else {
 			$("#dialog-sisgeco-ticketera-mensaje").text(rpta);
 			crearDialogInformacion("#dialog-sisgeco-ticketera", null, 300, 200, "Cerrar", "Sisgeco");
@@ -4423,7 +4405,6 @@ function agregarTipoPagoPM(tipoPago, elemento) {
 		}
 	}
 	if (contTipo >= 10) {
-		console.log("HA EXCEDIDO EL LIMITE(10)");
 	} else {
 		var nuevoTipo = new Object();
 		var descripcion;

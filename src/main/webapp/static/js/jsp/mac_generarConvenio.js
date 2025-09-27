@@ -393,7 +393,6 @@ function verificarDatosGCS_Mac() {
     }
 
     if(existenServiciosSelAFacturarGCS_Mac()){
-        console.log("EXISTEN SERVICIOS A FACTURAR");
         if(facturacionServiciosDone===false){
             $("#tabsGeneConveGCS_Mac").tabs({
                 selected :1
@@ -1057,7 +1056,6 @@ function crearTablaServiciosGCS_Mac(){
             //Para que no sea editable
             var corteEjecutado = $("#txtCorteEjecutadoGCS_Mac").html()==='SI';
             var esReapertura = id!==SERVICIOS.SERVICIO_CIERRE_SIMPLE_CONEXION_AGUA_POTABLE;
-            console.log(esReapertura);
             return !esReapertura?!corteEjecutado:true;
         },
         shrinkToFit:false,
@@ -1287,8 +1285,6 @@ function refrescarGCS_Mac(numInscripcion, tipoSolicitante){
             selected: 1
         });
         $("#btnConsultarGCS_Mac").focus();
-    }else{
-        console.log("numInscripcion y/o tipoSolicitante vacios");
     }
 }
 

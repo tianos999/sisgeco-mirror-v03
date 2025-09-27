@@ -6,7 +6,6 @@ function inicia_adminDesagueIndustrialSuministro_CONSULTARDISD_VMA(lista, lista_
 
     crearComponentesCONSULTARDISD_VMA(lista, lista_estado_inspeccion, fechaActual, listaSituacionAguaDatComp, listaMarcoTapaAguaDatComp, listaMaterialDesagueDatComp, listaUbicacionCajaDesagueDatComp, listaEstado, listaTipoCaja, listaTipoTomaMuestra);
     asignarEventosCONSULTARDISD_VMA();
-    console.log("estadoInspeccion: "+estadoInspeccion);
     $("#filaEstadoInspeccion_CONSULTARDISD_VMA").hide();
     if ($("#txtidInspeccionCONSULTARDISD_VMA").val() !== 'POR GENERAR'){
         mostrarInspeccionCONSULTARDISD_VMA($("#txtidInspeccionCONSULTARDISD_VMA").val());
@@ -191,5 +190,4 @@ function llenarCamposDatosAnexos_CONSULTARDISD_VMA(tbDesIndInsAne02){
     $("#txtSolidosSedCONSULTARDISD_VMA").val(tbDesIndInsAne02.solidosSedimentables);
     $("#txtTempCONSULTARDISD_VMA").val(tbDesIndInsAne02.temperatura);  
     $("#chkCandidatoCorte_CONSULTARDISD_VMA").attr("checked",tbDesIndInsAne02.flagCandidatoCorte);   
-    console.log("flagCandidatoCorte: "+tbDesIndInsAne02.flagCandidatoCorte);
 }

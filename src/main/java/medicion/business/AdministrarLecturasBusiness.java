@@ -166,7 +166,7 @@ public class AdministrarLecturasBusiness implements AdministrarLecturasBusinessL
 			List<TableBeanBinding_SuministroNoHanSubidoLectura> lista = administrarLecturasDAOLocal.obtenerSuministroQueNoHanSubidoLectura(s, tbPeriodoPK.getIdPeriodoAnio(),tbPeriodoPK.getIdPeriodoMes(), idProvincia, idDistrito, idCiclo);
 			
 			if (lista != null && !lista.isEmpty()) {
-				throw new ExceptionComercial("SE ENCONTRÓ " + lista.size() + " SUMINISTRO(S) QUE NO LE HAN SUBIDO LA(S) LECTURA(S)");
+				throw new ExceptionComercial("SE ENCONTRÓ " + lista.size() + " SUMINISTRO(S) QUE NO LE HAN SUBIDO LA(S) LECTURA(S)  - A002");
 			}
 			
 			rutas: for (TbRutaAvanceMedicion tbRutaAvanceMedicion1 : listaTbRutaAvanceMedicions) {

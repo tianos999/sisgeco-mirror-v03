@@ -418,7 +418,5 @@ function refrescarARNF_Mac(numInscripcion) {
             selected: 1
         });
         $("#btnConsultarARNF_Mac").focus();
-    } else {
-        console.log("numInscripcion y/o tipoSolicitante vacios");
     }
 }

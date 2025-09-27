@@ -48,7 +48,6 @@ function inicializar_mac_buscarDeudaCliente(listaTipoDocSolicitante){
 }
 
 function verificarDocBDC_Mac(){
-    console.log('aqui');
     var longitud = $("#txtDocBusDeuCli_Mac").attr("maxlength");
     var idTipoDocumento=$("#txtIdTipoDocBusDeuCli_Mac").val();
     if(idTipoDocumento!='9'){

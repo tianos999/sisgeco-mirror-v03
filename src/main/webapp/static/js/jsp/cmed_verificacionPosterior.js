@@ -351,7 +351,6 @@ function buscarMedidorCVP_CM(medidorBuscado, contenedor) {
                 ejecutarSuccessDefault(datar, function (mensaje, datare) {
                     var datar = JSON.parse(datare);
                     $("#id_msg_CVP_CM").html(mensaje);
-                    console.log(datar);
                     $("#lblIdMedidorCVP_CM").val(datar.idMedidor);
                     $("#txtNumeroSerieCVP_CM").val(datar.idMedidor);
                     asignarValorAC("#txtIdTipoCertificadoCVP_CM", "#txtDescTipoCertificadoCVP_CM", datar.idTipoCertificadoAprobacionT);

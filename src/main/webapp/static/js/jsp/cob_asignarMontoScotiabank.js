@@ -924,7 +924,6 @@ function cargarRecibosScotiabankOtraRDSB_Con(indice) {
         ejecutarSuccessDefault(datar, function (msg, data) {
             var datajson = JSON.parse(decodificaHtml(datar));
             var datos = JSON.parse(datajson.data);
-            console.log(datos);
             if (datos != "") {
                 cargarRecibosScotiabankRDSB_Con(datos);
                 $("#mensajeRegistrarRDSB_Con").html("<span class='lbinfo2'>SE CARGARON RECIBOS CORRECTAMENTE</span>");

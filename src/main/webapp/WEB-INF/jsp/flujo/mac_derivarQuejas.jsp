@@ -96,9 +96,7 @@
     <div id="dialog-NuevoQuejaDQ_Mac" title="MENSAJE DE CONFIRMACI&Oacute;N"></div>   
 </div>
 <script type="text/javascript">
-      
     $(document).ready(function () {
-        console.log('pepe2'+${idArea});
         inicializar_Mac_derivarQuejas(${listaTipoAreaSolicitud}, '${fechaActual.getFecha()}');
     });
 </script>

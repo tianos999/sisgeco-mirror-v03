@@ -182,7 +182,6 @@ function openTokenizacionVisanet(idPedido, sessionKey, merchantId, userToken) {
         usertoken: userToken,
         action: '#',
         complete: function (params) {
-            console.log("complete test....", params);
             alert(JSON.stringify(params));
         }
     });

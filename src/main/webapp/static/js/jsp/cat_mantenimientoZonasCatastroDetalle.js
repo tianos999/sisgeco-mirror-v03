@@ -286,7 +286,6 @@ function cargarListasTODetalle_Cat() {
         });
     }, null, null, function () {
         obtenerSectorCalidadAgua_Cat("#txtIdSectorCalidadAguaDetalle_Cat", "#txtDescSectorCalidadAguaDetalle_Cat", "#txtIdSectorAguaDetalle_Cat", $("#txtIdProvinciaZonaDetalle_Cat").val(), $("#txtIdDistritoZonaDetalle_Cat").val(), function (idSectorCalidadAgua) {
-            console.log("Se selecciono un sector Calidad");
             obtenerSectorAguaBySectorCalidad_Cat("#txtIdSectorAguaDetalle_Cat", "#txtDescSectorAguaDetalle_Cat", "#txtHoraInicioAtencion_cat", idSectorCalidadAgua, function () {
                 setTimeout(function () {
                     $("#txtIdSectorAguaDetalle_Cat").focus();

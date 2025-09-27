@@ -341,7 +341,6 @@ function buscarENCNDP_Fac(){
                     if(obj.requiereNota){
                         $("#isGenerarNota_ENCNDP_Fac").attr("checked", true);
                     }
-                    console.log("obj.id_servicio: " + obj.id_servicio);
                     if(obj.id_servicio !== parseInt(TIPOSERVICIO.AGUA_DESAGUE) && obj.id_servicio !== parseInt(TIPOSERVICIO.AGUA) && obj.id_servicio !== parseInt(TIPOSERVICIO.DESAGUE)){                        
                         var mensajeSuministroSinservicio = $("#mensajesENCNDP_Fac").html();
                         $("#mensajesENCNDP_Fac").html(mensajeSuministroSinservicio + "<span class=\u0027lbFracaso\u0027>" + "NO TIENE CONSUMOS GENERAdOS EN EL PERIODO SELECCIONADO" + "</span>");                                

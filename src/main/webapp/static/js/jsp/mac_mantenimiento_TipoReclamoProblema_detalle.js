@@ -283,11 +283,9 @@ function cargarComponentesMTRPD_Mac(idCorrTipoReclamoProblema, listas) {
                 $("#cb_is_requiere_inspeccion_MTRP_Mac").attr("checked", tbTipoReclamoProblema.flagRequiereInspeccion);
                 $("#cb_is_requiere_inspeccion_opcional_MTRP_Mac").attr("checked", (tbTipoReclamoProblema.flagRequiereInspeccionOpcional));
                 $("#cb_is_requiere_num_inscripcion_MTRP_Mac").attr("checked", tbTipoReclamoProblema.flagRequiereNumInscripcion);
-                console.log("tbTipoReclamoProblema.flagHabilitado: " + tbTipoReclamoProblema.flagHabilitado)
                 $("#cb_habilitado_MTRP_Mac").attr("checked", tbTipoReclamoProblema.flagHabilitado);
                 $("#descripcion_MTRP_Mac").focus();
                 $("#mensajeMTRPD_Mac").html("<span class='lbinfo2'>ACTUALICE EL TIPO DE RECLAMO</span>");
-
             }, function (msg) {
                 $("#mensajeMTRP_Mac").html(msg);
             }, function (msg) {

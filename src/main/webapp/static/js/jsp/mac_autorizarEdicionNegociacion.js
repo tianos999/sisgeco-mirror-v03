@@ -46,7 +46,6 @@ function asignarEventosAEN_Mac(){
     });
     
     $("#btnNuevoAEN_Mac").click(function(){
-        console.log("click nuevo");
         cargaDinamicoComercial($("#txtHFlujoAEN_Mac").val(), 'recargar', '#divPadreAEN_Mac');
     });
     

@@ -65,7 +65,6 @@ function limpiarVNOTACOBRANZA_Sis() {
 }
 
 function transformarListaDetalleVNOTACOBRANZA_Sis(mydata) {
-    console.log(mydata);
     for (var i in mydata) {
         if (mydata[i].imponible === false && mydata[i].detalle === true) {
             mydata[i].no_imponible = '<div align=right >' + eval(mydata[i].monto).toFixed(2) + '</div>';

@@ -227,11 +227,9 @@ function crearTablaREP_Mac(tabla, pie, data) {
             groupField: ['name']
         },
         onSelectRow: function (rowid, status, e) {
-//            var idInput = $.trim($("#listDuplicados_Mac").getCell(rowid,'duplicado')).split('"')[1];
             var idRadio = $("#tabsREP_Mac input[value='" + rowid + "']").attr("id");
             if (status) {
                 mdch("#" + idRadio, true);
-                console.log("rowid: " + rowid);
                 seleccionarReporteREP_Mac(rowid);
             }
         }
@@ -240,34 +238,6 @@ function crearTablaREP_Mac(tabla, pie, data) {
 }
 
 function asignarEventosREP_Mac(fechaActual) {
-    /*var dates = $("#txt_fechaInicioRep_Mac, #txt_fechaFinRep_Mac").datepicker({
-     changeMonth: true,
-     changeYear: true,
-     numberOfMonths: 1,
-     dateFormat: 'dd/mm/yy',
-     onSelect: function (selectedDate) {
-     var option = this.id == "txt_fechaInicioRep_Mac" ? "minDate" : "maxDate",
-     instance = $(this).data("datepicker");
-     var date = $.datepicker.parseDate(
-     instance.settings.dateFormat ||
-     $.datepicker._defaults.dateFormat,
-     selectedDate, instance.settings);
-     dates.not(this).datepicker("option", option, date);
-     if (this.id == "txt_fechaInicioRep_Mac") {
-     var depart = $.datepicker.parseDate('dd/mm/yy', selectedDate);
-     var sel = $('input[name=bMacREP_MAC]:checked').attr('value');
-     
-     if (sel == '3' || sel == '4')
-     {
-     depart.setDate(depart.getDate() + parseInt('35'));
-     dates.not(this).datepicker("option", "maxDate", depart);
-     }
-     }
-     },
-     beforeShow: function () {
-     //alert("before");
-     }
-     });*/
     $("#txt_fechaInicioRep_Mac").datepicker({
         changeMonth: true,
         changeYear: true,
@@ -684,7 +654,6 @@ function seleccionarReporteREP_Mac(sel) {
             completaValores_Mac([0, 1]);
             arrayParameters_Mac = arrayComponentes_Mac;
             agregaComponentesNoObligatoriosMac([0, 1, 2]);
-            console.log(arrayParameters_Mac);
             saltoSiguiente("#txt_fechaInicioRep_Mac", "#txt_fechaFinRep_Mac");
             saltoSiguiente("#txt_fechaFinRep_Mac", "#btnGenerarREP_MAC");
             autoSeleccionaProvinciaDistrito_MacReportes(listaProvincias, usuarioProvincia, usuarioDistrito, "#txt_fechaInicioRep_Mac", true);
@@ -700,7 +669,6 @@ function seleccionarReporteREP_Mac(sel) {
             completaValores_Mac([0, 1, 18]);
             arrayParameters_Mac = arrayComponentes_Mac;
             agregaComponentesNoObligatoriosMac([0, 1]);
-            console.log(arrayParameters_Mac);
             saltoSiguiente("#txt_fechaInicioRep_Mac", "#txt_fechaFinRep_Mac");
             saltoSiguiente("#txt_fechaFinRep_Mac", "#btnGenerarREP_MAC");
             autoSeleccionaProvinciaDistrito_MacReportes(listaProvincias, usuarioProvincia, usuarioDistrito, "#txt_fechaInicioRep_Mac", true);
@@ -739,7 +707,6 @@ function seleccionarReporteREP_Mac(sel) {
             $("#rbDA_Fecha_Reclamo_rbTipoFechaRefacturacion").prop("checked", true);
             arrayParameters_Mac = arrayComponentes_Mac;
             agregaComponentesNoObligatoriosMac([0, 1, 12]);
-            //console.log(arrayParameters_Mac);
             saltoSiguiente("#txt_fechaInicioRep_Mac", "#txt_fechaFinRep_Mac");
             saltoSiguiente("#txt_fechaFinRep_Mac", "#btnGenerarREP_MAC");
             autoSeleccionaProvinciaDistrito_MacReportes(listaProvincias, usuarioProvincia, usuarioDistrito, "#txt_fechaInicioRep_Mac", true);
@@ -757,7 +724,6 @@ function seleccionarReporteREP_Mac(sel) {
             completaValores_Mac([23]);
             arrayParameters_Mac = arrayComponentes_Mac;
             agregaComponentesNoObligatoriosMac([0, 1, 13, 14, 15, 16]);
-            //console.log(arrayParameters_Mac);
             saltoSiguiente("#txt_fechaInicioRep_Mac", "#txt_fechaFinRep_Mac");
             saltoSiguiente("#txt_fechaFinRep_Mac", "#btnGenerarREP_MAC");
             autoSeleccionaProvinciaDistrito_MacReportes(listaProvincias, usuarioProvincia, usuarioDistrito, "#txt_fechaInicioRep_Mac", true);
@@ -774,7 +740,6 @@ function seleccionarReporteREP_Mac(sel) {
             completaValores_Mac([23]);
             arrayParameters_Mac = arrayComponentes_Mac;
             agregaComponentesNoObligatoriosMac([0, 1, 13, 14, 15, 16]);
-            console.log(arrayParameters_Mac);
             saltoSiguiente("#txt_fechaInicioRep_Mac", "#txt_fechaFinRep_Mac");
             saltoSiguiente("#txt_fechaFinRep_Mac", "#btnGenerarREP_MAC");
             autoSeleccionaProvinciaDistrito_MacReportes(listaProvincias, usuarioProvincia, usuarioDistrito, "#txt_fechaInicioRep_Mac", true);
@@ -788,7 +753,6 @@ function seleccionarReporteREP_Mac(sel) {
             mdch("#rbtRadioLugarFechaReclamo_Rep_Mac", true);
             completaValores_Mac([0, 1, 3, 4]);
             arrayParameters_Mac = arrayComponentes_Mac;
-            console.log(arrayParameters_Mac);
             saltoSiguiente("#txt_fechaInicioRep_Mac", "#txt_fechaFinRep_Mac");
             saltoSiguiente("#txt_fechaFinRep_Mac", "#btnGenerarREP_MAC");
             autoSeleccionaProvinciaDistrito_MacReportes(listaProvincias, usuarioProvincia, usuarioDistrito, "#txt_fechaInicioRep_Mac", true);
@@ -805,7 +769,6 @@ function seleccionarReporteREP_Mac(sel) {
             mdch("#rbtRadioLugarFechaReclamo_Rep_Mac", true);
             completaValores_Mac([0, 1, 3, 4]);
             arrayParameters_Mac = arrayComponentes_Mac;
-            console.log(arrayParameters_Mac);
             saltoSiguiente("#txt_fechaInicioRep_Mac", "#txt_fechaFinRep_Mac");
             saltoSiguiente("#txt_fechaFinRep_Mac", "#btnGenerarREP_MAC");
             autoSeleccionaProvinciaDistrito_MacReportes(listaProvincias, usuarioProvincia, usuarioDistrito, "#txt_fechaInicioRep_Mac", true);
@@ -1268,7 +1231,6 @@ function generarReporteMAC() {
     $("#mensaje_MAC_REP").val("");
     $("#txtIdProvinciaRep_Mac_H").val($("#txtIdProvinciaRep_Mac").val());
     $("#txtIdDistritoRep_Mac_H").val($("#txtIdDistritoRep_Mac").val());
-    //console.log("arrayComponentes_Mac: " + arrayComponentes_Mac.toSource());
     var mensaje = evaluarCamposVacios(arrayComponentes_Mac, null, true);
     if ($.trim(mensaje).length != 0) $("#mensaje_MAC_REP").html("<span class='lbFracaso'>CAMPOS FALTANTES: " + mensaje + "</span>");
     else descargarReporteMAC();
@@ -1276,7 +1238,6 @@ function generarReporteMAC() {
 
 function descargarReporteMAC() {
     var dataPost = getDataPostREP_Mac();
-    console.log(dataPost);
     ajaxGeneral("verificarReportesMac.htm", dataPost,
             function () {
                 $("#btnGenerarREP_MAC").button("option", "disabled", true);

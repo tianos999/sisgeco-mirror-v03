@@ -90,7 +90,6 @@ function asignarEventosGRS_COB(){
             var c = 0;
             var dataObtenida = $("#list_tabla_PrevioReaperturasSuministrosGRS_COB").getGridParam('data');
             for(var i in dataObtenida) if (dataObtenida[i].sel == "SI") c++;
-            console.log("C: " + c);
             if(c == 0) $("#mensa1GRS_COB").html("<span class='lbFracaso'> NO HA SELECCIONADO NINGUN SUMINISTRO </span>");
             else $("#dialog-generarReaperturasSuministros_COB").dialog("open");
         }
@@ -297,7 +296,6 @@ function generarReaperturasSuministrosGRS_COB(){
     var dataObtenida = $("#list_tabla_PrevioReaperturasSuministrosGRS_COB").getGridParam('data');
     for(var i in dataObtenida){
         if (dataObtenida[i].sel == "SI") {
-            console.log("dataObtenida[i].numInscripcion : " + dataObtenida[i].numInscripcion);
             suministrosParaReaperturas_COB.push({
                     numIncripcion:dataObtenida[i].numInscripcion, 
                     idMedidor: dataObtenida[i].idMedidor

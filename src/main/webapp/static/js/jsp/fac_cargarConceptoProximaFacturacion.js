@@ -228,7 +228,6 @@ function buscarSuministroCCPF_Fac() {
                     adcoui("#btnGuardarCargosCCPF_Fac", false);
                 }, function (mensaje, data) {
                     setMensaje("#mensajeCCPF_Fac", mensaje, 3);
-                    console.log(data);
                     if (data != "") {
                         var jSonData = JSON.parse(data);
                         llenaDatosSuministroCCPF_Fac(jSonData.suministro);

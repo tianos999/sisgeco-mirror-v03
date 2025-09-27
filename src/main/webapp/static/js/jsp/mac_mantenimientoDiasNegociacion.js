@@ -591,7 +591,6 @@ function muestraDialogoInformacionDiaNegociacionMDNeg_Mac(date){
     buscarDiaNegociacionMDNeg_Mac();
 }
 function buscarDiaNegociacionMDNeg_Mac(){
-    console.log("buscarDiaNegociacion: ");
     var data = {
         corrLocalidad: $("#txtIdLocalidadMDNeg_Mac").val(),
         fecha: $("#txtFechaNumInsNegDNeg_Mac").val()        

@@ -280,12 +280,9 @@ function notificarUsuarioPotenciaNPU_VMA() {
             cambiarEstadosTabla($("#txtSuministroNPU_VMA").html());
         }, function (msg) {
             $("#mensajeNotificadoNPU_VMA").html(msg);
-            console.log('aqui');
             $("#btnNotificarPotencialesNPU_VMA").button("option", "disabled", false);
-            // gotoHead();
         }, function (msg) {
             $("#mensajeNotificadoNPU_VMA").html(msg);
-            //gotoHead()
         });
     }, function () {}, function () {});
 }

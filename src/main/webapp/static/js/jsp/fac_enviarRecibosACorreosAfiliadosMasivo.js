@@ -129,11 +129,9 @@ function ejecutarAjax_MantenerSesionActiva_ERCorreoAfiliadosMasivo() {
         type: 'POST',
         data: {},
         success: function (data, textStatus, jqXHR) {
-            console.log(data);
             var datas = JSON.parse(data);
         },
         error: function (jqXHR, textStatus, errorThrown) {
-            console.log("OCURRIO UN ERROR");
         },
         complete: function () {
             

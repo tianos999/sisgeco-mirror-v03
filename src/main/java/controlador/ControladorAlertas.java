@@ -204,26 +204,10 @@ public class ControladorAlertas {
   public String cargarMensajesUsuarioWS(String usuario) {
     TO_Respuesta respuesta = new TO_Respuesta();
     try {
-      // List<TbUsuario> tempUsuarios = myGestionDelegate.retonarTodosUsuarios();
-      // if (!tempUsuarios.isEmpty()) {
       List<TO_Mensaje_Usuario> mensajes = administrarAlertas.cargarMensajesUsuario(usuario);
-
-      // for (TO_Mensaje_Usuario tomu : mensajes) {
-      // for (TbUsuario tu : tempUsuarios) {
-      // if (tu.getIdUsuario().equals(tomu.getId_usuario_origen())) {
-      // tomu.setId_usuario_origen(tu.getNombreCalculado());
-      // break;
-      //// }
-      // }
-      // }
       respuesta.setData(JSONSerializer.toJSON(mensajes).toString());
       respuesta.setId(TO_Respuesta.EXITO);
       respuesta.setMensaje("WEBSOCKET:1000:Mensajes cargados exitosamente");
-      // } else {
-      // respuesta.setId(TO_Respuesta.FRACASO);
-      // respuesta.setMensaje("WEBSOCKET:1000:No se pudo entregar el mensaje");
-      // }
-
     } catch (Exception ex) {
       respuesta.setId(TO_Respuesta.ERROR_EXCEPCION);
       respuesta.setMensaje(ex.toString());

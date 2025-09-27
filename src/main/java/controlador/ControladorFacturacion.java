@@ -315,7 +315,6 @@ public class ControladorFacturacion {
       fis.close();
       if (miFile.exists()) {
         verlog.debug("Proceso concluido de generacion de archivo sqlite");
-        // verlog.debug("SE ELIMIN&Oacute; ARCHIVO COMPRIMIDO TEMPORAL: " + miFile.delete());
       }
     } catch (Exception e) {
       e.printStackTrace();

@@ -248,7 +248,6 @@ function agregarDescripcionRASQ_Mac() {
 function delDescripcionRQ_Mac(id) {
     var estadoArticulo = $("#tablaDescripcionRQ_Mac").jqGrid('getCell', id, 'estado');
     verificarEstadoArticulo(estadoArticulo, 0);
-    console.log("estadoArticulo = " + estadoArticulo);
     $("#tablaDescripcionRQ_Mac").delRowData(id);
     $("#tablaDescripcionRQ_Mac").trigger('reloadGrid');
     $("#txtAreaDescripcionASQ_Mac").focus();
@@ -257,23 +256,19 @@ function delDescripcionRQ_Mac(id) {
 function verificarEstadoArticulo(id, opcion) {//opcion 0 quitar, 1 agregar, 
     switch (id) {
         case '1':
-            console.log("anterior tieneFundado=" + tieneFundado);
             if (opcion == 0) {
                 tieneFundado--;
             } else {
                 tieneFundado++;
             }
-            console.log("nuevo tieneFundado=" + tieneFundado);
             break;
         case '2':
         case '4':
-            console.log("anterior tieneInfundado_Nulidad=" + tieneInfundado_Nulidad);
             if (opcion == 0) {
                 tieneInfundado_Nulidad--;
             } else {
                 tieneInfundado_Nulidad++;
             }
-            console.log("nuevo tieneInfundado_Nulidad=" + tieneInfundado_Nulidad);
             break;
         default :
             break;

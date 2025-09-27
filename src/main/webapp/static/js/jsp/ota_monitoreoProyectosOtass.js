@@ -1,4 +1,3 @@
-
 function  ready_ota_monitoreoProyectosOtass() {    
     crearComponentesMonPO_OTA();
     asignarEventosMonPO_OTA();
@@ -187,100 +186,15 @@ function buscarVisitasMonPO_OTA(idProvincia, idDistrito, idProyectoOtass, idActi
     }
     ajaxGeneralMejorado(["mensajeVisitasMonPO_OTA", "BUSCANDO..."], ".clsBtnMonPO_OTA", ["tbVisitasMonPO_OTA", 0], "buscarVisitas.htm", data, function(){}, 
     function(datar, lblMje){ ejecutarSuccessDefaultMejorado(lblMje, datar, function(mensaje, data){});});        
-//    ajaxGeneral("buscarVisitas.htm",{        
-//        idProvincia: idProvincia,        
-//        idDistrito: idDistrito,
-//        idProyectoOtass: idProyectoOtass,
-//        idActividad: idActividad,
-//        fechaInicio: fechaInicio,
-//        fechaFin: fechaFin,
-//        numInscripcion: numInscripcion,
-//        idPersona: idPersona
-//    }, function(){     
-//        ponerMensajeMonPO_OTA("");
-//        limpiarTodasTablasMonPO_OTA();
-//        setMensaje("#mensajeVisitasMonPO_OTA", "BUSCANDO...", MSG.INFO);
-//    }, function(datar){
-//        ejecutarSuccessDefault(datar, function(msg,data){
-//            var datat = JSON.parse(data);
-//            setMensaje("#mensajeVisitasMonPO_OTA", msg, MSG.INFO2);
-//            adcoui("#btnGenerarReclamoDesdeSolicitudMonPO_OTA", true);
-//            llenarTablaPadronVisitaMonPO_OTA(datat);
-//        }, function(msg){            
-//            setMensaje("#mensajeVisitasMonPO_OTA", msg, MSG.FRACASO);
-//        }, function(msg){            
-//            setMensaje("#mensajeVisitasMonPO_OTA", msg, MSG.EXCEPTION);
-//        });
-//    }, function(){}, function(){
-//        adcoui("#btnBuscarVisitasMonPO_OTA", true);
-//    });
 }
-/*
-function llenarTablaPadronVisitaMonPO_OTA(data){        
-//    var urlReporte = (window.location.origin.startsWith("http://localhost") ? window.location.origin+"/SistemaComercialEPS/": window.location.origin+"/SISGECO/") + "seguridadComercial/GenerarRep_Mac_Solitud_Servicios_Jasper.htm?filename=DuplicadoSolicitud&tipo=2&format=pdf&duplicado=true&visorpdf&nro_solicitud=";
-//    var urlCuentaCorriente = (window.location.origin.startsWith("http://localhost") ? window.location.origin+"/SistemaComercialEPS/": window.location.origin+"/SISGECO/") + "seguridadComercial/ImprimirCuentaCorriente.htm?filename=reporte&format=pdf&visorpdf&numInscripcion=";
-    var con = 1;
-    for(var i in data) {        
-        data[i].id = con++; // para que se gaurdar cambios hechos en celdas editadas debe haber un id diferente al del multiselect
-        data[i].url = "<a id=\u0027btnVerDocAdjSR"+i+"\u0027 class=\u0027btnTr\u0027 style=\u0027color:blue\u0027 href=\u0027"+data[i].url+"\u0027 target=\u0027_blank\u0027 >VER</a>";
-    }
-    $("#tbVisitasMonPO_OTA").jqGrid('setGridParam', { data: data });
-    $("#tbVisitasMonPO_OTA").trigger('reloadGrid');
-}*/
+
 //================SECCON BUSCAR DETALLE SOLICITUD Y GENERAR RECLAMO
 function limpiarTodasTablasMonPO_OTA(){   
     $("#tbVisitasMonPO_OTA").clearGridData();
-//    limpiarTodasTablasMenosPrincipalMonPO_OTA();
 }
 function ponerMensajeMonPO_OTA(mensaje){
     setMensaje("#mensajeVisitasMonPO_OTA", mensaje, MSG.INFO2);
 }
 function subirArchivoMonPO_OTA(){     
     
-    // SUBIR ARCHIVO EN MODO BASE64 A AWS, FUNCIONA
-    /*
-    var archivos = document.getElementById('archivoMonPO_OTA').files;
-    if (!archivos.length) { alert('Seleccione Archivo!'); return; }
-    var archivo = archivos[0];
-    var reader = new FileReader();
-    reader.onload = function(event){
-        var archivoBase64 = event.target.result;
-        var nombreArchivo = archivo.name;
-        var extension = nombreArchivo.split('.').pop();
-        var contentType = archivo.type; 
-        $.ajax({
-            type: 'POST',
-            url: 'seguridadComercial/subirArchivo.htm',
-            data: 
-            {
-                archivoBase64 : archivoBase64,
-                nombreArchivo : nombreArchivo,
-                extension : extension,
-                contentType: contentType
-            },
-            success: function(response) { console.log("EXITO: " + response); },
-            error: function(error) { console.error("ERROR: " + error); }
-        });
-    };
-    reader.readAsDataURL(archivo);
-    */
-   
-    // METODO CON EL CODIGO ANTERIO PARA ENVIAR BASE 64. 
-    /*
-    cargarArchivoConBase64('archivoMonPO_OTA', 'mensajeVisitasMonPO_OTA', 'subirArchivo.htm', 
-        function(data, mensaje){ console.log("mensaje: " + mensaje); },
-        function(error){ console.log("error: " + error); });  
-    */
-   
-    //subiendo archivo usando formData, funciona
-    /*
-    var arcvhivos = document.getElementById('archivoMonPO_OTA').files;
-    if (!arcvhivos.length) { setMensaje('#mensajeVisitasMonPO_OTA', 'SUBA ARCHIVO...', MSG.FRACASO); return; }
-    var arcvhivo = arcvhivos[0];
-    var formData = new FormData();
-    formData.append('archivo', arcvhivo);
-    
-    ajaxGeneralMejorado(["mensajeVisitasMonPO_OTA", "ENVIANDO..."], null, null, "subirArchivoFormData.htm", formData, function(){}, 
-    function(datar, lblMje){ ejecutarSuccessDefaultMejorado(lblMje, datar, function(mensaje, data){});});  
-    */
 }

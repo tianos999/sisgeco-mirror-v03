@@ -152,7 +152,6 @@
         saltoSiguiente("#txtFechaInicio_mantNS_Seg", "#txtHoraFin_mantNS_Seg");
         saltoSiguiente("#txtHoraFin_mantNS_Seg", "#txtObservacion_mantNS_Seg");
         saltoSiguiente("#txtObservacion_mantNS_Seg", "#btnGuardarNotificacionSisgeco_Seg");
-        console.log(sistemas);
         var sis = sistemas.split(",");
         if (sis[0] == "0") {
             mdch("#chk_seg_todos", true);

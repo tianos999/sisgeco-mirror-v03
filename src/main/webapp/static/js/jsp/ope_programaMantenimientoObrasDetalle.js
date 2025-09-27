@@ -130,7 +130,6 @@ function cargarDatosPrograma_PMYOD_OPE(idCorrPrograma) {
         }, function (datar) {
             ejecutarSuccessDefault(datar, function (msg, data) {
                 var datos = JSON.parse(data);
-                console.log("datos = " + datos[0].id_provincia);
                 $("#txtIdPrograma_PMYOD_OPE").val(idCorrPrograma);
                 $("#txtIdProvincia_PMYOD_OPE").val($.trim(datos[0].id_provincia));
                 $("#txtDescProvincia_PMYOD_OPE").val($.trim(datos[0].desc_provincia));
@@ -204,7 +203,6 @@ function editarActividad_PMYOD_OPE(indice) {
 function llenarTablaActividades_PMYO_OPE(data) {
     $("#tablaActividadesPMYOD_OPE").clearGridData();
     for (var i in data) {
-        //console.log(data[i].fecha_fin);
         if (data[i].fecha_fin == undefined) {
             data[i].fecha_fin = "";
         }

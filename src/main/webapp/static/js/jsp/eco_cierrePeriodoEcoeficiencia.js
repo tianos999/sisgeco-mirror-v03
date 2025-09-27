@@ -67,14 +67,12 @@ function cargarPeriodosEcoeficiencia() {
                     datos[i].flagCerrado = "<input type=\u0027button\u0027 id=\u0027btnCerrarPeriodo" + i + "\u0027 class=\u0027btnTr\u0027 " + "onclick=\u0027confirmarCierrePeriodoEcoeficiencia(" + datos[i].idCorrPeriodoEcoeficiencia + ")\u0027 " + "value=\u0027CERRAR\u0027>";
                 }
             }
-            console.log(JSON.parse(data));
             $("#tablaPeriodoEcoeficiencia").clearGridData();
             $("#tablaPeriodoEcoeficiencia").setDataJQrid(datos);
             $("#tablaPeriodoEcoeficiencia").trigger('reloadGrid');
         }, function (msg) {
         });
     }, null, function () {
-
     });
 }
 

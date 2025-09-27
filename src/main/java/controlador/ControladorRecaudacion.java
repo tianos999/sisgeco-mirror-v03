@@ -989,7 +989,6 @@ public class ControladorRecaudacion {
                             detalleReciboNota.add(new rec_TableBeanBinding_DetalleReciboNota(-1L, -1L, "IGV " + tbNotaTemp.getIgvUtilizado(), tbNotaTemp.getIgvCalculado()));
                             detalleReciboNota.add(new rec_TableBeanBinding_DetalleReciboNota(-1L, -1L, "REDONDEO", tbNotaTemp.getRedondeo()));
                             detalleReciboNota.add(new rec_TableBeanBinding_DetalleReciboNota(-1L, -1L, "TOTAL", tbNotaTemp.getTotalPagoUsuario()));
-                            //verlog.debug("=>" + ((rec_TableBeanBinding_DetalleReciboNota) detalleReciboNota.get(0)).getId_concepto() + "/" + ((rec_TableBeanBinding_DetalleReciboNota) detalleReciboNota.get(0)).getConcepto_cargo() + "/" + ((rec_TableBeanBinding_DetalleReciboNota) detalleReciboNota.get(0)).getMonto_cargado());
 
                             TbSolicitudServicio tbss = delegateMac.buscarSolicitudServicio_DC(tbNotaTemp.getNumSolicitud());//getTbSolicitudServicio().getNumSolicitud()
 
@@ -2964,11 +2963,9 @@ public class ControladorRecaudacion {
                     respuesta.setMensaje("EL SUMINISTRO " + numSuministro + " TIENE " + suministroRecibosPendientes.getListaDocumentosNegocioPendientes().size() + " DOCUMENTOS(S) PENDIENTE(S)");
                     respuesta.setData(JSONSerializer.toJSON(suministroRecibosPendientes).toString());
                 }
-
             } catch (ExceptionRecaudacion e) {
                 respuesta.setId(TO_Respuesta.FRACASO);
                 respuesta.setMensaje("" + e.toString());
-                // verlog.warn("===ERROR EN buscarRecibosFacturacionPendientesSuministro==> " + e.toString(), e);
                 verlog.warn(e.toString(), e);
             } catch (Exception e) {
                 respuesta.setId(TO_Respuesta.ERROR_EXCEPCION);
@@ -4741,7 +4738,6 @@ public class ControladorRecaudacion {
         } catch (ExceptionComercial ec) {
             respuesta.setId(TO_Respuesta.FRACASO);
             respuesta.setMensaje(ec.toString());
-            //verlog.warn("obtenerTO_InfoSuministroParaPago.htm --------- " + ec.getMessage(), ec);
         } catch (Exception e) {
             respuesta.setId(TO_Respuesta.ERROR_EXCEPCION);
             respuesta.setMensaje("EXCEPCI&Oacute;N: " + e.toString());

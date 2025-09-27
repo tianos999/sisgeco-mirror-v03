@@ -95,7 +95,6 @@
     var isProcesoExitoso = ${isProcesoExitoso};
     function getLecturasMalFormatoLCM_Med(){
         var mapaMensajes = ficheroCriticas.mapaMensajesParse;
-        console.log(mapaMensajes);
         var lecturasMalFormato = ficheroCriticas.lecturasMalFormato;
         for(var i in lecturasMalFormato){
             lecturasMalFormato[i].columna = mapaMensajes[lecturasMalFormato[i].columna];

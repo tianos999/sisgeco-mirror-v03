@@ -6701,9 +6701,7 @@ public class ControladorCatastro {
 				rpta.setMensaje(msg);
 				rpta.setId(TO_Respuesta.FRACASO);
 			}
-
 		} catch (Exception e) {
-			// verlog.warn("EXCEPTION", e);
 			rpta.setId(TO_Respuesta.ERROR_EXCEPCION);
 			rpta.setMensaje(e.toString());
 		}

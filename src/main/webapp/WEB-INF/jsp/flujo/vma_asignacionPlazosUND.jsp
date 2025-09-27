@@ -153,6 +153,5 @@
 
     </div>
     <script type="text/javascript">
-        console.log(${listaEstadoSituacional});
         inicializarComponentesAsignacionPlazosUND(${listaEstadoSituacional});
     </script>

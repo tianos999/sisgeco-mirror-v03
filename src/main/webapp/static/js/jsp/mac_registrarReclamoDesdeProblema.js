@@ -58,7 +58,6 @@ function crearComponentesRRDP_Mac(listas){
         function(){
         }, 
         function(cliente,tipoDoc){
-            //console.log("cliente: " + cliente.toSource());
             $("#txtNombresSoliRRDPS_Mac").val(cliente.nombreCliente);
             $("#txtApePatSoliRRDPS_Mac").val(cliente.apellidoPaterno);
             $("#txtApeMatSoliRRDPS_Mac").val(cliente.apellidoMaterno);
@@ -223,8 +222,6 @@ function buscarProblemaRRDP_Mac(){
             $('#tabsRRDP_Mac').tabs({
                 disabled: false
             });
-            console.log("flagIdTipoProblemaReclamoCargadoCorrectamente3: " + flagIdTipoProblemaReclamoCargadoCorrectamente);
-            console.log("mensaje: " + mensaje);
             if(flagIdTipoProblemaReclamoCargadoCorrectamente == true) {
                 setMensaje("#mensajeRRDP_Mac", mensaje , 2);
                 adcoui("#btnRegistrarRRDP_Mac", true);

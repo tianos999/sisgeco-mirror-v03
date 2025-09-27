@@ -505,14 +505,11 @@ function asignarEventosCC_Mac() {
             };
         var urlsData = [];
         if (valch("#radHistoLecturasCC_Mac") || valch("#radHistoConsumosCC_Mac") || valch("#radHistoRefacturacionesCC_Mac") || valch("#radHistoCortesReaperturaCC_Mac") || valch("#radHistoMedidoresCC_Mac") || valch("#radHistoReclamosCC_Mac")||valch("#radHistoAccionesCC_Mac")){
-            //console.log("REP FV");
             urlsData.push(urlsDataFH);
         }
         if (valch("#radCuentaCorrienteCC_Mac") || valch("#radComportamientoComercialCC_Mac") || valch("#radFichaCatastralCC_Mac") || valch("#radHistoLecturasConsumosCC_Mac")){
-            //console.log("REP FH");
             urlsData.push(urlsDataFV);
         }
-        console.log("urlsData.length: " +  urlsData.length);
         if (urlsData.length === 0){
             setMensaje("#mensajeRepAgrupados_Mac", "DEBE SEELECCIONAR AL MENOS UN REPORTE", MSG.FRACASO, true);
         }else{
@@ -1108,9 +1105,8 @@ function imprimirTicketCtaCte(numInscripcion) {
             $("#dialog-sisgeco-ticketera-mensaje").text("No se ha podido Imprimir");
             crearDialogInformacion("#dialog-sisgeco-ticketera", null, 300, 200, "Cerrar", "Sisgeco");
             $("#dialog-sisgeco-ticketera").dialog("open");
-            //console.log("No se ha podido Imprimir");
         } else if (rpta == "IMPOK") {
-            console.log("Impresion Satisfactoria");
+			
         } else {
             $("#dialog-sisgeco-ticketera-mensaje").text(rpta);
             crearDialogInformacion("#dialog-sisgeco-ticketera", null, 300, 200, "Cerrar", "Sisgeco");

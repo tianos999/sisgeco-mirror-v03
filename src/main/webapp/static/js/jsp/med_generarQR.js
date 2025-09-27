@@ -193,16 +193,11 @@ function ejecutarAjax_GENQR() {
         type: 'POST',
         data: {},
         success: function (data, textStatus, jqXHR) {
-            console.log(data);
             var datas = JSON.parse(data);
-//            setMensaje("#mensajeGENQR_Fac", datas.mensaje, MSG.INFO);
         },
         error: function (jqXHR, textStatus, errorThrown) {
-            console.log("OCURRIO UN ERROR");
-//            setMensaje("#mensajeGENQR_Fac", "OCURRIO UN ERROR", MSG.FRACASO);
         },
         complete: function () {
-            // setMensaje("#mensajeGMCRRD", "OCURRIO UN ERROR", MSG.FRACASO)
         }
     };
 
@@ -214,8 +209,5 @@ function ejecutarAjax_GENQR() {
 function clearInterval_GENQR() {
     if (intervalActiboGENQR_Fac != null) {
         clearInterval(intervalActiboGENQR_Fac);
-        console.log("se limpio interval clearInterval_GENQR...");
-    } else {
-        console.log("No se encontro interval clearInterval_GENQR...");
     }
 }

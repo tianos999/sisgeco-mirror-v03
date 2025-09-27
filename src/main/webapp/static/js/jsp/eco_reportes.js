@@ -19,7 +19,6 @@ function inicializar_eco_reportes() {
 function after_ready_eco_reportes(parListaAnio, parListaMes, mydataReportesECO) {
     listaAnioREP_ECO = parListaAnio;
     listaMesREP_ECO = parListaMes;
-    console.log(parListaAnio);
     cargaDataAutoComp(getAniosRep_ECO(), "#txt_id_anioRep_ECO", "#txt_desc_anioRep_ECO", "#btnGenerarREP_ECO", null, null, "20001");
     cargaDataAutoComp(getAniosRep_ECO(), "#txt_id_aniosRep_ECO", "#txt_desc_aniosRep_ECO", "#btnGenerarREP_ECO", null, null, "20001");
     cargaDataAutoComp(getMesesRep_ECO(), "#txt_id_mesRep_ECO", "#txt_desc_mesRep_ECO", "#txt_id_aniosRep_ECO", null, null, "20001");

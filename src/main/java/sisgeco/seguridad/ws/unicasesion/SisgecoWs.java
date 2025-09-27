@@ -47,40 +47,12 @@ public class SisgecoWs {
     } catch (Exception ex) {
       System.err.println("Problema al loguear usuario = " + idUsuario);
     }
-//        try {
-//            if (USUARIO_LOGUEADO == SisgecoWsSpring.getServicioUsuario().getMiGestionDelegateSeguridad().loguearUsuario(idUsuario, cookie)) {
-////                for (SisgecoWs o : connections) {
-////                    if (usuarioId.equals(o.getUsuarioId())) {
-////                        o.end(session);
-////                    }
-////                }
-//                
-//            }
-//        } catch (SQLException ex) {
-//            System.err.println("SisgecoWS.start()-->No se pudo loguear usuario en BD");
-//            ex.printStackTrace(System.err);
-//        }
-    System.err.println("SisgecoWs.start() ->Iniciado Completo Websocket id = " + id);
   }
 
   @OnClose
   public void end(Session session) {
-    System.err.println("Finalizando Websocket id = " + id);
-//        try {
-//            SisgecoWsSpring.conexionesWebSockets.remove(this);
-//        } catch (Exception ex) {
-//            System.err.println("SisgecoWS.end()->connections.remove()");
-//            ex.printStackTrace(System.err);
-//        }
-//        try {
-//            SisgecoWsSpring.getServicioWebsocket().remove(this);
-//        } catch (Exception ex) {
-//            System.err.println("SisgecoWS.end()->miLector.remove()");
-//            ex.printStackTrace(System.err);
-//        }
     try {
       SisgecoWsSpring.getSingleton().quitarSession(cookie, true);
-      //SesionesWs.getInstance().quitarSession(cookie);
     } catch (Exception ex) {
       System.err.println("SisgecoWS.end()->SesionesWs.getInstance().quitarSession()");
       ex.printStackTrace(System.err);
@@ -93,8 +65,6 @@ public class SisgecoWs {
           "SisgecoWS.end()->miBean.getMiGestionDelegateSeguridad().desloguearUsuario()");
       ex.printStackTrace(System.err);
     }
-
-    System.err.println("Finalizado Completo Websocket id = " + id);
   }
 
   @OnMessage

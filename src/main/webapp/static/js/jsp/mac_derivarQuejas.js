@@ -112,7 +112,6 @@ function obtenerDatosQueja(numQueja,idArea)
         ejecutarSuccessDefault(data, 
             function(mensaje, datar){
                 var datare = JSON.parse(datar);
-                console.log(datare);
                 $("#mensajeDQ_Mac").html(mensaje);
                 $("#txtNumQuejaDQ_Mac").val(datare.numQueja);
                 $("#txtNumReclamoProblemaDQ_Mac").val(datare.numReclamoProblema);

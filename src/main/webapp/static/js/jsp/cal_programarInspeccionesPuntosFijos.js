@@ -52,15 +52,12 @@ function inicializar_cal_programarInspeccionesPuntosFijos(listaProvincias, lista
 
 function seleccionar_herramienta_PIPFC() {
     if ($("#select_herramientas_PIPFC").val() > 0) {
-        console.log($("#select_herramientas_PIPFC").val());
         switch ($("#select_herramientas_PIPFC").val()) {
             case '1':
-                console.log($("#select_herramientas_PIPFC").val());
                 document.getElementById('select_herramientas_PIPFC').getElementsByTagName('option')[0].selected = 'selected';
                 $("#dialog-AsignarFrecuenciaTodosPIPFC").dialog("open");
                 break;
             case '2':
-                console.log($("#select_herramientas_PIPFC").val());
                 document.getElementById('select_herramientas_PIPFC').getElementsByTagName('option')[0].selected = 'selected';
                 $("#dialog-AsignarFechaInicioTodosPIPFC").dialog("open");
                 break;
@@ -155,7 +152,6 @@ function crearComponentesPIPF() {
                                     $("#tbDepPenPIPFC").saveRow(lastSel, false, 'clientArray');
                                     return false;
                                 }
-                                console.log("keydown:::" + lastSel + "::" + p);
                                 return p;
                             }
                         }, {
@@ -163,7 +159,6 @@ function crearComponentesPIPF() {
                             fn: function (e) {
                                 $("#tbDepPenPIPFC").saveRow(lastSel, false, 'clientArray');
                                 setSoloNumerosJQ(e.target);
-                                console.log("blur:::" + lastSel);
                             }
                         }
                     ]
@@ -204,10 +199,6 @@ function crearComponentesPIPF() {
                         {
                             type: 'blur',
                             fn: function (e) {
-//                                setTimeout(function () {
-//                                    $("#tbDepPenPIPFC").saveRow(lastSel, false, 'clientArray');
-                                //                                }, T_SMALL);
-                                console.log("blur:::" + lastSel);
                             }
                         }
                     ]
@@ -247,12 +238,9 @@ function asignarEventosPIPF(listaProvincias, listatipofuentes) {
         $("#btnGenerarPIPF").focus();
         setTimeout(function () {
             if (!hayDatosVaciosTablaPtosFijosPIPFC()) {
-                console.log("listo para grabar");
                 $("#mensajePIPF").html("");
                 $("#dialog-ConfirmaGenerarPIPFC").dialog("open");
             } else {
-                console.log("Problemas!");
-                //$("#mensajePIPF").html("<span class='lbFracaso'>ERROR : DEBE COMPLETAR TODOS LOS DATOS</span>");
                 gotoHead();
             }
         }, T_SMALL);
@@ -341,11 +329,9 @@ function buscarPIPF() {
 			      return response.json();
 			    })
 			    .then(data => {
-			      console.log('Resultado:', data);
 				  obtenerListadoPuntosPorDistrito(data);
 			    })
 			    .catch(error => {
-			      console.error('Error al hacer fetch:', error);
 			    });
 }
 
@@ -407,11 +393,9 @@ function cargarParametrosPorDefecto() {
       return response.json();
     })
     .then(data => {
-      console.log('Resultado:', data);
 	  obtenerParametrosPruebas(data);
     })
     .catch(error => {
-      console.error('Error al hacer fetch:', error);
     });
 
 }

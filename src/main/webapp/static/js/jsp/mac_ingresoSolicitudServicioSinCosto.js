@@ -372,14 +372,8 @@ function asignarEventosISSSC_Mac(){
             return;
         }    
         var tipo = 2;
-        console.log($("#txtHIdServicioISSSC_Mac").val());
         var tipoServicio = $("#txtHIdServicioISSSC_Mac").val();
-        $.download('GenerarRep_Mac_Solitud_Servicios_Jasper.htm','filename=SolicitudServicio&tipo='+tipo+'&format=pdf&duplicado=false&numServicio=' + tipoServicio + '&nro_solicitud=' + numSolicitud,"btnImpSolISSSC_Mac","msjISSSC_Mac", "GENERANDO SOLICITUD","SOLICITUD GENERADA CORRECTAMENTE","OCURRIO UN ERROR EL GENERAR RECIBO");
-//        $.downloadReporte("solicitudAccesoServicios.htm", {
-//            numSolicitud:numSolicitud,
-//            tipo:2,
-//            duplicado:false
-//        });                      
+        $.download('GenerarRep_Mac_Solitud_Servicios_Jasper.htm','filename=SolicitudServicio&tipo='+tipo+'&format=pdf&duplicado=false&numServicio=' + tipoServicio + '&nro_solicitud=' + numSolicitud,"btnImpSolISSSC_Mac","msjISSSC_Mac", "GENERANDO SOLICITUD","SOLICITUD GENERADA CORRECTAMENTE","OCURRIO UN ERROR EL GENERAR RECIBO");                    
     });
     
     verificarCambiosAC("#txtIdProvinciaSoliISSSC_Mac", ["#txtDescProvinciaSoliISSSC_Mac","#txtIdDistritoSoliISSSC_Mac","#txtDescDistritoSoliISSSC_Mac",".clPDDepSoliISSSC_Mac","#txtDirSoliISSSC_Mac"], null);

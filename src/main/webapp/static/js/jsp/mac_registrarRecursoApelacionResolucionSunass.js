@@ -352,7 +352,6 @@ function registrarRecursoApelacionResolucionSunass() {
         $("#btnRegistrarRARS_mac").button("option", "disabled", true);
     }, function (datar) {
         ejecutarSuccessDefault(datar, function (mensaje, data) {
-            console.log("mensaje: " + mensaje);
             exito = true;
             setMensaje("#mensajeRARS_Mac", mensaje, 2);
             $("#txtArticuloSAS_Mac").focus();

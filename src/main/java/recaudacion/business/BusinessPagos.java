@@ -1507,19 +1507,12 @@ public class BusinessPagos implements BusinessPagosLocal {
     pcc.getListTbReciboColateralEnConvenio().addAll(listTbReciboColateralAfectados);
     pcc.getListTbReciboFacturacionEnConvenio().addAll(listTbReciboFacturacionAfectados);
     pcc.getListTbNotaCobranzaEnConvenio().addAll(listaNotasCobranzaAfectadas);
-    // verlog.debug("CONVENIOS A ACTUALIZAR");
     verlog.debug(pcc.getListTbConvenio().toString());
-    // verlog.debug("CUOTAS DE CONVENIO A ACTUALIZAR");
     verlog.debug(pcc.getListTbConvenioCuotas().toString());
-    // verlog.debug("RECIBOS DE CONVENIO A ACTUALIZAR");
     verlog.debug(pcc.getListTbConvenioRecibos().toString());
-    // verlog.debug("CARGOS DE LOS RECIBOS DE CONVENIO A ACTUALIZAR");
     verlog.debug(pcc.getListTbConvenioRecibosCargos().toString());
-    // verlog.debug("RECIBOS COLATERALES ASOCIADAS A CONVENIO A ACTUALIZAR");
     verlog.debug(pcc.getListTbReciboColateralEnConvenio().toString());
-    // verlog.debug("RECIBOS FACTURACION ASOCIADAS A CONVENIO A ACTUALIZAR");
     verlog.debug(pcc.getListTbReciboFacturacionEnConvenio().toString());
-    // verlog.debug("NOTAS ASOCIADAS A CONVENIO A ACTUALIZAR");
     verlog.debug(pcc.getListTbNotaEnConvenio().toString());
     return pcc;
   }
@@ -3728,7 +3721,7 @@ public class BusinessPagos implements BusinessPagosLocal {
     rptaRecibo.setId(2);
     String mje;
     Parametro miParam;
-    /// ***************************
+    
     try {
       s = Sesion.getSesionComercial();
       if (!tbReciboFacturacion.getTbSuministro().getHabilitado()

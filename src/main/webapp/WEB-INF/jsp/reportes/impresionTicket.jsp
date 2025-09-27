@@ -72,9 +72,3 @@ ${cadena}
 IMPRESORAS:
 <br>
 ${impresoras}
-
-<script type="text/javascript">
-    console.log("impresionTicket.jsp 5");    
-    console.log("impresoras: " + '${impresoras}');
-</script>
-

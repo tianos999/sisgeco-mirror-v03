@@ -465,7 +465,6 @@ function imprimirDuplicado_DUP_Mac(datar) {
         case '1':
         {
             var tipoServicio = datar.length === 0 ? 0 : datar;
-            console.log("tipoServicio: " + tipoServicio);
             if (tipoServicio == "127"
                     || tipoServicio == "307"
                     || tipoServicio.toString() === SERVICIOS.FACT_AGUA_1a3UU.toString()
@@ -479,10 +478,8 @@ function imprimirDuplicado_DUP_Mac(datar) {
                     || tipoServicio.toString() === SERVICIOS.FACT_DESA_101a500UU.toString()
                     || tipoServicio.toString() === SERVICIOS.FACT_DESA_500aMasUU.toString()) {
                 $.download('GenerarRep_Mac_Solitud_Servicios_Jasper.htm', 'filename=DuplicadoSolicitud&tipo=1&format=pdf&duplicado=true&numServicio=' + tipoServicio + '&nro_solicitud=' + numDup, "btnImpSolISS_Mac", "msjDuplicadosDUP_Mac", "GENERANDO SOLICITUD", "SOLICITUD GENERADA CORRECTAMENTE", "OCURRIO UN ERROR EL GENERAR RECIBO");
-                //$.downloadReporte("solicitudAccesoServicios.htm", {numSolicitud:numDup,tipo:1,duplicado:true});
             } else {
                 $.download('GenerarRep_Mac_Solitud_Servicios_Jasper.htm', 'filename=DuplicadoSolicitud&numServicio=' + tipoServicio + '&tipo=2&format=pdf&duplicado=true&nro_solicitud=' + numDup, "btnImpSolISS_Mac", "msjDuplicadosDUP_Mac", "GENERANDO SOLICITUD", "SOLICITUD GENERADA CORRECTAMENTE", "OCURRIO UN ERROR EL GENERAR RECIBO");
-                //$.downloadReporte("solicitudAccesoServicios.htm", {numSolicitud:numDup,tipo:2,duplicado:true});
             }
             break;
         }

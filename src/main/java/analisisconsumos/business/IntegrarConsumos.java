@@ -21,13 +21,9 @@ public class IntegrarConsumos implements IntegrarConsumosLocal {
 		String ban = "";
 		try {
 			boolean eje_job = false;
-			//
 			if (eje_job == false) {
-				//
 				ban = integrarConsumosDAOLocal.ejecutaIntegracionTotfac();
-				//
-				// verifica si el archivo de copia existe despues de ejecutar el proyecto de
-				// integracion
+				// verifica si el archivo de copia existe despues de ejecutar el proyecto de integracion
 				if (ban.trim().equalsIgnoreCase("bien")) {
 					//
 					boolean seguir = true;
@@ -35,12 +31,10 @@ public class IntegrarConsumos implements IntegrarConsumosLocal {
 					while (seguir) {
 						try {
 							if (archivoCopia.exists()) {
-								////
 								seguir = false;
 								ban = "bien";
 							}
 						} catch (Exception ex) {
-							//
 
 						}
 					}
@@ -53,7 +47,7 @@ public class IntegrarConsumos implements IntegrarConsumosLocal {
 		} catch (Exception ex) {
 
 		}
-		//
+		
 		return ban;
 	}
 

@@ -467,17 +467,13 @@ function eventoAlSeleccionarCheckNeg_Mac(checkbox,accion){
     //DEFINICION DE FUNCIONES PARA CHECKED Y UNCHECKED
     var f_hayResolucion = function(){
         //SOLO VERIFICAR CUANDO SEA RECLAMO, CUANDO SEA RECONSIDERACION YA ANTES DE SE SETEO TRUE A LA RESOLUCION
-        console.log("HR/tipoDocumento : " + tipoDocumento + " - "+ tipoDocumentoReclamo);
         if(tipoDocumento === tipoDocumentoReclamo){
-//            $("#tabsNego_Mac").tabs({disabled: false});
             $("#tabsNego_Mac").tabs("enable", 3); 
             hayResolucion=true;
-            console.log("hay resolucion: " + hayResolucion);
         }
     };
     var f_noHayResolucion = function(){
         if(tipoDocumento === tipoDocumentoReclamo){
-//            $("#tabsNego_Mac").tabs({disabled: [3]});
             $("#tabsNego_Mac").tabs("disable", 3); 
             hayResolucion=false;
         }
@@ -490,21 +486,14 @@ function eventoAlSeleccionarCheckNeg_Mac(checkbox,accion){
     };
     
     var f_activarCheckLiberarRecibos =function(){
-        //$("#chkLiberarRecibos_Mac").attr("checked", false);
-        //$("#chkLiberarRecibos_Mac").attr("disabled", false);
     };
     var f_desactivarCheckLiberarRecibos =function(){
-        //$("#chkLiberarRecibos_Mac").attr("checked", false);
-        //$("#chkLiberarRecibos_Mac").attr("disabled", true);
     };
     var f_clienteNoPresente = function() {
         $("#chkClienteDesacuerdoTotalNego_Mac").attr("disabled", true);
         $("#chkClienteDesacuerdoTotalNego_Mac").attr("checked", false);
         $("#chkClienteDesacuerdoParcialNego_Mac").attr("disabled", true);
         $("#chkClienteDesacuerdoParcialNego_Mac").attr("checked", false);
-//        $("#chkReclamoInfundadoNego_Mac").attr('disabled',false);
-//        $("#chkReclamoInfundadoNego_Mac").attr('checked',false);
-        
         $("#chkClienteAcuerdoNego_Mac").attr("disabled", true);
         $("#chkClienteAcuerdoNego_Mac").attr("checked", false);
         $("#chkClienteDesacuerdoNego_Mac").attr("disabled", true);
@@ -515,12 +504,8 @@ function eventoAlSeleccionarCheckNeg_Mac(checkbox,accion){
     var f_clientePresente = function() {
         $("#chkClienteDesacuerdoTotalNego_Mac").attr("disabled", false);
         $("#chkClienteDesacuerdoParcialNego_Mac").attr("disabled", false);            
-//        $("#chkReclamoInfundadoNego_Mac").attr('disabled',true);
-//        $("#chkReclamoInfundadoNego_Mac").attr('checked',false);
-        
         $("#chkClienteAcuerdoNego_Mac").attr("disabled", false);        
         $("#chkClienteDesacuerdoNego_Mac").attr("disabled", false);
-             
         f_desactivarCheckLiberarRecibos();
         f_hayResolucion();//NO HAY HASTA QUE SE DETERMINE SI ESTA DE ACUERDO O NO
     };
@@ -805,7 +790,6 @@ function getDataDetalleReciboNego_Mac(idCorrRecFac){
 function getDataPostNego_Mac(){
     var recibosSelecc = [];    
     var listaRecibosFactu = $(tablaNego_Mac).getGridParam('data');
-    for(var i in listaRecibosFactu)console.log(listaRecibosFactu[i]);
     for(var i in listaRecibosFactu){
         if(listaRecibosFactu[i].sel == "SI"){
             var miObjetoRecibo = {};
@@ -821,14 +805,7 @@ function getDataPostNego_Mac(){
             recibosSelecc.push(miObjetoRecibo);
         }
     }
-    /*var data_resolucion = "";
-    for(var i in recibosSelecc)console.log(recibosSelecc[i]);
-    var datax = $("#tablaResolucionNegociacion").getGridParam('data');    
-    datax.sort(sortByArticulo);    
-    for(var i in datax){        
-        data_resolucion = data_resolucion + "<b>ARTICULO "+datax[i].articulo +"</b>"+ "<br/><br/>" + datax[i].descripcion+"<br/><br/>";
-    }
-    */
+	
    var data_analisis = $("#txtAnalisisNegRes_Mac").val().replace(/\n/g, "<br/>");
    var data_resolucion = $("#txtResuelveNegRes_Mac").val().replace(/\n/g, "<br/>");
     if(tipoDocumento === tipoDocumentoReclamo && $("#chkFundadoNego_Mac").is(":checked")&& $("#chkClienteAcuerdoNego_Mac").is(":checked")) {
@@ -1239,7 +1216,6 @@ function asignarDatosNego_Mac(data){
     $('#txtAnalisisNegRes_Mac').val(decodificaHtml(decodificaTagBreakHtml(data.resolucionParaNegociacion.analisis)));    
     $('#txtResuelveNegRes_Mac').val(decodificaHtml(decodificaTagBreakHtml(data.resolucionParaNegociacion.resolucion)));          
     
-    console.log("data.flagTieneResolucionAnterior: " + data.flagTieneResolucionAnterior);
     if(data.flagTieneResolucionAnterior === true) {
         $("#chkCargarDatosResolucionAnteriorRes_Mac").attr("disabled", false);
         $('#txtHHVistoNego_Mac').val(decodificaHtml(decodificaTagBreakHtml(data.resolucionParaNegociacion.visto)));
@@ -1565,7 +1541,6 @@ function ingresaVolumenDatoNego_Mac(id){
 function llenarTablaNego_Mac(recibos){
     
     for(var i in recibos){
-        console.log("recibos[i].fechaCancelacion : "+recibos[i].fechaCancelacion);
         recibos[i].id = recibos[i].idCorrRecFac;
         recibos[i].recibo = recibos[i].codigoRecibo;
         recibos[i].estado = recibos[i].descEstadoReciboT;
@@ -1762,7 +1737,6 @@ function actualizarMontosNego_Mac(totalesIguales){
     totalOrg = totalFullOrg - Math.abs(redondeoOrg);//redondeaMonto(totalFullOrg);    
     redondeoOrg = Number(redondeoOrg).toFixed(2);
     totalOrg = Number(totalOrg).toFixed(2);
-    console.log("totalOrg: "+totalOrg);
     var montoTotalFueRedondeadoConCircularAnterior = esMontoTotalConRedondeoAnterior(totalOrg);
     totalFull = parseFloat(montoNoImponible.valueOf())+parseFloat(montoImponible.valueOf())+parseFloat(montoIGV.valueOf());
     if(montoTotalFueRedondeadoConCircularAnterior){

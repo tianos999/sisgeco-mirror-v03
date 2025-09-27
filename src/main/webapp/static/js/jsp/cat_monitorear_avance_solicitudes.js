@@ -28,8 +28,6 @@ function inicializar_cat_monitorear_avance_solicitudes(idArea, numSolicitud) {
         var idDistrito = $("#txtIdDistrito_MAS_Com").val();
         var fechaInicial = $("#txtFechaInicial_MAS_Com").val();
         var fechaFinal = $("#txtFechaFinal_MAS_Com").val();
-
-        ///
         var campos = [
             {
                 id: "#txtIdProvincia_MAS_Com",

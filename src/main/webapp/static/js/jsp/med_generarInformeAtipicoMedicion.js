@@ -259,7 +259,6 @@ function llenarDatosConsumosAtipicoGIOCA_Med(datos) {
 function llenarTablaHistorioConsumosGIOCA_Med(recibos) {
     for (var i in recibos) {
         if (recibos[i].flagReclamado || recibos[i].flagRefacturadoNota || recibos[i].flagRefacturadoPrefacturacion) {
-            console.log(" " + recibos[i].flagRefacturadoPrefacturacion);
             var mensaje = '';
             if (recibos[i].flagReclamado) {
                 mensaje = "RECLAMADO";

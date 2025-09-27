@@ -1048,8 +1048,6 @@ function cargaDatosFromSuministroISS_Mac(data){
     $("#txtNumInscripcionISS_Mac").val(numInscripcion);
     $("#txtNumInscripcionISS_Mac").attr("disabled",true);
     $("#btnNuevoISS_Mac").button("option","disabled",false);
-    //        $("#tabsISS_Mac").tabs({ disabled: [2,5]});          
-    console.log("PK_2");
     var dataTitular = data.cliente;
     dataTitular.dt = data.direccionTitular;
     dataTitular.descEstablecimiento = data.descripcionEstablecimientoCliente;

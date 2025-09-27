@@ -278,7 +278,6 @@ function crearTablaNotaRRQ_Mac(){
                         var p = permiteOnkeyDown(e, "num");
                         if(p && (e.keyCode ? e.keyCode : e.which) === 13){
                             jQuery(tabla).saveRow(lastSel,true,'clientArray'); 
-                                console.log('va a actualizar montos');
                                  actualizarMontosQRS_Mac();
                         }
                         return p;
@@ -287,8 +286,7 @@ function crearTablaNotaRRQ_Mac(){
                     type:'blur',
                     fn:function(e) {
                         jQuery(tabla).saveRow(lastSel,true,'clientArray');
-                                console.log('segundo evento');
-                                actualizarMontosQRS_Mac();                        
+                          actualizarMontosQRS_Mac();                        
                     }
                 }
                 ]

@@ -31,7 +31,6 @@ function inicializarComponentesAsignacionPlazosUND(listaEstadoSituacional) {
 
     });
     $("#btnRegistrarAP_VMA").click(function () {
-        console.log(validarCamposAsignacionPlazo());
         if (validarCamposAsignacionPlazo()) {
             $("#dialog-ConfirmarRegistrarAsignacionPlazo_VMA").dialog("open");
         }
@@ -171,7 +170,6 @@ function cambiarFechaNotificacion(valor) {
     var dias = 0;
     if ($("#rdControlDocumentacionAP_VMA").is(":checked")) {
         dias = 30;
-        console.log('pepeeeeee'+dias)
         obtenerFechaDiasHabiles(valor, dias);
     }
     if ($("#rdControlAdecuacionAP_VMA").is(":checked")) {

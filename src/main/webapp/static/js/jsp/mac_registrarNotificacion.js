@@ -93,7 +93,6 @@ function crearComponentesRN_Mac(){
                     case DOCUMENTO_NOTIFICAR.RESPUESTA_SOLICITUD_FACTIBILIDAD:
                     case DOCUMENTO_NOTIFICAR.ENTREGA_RECIBO:
                     case DOCUMENTO_NOTIFICAR.CARTA_CLIENTE:
-                        console.log("Logica aun no implemententada para idDocumento = " + idDocumento);
                         break;
                 }
 
@@ -122,11 +121,8 @@ function crearComponentesRN_Mac(){
     }
     , null, "8024", null);
     
-    //listaTipoDocumento.splice(1,1);
-    //listaTipoDocumento.splice(2,1);
     cargaDataAutoComp([listaTipoDocumento[0], listaTipoDocumento[2]], "#txtIdTipoDocumentoClienteRecepcionNotificacionTRN_Mac", "#txtDesTipoDocumentoClienteRecepcionNotificacionTRN_Mac", "#txtIdClienteRecepcionNotificacionRN_Mac", 
         function (id) {
-            console.log("Se cambio tipo documento");
             maxlengthTipoDocCliente($("#txtIdTipoDocumentoClienteRecepcionNotificacionTRN_Mac").val(), "#txtIdClienteRecepcionNotificacionRN_Mac");
         }, 1);
     cargaDataAutoComp(listaMes, "#txtIdMesRN_Mac", "#txtDescMesRN_Mac", "#txtIdAnioRN_Mac", null, null, "20002");
@@ -828,7 +824,6 @@ function agregarNotificacionResolucion() {
     if (hayClienteRecepcion) {
         maxlengthTipoDocCliente($("#txtIdTipoDocumentoClienteRecepcionNotificacionTRN_Mac").val(), "#txtIdClienteRecepcionNotificacionRN_Mac");
         var longitudCorrecta = tamanioTipoDocCliente($("#txtIdTipoDocumentoClienteRecepcionNotificacionTRN_Mac").val());
-        console.log("longitudCorrecta = " + longitudCorrecta);
         if (!campoTieneLongitudCorrectaCampo("#txtIdClienteRecepcionNotificacionRN_Mac")) {
             $("#mensajeNotRN_Mac").html("<span class='lbFracaso'>N&Uacute;MERO DOCUMENTO DE CLIENTE INV&Aacute;LIDO, DEBE TENER " + longitudCorrecta + " D&Iacute;GITOS</span>");
             $("#txtIdClienteRecepcionNotificacionRN_Mac").focus();
@@ -1017,7 +1012,6 @@ function obtenerNotificacionesRNR(idTipoDocumentoNotificarT, idCorrReclamoResolu
 
 function llenarTablaNotificacionesRN_Mac(notificaciones){
     $("#tablaNotificacionesRN_Mac").clearGridData();
-    //console.log("notificaciones: " + notificaciones.toSource());
     var idTipoDocumentoNotificar = $("#txtIdTipoDocumentoNotificarTRN_Mac").val();
        
     for (var i in notificaciones) {

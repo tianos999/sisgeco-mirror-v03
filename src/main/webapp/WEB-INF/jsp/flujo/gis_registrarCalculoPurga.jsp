@@ -175,11 +175,7 @@
         </div>
     </div>
 
-
-
-
     <script type="text/javascript">
-        console.log(${listaTipoTrabajo});
         iniciarRegistroCalculoPurga(${listaProvincias},${usuarioProvincia},${usuarioDistrito},${listaAnio},${listaTipoTrabajo});
     </script>
 

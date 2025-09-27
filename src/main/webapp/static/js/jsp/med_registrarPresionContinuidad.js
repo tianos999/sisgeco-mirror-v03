@@ -81,7 +81,6 @@ function crearTablaSuministrosPC_Med() {
         sortorder: 'desc',
         caption: "LISTADO DE SUMINISTROS",
         onSelectRow: function (id) {
-            console.log("..."+id);
             $("#txtNumSuministroPC_MED").val($(tablaSuministrosPC_Med).getCell(id,0));
             $("#txtUbicacionPredioPC_MED").val($(tablaSuministrosPC_Med).getCell(id,2));
             $("#txtCategoriaSuministroPC_MED").val($(tablaSuministrosPC_Med).getCell(id,3));
@@ -131,13 +130,11 @@ function traerSuministrosPorZonaCmr() {
                  $(tablaSuministrosPC_Med).setDataJQrid(datos);
             setMensaje("#mensaPC_MED", msg, MSG.INFO2);
         }, function (msg) {
-            console.log('1');
             setMensaje("#mensaPC_MED", msg, MSG.FRACASO);
             adcoui("#btnBuscarPC_MED", true);
             adcoui("#btnNuevoPC_MED", true);
             adcoui("#btnRegistrarPC_MED", false);
         }, function (msg) {
-            console.log('2');
             setMensaje("#mensaPC_MED", msg, MSG.EXCEPTION);
             adcoui("#btnRegistrarPC_MED", false);
         });
@@ -235,15 +232,12 @@ function buscarDatosSuministroPresionContinuidad(numInscripcion) {
             {
                 numInscripcion: numInscripcion
             }, function () {
-        //  limpiarCamposPC();
         setMensaje("#mensaPC_MED", "BUSCANDO SUMINISTRO...", MSG.INFO);
         adcoui("#btnBuscarPC_MED", false);
         adcoui("#btnNuevoPC_MED", false);
-        // adcoui("#btnRegistrarPC_MED",false);
     }, function (datar) {
         ejecutarSuccessDefault(datar, function (msg, data) {
             var datos = JSON.parse(data);
-            console.log(datos.numInscripcion);
             $("#txtNumSuministroPC_MED").val(datos.numInscripcion);
             $("#txtUbicacionPredioPC_MED").val(datos.direccionSuministro);
             $("#txtCategoriaSuministroPC_MED").val(datos.categoriaSuministro);

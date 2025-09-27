@@ -118,13 +118,8 @@ function crearTablaMetasPersonalMPOPM_OTA(tabla, pie){
     $.extend($.jgrid.defaults, {
         ajaxRowOptions: {
             beforeSend: function (postdata, objeto1) {
-//                        console.log('Before Row Send: ' + postdata);
-                 console.log(postdata.data);
                 var data = JSON.stringify(postdata);
                 var myArray = Object.values(postdata);
-                console.log(postdata); 
-                console.log(data);                                                                
-                console.log(myArray);                               
             }
         }
     });
@@ -188,18 +183,12 @@ function crearTablaMetasPersonalMPOPM_OTA(tabla, pie){
                             {name:'url',index:'url',width:60,align:'center'},
                     ],
                     rowNum:20,
-//                    rownumbers:true,
                     pager: pager_id,
                     height: '100%',
                     loadComplete: function(data){ // FUCNION PARA CARGAR DATA DE buscarMetaDetalles USANDO VERSION 4.4.3
-//                        console.log("loadComplete");                        
-//                        console.log("data: " + data);
-//                        $("#"+subgrid_table_id).addRowData($("#"+subgrid_table_id).getGridParam('records') + 1, data,'last');
-//                        $("#"+subgrid_table_id).trigger('reloadGrid');
                     },
                     editurl:'seguridadComercial/registrarActualizarMetaDetalle.htm?idMeta='+row_id+'&jqgrid='+true+'&idMetaDetalle='+null //ADD ROW
                     ,onSelectRow: function (id, status, e) {
-                        console.log("onSelectRow: " + id);
                         if(id && id!==lastsel3){
                             jQuery(this).jqGrid('restoreRow',lastsel3);
                             jQuery(this).jqGrid('editRow',id,true,pickdates);
@@ -208,25 +197,14 @@ function crearTablaMetasPersonalMPOPM_OTA(tabla, pie){
                         //DEL ROW
                         var rowData = $(this).getRowData(id);
                         var idMetaDetalle = rowData.idMetaDetalle;                        
-//                        console.log("onSelectRow: idMetaDetalle: " + idMetaDetalle);
                         var editUrl = 'seguridadComercial/registrarActualizarMetaDetalle.htm?idMeta='+row_id+'&idMetaDetalle='+idMetaDetalle+'&jqgrid='+true;
                         $(this).jqGrid('setGridParam', {editurl: editUrl});
                     }
             });
-//            jQuery("#"+subgrid_table_id).on("blur", "td[role='gridcell']", function () {
-//                console.log('BLUR');
-//                var rowId = $(this).closest('tr.jqgrow').attr('id');
-//                var colName = $(this).attr('aria-describedby').split('_')[1];
-//                var cellValue = $(this).text();
-//                console.log("Celda fuera de foco:", "Fila", rowId, "Columna", colName, "Valor", cellValue);
-//            });
-
             jQuery("#"+subgrid_table_id).jqGrid('navGrid',"#"+pager_id,{edit:false,add:false,del:true}, {}, {}
                 ,
                 {                    
                     onclickSubmit: function (params, postdata) {
-                        console.log('Eliminando fila:')                        
-                        console.log('params.oper:' + params.oper + " | postadata: " + postdata);
                         var editUrl = 'seguridadComercial/eliminarMetaDetalle.htm?idMetaDetalle='+postdata;
                         $(this).jqGrid('setGridParam', {editurl: editUrl});                 
                     }
@@ -239,10 +217,7 @@ function crearTablaMetasPersonalMPOPM_OTA(tabla, pie){
                     editParams : {
                         keys: true,
                         aftersavefunc: function(rowId, response){
-                            console.log('rowId: ', rowId);
-                            console.log('Fila editada: ', response.responseText);
-                            var result = JSON.parse(response.responseText);                        
-                            //var dataj = JSON.parse(result.data);
+                            var result = JSON.parse(response.responseText);
                             $("#"+subgrid_table_id).addRowData($("#"+subgrid_table_id).getGridParam('records') + 1, result,'last');
                             $("#"+subgrid_table_id).trigger('reloadGrid');
                         }
@@ -269,8 +244,6 @@ function crearTablaMetasPersonalMPOPM_OTA(tabla, pie){
     $.addFuncBuscar(tabla);        
 }
 function pickdates(id){
-        console.log(id);
-        console.log(subgrid);
 	jQuery("#"+id+"_fechaInicio","#"+subgrid).datepicker({dateFormat:"dd/mm/yy"});
 	jQuery("#"+id+"_fechaFin","#"+subgrid).datepicker({dateFormat:"dd/mm/yy"});
 }
@@ -364,13 +337,6 @@ function crearTablaMetasBienesServiciosMPOPM_OTA(tabla, pie){
                     loadComplete: function(data){},
                     editurl:'seguridadComercial/registrarActualizarBienesServiciosMetaDetalle.htm?idBienServicio='+row_id+'&jqgrid='+true+'&idBienServicioDetalle='+null //ADD ROW
                     ,onSelectRow: function (id, status, e) {
-                        console.log("onSelectRow: " + id);
-//                        if(id && id!==lastsel3){
-//                            jQuery(this).jqGrid('restoreRow',lastsel3);
-//                            jQuery(this).jqGrid('editRow',id,true,pickdates2);
-//                            lastsel3=id;
-//                        }
-                        //DEL ROW
                         var rowData = $(this).getRowData(id);
                         var idBienServicioDetalle = rowData.idBienServicioDetalle;                        
                         var editUrl = 'seguridadComercial/registrarActualizarBienesServiciosMetaDetalle.htm?idBienServicio='+row_id+'&idBienServicioDetalle='+idBienServicioDetalle+'&jqgrid='+true;
@@ -381,8 +347,6 @@ function crearTablaMetasBienesServiciosMPOPM_OTA(tabla, pie){
                 ,
                 {                    
                     onclickSubmit: function (params, postdata) {
-                        console.log('Eliminando fila:')                        
-                        console.log('params.oper:' + params.oper + " | postadata: " + postdata);
                         var editUrl = 'seguridadComercial/eliminarBienesServiciosMetaDetalle.htm?idBienServicioDetalle='+postdata;
                         $(this).jqGrid('setGridParam', {editurl: editUrl});                   
                     }                 
@@ -394,9 +358,7 @@ function crearTablaMetasBienesServiciosMPOPM_OTA(tabla, pie){
                 { // SE DEBE USAR CON LA VERSION 4.4.3 PARA CARGAR LA DATA DESPUES HACER DEL EDITURL
                     editParams : {
                         keys: true,
-                        aftersavefunc: function(rowId, response){                            
-                            console.log('rowId: ', rowId);
-                            console.log('Fila editada: ', response.responseText);
+                        aftersavefunc: function(rowId, response){
                             var result = JSON.parse(response.responseText);                                                    
                             $("#"+subgrid_table_id).addRowData($("#"+subgrid_table_id).getGridParam('records') + 1, result,'last');
                             $("#"+subgrid_table_id).trigger('reloadGrid');
@@ -423,8 +385,6 @@ function crearTablaMetasBienesServiciosMPOPM_OTA(tabla, pie){
     $.addFuncBuscar(tabla);
 }
 function pickdates2(id){
-        console.log(id);
-        console.log(subgrid2);
 	jQuery("#"+id+"_fechaInicio","#"+subgrid).datepicker({dateFormat:"dd/mm/yy"});
 	jQuery("#"+id+"_fechaFin","#"+subgrid).datepicker({dateFormat:"dd/mm/yy"});
 }
@@ -736,7 +696,6 @@ function buscarMetasMPOPM_OTA(idProvincia, idDistrito, idProyectoOtass){
     function(datar, lblMje){ ejecutarSuccessDefaultMejorado(lblMje, datar, function(mensaje, data){});});  
 }
 function nuevaMetaMPOPM_OTA(){
-    console.log("nuevaMetaMPOPM_OTA");
     $("#btnNuevaMetaMPOPM_OTA").hide();
     bajarPantallaParaDetalle("#tbProyectoOtassPersonalMetasMPOPM_OTA"); 
     $("#divMPOPMD_OTA").show();    

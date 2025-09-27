@@ -414,9 +414,7 @@ function verificarDatosRR_Mac() {
     }
     
     if($("#chkFlagAceptaNotificadoEmailRRS_Mac").is(":checked")){
-        console.log("2");
         if($.trim($("#txtEmailRRS_Mac").val()).length == 0){
-            console.log("3");
             salida = salida + "CORREO ELECTR&Oacute;NICO VACIacute;O";
             $("#txtEmailRRS_Mac").focus();
             gotoHead();
@@ -824,7 +822,6 @@ function asignaPredioSuministro(predioSuministro) {
     );
 }
 function registrarReclamoRR_Mac() {
-    console.log("registrarReclamoRR_Mac");
     var dataPost = obtenerDataAEnviarRR_Mac();
     ajaxGeneral("registrarReclamo.htm", dataPost, function () {
         setMensaje("#mensajeRR_Mac", "REGISTRANDO RECLAMO...", 1);

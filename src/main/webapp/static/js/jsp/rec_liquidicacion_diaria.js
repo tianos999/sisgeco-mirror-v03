@@ -127,7 +127,6 @@ function asignarEventosLD_Rec(){
                 $("#num_liquidacion_LD_Rec").val(num);
                 $("#btn_ReporteLiquiddarLD_Rec").button("option","disabled",false);
                 $("#btn_ReporteLiquiddarLD_Rec").focus();
-                console.log(data.fecha);
                 $("#hdd_id_provinciaLD_Rec").val(data.fecha);
                 $("#hdd_id_distritoLD_Rec").val(data.id_provincia);
                 $("#hdd_id_fechaLD_Rec").val(data.id_distrito);

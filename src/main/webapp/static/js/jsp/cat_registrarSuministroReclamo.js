@@ -217,7 +217,6 @@ function asignarDatosCabeceraRSR_Cat(data) {
 }
 
 function asignarDatosSuministroRSR_Cat(datos) {
-    console.log("entra" + datos.numInscripcion);
     $("#txtNumInscripcionRSRS_Cat").html(datos.numInscripcion);
     $("#VerMapaRSRS_Cat").html('(<a target="_blank" title="CLICK PARA VISUALIZAR MAPA EN GIS" href="http://162.248.54.232:7777/?nro_suministro='+datos.numInscripcion+'">Mapa</a>)');
     $("#txtCodCatRSRS_Cat").html(datos.codCatastral);

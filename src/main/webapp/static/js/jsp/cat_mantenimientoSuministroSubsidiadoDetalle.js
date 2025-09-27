@@ -97,7 +97,6 @@ function llenaDatosSubsidio(data) {
     adcoui("#btnBuscarMSSD_Cat", false);
     adco("#txtSuministroMSSD_Cat", false);
     esNuevoMantMSSD_Cat = false;
-    console.log('ayui');
 }
 
 function obtenerInformacionSuministro(numInscripcion) {
