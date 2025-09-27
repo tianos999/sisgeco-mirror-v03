@@ -64,7 +64,8 @@ import org.thymeleaf.templateresolver.ClassLoaderTemplateResolver;
         "cortes",
         "rehabilitaciones",
         "repartorecibos",
-        "consumos"
+        "consumos",
+        "avalon"
 })
 @Configuration
 @EnableWebMvc

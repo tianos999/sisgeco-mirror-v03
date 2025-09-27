@@ -1171,6 +1171,85 @@ function ajaxGeneral(url, dataPost, funcionAntes, funcionSuccess, funcionError, 
 	});
 }
 
+function ajaxDescargarArchivo(url, dataPost, funcionAntes, funcionSuccess, funcionError, funcionComplete) {
+    var xhr = new XMLHttpRequest();
+    var fullUrl = url.startsWith('/') ? "seguridadComercial" + url : "seguridadComercial/" + url;
+
+    xhr.open('POST', fullUrl, true);
+    xhr.setRequestHeader('Content-Type', 'application/json');
+    xhr.responseType = 'blob';
+
+    xhr.onloadstart = function() {
+        if (funcionAntes) funcionAntes();
+    };
+
+    xhr.onload = function() {
+        if (xhr.status >= 200 && xhr.status < 300) {
+
+            var blob = xhr.response;
+            var filename = "archivo_descargado.zip";
+
+
+            var disposition = xhr.getResponseHeader('Content-Disposition');
+            if (disposition && disposition.indexOf('attachment') !== -1) {
+                var filenameRegex = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/;
+                var matches = filenameRegex.exec(disposition);
+                if (matches != null && matches[1]) {
+                    filename = matches[1].replace(/['"]/g, '');
+                }
+            }
+
+
+            var link = document.createElement('a');
+            link.href = window.URL.createObjectURL(blob);
+            link.download = filename;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            window.URL.revokeObjectURL(link.href);
+
+            if (funcionSuccess) funcionSuccess(filename);
+        } else {
+
+            var mensaje = "";
+
+            if (xhr.status == 404) {
+                mensaje = "<span class='lbExcpErr'>RECURSO NO ENCONTRADO</span>";
+            } else if (xhr.status == 500) {
+                mensaje = "<span class='lbExcpErr'>ERROR EN SERVIDOR</span>";
+            } else if (xhr.status == 415) {
+                mensaje = "<span class='lbExcpErr'>FORMATO NO SOPORTADO</span>";
+            } else if (xhr.status == 400) {
+                mensaje = "<span class='lbExcpErr'>DATOS INVÁLIDOS</span>";
+            } else {
+                mensaje = "<span class='lbExcpErr'>Error " + xhr.status + ": " + xhr.statusText + "</span>";
+            }
+
+            if (funcionError) funcionError(xhr, xhr.statusText, mensaje);
+            gotoHead();
+        }
+
+        if (funcionComplete) funcionComplete();
+    };
+
+    xhr.onerror = function() {
+        var mensaje = "<span class='lbExcpErr'>ERROR DE CONEXIÓN</span>";
+        if (funcionError) funcionError(xhr, 'error', mensaje);
+        gotoHead();
+        if (funcionComplete) funcionComplete();
+    };
+
+    xhr.ontimeout = function() {
+        var mensaje = "<span class='lbExcpErr'>TIEMPO DE ESPERA AGOTADO</span>";
+        if (funcionError) funcionError(xhr, 'timeout', mensaje);
+        gotoHead();
+        if (funcionComplete) funcionComplete();
+    };
+
+
+    xhr.send(JSON.stringify(dataPost));
+}
+
 function ajaxGeneralMejorado(arrMje, clsBtn, tablaParaLlenar, url, dataPost, funcionAntes, funcionSuccess, funcionError, funcionComplete, async, noghexception) {
 	
 	var ajaxOptions = {

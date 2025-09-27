@@ -75,4 +75,75 @@ public class ExcelExportServicio {
         return out.toByteArray();
     }
 
+    public <T> byte[] exportarAExcel(List<T> datos, String nombreHoja) throws IOException {
+        if (datos == null || datos.isEmpty()) {
+            throw new IllegalArgumentException("La lista de datos no puede estar vacía");
+        }
+
+        Workbook workbook = new XSSFWorkbook();
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+
+        Sheet sheet = workbook.createSheet(nombreHoja);
+
+        // Obtener campos del primer objeto
+        Field[] campos = datos.get(0).getClass().getDeclaredFields();
+
+        // Crear cabecera con nombres exactos de los atributos
+        crearCabecera(sheet, campos);
+
+        // Llenar datos
+        llenarDatos(sheet, datos, campos);
+
+        workbook.write(out);
+        return out.toByteArray();
+    }
+
+
+    private void crearCabecera(Sheet sheet, Field[] campos) {
+        Row headerRow = sheet.createRow(0);
+
+        for (int i = 0; i < campos.length; i++) {
+            Cell cell = headerRow.createCell(i);
+            cell.setCellValue(campos[i].getName()); // Nombre exacto del atributo
+        }
+    }
+
+
+    private <T> void llenarDatos(Sheet sheet, List<T> datos, Field[] campos) {
+        int rowIdx = 1;
+
+        for (T objeto : datos) {
+            Row row = sheet.createRow(rowIdx++);
+
+            for (int i = 0; i < campos.length; i++) {
+                campos[i].setAccessible(true);
+                try {
+                    Object valor = campos[i].get(objeto);
+                    establecerValorCelda(row.createCell(i), valor);
+                } catch (IllegalAccessException e) {
+                    row.createCell(i).setCellValue("ERROR");
+                }
+            }
+        }
+    }
+
+
+    private void establecerValorCelda(Cell cell, Object valor) {
+        if (valor == null) {
+            cell.setCellValue("");
+            return;
+        }
+
+        if (valor instanceof String) {
+            cell.setCellValue((String) valor);
+        } else if (valor instanceof Number) {
+            cell.setCellValue(((Number) valor).doubleValue());
+        } else if (valor instanceof Boolean) {
+            cell.setCellValue((Boolean) valor);
+        } else if (valor instanceof java.util.Date) {
+            cell.setCellValue((java.util.Date) valor);
+        } else {
+            cell.setCellValue(valor.toString());
+        }
+    }
 }

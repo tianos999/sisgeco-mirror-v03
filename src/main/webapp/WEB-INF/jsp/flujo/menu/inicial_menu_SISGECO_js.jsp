@@ -264,3 +264,7 @@
 	
 	<link rel="stylesheet" type="text/css" href="resources/css/tabs.left.css?1.0.9"/>
 </security:authorize>
+
+<script src="resources/js/jsp/fac_emitirAsientosContablesFac.js?1.0.9" type="text/javascript"></script>
+
+<%--<script src="resources/js/jsp/mac_consultaRecibosxSuministro.js?1.0.9" type="text/javascript"></script>--%>

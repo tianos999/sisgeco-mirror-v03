@@ -370,6 +370,10 @@
                 </li>
             </security:authorize >
             <li class="clIMn">
+                <a><input type='button' class='btnTr2 fg-myMenu-indicator' onclick="crearTabNuevo('accionEmitirAsientosContablesFacturacion', this.value);
+                                        return false;" value='EMITIR ASIENTOS CONTABLES'></a>
+            </li>
+            <li class="clIMn">
                 <a><input type='button' class='btnTr2 fg-myMenu-indicator' onclick="crearTabNuevo('accionAyudaFacturacion', this.value);
                                         return false;" value='AYUDA - FACTURACI&Oacute;N'></a>
             </li>

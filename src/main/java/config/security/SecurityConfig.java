@@ -67,7 +67,8 @@ import seguridad.servicios.MyAuthenticationSuccessHandler;
         "cortes",
         "rehabilitaciones",
         "repartorecibos",
-        "consumos"
+        "consumos",
+        "avalon"
 })
 @Configuration
 @EnableWebSecurity

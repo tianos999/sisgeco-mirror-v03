@@ -237,6 +237,12 @@
 		<transition on="accionCargarArchivoReciboFaturacionCobradosPorBancos" to="cargarArchivoReciboFaturacionCobradosPorBancos"/>
 		<transition on="accionSimuladorImportesServiciosSaneamiento" to="simuladorImportesServiciosSaneamiento"/>
 		<transition on="accionEnviarRecibosCorreoElectronico" to="enviarRecibosCorreoElectronico"/>
+
+        <!--ADRIAN-->
+        <transition on="accionEmitirAsientosContablesFacturacion" to="emitirAsientosContablesFac">
+            <set name="conversationScope.idAreaAyuda" value="'5'"/>
+        </transition>
+
 		<!--CAS-->
 		<transition on="accionRegistrarOcurrencia" to="registrarOcurrenciaCAS"/>
 		<transition on="accionRegistrarNotificaciones" to="registrarNotificacionesCAS"/>
@@ -4952,7 +4958,13 @@
 		</on-entry>
 		<transition on="*" to="cerrarSesion"/>
 	</view-state>
-	
+
+<!--    ADRIAN-->
+    <view-state id="emitirAsientosContablesFac" view="fac_emitirAsientosContablesFac.jsp">
+        <transition on="*" to="cerrarSesion"/>
+    </view-state>
+
+
 	<view-state id="ACProcesar" view="acon_procesarEstadisticasPeriodo.jsp">
 		<on-entry>
 			<evaluate expression="sesCommonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)))" result="viewScope.listaProvincias"/>
