@@ -41,3 +41,4 @@ ${mi.directoriosalida.value}/
 SISGECOPRODUCCION/
 /bin/
 Dockerfile
+/TEST_MIRROR
